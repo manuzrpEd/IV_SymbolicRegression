@@ -402,6 +402,43 @@ def report() -> None:
         if vs:
             errs = [r["arms"]["tmpl"]["rel_error"] for r in vs]
             w(f"| {LAW_LABEL[law]} | {len(vs)} | {rate(rec(vs))} | {med(errs)} | {np.quantile(errs, 0.9):.3f} |")
+
+    def flagged(rs):
+        return [r["diagnostic"]["verdict"] != "identified" for r in rs]
+
+    uncovered = [r for r in rows if not r["arms"]["tmpl"]["coverage"]]
+    covered = [r for r in rows if r["arms"]["tmpl"]["coverage"]]
+    w("")
+    w(f"- Runs in which no candidate has the true form: {len(uncovered)}; reported \"identified\": "
+      f"{rate(not f for f in flagged(uncovered))}.")
+    w(f"- True form in the confidence set, over the runs in which it is a candidate: "
+      f"{rate(r['diagnostic']['truth_in_set'] for r in covered)}.")
+    w(f"- Weak-instrument runs (D5) flagged as weakly identified or rejected: {rate(flagged([r for r in main if r['design'] == 'D5']))}.")
+    w("")
+    w("False alarms: runs of the main grid, D1–D4, whose selected formula has the true form and which are reported as weakly identified or rejected.\n")
+    w("| Runs | Recovered | Flagged |")
+    w("|---|---|---|")
+    right = [r for r in strong if r["arms"]["tmpl"]["recovered"]]
+    d13 = ("D1", "D2", "D3")
+    fa_groups = [("All", right),
+                 ("Log, power and two-regressor laws, D1–D3", [r for r in right if r["law"] in ("log", "power", "cobb_douglas") and r["design"] in d13]),
+                 ("Log, power and two-regressor laws, D4", [r for r in right if r["law"] in ("log", "power", "cobb_douglas") and r["design"] == "D4"]),
+                 ("Power law, D4", [r for r in right if r["law"] == "power" and r["design"] == "D4"]),
+                 ("Saturation law", [r for r in right if r["law"] == "saturation"]),
+                 ("Kink law", [r for r in right if r["law"] == "kink"])]
+    for label, rs in fa_groups:
+        if rs:
+            w(f"| {label} | {len(rs)} | {rate(flagged(rs))} |")
+    ident5 = PHASE4_DIR.parent / "phase5" / "identification.jsonl"
+    if ident5.exists():
+        old = {(r["design"], r["law"], r["seed"]): r for r in read(ident5)}
+        both = [(old[k], r) for r in right if r["source"] == "phase4" and (k := (r["design"], r["law"], r["seed"])) in old
+                and old[k]["outcome"] == "recovered"]
+        if both:
+            w("")
+            w(f"On the {len(both)} saved runs of the main grid, D1–D4, whose selection has the true form both here and in the analysis of "
+              f"`phase5_identification.py` (pooled candidates with the one-step front and without the templates): flagged there "
+              f"{rate(a['verdict'] != 'identified' for a, _ in both)}; flagged here {rate(flagged([b for _, b in both]))}.")
     if errors:
         w("\n## Analysis errors\n")
         for r in errors:

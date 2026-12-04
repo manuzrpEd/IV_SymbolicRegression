@@ -42,7 +42,7 @@ Contents: 1 Package · 2 Data · 3 Requirements (software, hardware, runtime, ra
 |---|---|
 | `src/symiv/` | The method: data-generating processes, instrument bases and the GMM criterion, the PySR wrappers and the Julia loss, GMM refits with the pilot robust weight or the candidate's own two-step weight, selection rules, recovery and error metrics, the identification diagnostic, the template library, the baselines. |
 | `experiments/*.py` | One script per experiment stage (§4). Each writes one JSON line per run and a Markdown summary. |
-| `experiments/phase2/` … `phase8/` | The run records (`*.jsonl`, `*.json`), the summaries (`*.md`) and the two figures (`*.png`) that README §12 quotes (§7 lists them with record counts). |
+| `experiments/phase2/` … `phase9/` | The run records (`*.jsonl`, `*.json`), the summaries (`*.md`) and the two figures (`*.png`) that README §12 quotes (§7 lists them with record counts). |
 | `tests/` | 98 pytest tests: 95 pure-Python tests run by default, 2 PySR integration tests (marker `julia`) and 1 DeepIV training test (marker `slow`). |
 | `README.md`, `THEORY.md` | The research plan with results (§12) and the theory with proofs and a referee log. |
 | `replication/requirements-frozen.txt` | The exact Python environment of the reported runs (`pip freeze`). |
@@ -149,8 +149,10 @@ logs; wall times are from the log timestamps. "Shards" means two processes run s
 | Phase 8, `phase8_hetero.py --part search` | 360 | 3 h 3 min of search | one process |
 | Phase 8, `phase8_hetero.py --part analyze --workers 8` | 360 | 37 min | 8 workers |
 | Phase 8, `phase8_sandwich.py` | 360 runs regenerated from their seeds, no searches | 1 min | one process |
+| Phase 9, `phase9.py --part search` | 930 | 4 h 7 min | two shards (`--shard 0 --of 2`, `--shard 1 --of 2`) with 4 Julia threads each, sharing the machine with the analysis below; one process takes longer |
+| Phase 9, `phase9.py --part analyze` | 1,560 (the 930 and the 630 saved Phase 4 breadth runs) | about 5 h 20 min in three passes, the first two with 4 workers while the searches ran, the third with 8 | 4 to 8 workers |
 | Every report script | | seconds | |
-| `pytest` / `pytest -m julia` / `smoke_pysr.py` | 95 / 2 / 1 | 20 s / about 1 min / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
+| `pytest` / `pytest -m julia` / `smoke_pysr.py` | 98 / 2 / 1 | 20 s / about 1 min / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
 
 In total about 49 hours of compute; about 39 hours of wall time with two shards for Phases 3 and 4. The searches
 take about 37 hours of it and the analyses about 12. The check of §5.5, which recomputes from the saved fronts,
@@ -377,6 +379,18 @@ This is the replication: every search and every analysis, from an empty results 
    python experiments/phase8_sandwich.py                             # 1 min; writes phase8/sandwich.jsonl and sandwich.md
    ```
 
+5. Phase 9 reads the Phase 4 breadth fronts and adds its own searches. To run it on its own:
+
+   ```
+   python experiments/phase9.py --part search                        # 930 searches; about 4 h in two shards, see §3.3
+   python experiments/phase9.py --part analyze --workers 8           # 1,560 analyses; about 5 h
+   python experiments/phase9.py --part report                        # writes phase9/summary.md
+   ```
+
+   The committed records were produced with `--shard 0 --of 2` and `--shard 1 --of 2` in two processes, which is why
+   each grid has two files (`runs-main-0.jsonl`, `runs-main-1.jsonl`, …); one process writes the same runs to the
+   `-0` file. The seeds, and therefore the data and the searches' random streams, do not depend on the sharding.
+
 
    On Windows a job that must outlive the terminal is started detached:
 
@@ -431,6 +445,9 @@ python experiments/phase8_commonscale.py --report
 python experiments/phase8_hetero.py --part analyze --workers 8    # 37 min
 python experiments/phase8_hetero.py --part report
 python experiments/phase8_sandwich.py                             # 1 min; reads no saved file, overwrites its two outputs
+del experiments\phase9nalysis.jsonl
+python experiments/phase9.py --part analyze --workers 8           # about 5 h
+python experiments/phase9.py --part report
 ```
 
 The Angrist–Krueger step and the synthetic Engel test are not in this list: they save no fronts and rerun their
@@ -517,13 +534,14 @@ the pilot robust weight.
 | README §12.7, tables by h (heteroskedastic errors); the paper's heteroskedastic-design table; THEORY §7.1 | `phase8_hetero.py --part report` → `phase8/hetero.md` | `phase8/hetero.jsonl` ← `--part analyze`. The paired counts between statistics quoted in README §12.7 and THEORY §7.1 are not printed in `hetero.md`; they are counts over the rows of `hetero.jsonl` (per run, which statistic's BIC + structure selection has the true form) | `phase8/runs-hetero.jsonl` ← `--part search --limit 360` |
 | README §12.7, point 5 (table of λ₋ / λ₊ / ratio by h); the paper's paragraph "The event on which the reading of Theorem 2 … holds for the pilot weight can be measured" in the comparison-of-statistics section; THEORY §7.1 (the bullet on the measured event), the remark after Corollary 2.5 and §8 | `phase8_sandwich.py` → `phase8/sandwich.md`: the "all" rows of the sections on the pilot weight against its limit, the true errors and the second moment of the instruments; "in no run" is the column "Runs inside [0.67, 1.50]"; the range 0.13–0.88 is in the last section (h = 0, power law) | `phase8/sandwich.jsonl` ← the same command | simulated: seeds 0–29 of the 12 cells of the heteroskedastic design, and a population sample of 10⁶ draws per cell |
 | README §12.4, §12.5 and §12.7, comparisons with the two-step selection ("4%" and "every weak-instrument run" for the diagnostic; the planted line on synthetic Engel data) | the summaries of the earlier analysis, which are in git history only: `git show 868b48b:experiments/phase5/summary.md` and `git show 868b48b:experiments/phase6/engel_synthetic.md` (the last commit with the two-step results) | | |
+| README §12.8, every table and bullet; the paper's section "The method as presented: main grid, instrument strength and held-out laws" and the figures of its abstract, introduction and conclusion that come from it | `phase9.py --part report` → `phase9/summary.md` §1–4 (the comparison with §12.4 on the 256 common runs also reads `phase5/identification.jsonl`) | `phase9/analysis.jsonl` ← `--part analyze` | `phase9/runs-*.jsonl` ← `--part search`; `phase4/runs-*.jsonl` (breadth grid) |
 | README §11 and §12 headline sentences ("96–100% at n = 5000", "97% of the weak-instrument runs", "630 runs", …) | the same summaries | | |
 
 ---
 
 ## 7. Inventory of the committed results
 
-Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 45 files
+Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 53 files
 that `replication/clear_results.py` lists; `sha256sum -c replication/checksums.sha256` (or `Get-FileHash` on
 Windows) checks a copy of the repository. The file is regenerated, after any result changes, from the repository
 root by
@@ -564,8 +582,13 @@ them, where the text files have Windows line endings; §8 says what that means f
 | `phase8/hetero.md` | | written by `phase8_hetero.py --part report` |
 | `phase8/sandwich.jsonl` | 360 | one row per run of the heteroskedastic design, regenerated from its seed: the extreme eigenvalues that measure the estimated weight against its limit |
 | `phase8/sandwich.md` | | written by `phase8_sandwich.py` in the same invocation |
+| `phase9/runs-main-0.jsonl`, `runs-main-1.jsonl` | 135 + 135 | new searches of the main grid: seeds 12–29 of the fifteen breadth cells that had 12 seeds, with the plain and distilled fronts |
+| `phase9/runs-ladder-0.jsonl`, `runs-ladder-1.jsonl` | 90 + 90 | D1 with π ∈ {0.2, 0.3, 0.5} × log and power laws × seeds 0–29 |
+| `phase9/runs-heldout-0.jsonl`, `runs-heldout-1.jsonl` | 241 + 239 | the held-out cells: four held-out laws on D1; the log and power laws and the four held-out laws on D7 and D8; seeds 0–29 |
+| `phase9/analysis.jsonl` | 1,560 | one row per run (the 930 above and the 630 Phase 4 breadth runs): the selection under the three candidate sets and the diagnostic for the method's pick |
+| `phase9/summary.md` | | written by `phase9.py --part report` |
 
-Not in the package: `data/` (§2), `experiments/phase4/logs/` and `experiments/phase8/logs/` (job logs; the timings of §3.3 come from them),
+Not in the package: `data/` (§2), `experiments/phase4/logs/`, `experiments/phase8/logs/` and `experiments/phase9/logs/` (job logs; the timings of §3.3 come from them),
 `outputs/` (PySR's hall-of-fame files, which it writes during a search; safe to delete).
 
 ---

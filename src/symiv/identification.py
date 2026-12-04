@@ -122,7 +122,14 @@ def wald_se(form, X, y, crit: MomentCriterion, theta) -> np.ndarray:
     A = crit.A
     Omega = (A * r[:, None] ** 2).T @ A
     G = A.T @ _jacobian(form, X, theta) / np.sqrt(n)
-    V = np.linalg.pinv(G.T @ np.linalg.pinv(Omega) @ G) / n
+    # A formula whose derivative in a constant is not finite at the estimate (a logarithm or a power at the edge of its
+    # domain) has no Wald standard error; the caller then takes a default step for the AR interval.
+    if not (np.all(np.isfinite(G)) and np.all(np.isfinite(Omega))):
+        return np.full(len(theta), np.nan)
+    try:
+        V = np.linalg.pinv(G.T @ np.linalg.pinv(Omega) @ G) / n
+    except np.linalg.LinAlgError:
+        return np.full(len(theta), np.nan)
     return np.sqrt(np.clip(np.diag(V), 0.0, None))
 
 

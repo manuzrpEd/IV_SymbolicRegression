@@ -286,6 +286,8 @@ The econometrician sees only $(y, X, Z)$.
 | D3 Simultaneity | $y = f_0(X) + u$ with $f_0$ increasing (a supply curve), and $y = -\kappa\log X + \gamma Z + e$ (demand, shifted by $Z$); solve for the equilibrium $X$ numerically | Endogeneity from equilibrium, not from an omitted variable. All laws of the table below except the two-regressor one are increasing |
 | D4 Discrete instrument | $Z$ uniform on $J$ points | Restricted identification with small $J$ (tests the conjecture in §7) |
 | D5 Weak instrument | D1 with $\pi \to 0$ | Degradation ([Staiger & Stock 1997](https://doi.org/10.2307/2171753)); the method should report weak identification rather than a confident formula |
+| D7 Held out: other distributions | D1 with $Z$ uniform on $(-\sqrt3, \sqrt3)$ and $v, \varepsilon$ Student-$t(5)$ scaled to unit variance; $\pi = 0.8$, $\rho = 0.6$, $\sigma = 0.7$ | Not used to choose any setting of the method (§12.8): bounded instrument, heavy-tailed shocks |
+| D8 Held out: non-monotone first stage | $X = \exp(\pi (Z^2 - 1)/\sqrt2 + v)$; $\pi = 1$, $\rho = 0.8$, $\sigma = 0.5$ | Not used to choose any setting of the method (§12.8): $X$ is uncorrelated with $Z$, and the instrument works only through the nonlinear terms of the sieve |
 
 **Laws**
 
@@ -296,6 +298,12 @@ The econometrician sees only $(y, X, Z)$.
 | Kink | $a x + b\max(x - c, 0)$ | No: unknown $c$ |
 | Saturation | $a x/(b + x)$ | No |
 | Two regressors | $A\,x_1^{\alpha} x_2^{\beta}$, two instruments | No |
+| Held out: shifted log | $2\log(1 + 1.5x)$ | No |
+| Held out: inverse | $3 - 1.2/x$ | Yes: $1/x$ is a library term |
+| Held out: exponential saturation | $3(1 - e^{-0.8x})$ | No |
+| Held out: shifted power | $1 + 2x^{0.4}$ | No |
+
+The four held-out laws are used only in §12.8. They and designs D7 and D8 were fixed, and committed, before any run on them; no template of §6.6 has the form of any of them.
 
 **Vary** (as planned): instrument strength $\pi$; $n \in \{10^3, 10^4, 10^5\}$; endogeneity $\rho$; noise; $J$ (D4); constant bound $C$; operator set; $K$ for (b) and bandwidth for (c). **Varied (§12.1–§12.3):** $\pi$ and $\rho$ jointly (default, strong and weak settings); $n$ from 1,000 to 50,000; the operator set (without `max`); $K$ (in the first Monte Carlo, and $2K$ at selection); $C$ (first Monte Carlo); spline against kernel instruments; the weight of the selection statistic, on the saved candidates and on a variant of D1 with conditionally heteroskedastic errors (§12.7). **Not varied:** the noise level, $J$ in D4, $\rho$ on its own and $C$ beyond the first Monte Carlo: a robustness appendix if cheap (§9.1).
 
@@ -359,7 +367,7 @@ The econometrician sees only $(y, X, Z)$.
 
 ### 9.1 Scope of the paper
 
-**In the paper:** the selection rule with the structure term, the template library and the identification diagnostic (§6.3–§6.4, §12.6); Theorems 1 and 2 with their corollaries, Proposition 5, Theorem 3 (a) and (b) on a compact support, and Proposition 4 (a)–(b) ([THEORY.md](THEORY.md)); the Monte Carlo, the budget experiment and the comparison of selection statistics (§12.1–§12.4, §12.6, §12.7); the simulated economic environments, the Engel curves and the Angrist–Krueger stress test (§12.5).
+**In the paper:** the selection rule with the structure term, the template library and the identification diagnostic (§6.3–§6.4, §12.6); Theorems 1 and 2 with their corollaries, Proposition 5, Theorem 3 (a) and (b) on a compact support, and Proposition 4 (a)–(b) ([THEORY.md](THEORY.md)); the Monte Carlo, the budget experiment, the comparison of selection statistics and the evaluation of the method as presented (§12.1–§12.4, §12.6–§12.8); the simulated economic environments, the Engel curves and the Angrist–Krueger stress test (§12.5).
 
 **Beyond the paper**, stated there as open problems or future work and marked *(beyond the paper)* wherever they appear in this file and in THEORY.md:
 - rates of convergence for growing formula size (THEORY.md Proposition 3.3 reduces them to a sieve modulus; bounding it is open);
@@ -391,9 +399,9 @@ The econometrician sees only $(y, X, Z)$.
 
 ## 11. Checkpoints
 
-The work was organized in nine phases, from the literature check (Phase 0) to the paper and the package (Phase 7) and a comparison of selection statistics (Phase 8). Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
+The work was organized in ten phases, from the literature check (Phase 0) to the paper and the package (Phase 7), a comparison of selection statistics (Phase 8) and an evaluation of the resulting method on the main grid, across instrument strengths and on held-out laws and designs (Phase 9). Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
 
-The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so their numbers are those of that rule. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics.
+The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so their numbers are those of that rule. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics. Phase 9 uses the rule of Phases 4 to 7 with the templates among the candidates.
 
 ### Phase 0: literature and novelty
 - [x] OpenAlex, arXiv, GitHub and web searches (2026-09-26)
@@ -509,6 +517,13 @@ See §9.1: listed there so they do not read as blockers, and marked *(beyond the
 - [ ] Other pilots for the weight (the sieve-2SLS curve with a cross-validated dimension is the only one tried), and other forms of heteroskedasticity, designs and laws on the heteroskedastic design
 - [x] Machine check of the remark that extends Theorem 1 to the pilot weight: the deterministic core in Lean (`lean/SymbolicIV/PilotWeight.lean`, 12 theorems); the probabilistic steps are not formalized
 - [ ] A finite-sample bound for the pilot-weight statistic (a concentration result for its weight; the event it would have to control was measured, §12.7, and is far from holding with constants near one at $n = 1000$ and 2000), and a machine check of Proposition 1.2 *(beyond the paper)*
+
+### Phase 9: the method as presented, instrument strength and held-out designs (done 2026-12-04; results in §12.8)
+- [x] The method as presented (plain and distilled PySR, the library path and the templates; pilot-weight $J$, BIC and the structure term; the diagnostic) evaluated on every cell of the main grid, with every cell at 30 seeds or more (270 new searches for the fifteen cells that had 12) and the templates compared with the same candidates without them and with the templates of the true form left out
+- [x] Instrument strengths between the weak and the default design: D1 with $\pi \in \{0.2, 0.3, 0.5\}$, log and power laws, 30 seeds (180 new searches)
+- [x] Four laws and two designs fixed and committed before any run on them (commit `21805a1`), so that no setting of the method was chosen on them: 480 new searches
+- [x] How often the formula is right for each verdict of the diagnostic, and how far the wrong ones are
+- [ ] A real application in which the instrument is strong and the method returns a formula the literature does not already have *(beyond the paper)*
 
 ## 12. Results
 
@@ -846,6 +861,73 @@ Paired, BIC + structure: pilot weight against two-step, +26 / −26 over the 360
    In no run do both constants of the pilot weight lie between 2/3 and 3/2. The common cause is that spline instruments have boundary columns that few observations populate, so a $K \times K$ weighted second-moment matrix has poorly determined directions at $n = 1000$ and 2000; the pilot's residuals add to it, and for the power law the limit $\Omega_*$ is itself not the efficient weight. At these sample sizes the bound therefore certifies nothing for the pilot weight, the two channels of Theorem 2 (§7) are a qualitative reading of the failures, and the result that applies to the experiments is consistency, which needs only that the eigenvalues of $\hat\Omega$ stay bounded and bounded away from zero.
 6. **Limits.** The pilot is one choice, a sieve-2SLS curve whose number of terms is chosen by cross-validation on the moment criterion; other pilots were not tried. The heteroskedastic design is one design with two laws and two sample sizes. The experiments of §12.1 and §12.2 were not rerun and use the two-step statistic with BIC and no structure term. For what the theory covers, see §7 and THEORY.md (Remark 5 to Theorem 1; the remark after Corollary 2.5): consistency holds for the pilot weight when the eigenvalues of the weight stay bounded and bounded away from zero, which follows from a fixed-dimension convergence of the sieve fit that is not verified, and the finite-sample bound holds for it only on an event whose probability is not bounded and which, by the measurement of point 5, is far from holding with constants near one at $n = 1000$ and 2000.
 
+### 12.8 The method as presented: main grid, instrument strength, held-out laws and designs (Phase 9)
+
+The method of §12.6 (plain and distilled PySR, the library path and the eleven templates; pilot-weight $J$, BIC and the structure term with $w = 0.5$; the diagnostic with $\tau = 0.2$) on 1,560 runs at $n = 2000$ (`experiments/phase9.py`; every table, with Wilson intervals, in [experiments/phase9/summary.md](experiments/phase9/summary.md)). Three parts: the 24 cells of the breadth grid with at least 30 seeds each (the 630 saved runs of §12.3 and 270 new searches); D1 with $\pi \in \{0.2, 0.3, 0.5\}$ for the log and power laws (180 runs); and the four held-out laws and two held-out designs of §8.1 (480 runs), which were committed before any run on them. Each run is scored with the same fitted candidates under three candidate sets: without the templates, with them (the method), and with only the templates that cannot represent the run's law. The one-step IV front is not used, so rates differ slightly from §12.3.
+
+**Main grid** (form recovery of the method; in parentheses, without the templates, where it differs; 30 runs per cell, 50 in the D1 and D3 cells of the log and power laws and in D5):
+
+| Law | D1 | D2 | D3 | D4 | D5 (weak) |
+|---|---|---|---|---|---|
+| $1 + 2\log x$ | 98% | 97% | 90% | 97% | 68% |
+| $2x^{0.7}$ | 98% | 100% | 62% (60%) | 97% | 32% (36%) |
+| $x - 0.8\max(x - 1.5, 0)$ | 7% (0%) | 10% (0%) | 0% | 0% | 0% |
+| $3x/(1 + x)$ | 53% (13%) | 73% (20%) | 27% (10%) | 0% | 0% |
+| $1.5\,x_1^{0.3}x_2^{0.5}$ | 87% | 97% | – | 73% | 0% |
+
+- Paired on the 650 strong-instrument runs, the templates raise recovery from 58% to 64% (39 runs gained, none lost; exact McNemar $p < 0.001$): 33 of the gains are the saturation law (38% against 11%) and 5 the kink law. For the log and power laws the gain is one run in 320.
+- With the law's own template left out, the other templates neither gain nor lose a run in 560 runs. In the 250 weak-instrument runs the templates lose two runs.
+- Two 12-seed figures of §12.3 move with 30 seeds: the two-regressor law is recovered in 87% of runs in D1 and 73% in D4.
+
+**Instrument strength** (D1; 30 runs per cell, 50 at $\pi = 0.1$ and $\pi = 1$):
+
+| $\pi$ | First-stage $F$ (median) | Recovery: log | Recovery: power | Median error: log / power | Reported "identified" | Right form when "identified" |
+|---|---|---|---|---|---|---|
+| 0.1 | 2.6 | 68% | 32% | 0.18 / 0.25 | 0 of 100 | – |
+| 0.2 | 7.1 | 70% | 30% | 0.07 / 0.21 | 0 of 60 | – |
+| 0.3 | 15 | 80% | 50% | 0.05 / 0.14 | 1 of 60 | 0 of 1 |
+| 0.5 | 40 | 93% | 80% | 0.03 / 0.04 | 29 of 60 | 25 of 29 |
+| 1 | 162 | 98% | 98% | 0.02 / 0.01 | 97 of 100 | 95 of 97 |
+
+Recovery rises steadily with the strength of the instrument, with no threshold. The diagnostic is conservative: of the 147 runs with $\pi$ between 0.2 and 0.5 that it reports as weakly identified, 94 (64%) have the true form.
+
+**Held-out laws and designs** (share of runs in which some candidate has the true form → recovery; median error of the selected formula in sd of $f_0$; 30 runs per cell):
+
+| Law | D1 | D7 (held out) | D8 (held out) |
+|---|---|---|---|
+| $1 + 2\log x$ | 100% → 98%; 0.015 | 100% → 100%; 0.014 | 100% → 100%; 0.017 |
+| $2x^{0.7}$ | 100% → 98%; 0.013 | 100% → 100%; 0.014 | 100% → 83%; 0.003 |
+| $3 - 1.2/x$ (held out) | 100% → 97%; 0.006 | 100% → 100%; 0.005 | 100% → 100%; 0.018 |
+| $1 + 2x^{0.4}$ (held out) | 100% → 27%; 0.11 | 97% → 7%; 0.19 | 90% → 80%; 0.02 |
+| $2\log(1 + 1.5x)$ (held out) | 0% → 0%; 0.07 | 0% → 0%; 0.09 | 0% → 0%; 0.08 |
+| $3(1 - e^{-0.8x})$ (held out) | 0% → 0%; 0.12 | 0% → 0%; 0.34 | 0% → 0%; 0.16 |
+
+- **The settings were not fitted to the designs.** The log and power laws are recovered in 115 of 120 runs (96%) on the held-out designs, against 98 of 100 on D1.
+- **The recovery rates do not describe laws in general.** Of the four held-out laws one is recovered in 89 of 90 runs, one in 34 of 90 and two in none of 180 (123 of 360 overall, 34%). For $2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ no generator proposed the form in any run, and the selected formula approximates the law (for example $\log((x + 1.07)^{2.42})$, $2.85 - 2.96e^{-x}$). For $1 + 2x^{0.4}$ the form is a candidate in 96% of runs and loses in D1 and D7 to a power law without the intercept, which has one constant fewer: weak separation, as for the kink law.
+- One of the 30 recoveries of $3 - 1.2/x$ in D7 is $-1.2/x$ without the intercept: a draw of $x$ near zero dominates the variance of $f_0$ in that sample, and the recovery check, whose tolerance is relative to that variance, passes it.
+
+**What the verdict says about the formula** ("close" is a wrong form within 0.1 sd of $f_0$):
+
+| Runs | Verdict | Runs | Right form | Wrong, close | Wrong, far | Median error | 90th percentile |
+|---|---|---|---|---|---|---|---|
+| Main grid, D1–D4 (650) | identified | 451 | 76% | 15% | 9% | 0.02 | 0.09 |
+| | weakly identified | 174 | 41% | 2% | 57% | 0.15 | 0.29 |
+| | rejected | 25 | 16% | 32% | 52% | 0.10 | 0.30 |
+| Main grid, D5 (250) | weakly identified | 212 | 24% | 0% | 76% | 0.50 | 0.63 |
+| | rejected | 38 | 0% | 0% | 100% | 0.61 | 0.64 |
+| Held out (480) | identified | 287 | 77% | 10% | 13% | 0.02 | 0.12 |
+| | weakly identified | 173 | 7% | 32% | 61% | 0.13 | 0.35 |
+| | rejected | 20 | 30% | 40% | 30% | 0.07 | 0.15 |
+| All (1,560) | identified | 768 | 77% | 13% | 11% | 0.02 | 0.11 |
+| | weakly identified | 706 | 32% | 9% | 59% | 0.17 | 0.58 |
+| | rejected | 86 | 14% | 19% | 67% | 0.29 | 0.63 |
+
+- **"Identified" is a statement about the function more than about the form.** The formula has the true form in 589 of 768 such runs (77%; 95% interval 74–80%), and 90% of them are within 0.11 sd of $f_0$. By law the share with the true form is 96–99% for the log law and $3 - 1.2/x$, 86–89% for the power and two-regressor laws, 49% for $1 + 2x^{0.4}$, 26% for the saturation law, 6% for the kink law (3 of 52) and 0% for $2\log(1 + 1.5x)$ (0 of 34). Of the 234 runs in which no candidate had the true form, 41 (18%) were reported as identified.
+- No weak-instrument run is reported as identified (0 of 250), and the confidence set contains the true form in 1,310 of the 1,326 runs in which it is a candidate (98.8%).
+- **False alarms are more frequent with the templates.** Among the strong-instrument runs whose selection is right, 18% are flagged (75 of 419), against 7% in §12.4. On the 256 runs common to both analyses the rate rises from 7% to 10%; the rest is composition: 39 of the 46 recoveries of the saturation law are reported as weakly identified, and 22 of the 29 recoveries of the power law under the discrete instrument. For the log, power and two-regressor laws in D1–D3 the rate is 10 of 288 (3%).
+
+**Not done.** One sample size; three intermediate instrument strengths on one design and two laws; four held-out laws and two held-out designs. A real application in which the instrument is strong and the method returns a formula that is not already in the literature is still missing (§11).
+
 ## 13. Code
 
 For referees and replicators, [REPLICATION.md](REPLICATION.md) has the exact software versions (`replication/requirements-frozen.txt`, the Julia manifest), the data provenance with checksums, the measured runtime of every step, the seeds and what reproduces exactly, a table-to-script map for every result in §12, and the scripts that rerun the whole chain.
@@ -885,8 +967,9 @@ experiments/
   phase8_commonscale.py  Phase 8: five versions of the selection statistic on the saved Phase 4 fronts (§12.7)
   phase8_hetero.py    Phase 8: the same comparison under conditionally heteroskedastic errors: search, analysis, report (§12.7)
   phase8_sandwich.py  Phase 8: the estimated weight against its limit on the 360 runs of the heteroskedastic design, no searches (§12.7)
+  phase9.py           Phase 9: the method as presented on the main grid, across instrument strengths and on held-out laws and designs: search, analysis, report (§12.8)
   fetch_data.py       downloads the two public application files into data/ (§8.3)
-  phase2/ ... phase8/  one JSON record per run, and summary.md
+  phase2/ ... phase9/  one JSON record per run, and summary.md
 tests/            pytest; `pytest -m julia` runs the PySR tests, `pytest -m slow` the DeepIV test
 THEORY.md         Phase 5: assumptions, theorems and proofs (§7)
 lean/             Lean 4 + Mathlib formalization of the deterministic content of the theory: one file per result (except Lemma 2, Corollary 1.1 and Lemma 4(b)) under SymbolicIV/, FORMALIZATION_PLAN.md, REPORT.md (the 7 GB build cache under lean/.lake is git-ignored)
@@ -928,6 +1011,7 @@ python experiments/phase7_budget.py --part search; then --part analyze --workers
 python experiments/phase8_commonscale.py --workers 8; then --report                                    # about 1 h 45 min
 python experiments/phase8_hetero.py --part search; then --part analyze --workers 8; --part report      # about 3 h 40 min
 python experiments/phase8_sandwich.py             # about 1 minute; no searches, regenerates the data of the 360 runs from their seeds
+python experiments/phase9.py --part search; then --part analyze --workers 8; --part report             # about 9 hours
 ```
 
 The times are measured with 8 workers on the machine described in REPLICATION.md §3, which has every step's time. The scripts of §12.1 and §12.2 (`phase2.py`, `phase3.py`) pin the selection rule those experiments were run with, the two-step statistic with BIC and no structure term, so that rerunning them reproduces their tables; every later script uses the defaults of `symiv.selection`.

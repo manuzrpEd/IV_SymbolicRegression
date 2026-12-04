@@ -59,4 +59,9 @@ echo %date% %time% phase 7 done >> %LOGS%\run_all.out.log
 %PY% -u experiments\phase8_hetero.py --part analyze --workers 8 >> %LOGS%\phase8-hetero-analysis.out.log 2>> %LOGS%\phase8-hetero-analysis.err.log
 %PY% -u experiments\phase8_hetero.py --part report > %LOGS%\phase8-hetero-report.out.log 2> %LOGS%\phase8-hetero-report.err.log
 %PY% -u experiments\phase8_sandwich.py > %LOGS%\phase8-sandwich.out.log 2> %LOGS%\phase8-sandwich.err.log
-echo %date% %time% phase 8 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 8 done >> %LOGS%\run_all.out.log
+
+%PY% -u experiments\phase9.py --part search >> %LOGS%\phase9-search.out.log 2>> %LOGS%\phase9-search.err.log
+%PY% -u experiments\phase9.py --part analyze --workers 8 >> %LOGS%\phase9-analysis.out.log 2>> %LOGS%\phase9-analysis.err.log
+%PY% -u experiments\phase9.py --part report > %LOGS%\phase9-report.out.log 2> %LOGS%\phase9-report.err.log
+echo %date% %time% phase 9 done; all done >> %LOGS%\run_all.out.log

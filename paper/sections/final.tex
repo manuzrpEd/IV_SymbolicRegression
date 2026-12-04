@@ -1,0 +1,122 @@
+\section{The method as presented: main grid, instrument strength and held-out laws}
+\label{sec:mc-final}
+
+Sections~\ref{sec:mc} and~\ref{sec:budget} arrived at the method in steps, and three things were left untested by them. The method that Section~\ref{sec:budget} ends with, the cheap generators plus the template library, was evaluated only on the six cells of Table~\ref{tab:budget}. Nothing lay between a first-stage $F$ of 3 and one in the hundreds. And every setting of the method (the structure weight, the threshold $\tau$, the choice of the selection statistic, the templates) was chosen while looking at designs D1--D5 and the five laws of Table~\ref{tab:laws}. This section reports one experiment that addresses the three, with the method fixed as follows: candidates from plain PySR, from PySR distilled from the sieve-2SLS curve, from the library path and from the eleven templates of Section~\ref{sec:generators}; selection by the pilot-weight statistic~\eqref{eq:pilot} with the BIC penalty and the structure term ($w = 0.5$); the diagnostic of Section~\ref{sec:impl-report} with $\tau = 0.2$; $n = 2000$. It has 1{,}560 runs in three parts.
+
+\begin{itemize}
+\item \emph{Main grid.} The 24 cells of the breadth grid with at least 30 seeds in each: the 630 saved runs and 270 new searches for the fifteen cells that had twelve seeds, 900 runs.
+\item \emph{Instrument strength.} D1 with $\pi \in \{0.2, 0.3, 0.5\}$ and the log and power laws, 30 seeds each, 180 runs; with D5 ($\pi = 0.1$) and D1 ($\pi = 1$) of the main grid they form a ladder of five strengths.
+\item \emph{Held-out laws and designs.} Four laws and two designs that no earlier experiment used, 30 seeds per cell, 480 runs. The laws are $2\log(1 + 1.5x)$, $3 - 1.2/x$, $3(1 - e^{-0.8x})$ and $1 + 2x^{0.4}$; no template has the form of any of them, and only the second is in the term library of the library path. Design D7 is D1 with an instrument uniform on $(-\sqrt3, \sqrt3)$ and Student-$t(5)$ shocks scaled to unit variance ($\pi = 0.8$, $\rho = 0.6$); in design D8 the first stage is $\log X = \pi(Z^2 - 1)/\sqrt2 + v$, so that $X$ is uncorrelated with $Z$ and the instrument works only through the nonlinear terms of the sieve. The cells are the four held-out laws on D1, and the log and power laws and the four held-out laws on D7 and D8. The laws, the designs and the analysis script were committed to the repository before any of these runs was made.
+\end{itemize}
+
+Each run was scored under three candidate sets that share every fitted candidate: without the templates, with them (the method), and with only the templates that cannot represent the law of the run, which separates what a template contributes by containing the truth from what the other templates cost. The one-step IV front of Section~\ref{sec:mc-grid} is not used, so the rates below differ slightly from those of Table~\ref{tab:breadth}.
+
+\subsection{The main grid}
+
+\begin{table}[ht]
+\centering\small
+\caption{Form recovery of the method as presented on the main grid ($n = 2000$; 30 runs per cell, 50 in the D1 and D3 cells of the log and power laws and in every D5 cell). In parentheses, recovery from the same candidates without the templates, where it differs.}
+\label{tab:final-main}
+\fittable{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Law & D1 & D2 & D3 & D4 & D5 (weak) \\
+\midrule
+$1 + 2\log x$ & 98\% & 97\% & 90\% & 97\% & 68\% \\
+$2x^{0.7}$ & 98\% & 100\% & 62\% (60\%) & 97\% & 32\% (36\%) \\
+$x - 0.8\max(x - 1.5, 0)$ & 7\% (0\%) & 10\% (0\%) & 0\% & 0\% & 0\% \\
+$3x/(1 + x)$ & 53\% (13\%) & 73\% (20\%) & 27\% (10\%) & 0\% & 0\% \\
+$1.5\,x_1^{0.3}x_2^{0.5}$ & 87\% & 97\% & -- & 73\% & 0\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:final-main} gives the rates. With at least 30 seeds in every cell the picture of Section~\ref{sec:mc-grid} stands, with two corrections to its 12-seed cells. The two-regressor law is recovered in 87\% of runs in D1 and 73\% under the discrete instrument, where Table~\ref{tab:breadth} has 100\% and 92\% from twelve seeds; and the kink law, which the base search proposed in 3 of 120 strong-instrument runs, is selected in 5 of those 120 once its template is a candidate, and in none under simultaneity or the discrete instrument. Under the weak instrument the form of the log law is selected in 68\% of runs and that of the power law in 32\%; no other law is recovered in any D5 run.
+
+The templates help where they contain the law and the moments separate it, and change nothing elsewhere. Paired on the 650 strong-instrument runs, the method recovers 64\% against 58\% without the templates (39 runs gained, none lost; exact McNemar $p < 0.001$). The gain is the saturation law (38\% against 11\% over its 120 runs, 33 gained) and the kink law (5 gained, $p = 0.06$); for the log and power laws, which the search already proposes, it is one run in 320. With the law's own template left out, the remaining templates neither gain nor lose a single run in the 560 one-regressor runs: at this size of library, the extra candidates cost nothing under the selection rule. In the 250 weak-instrument runs the templates lose two runs and gain none. Among the strong-instrument runs with one regressor the selected formula comes from the distilled front in 233 runs, from the plain front in 188, from a template in 113 and from the library path in 26.
+
+\subsection{Instrument strength}
+
+\begin{table}[ht]
+\centering\small
+\caption{D1 with first-stage coefficient $\pi$ ($n = 2000$; 30 runs per cell, 50 at $\pi = 0.1$ and $\pi = 1$). The last column is the share of runs with the true form among those the diagnostic reports as identified.}
+\label{tab:final-ladder}
+\fittable{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+$\pi$ & \makecell{First-stage\\$F$ (median)} & \multicolumn{2}{c}{Form recovery} & \multicolumn{2}{c}{Median error (sd of $f_0$)} & \makecell{Reported\\identified} & \makecell{Right form when\\identified} \\
+& & log & power & log & power & & \\
+\midrule
+0.1 & 2.6 & 68\% & 32\% & 0.18 & 0.25 & 0 of 100 & -- \\
+0.2 & 7.1 & 70\% & 30\% & 0.07 & 0.21 & 0 of 60 & -- \\
+0.3 & 15 & 80\% & 50\% & 0.05 & 0.14 & 1 of 60 & 0 of 1 \\
+0.5 & 40 & 93\% & 80\% & 0.03 & 0.04 & 29 of 60 & 25 of 29 \\
+1 & 162 & 98\% & 98\% & 0.02 & 0.01 & 97 of 100 & 95 of 97 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:final-ladder} shows that recovery and the error of the selected formula improve steadily with the strength of the instrument, with no threshold: the power law, whose exponent the moments must pin down, needs a first-stage $F$ of about 40 to be recovered in four runs of five, and the log law is recovered in four of five from $F \approx 15$. The diagnostic is conservative along the ladder. It reports ``identified'' in one run of 220 at $F \le 15$ and in half of the runs at $F \approx 40$, where 87\% of the selections have the true form and the median error is 0.03 sd. A reader who waits for the verdict ``identified'' therefore discards formulas that are right more often than not at intermediate strengths: of the 147 runs with $\pi$ between 0.2 and 0.5 reported as weakly identified, 94 (64\%) have the true form. That is the intended direction of error for a report whose purpose is to stop a confident formula under a weak instrument, and it is a cost.
+
+\subsection{Held-out laws and designs}
+
+\begin{table}[ht]
+\centering\small
+\caption{Held-out laws and designs ($n = 2000$, 30 runs per cell): share of runs in which some candidate has the true form $\to$ form recovery, and the median error of the selected formula in sd of $f_0$.}
+\label{tab:final-heldout}
+\fittable{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Law & D1 & D7 (held out) & D8 (held out) \\
+\midrule
+$1 + 2\log x$ & 100\% $\to$ 98\%; 0.015 & 100\% $\to$ 100\%; 0.014 & 100\% $\to$ 100\%; 0.017 \\
+$2x^{0.7}$ & 100\% $\to$ 98\%; 0.013 & 100\% $\to$ 100\%; 0.014 & 100\% $\to$ 83\%; 0.003 \\
+\midrule
+$3 - 1.2/x$ (held out) & 100\% $\to$ 97\%; 0.006 & 100\% $\to$ 100\%; 0.005 & 100\% $\to$ 100\%; 0.018 \\
+$1 + 2x^{0.4}$ (held out) & 100\% $\to$ 27\%; 0.11 & 97\% $\to$ 7\%; 0.19 & 90\% $\to$ 80\%; 0.02 \\
+$2\log(1 + 1.5x)$ (held out) & 0\% $\to$ 0\%; 0.07 & 0\% $\to$ 0\%; 0.09 & 0\% $\to$ 0\%; 0.08 \\
+$3(1 - e^{-0.8x})$ (held out) & 0\% $\to$ 0\%; 0.12 & 0\% $\to$ 0\%; 0.34 & 0\% $\to$ 0\%; 0.16 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:final-heldout} separates two questions. The first is whether the method's settings were fitted to the designs they were chosen on. They were not, as far as two designs can show: the log and power laws are recovered in 115 of 120 runs (96\%) on the held-out designs against 98 of 100 on D1, including the design in which the instrument is uncorrelated with the regressor.
+
+The second is whether the recovery rates of the log and power laws describe laws in general. They do not. Of four laws chosen without looking at any result, one is recovered in 89 of 90 runs\footnote{One of the 30 recoveries in D7 is the formula $-1.2/x$ without the intercept: a draw of $x$ near zero dominates the variance of $f_0$ in that sample, and the recovery check, whose tolerance is relative to that variance, passes it.}, one in 27\%, 7\% and 80\% of runs depending on the design, and two in none of 180 runs (overall 123 of 360, 34\%). The two failures are of different kinds. For $2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ no generator proposed the true form in any run: at the base budget the search does not reach a logarithm or an exponential of a shifted or scaled argument together with the right outer constants, and no template supplies them. The selected formulas approximate the law instead, $\log((x + 1.07)^{2.42})$ or $2.85 - 2.96e^{-x}$ for example, with a median error of 0.07--0.09 sd for the first law and 0.12--0.34 sd for the second. For $1 + 2x^{0.4}$ the form is a candidate in 96\% of runs and loses in D1 and D7 to a power law without the intercept, such as $3.1x^{0.28}$, which has one constant fewer and which the moments barely separate from it: the failure of the kink law again, weak separation within the formula class, for a law that looks no harder than the power law of the main grid. In D8 the same law is recovered in 80\% of runs.
+
+The recovery rates of this paper are therefore conditional on the law. They are high for laws that the search proposes at the base budget and that the instruments separate from their shorter neighbours, and they say little about a law outside that set; what the method returns there is a formula that fits the moments, with an error of about a tenth of the standard deviation of the law.
+
+\subsection{What the verdict says about the formula}
+\label{sec:mc-verdict}
+
+\begin{table}[ht]
+\centering\small
+\caption{The selected formula by the verdict of the diagnostic, over the 1{,}560 runs. ``Close'' is a wrong form within 0.1 sd of $f_0$. Errors in sd of $f_0$.}
+\label{tab:final-verdict}
+\fittable{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Runs & Verdict & Runs & Right form & \makecell{Wrong,\\close} & \makecell{Wrong,\\far} & \makecell{Median\\error} & \makecell{90th pct.\\of error} \\
+\midrule
+Main grid, D1--D4 (650) & identified & 451 & 76\% & 15\% & 9\% & 0.02 & 0.09 \\
+& weakly identified & 174 & 41\% & 2\% & 57\% & 0.15 & 0.29 \\
+& rejected & 25 & 16\% & 32\% & 52\% & 0.10 & 0.30 \\
+Main grid, D5 (250) & weakly identified & 212 & 24\% & 0\% & 76\% & 0.50 & 0.63 \\
+& rejected & 38 & 0\% & 0\% & 100\% & 0.61 & 0.64 \\
+Ladder, $\pi = 0.2$--$0.5$ (180) & identified & 30 & 83\% & 0\% & 17\% & 0.03 & 0.18 \\
+& weakly identified & 147 & 64\% & 1\% & 35\% & 0.08 & 0.28 \\
+& rejected & 3 & 67\% & 0\% & 33\% & 0.07 & 0.30 \\
+Held out (480) & identified & 287 & 77\% & 10\% & 13\% & 0.02 & 0.12 \\
+& weakly identified & 173 & 7\% & 32\% & 61\% & 0.13 & 0.35 \\
+& rejected & 20 & 30\% & 40\% & 30\% & 0.07 & 0.15 \\
+\midrule
+All (1{,}560) & identified & 768 & 77\% & 13\% & 11\% & 0.02 & 0.11 \\
+& weakly identified & 706 & 32\% & 9\% & 59\% & 0.17 & 0.58 \\
+& rejected & 86 & 14\% & 19\% & 67\% & 0.29 & 0.63 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:final-verdict} answers the question a user of the report would ask: given the verdict, how often is the formula right? When the report says ``identified'', the selected formula has the true form in 77\% of runs (589 of 768; 95\% interval 74--80\%), and the rate is the same on the main grid and on the held-out cells. The verdict is a statement about the function more than about the tree: 90\% of the runs reported as identified are within 0.11 sd of $f_0$, against a median error of 0.17 sd for those reported as weakly identified. It does not certify the form. By law, the share of ``identified'' runs with the true form is 96--99\% for the log law and for $3 - 1.2/x$, 86--89\% for the power and two-regressor laws, 49\% for $1 + 2x^{0.4}$, 26\% for the saturation law, 6\% for the kink law (3 of 52) and zero for $2\log(1 + 1.5x)$ (0 of 34): where another formula fits the moments as well as the law and the candidates that are not rejected agree with it, the report is ``identified'' and the formula is wrong, with a median error of 0.08--0.10 sd in those cells. Of the 234 runs in which no candidate had the true form, 41 (18\%) were reported as identified. This is the limit stated in Section~\ref{sec:mc-ident}, now with its frequency.
+
+No weak-instrument run is reported as identified with the templates among the candidates (0 of 250, against 7 in Section~\ref{sec:mc-ident}), and the confidence set contains the true form in 1{,}310 of the 1{,}326 runs in which it is a candidate (98.8\%; nominal $\ge 95\%$). The larger candidate set has a price on the other side: among the strong-instrument runs whose selection is right, 18\% are flagged (75 of 419), against 7\% in Section~\ref{sec:mc-ident}. On the 256 runs common to both analyses the rate rises from 7\% to 10\%, because templates that the data do not reject are further than $\tau$ from the selection. The rest is composition: 39 of the 46 recoveries of the saturation law, which the templates made possible, are reported as weakly identified, since other formulas fit its moments as well, and so are 22 of the 29 recoveries of the power law under the discrete instrument. For the log, power and two-regressor laws in D1--D3 the rate is 10 of 288 (3\%).
