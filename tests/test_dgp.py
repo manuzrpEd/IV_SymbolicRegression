@@ -103,6 +103,28 @@ def test_law_overrides_and_expr():
     X = np.array([[4.0]])
     assert law(X)[0] == pytest.approx(4.0)
     assert set(LAWS) == {"log", "power", "kink", "saturation", "cobb_douglas",
-                         "demand_iso", "demand_log", "demand_hyper", "hump", "quadlog", "quadlog_mid"}
+                         "demand_iso", "demand_log", "demand_hyper", "hump", "quadlog", "quadlog_mid",
+                         "log1p", "inverse", "expsat", "shiftpower"}
     with pytest.raises(ValueError):
         get_law("power", nope=1.0)
+
+
+@pytest.mark.parametrize("design", ["D7", "D8"])
+def test_held_out_designs(design):
+    s = simulate(design, "log1p", n=20000, seed=1)
+    z, logx, u = s.Z[:, 0], np.log(s.X[:, 0]), s.hidden["u"]
+    assert abs(z.mean()) < 0.05 and abs(z.var() - 1) < 0.05
+    assert abs(np.mean(u * z)) < 0.03 and abs(np.mean(u * (z**2 - 1))) < 0.06  # the instrument is valid
+    assert np.corrcoef(u, logx)[0, 1] > 0.2  # the regressor is endogenous
+    if design == "D8":  # relevance runs through Z^2 only
+        assert abs(np.corrcoef(z, logx)[0, 1]) < 0.03 and np.corrcoef(z**2, logx)[0, 1] > 0.5
+    else:
+        assert np.corrcoef(z, logx)[0, 1] > 0.5
+
+
+def test_earlier_designs_unchanged():
+    # The held-out branches must not move the random stream of D1 (first draws pinned from the committed version).
+    s = simulate("D1", "log", n=5, seed=0)
+    rng = np.random.default_rng(0)
+    Z, v = rng.standard_normal((5, 1)), rng.standard_normal((5, 1))
+    assert np.allclose(s.Z, Z) and np.allclose(s.X, np.exp(Z + v))

@@ -1,4 +1,4 @@
-"""Monte Carlo designs D1-D5 (README §8.1). The econometrician sees only (y, X, Z)."""
+"""Monte Carlo designs D1-D8 (README §8.1). The econometrician sees only (y, X, Z)."""
 
 from __future__ import annotations
 
@@ -24,6 +24,11 @@ DESIGN_DEFAULTS: dict[str, dict[str, float]] = {
     # Demand with a cost shifter (the mirror image of D3): y = f0(X) + u is a decreasing demand curve,
     # supply is y = kappa log X + gamma Z + e, shifted by Z; solved for the price X.
     "D6": dict(gamma=1.0, kappa=1.0, sigma_u=0.5, sigma_e=0.5),
+    # Held-out designs (experiments/phase9.py), fixed before any run and used in no earlier experiment.
+    # D7, non-Gaussian: as D1 with a uniform instrument and Student-t(5) shocks, all scaled to unit variance.
+    "D7": dict(pi=0.8, rho=0.6, sigma=0.7, het=0.0),
+    # D8, non-monotone first stage: X = exp(pi (Z^2 - 1) / sqrt(2) + v), so X is uncorrelated with Z itself.
+    "D8": dict(pi=1.0, rho=0.8, sigma=0.5, het=0.0),
 }
 
 
@@ -67,12 +72,19 @@ def simulate(design: str, law: str | Law, n: int, seed: int = 0, **params: float
             support = np.linspace(-1.0, 1.0, J)
             support = (support - support.mean()) / support.std()
             Z = rng.choice(support, size=(n, d))
+        elif design == "D7":
+            Z = rng.uniform(-np.sqrt(3.0), np.sqrt(3.0), size=(n, d))
         else:
             Z = rng.standard_normal((n, d))
-        v = rng.standard_normal((n, d))
-        eps = rng.standard_normal(n)
+        if design == "D7":
+            v = rng.standard_t(5, size=(n, d)) / np.sqrt(5.0 / 3.0)
+            eps = rng.standard_t(5, size=n) / np.sqrt(5.0 / 3.0)
+        else:
+            v = rng.standard_normal((n, d))
+            eps = rng.standard_normal(n)
         scale = np.exp(p["gamma"] * Z) if design == "D2" else 1.0
-        X = np.exp(p["pi"] * Z + scale * v)
+        signal = (Z**2 - 1.0) / np.sqrt(2.0) if design == "D8" else Z
+        X = np.exp(p["pi"] * signal + scale * v)
         u = p["rho"] * v.sum(axis=1) / np.sqrt(d) + p["sigma"] * eps
         if p["het"]:
             u = u * np.exp(p["het"] * Z.sum(axis=1) / np.sqrt(d) - p["het"] ** 2)

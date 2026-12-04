@@ -60,6 +60,13 @@ LAWS: dict[str, Law] = {
     "quadlog": Law("quadlog", 1, _a + _b * sp.log(_x0) + _c * sp.log(_x0) ** 2, (_a, _b, _c), (5.0, 2.0, -0.6)),  # in the library
     # The same quadratic with its peak at the median wage, so that the backward bend is inside the data.
     "quadlog_mid": Law("quadlog_mid", 1, _a + _b * sp.log(_x0) + _c * sp.log(_x0) ** 2, (_a, _b, _c), (5.0, 0.5, -0.6)),
+    # Held-out laws (experiments/phase9.py): fixed before any run and used in no earlier experiment, so that no
+    # choice of the method (penalty, structure weight, weight matrix, templates) was made with them in view. None is
+    # in the template library; `inverse` is in the term library of the library baseline, the other three are not.
+    "log1p": Law("log1p", 1, _a * sp.log(1 + _b * _x0), (_a, _b), (2.0, 1.5)),
+    "inverse": Law("inverse", 1, _a + _b / _x0, (_a, _b), (3.0, -1.2)),
+    "expsat": Law("expsat", 1, _a * (1 - sp.exp(-_b * _x0)), (_a, _b), (3.0, 0.8)),
+    "shiftpower": Law("shiftpower", 1, _a + _b * _x0**_theta, (_a, _b, _theta), (1.0, 2.0, 0.4)),
 }
 
 
