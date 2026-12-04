@@ -40,6 +40,8 @@ Notation in the paper ([paper/](paper/)) differs from this file in three symbols
 
 **Data.** Observations $W_i = (y_i, X_i, Z_i)$, $i = 1, \dots, n$, are i.i.d. copies of $W = (y, X, Z)$, with $X \in \mathcal X \subseteq \mathbb R^d$.
 
+*Clustered data.* Every result below is stated and proved for i.i.d. observations. The two applications of README §12.9 have observations that are sampled or shocked in groups (households of one primary sampling unit; stores in one week). There the code replaces the moment variance $n^{-1}\sum_i b_ib_i'r_i^2$ by its cluster-robust version, $n^{-1}\sum_g(\sum_{i \in g} b_ir_i)(\sum_{i \in g} b_ir_i)'$, in the pilot weight, the two-step weight, the S statistic and the Wald standard errors (`symiv.criteria.clustered`). With i.i.d. clusters of bounded size this is the i.i.d. theory with the cluster as the observation and the cluster's summed moment contribution as its moment, and the number of clusters in the role of $n$ in the limit statements; that restatement is not written out, the BIC penalty in the code keeps $\ln n$ with $n$ the number of rows, and no result here covers few large clusters.
+
 **Model.**
 
 $$y = f_0(X) + u, \qquad E[u \mid Z] = 0, \qquad E[y^2] < \infty.$$

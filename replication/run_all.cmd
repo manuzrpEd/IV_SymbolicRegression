@@ -6,7 +6,7 @@ rem From a terminal:                     replication\run_all.cmd
 rem Detached, so it survives the terminal closing:
 rem   powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
 rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experiments\phase4\logs\<step>.out.log and .err.log.
-rem About 49 hours on a 4-core laptop, one process per step. Phases 3 and 4 can instead be run as two shards side by side
+rem About 53 hours on a 4-core laptop, one process per step. Phases 3 and 4 can instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -64,4 +64,11 @@ echo %date% %time% phase 8 done >> %LOGS%\run_all.out.log
 %PY% -u experiments\phase9.py --part search >> %LOGS%\phase9-search.out.log 2>> %LOGS%\phase9-search.err.log
 %PY% -u experiments\phase9.py --part analyze --workers 8 >> %LOGS%\phase9-analysis.out.log 2>> %LOGS%\phase9-analysis.err.log
 %PY% -u experiments\phase9.py --part report > %LOGS%\phase9-report.out.log 2> %LOGS%\phase9-report.err.log
-echo %date% %time% phase 9 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 9 done >> %LOGS%\run_all.out.log
+
+%PY% -u experiments\phase10_enigh.py >> %LOGS%\phase10-enigh.out.log 2>> %LOGS%\phase10-enigh.err.log
+%PY% -u experiments\phase10_enigh.py --holdout >> %LOGS%\phase10-enigh-holdout.out.log 2>> %LOGS%\phase10-enigh-holdout.err.log
+%PY% -u experiments\phase10_oj.py --part run --specs promo cross >> %LOGS%\phase10-oj.out.log 2>> %LOGS%\phase10-oj.err.log
+%PY% -u experiments\phase10_oj.py --part independence >> %LOGS%\phase10-oj-independence.out.log 2>> %LOGS%\phase10-oj-independence.err.log
+%PY% -u experiments\phase10_oj.py --part report >> %LOGS%\phase10-oj-report.out.log 2>> %LOGS%\phase10-oj-report.err.log
+echo %date% %time% phase 10 done; all done >> %LOGS%\run_all.out.log

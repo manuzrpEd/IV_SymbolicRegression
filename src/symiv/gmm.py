@@ -40,7 +40,7 @@ def inverse_sqrt(S: np.ndarray, rtol: float = 1e-10) -> np.ndarray:
 
 def efficient_weight_sqrt(crit: MomentCriterion, residuals: np.ndarray) -> np.ndarray:
     """S^{-1/2} for moments g_i = sqrt(n) A_i r_i, where S = (1/n) sum g_i g_i' = A' diag(r^2) A."""
-    return inverse_sqrt((crit.A * residuals[:, None] ** 2).T @ crit.A)
+    return inverse_sqrt(crit.variance(residuals))
 
 
 def hansen_j(crit: MomentCriterion, residuals: np.ndarray, W_sqrt: np.ndarray) -> float:

@@ -40,7 +40,7 @@ from phase4_analysis import N_SYMBOLS, nodes  # noqa: E402
 
 from symiv.baselines import fit_sieve_iv  # noqa: E402
 from symiv.baselines.library_iv import library_path_candidates  # noqa: E402
-from symiv.criteria import gmm_criterion  # noqa: E402
+from symiv.criteria import clustered, gmm_criterion  # noqa: E402
 from symiv.expressions import parametrize, variables  # noqa: E402
 from symiv import selection  # noqa: E402
 from symiv.gmm import fit_gmm, pilot_weight  # noqa: E402
@@ -68,11 +68,11 @@ def synthetic(n: int = 1500, seed: int = 0):
     return share_obs, x_obs[:, None], logearn[:, None]
 
 
-def searches(y: np.ndarray, X: np.ndarray, Z: np.ndarray, seed: int = 0) -> dict:
+def searches(y: np.ndarray, X: np.ndarray, Z: np.ndarray, seed: int = 0, K: int | None = None) -> dict:
     """The candidate generators that need PySR: plain PySR's front, and PySR distilled from the sieve-2SLS curve."""
     from symiv.search import pareto_front, plain_regressor
 
-    crit = gmm_criterion(Z)
+    crit = gmm_criterion(Z, K)
     plain = plain_regressor(**SEARCH, random_state=seed)
     plain.fit(X, y)
     plain_exprs, _ = pareto_front(plain)
@@ -83,12 +83,17 @@ def searches(y: np.ndarray, X: np.ndarray, Z: np.ndarray, seed: int = 0) -> dict
     return dict(plain=[str(e) for e in plain_exprs], distill=[str(e) for e in dist_exprs], plain_pick=str(plain.sympy()), sieve_J=curve.J)
 
 
-def run_one(y: np.ndarray, X: np.ndarray, Z: np.ndarray, seed: int = 0, searched: dict | None = None) -> dict:
-    """`searched`: the output of `searches` from an earlier run, to redo the analysis without the PySR searches."""
+def run_one(y: np.ndarray, X: np.ndarray, Z: np.ndarray, seed: int = 0, searched: dict | None = None,
+            clusters: np.ndarray | None = None, K: int | None = None) -> dict:
+    """`searched`: the output of `searches` from an earlier run, to redo the analysis without the PySR searches.
+    `clusters`: one label per observation; the weights and the S tests then allow dependence within a cluster.
+    `K`: the number of spline instruments (default: about n^(1/3))."""
     t0 = time.time()
     n = len(y)
-    crit = gmm_criterion(Z)
-    searched = searched or searches(y, X, Z, seed)
+    crit = gmm_criterion(Z, K)
+    if clusters is not None:
+        crit = clustered(crit, clusters)
+    searched = searched or searches(y, X, Z, seed, K)
     sources = {"plain": searched["plain"], "distill": searched["distill"],
                "library": library_path_candidates(X, y, crit), "templates": template_candidates()}
 
@@ -165,15 +170,16 @@ def shape_word(vals: list[float]) -> str:
     return "hump" if b > max(a, c) else "U-shaped"
 
 
-def write_report(results: dict, source: str, path: Path) -> str:
-    L = ["# Phase 6: Engel curves on the FES 1995 extract of Blundell, Chen & Kristensen (2007)\n",
+def write_report(results: dict, source: str, path: Path, shares=SHARES, labels=None, instrument="the head's log earnings",
+                 title: str = "Phase 6: Engel curves on the FES 1995 extract of Blundell, Chen & Kristensen (2007)") -> str:
+    L = [f"# {title}\n",
          f"Source: {source}. Candidates: plain PySR, PySR distilled from the sieve-2SLS curve, the library path and the template "
-         "library, pooled; selection by BIC + structure (w = 0.5); K spline instruments in the head's log earnings. "
+         "library, pooled; selection by BIC + structure (w = 0.5); K spline instruments in " + instrument + ". "
          "'Search only' is the same selection without the templates. The S tests are Proposition 5's (χ² with K degrees of "
          "freedom, valid without a rank condition); the AR interval for the quadratic term is the projection interval around "
          "the S minimizer. Shape: the selected curve at the 10th, 50th and 90th percentiles of log expenditure.\n"]
-    for sub, label in SUBSAMPLES.items():
-        rows = [(share, results[f"{share}|{sub}"]) for share in SHARES if f"{share}|{sub}" in results]
+    for sub, label in (labels or SUBSAMPLES).items():
+        rows = [(share, results[f"{share}|{sub}"]) for share in shares if f"{share}|{sub}" in results]
         if not rows:
             continue
         L.append(f"## {label.capitalize()} (n = {rows[0][1]['n']}, K = {rows[0][1]['K']})\n")

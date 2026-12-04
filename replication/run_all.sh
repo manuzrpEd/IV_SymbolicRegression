@@ -5,7 +5,7 @@
 # From a terminal:                     bash replication/run_all.sh
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
-# About 49 hours on a 4-core laptop, one process per step. Phases 3 and 4 can instead be run as two shards side by side
+# About 53 hours on a 4-core laptop, one process per step. Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -73,4 +73,11 @@ log "phase 8 done"
 step phase9-search        experiments/phase9.py --part search
 step phase9-analysis      experiments/phase9.py --part analyze --workers 8
 step phase9-report        experiments/phase9.py --part report
-log "phase 9 done; all done"
+log "phase 9 done"
+
+step phase10-enigh        experiments/phase10_enigh.py
+step phase10-enigh-holdout experiments/phase10_enigh.py --holdout
+step phase10-oj           experiments/phase10_oj.py --part run --specs promo cross
+step phase10-oj-independence experiments/phase10_oj.py --part independence
+step phase10-oj-report    experiments/phase10_oj.py --part report
+log "phase 10 done; all done"

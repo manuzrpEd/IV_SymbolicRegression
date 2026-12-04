@@ -73,7 +73,7 @@ def ar_statistic(form: ParametricForm, X, y, crit: MomentCriterion, theta, envel
         return np.inf
     g = crit.moments(r)
     r_w = np.clip(r, -cap, cap) if cap is not None else r
-    S = (crit.A * r_w[:, None] ** 2).T @ crit.A
+    S = crit.variance(r_w)
     try:
         val = float(g @ solve(S, g, assume_a="pos"))
     except (np.linalg.LinAlgError, ValueError):
@@ -120,7 +120,7 @@ def wald_se(form, X, y, crit: MomentCriterion, theta) -> np.ndarray:
     if not np.all(np.isfinite(r)) or len(theta) == 0:
         return np.full(len(theta), np.nan)
     A = crit.A
-    Omega = (A * r[:, None] ** 2).T @ A
+    Omega = crit.variance(r)
     G = A.T @ _jacobian(form, X, theta) / np.sqrt(n)
     # A formula whose derivative in a constant is not finite at the estimate (a logarithm or a power at the edge of its
     # domain) has no Wald standard error; the caller then takes a default step for the AR interval.

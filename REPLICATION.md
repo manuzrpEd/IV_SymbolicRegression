@@ -22,10 +22,10 @@ rule so that a rerun reproduces their tables: `OLD_RULE = dict(weight=None, stru
 
 The replication is the full rerun; a shorter recomputation checks it:
 
-- **The full rerun** (§5.4; about 49 hours of compute). It runs every search and every analysis from an empty
+- **The full rerun** (§5.4; about 53 hours of compute). It runs every search and every analysis from an empty
   results directory. The searches themselves are stochastic (§3.4), so the rerun reproduces the recovery rates in
   distribution, within the intervals printed in each summary, and the data-only statistics exactly (§5.7).
-- **The check: recompute from the saved searches** (§5.5; about 11 hours). Every symbolic-regression search from
+- **The check: recompute from the saved searches** (§5.5; about 13 hours). Every symbolic-regression search from
   Phase 4 on saved its Pareto front. Everything downstream of the fronts (constant refits, selection, metrics, the
   identification diagnostic, the inference simulations, the reports and figures) is pure Python with fixed seeds, and
   recomputing it from the committed fronts should give the committed rows again (§3.4 says what was verified and
@@ -42,16 +42,16 @@ Contents: 1 Package · 2 Data · 3 Requirements (software, hardware, runtime, ra
 |---|---|
 | `src/symiv/` | The method: data-generating processes, instrument bases and the GMM criterion, the PySR wrappers and the Julia loss, GMM refits with the pilot robust weight or the candidate's own two-step weight, selection rules, recovery and error metrics, the identification diagnostic, the template library, the baselines. |
 | `experiments/*.py` | One script per experiment stage (§4). Each writes one JSON line per run and a Markdown summary. |
-| `experiments/phase2/` … `phase9/` | The run records (`*.jsonl`, `*.json`), the summaries (`*.md`) and the two figures (`*.png`) that README §12 quotes (§7 lists them with record counts). |
-| `tests/` | 98 pytest tests: 95 pure-Python tests run by default, 2 PySR integration tests (marker `julia`) and 1 DeepIV training test (marker `slow`). |
+| `experiments/phase2/` … `phase10/` | The run records (`*.jsonl`, `*.json`), the summaries (`*.md`) and the two figures (`*.png`) that README §12 quotes (§7 lists them with record counts). |
+| `tests/` | 99 pytest tests: 96 pure-Python tests run by default, 2 PySR integration tests (marker `julia`) and 1 DeepIV training test (marker `slow`). |
 | `README.md`, `THEORY.md` | The research plan with results (§12) and the theory with proofs and a referee log. |
 | `replication/requirements-frozen.txt` | The exact Python environment of the reported runs (`pip freeze`). |
 | `replication/julia/Project.toml`, `Manifest.toml` | The exact Julia environment that PySR installed (SymbolicRegression.jl 2.5.1 and its dependency tree). |
 | `replication/checksums.sha256` | SHA-256 of every committed result file, to check a download is intact. |
 | `replication/clear_results.py` | Removes or moves aside the committed results so a rerun starts from scratch (§5.4). |
-| `replication/run_all.cmd`, `run_all.sh` | The chain of §5.4 for Phases 2 to 8 in order, Windows and POSIX. |
+| `replication/run_all.cmd`, `run_all.sh` | The chain of §5.4 for Phases 2 to 10 in order, Windows and POSIX. |
 | `experiments/resume_jobs.cmd` | Resumes the last compute chain after an interruption (Windows). |
-| `data/` | Not in git. The two public application files, downloaded by `experiments/fetch_data.py` (§2). |
+| `data/` | Not in git. The four public application files, downloaded by `experiments/fetch_data.py` (§2). |
 
 ---
 
@@ -62,21 +62,31 @@ by `symiv.dgp.simulate(design, law, n, seed)` from the designs D1 to D6 and the 
 (README §8.1 and §8.2). No external data enter these sections. The draws use NumPy's `default_rng(seed)`; §3.4 says
 what that guarantees.
 
-**Two public third-party files (README §12.5, §8.3).** Both are downloaded by `python experiments/fetch_data.py`
-into `data/` (git-ignored; needs the `apps` extra). Neither is redistributed with the repository: the Angrist–Krueger
-file carries no licence statement, and the Engel file is kept out for consistency and because its conversion is
-scripted. The author has legitimate access to both; they are public and contain no confidential information.
+**Four public third-party files (README §12.5, §12.9, §8.3).** All are downloaded by `python experiments/fetch_data.py`
+into `data/` (git-ignored; needs the `apps` extra). None is redistributed with the repository: the Angrist–Krueger
+file carries no licence statement, and the others are kept out for consistency and because their conversion is
+scripted. The author has legitimate access to all four; they are public, need no registration or affiliation, and
+contain no confidential information. The ENIGH microdata are published by INEGI under its terms of free use, which
+ask for attribution; the orange-juice data are the Dominick's Finer Foods scanner data of the Kilts Center for
+Marketing (University of Chicago Booth School of Business) as packaged in bayesm (licence GPL).
 
 | File | Source | Content | Size and SHA-256 |
 |---|---|---|---|
 | `data/ak91.dta` | Angrist and Krueger (1991) 1980 Census extract as distributed on Angrist and Pischke's *Mastering 'Metrics* site: `https://www.masteringmetrics.com/wp-content/uploads/2015/02/ak91.dta` | 329,509 men born 1930–39; columns `lnw`, `s`, `yob`, `qob`, `sob` | 6,591,291 bytes; `e86e13e48a4241ab8ae5e3ff827cf2e07bf0a514f143ccfdf0a82d270a79a79e` |
 | `data/np_0.70-5.tar.gz` | CRAN source tarball of the R package **np** 0.70-5 (licence GPL), `https://cran.r-project.org/src/contrib/np_0.70-5.tar.gz`, or `.../src/contrib/Archive/np/np_0.70-5.tar.gz` once a newer np is on CRAN | contains `np/data/Engel95.rda` | 1,612,910 bytes; `dc31f4e3f921eab2b60b15ca0d4cc378e24e315b8231658cd6f47ad29a818584` |
 | `data/engel95.csv` | `Engel95.rda` read with pyreadr and written as CSV by `fetch_data.py` | Blundell, Chen and Kristensen's (2007) FES 1995 sample: 1,655 married couples; columns `food`, `catering`, `alcohol`, `fuel`, `motor`, `fares`, `leisure`, `logexp`, `logwages`, `nkids` | 277,955 bytes; `0177667861c981f33198d254acc7c21767a75c23f2a4e6e22878ea1b8206c764` |
+| `data/enigh2022_ns_concentradohogar_csv.zip` | INEGI, Encuesta Nacional de Ingresos y Gastos de los Hogares 2022 (nueva serie), open microdata: `https://www.inegi.org.mx/contenidos/programas/enigh/nc/2022/microdatos/enigh2022_ns_concentradohogar_csv.zip` | the household summary table `concentradohogar.csv`, 90,102 households | 12,542,624 bytes; `d59914233c4fbac39034c90836c5e490c22f13a075218dc288e052d147fb5965` |
+| `data/enigh2022.csv` | 28 columns of that table, written by `fetch_data.py` | identifiers (`folioviv`, `foliohog`), design (`upm`, `est_dis`, `factor`), household type and head (`clase_hog`, `edad_jefe`, …), `menores`, income (`ing_cor`, `ingtrab`, `sueldos`), `gasto_mon` and eleven expenditure categories | 13,623,851 bytes; `3950a4cbeffd1e67a4ce14abb949533752e45ec4765662093e16069ab7b45ab2` |
+| `data/bayesm_3.1-7.tar.gz` | CRAN source tarball of the R package **bayesm** 3.1-7 (licence GPL ≥ 2), `https://cran.r-project.org/src/contrib/bayesm_3.1-7.tar.gz`, or `.../src/contrib/Archive/bayesm/bayesm_3.1-7.tar.gz` once a newer bayesm is on CRAN | contains `bayesm/data/orangeJuice.rda` | 2,221,868 bytes; `d207debbb7c6a4e37ed2b45336df156e454f3a214d90d24e1bca8a2ba8704999` |
+| `data/orangejuice_yx.csv`, `data/orangejuice_storedemo.csv` | the two data frames of `orangeJuice.rda`, read with the Python package `rdata` (pyreadr does not read this file) and written as CSV by `fetch_data.py` | 106,139 store-product-weeks (`store`, `brand`, `week`, `logmove`, `constant`, `price1` … `price11`, `deal`, `feat`, `profit`); 83 stores with demographics | 17,398,954 bytes; `acbbae9b683ee1fba5d3baa43181ad3ba10376e57130ed750c4bcf0a23372774` and 16,256 bytes; `c2acbeb0b5ef56835ff22e74b06a43fddaa2c8d52e86ed0e58ebcb464b4c3682` |
 
 If a URL has moved, obtain the same file from the source named above, place it in `data/` under the same name, and
 compare its SHA-256 with the table (`sha256sum data/ak91.dta`, or `Get-FileHash data\ak91.dta` in PowerShell).
 `fetch_data.py --np-version X` fetches another np version; the CSV checksum above applies to the Engel95 frame as
-shipped in np 0.70-5, so after a version change compare the row count (1,655) and the columns instead.
+shipped in np 0.70-5, so after a version change compare the row count (1,655) and the columns instead;
+`--bayesm-version X` does the same for bayesm. The Phase 10 scripts build their samples from these CSV files: the
+ENIGH sample is selected in `phase10_enigh.load` (32,007 households), and the wholesale cost of the orange-juice
+application is computed in `phase10_oj.load` as price × (1 − `profit`/100).
 
 ---
 
@@ -119,7 +129,7 @@ mechanism was used for the reported runs, which took the versions juliapkg resol
 
 One laptop: Intel Core i7-1165G7 (4 cores, 8 threads, 2.8 GHz), 32 GB RAM, SSD, no GPU. The analysis scripts use
 8 worker processes (`--workers 8`); peak memory was not measured, and no step was memory-bound on this machine.
-Disk: the committed results are 61 MB, the two data files 8 MB; the virtual environment is 2.1 GB, of which Julia,
+Disk: the committed results are 61 MB, the data files and the archives they come from 55 MB; the virtual environment is 2.1 GB, of which Julia,
 SymbolicRegression.jl and their compiled caches are 1.0 GB.
 
 ### 3.3 Runtime, as measured
@@ -151,12 +161,16 @@ logs; wall times are from the log timestamps. "Shards" means two processes run s
 | Phase 8, `phase8_sandwich.py` | 360 runs regenerated from their seeds, no searches | 1 min | one process |
 | Phase 9, `phase9.py --part search` | 930 | 4 h 7 min | two shards (`--shard 0 --of 2`, `--shard 1 --of 2`) with 4 Julia threads each, sharing the machine with the analysis below; one process takes longer |
 | Phase 9, `phase9.py --part analyze` | 1,560 (the 930 and the 630 saved Phase 4 breadth runs) | about 5 h 20 min in three passes, the first two with 4 workers while the searches ran, the third with 8 | 4 to 8 workers |
+| Phase 10, `phase10_enigh.py` | 24 | 2 h 19 min (searches, selection and tests; 2 to 16 min per run) | one process |
+| Phase 10, `phase10_enigh.py --holdout` | 8 | 37 min | one process |
+| Phase 10, `phase10_oj.py --part run` | 22 | 37 min | one process |
+| Phase 10, `phase10_oj.py --part independence` | 22 runs × 3 forms refitted, no searches | 2 min | one process |
 | Every report script | | seconds | |
-| `pytest` / `pytest -m julia` / `smoke_pysr.py` | 98 / 2 / 1 | 20 s / about 1 min / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
+| `pytest` / `pytest -m julia` / `smoke_pysr.py` | 99 / 2 / 1 | 20 s / about 1 min / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
 
-In total about 49 hours of compute; about 39 hours of wall time with two shards for Phases 3 and 4. The searches
-take about 37 hours of it and the analyses about 12. The check of §5.5, which recomputes from the saved fronts,
-needs about 8.5 hours for Phases 4 to 7 and about 11 hours with the two Phase 8 analyses, almost all in the Phase 4,
+In total about 53 hours of compute; about 43 hours of wall time with two shards for Phases 3 and 4. The searches
+take about 39 hours of it and the analyses about 14 (the Phase 10 steps do both in one pass). The check of §5.5, which recomputes from the saved fronts,
+needs about 8.5 hours for Phases 4 to 7 about 11 hours with the two Phase 8 analyses and about 13 with the ENIGH reanalysis of Phase 10, almost all in the Phase 4,
 Phase 7 and Phase 8 analyses. The analyses with the pilot robust weight take longer than the two-step analyses did
 (the Phase 4 analysis 3 h 22 min against 2 h 20 min, the Phase 7 analysis 3 h 8 min against 1 h 26 min, the
 diagnostic 41 min against 15): with a given weight `fit_gmm` starts the second step from two points for every
@@ -254,7 +268,9 @@ BIC, no structure term); every other script uses the defaults of `symiv.selectio
 
 | Script | Does | Reads | Writes | Flags |
 |---|---|---|---|---|
-| `fetch_data.py` | downloads the two data files (§2) | the URLs | `data/ak91.dta`, `data/engel95.csv` | `--only ak` or `--only engel`, `--np-version` |
+| `fetch_data.py` | downloads the four data files (§2) | the URLs | `data/ak91.dta`, `data/engel95.csv`, `data/enigh2022.csv`, `data/orangejuice_yx.csv`, `data/orangejuice_storedemo.csv` | `--only ak`, `engel`, `enigh` or `oj`; `--np-version`, `--bayesm-version` |
+| `phase10_enigh.py` | Engel curves on ENIGH 2022, 8 shares × 3 subsamples, weights and tests clustered by primary sampling unit; `--holdout` runs the method on half of the sampling units and tests the selected formula on the other half | `data/enigh2022.csv`, `phase10/enigh.json` (with `--reanalyze`) | `phase10/enigh.json`, `enigh.md`; `enigh_holdout.json`, `enigh_holdout.md` | `--shares`, `--subsamples`, `--reanalyze`, `--holdout` |
+| `phase10_oj.py` | The shape of demand for orange juice, 11 products × 2 sets of controls, clustered by week; `--part independence` repeats the S tests of the textbook and selected forms with the store-weeks treated as independent | `data/orangejuice_yx.csv`, `phase10/runs.jsonl` | `phase10/runs.jsonl`, `independence.jsonl`, `summary.md` | `--part run`, `independence` or `report`; `--brands`, `--specs` |
 | `smoke_pysr.py` | one end-to-end run, plain PySR against symbolic IV | | stdout | `--design --law --n --seed --niterations --maxsize` |
 | `phase2.py` | Phase 2 Monte Carlo on D1 | | `phase2/runs.jsonl` | `--part main` or `--part sensitivity`, `--seeds` |
 | `phase2_report.py` | | `phase2/runs.jsonl` | `phase2/summary.md` | |
@@ -318,10 +334,10 @@ farther from f₀ because it fits the conditional mean (0.093 against 0.014 in t
 ### 5.3 Fetch the data
 
 ```
-python experiments/fetch_data.py           # data/ak91.dta and data/engel95.csv (§2); needs the apps extra and network
+python experiments/fetch_data.py           # the four files of §2; needs the apps extra and network
 ```
 
-Only Phase 6 reads these files (the Angrist–Krueger and Engel steps); every other step simulates its data.
+Only Phase 6 (the Angrist–Krueger and Engel steps) and Phase 10 (ENIGH and orange juice) read these files; every other step simulates its data.
 `run_all` runs this command as its first step.
 
 ### 5.4 The full rerun
@@ -338,8 +354,8 @@ This is the replication: every search and every analysis, from an empty results 
 
 2. Fetch the data (§5.3), unless the chain of step 3 is used, which does it.
 
-3. Run the chain for Phases 2 to 8. `replication\run_all.cmd` (Windows) or `bash replication/run_all.sh` runs the
-   steps below and those of step 4 in order with one process per step, about 49 hours, writing logs to `experiments/phase4/logs/`:
+3. Run the chain for Phases 2 to 10. `replication\run_all.cmd` (Windows) or `bash replication/run_all.sh` runs the
+   steps below and those of step 4 in order with one process per step, about 53 hours, writing logs to `experiments/phase4/logs/`:
 
    ```
    python experiments/fetch_data.py
@@ -390,6 +406,19 @@ This is the replication: every search and every analysis, from an empty results 
    The committed records were produced with `--shard 0 --of 2` and `--shard 1 --of 2` in two processes, which is why
    each grid has two files (`runs-main-0.jsonl`, `runs-main-1.jsonl`, …); one process writes the same runs to the
    `-0` file. The seeds, and therefore the data and the searches' random streams, do not depend on the sharding.
+
+6. Phase 10 reads only its two data files:
+
+   ```
+   python experiments/phase10_enigh.py                               # 24 runs; about 2 h 20 min
+   python experiments/phase10_enigh.py --holdout                     # 8 runs on half of the sampling units; 37 min
+   python experiments/phase10_oj.py --part run --specs promo cross   # 22 runs; about 40 min
+   python experiments/phase10_oj.py --part independence              # 2 min; needs runs.jsonl
+   python experiments/phase10_oj.py --part report                    # writes phase10/summary.md
+   ```
+
+   The split of the hold-out check is `numpy.random.default_rng(0)` applied to the sorted identifiers of the sampling
+   units, so it is the same on every machine; the searches are subject to §3.4 like all others.
 
 
    On Windows a job that must outlive the terminal is started detached:
@@ -445,13 +474,18 @@ python experiments/phase8_commonscale.py --report
 python experiments/phase8_hetero.py --part analyze --workers 8    # 37 min
 python experiments/phase8_hetero.py --part report
 python experiments/phase8_sandwich.py                             # 1 min; reads no saved file, overwrites its two outputs
-del experiments\phase9nalysis.jsonl
+del experiments\phase9\analysis.jsonl
 python experiments/phase9.py --part analyze --workers 8           # about 5 h
 python experiments/phase9.py --part report
+python experiments/fetch_data.py --only enigh
+python experiments/phase10_enigh.py --reanalyze                   # about 2 h: the selection and the tests from the fronts saved in enigh.json
+python experiments/fetch_data.py --only oj
+python experiments/phase10_oj.py --part independence              # 2 min
+python experiments/phase10_oj.py --part report
 ```
 
-The Angrist–Krueger step and the synthetic Engel test are not in this list: they save no fronts and rerun their
-searches, so they belong to §5.4.
+The Angrist–Krueger step, the synthetic Engel test, the orange-juice runs and the ENIGH hold-out check are not in
+this list: they save no fronts and rerun their searches, so they belong to §5.4.
 
 Expected outcome: the rows and the summaries are those committed, with these exceptions: the `seconds` fields of
 `engel.json` and the "N s" at the end of the detail lines in `engel.md`; and the **row order** of the JSONL files
@@ -535,13 +569,15 @@ the pilot robust weight.
 | README §12.7, point 5 (table of λ₋ / λ₊ / ratio by h); the paper's paragraph "The event on which the reading of Theorem 2 … holds for the pilot weight can be measured" in the comparison-of-statistics section; THEORY §7.1 (the bullet on the measured event), the remark after Corollary 2.5 and §8 | `phase8_sandwich.py` → `phase8/sandwich.md`: the "all" rows of the sections on the pilot weight against its limit, the true errors and the second moment of the instruments; "in no run" is the column "Runs inside [0.67, 1.50]"; the range 0.13–0.88 is in the last section (h = 0, power law) | `phase8/sandwich.jsonl` ← the same command | simulated: seeds 0–29 of the 12 cells of the heteroskedastic design, and a population sample of 10⁶ draws per cell |
 | README §12.4, §12.5 and §12.7, comparisons with the two-step selection ("4%" and "every weak-instrument run" for the diagnostic; the planted line on synthetic Engel data) | the summaries of the earlier analysis, which are in git history only: `git show 868b48b:experiments/phase5/summary.md` and `git show 868b48b:experiments/phase6/engel_synthetic.md` (the last commit with the two-step results) | | |
 | README §12.8, every table and bullet; the paper's section "The method as presented: main grid, instrument strength and held-out laws" and the figures of its abstract, introduction and conclusion that come from it | `phase9.py --part report` → `phase9/summary.md` §1–4 (the comparison with §12.4 on the 256 common runs also reads `phase5/identification.jsonl`) | `phase9/analysis.jsonl` ← `--part analyze` | `phase9/runs-*.jsonl` ← `--part search`; `phase4/runs-*.jsonl` (breadth grid) |
+| README §12.9, the ENIGH table and bullets; the paper's Table "Engel curves on ENIGH 2022" and its section "Engel curves on a larger survey" | `phase10_enigh.py` → `phase10/enigh.md`, `enigh.json`; the hold-out paragraph ← `--holdout` → `enigh_holdout.md`, `enigh_holdout.json` | | `data/enigh2022.csv` |
+| README §12.9, the orange-juice bullets; the paper's section "The shape of a demand curve when the instrument varies by week" | `phase10_oj.py --part report` → `phase10/summary.md` ← `runs.jsonl`, `independence.jsonl` | | `data/orangejuice_yx.csv` |
 | README §11 and §12 headline sentences ("96–100% at n = 5000", "97% of the weak-instrument runs", "630 runs", …) | the same summaries | | |
 
 ---
 
 ## 7. Inventory of the committed results
 
-Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 53 files
+Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 60 files
 that `replication/clear_results.py` lists; `sha256sum -c replication/checksums.sha256` (or `Get-FileHash` on
 Windows) checks a copy of the repository. The file is regenerated, after any result changes, from the repository
 root by
@@ -587,8 +623,13 @@ them, where the text files have Windows line endings; §8 says what that means f
 | `phase9/runs-heldout-0.jsonl`, `runs-heldout-1.jsonl` | 241 + 239 | the held-out cells: four held-out laws on D1; the log and power laws and the four held-out laws on D7 and D8; seeds 0–29 |
 | `phase9/analysis.jsonl` | 1,560 | one row per run (the 930 above and the 630 Phase 4 breadth runs): the selection under the three candidate sets and the diagnostic for the method's pick |
 | `phase9/summary.md` | | written by `phase9.py --part report` |
+| `phase10/enigh.json`, `enigh.md` | 24 entries | ENIGH Engel curves: per share and subsample, the saved fronts (`searched`), the selection, the identification report and the tests of the two textbook forms |
+| `phase10/enigh_holdout.json`, `enigh_holdout.md` | 8 entries | the hold-out check: the selection on one half of the sampling units and the AR statistics on the other |
+| `phase10/runs.jsonl` | 22 | orange juice: one row per product and set of controls (the selection, the report, the tests of the two textbook forms; no fronts) |
+| `phase10/independence.jsonl` | 22 | the S statistics of the two textbook forms and of the selected form with an unclustered weight |
+| `phase10/summary.md` | | written by `phase10_oj.py --part report` |
 
-Not in the package: `data/` (§2), `experiments/phase4/logs/`, `experiments/phase8/logs/` and `experiments/phase9/logs/` (job logs; the timings of §3.3 come from them),
+Not in the package: `data/` (§2), `experiments/phase4/logs/`, `experiments/phase8/logs/`, `experiments/phase9/logs/` and `experiments/phase10/logs/` (job logs; the timings of §3.3 come from them),
 `outputs/` (PySR's hall-of-fame files, which it writes during a search; safe to delete).
 
 ---

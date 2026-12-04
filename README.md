@@ -356,6 +356,8 @@ The four held-out laws are used only in §12.8. They and designs D7 and D8 were 
 | Application | Data | Instrument | Known answer | Role |
 |---|---|---|---|---|
 | **Engel curves** ([Blundell, Chen & Kristensen 2007](https://doi.org/10.1111/j.1468-0262.2007.00808.x)) | Public: BCK's own FES 1995 extract, the `Engel95` data frame shipped with the R package [`np`](https://cran.r-project.org/package=np) (1,655 married couples with an employed head aged 25–55; 7 budget shares, log total expenditure, the head's log earnings, a children indicator). No registration or affiliation is needed: extract `np/data/Engel95.rda` from the CRAN tarball and convert it with `pyreadr` into `data/engel95.csv` (git-ignored) | Household head's earnings, for log total expenditure | Budget shares linear in log expenditure (Working–Leser) for food; quadratic in log expenditure for some goods ([Banks, Blundell & Lewbel 1997](https://doi.org/10.1162/003465397557015)) | **Primary:** continuous instrument and a formula-shaped answer |
+| **Engel curves on a larger survey** | Public: Mexico's household income and expenditure survey, [ENIGH 2022](https://www.inegi.org.mx/programas/enigh/nc/2022/) (INEGI open microdata; the household summary table `concentradohogar`, 90,102 households). No registration is needed: `fetch_data.py --only enigh` downloads the CSV archive and writes `data/enigh2022.csv` (git-ignored). Sample, fixed before any run: nuclear households with a head aged 25–55, wage income and monetary expenditure, 32,007 households in 9,003 primary sampling units; 8 budget shares | The household's wages and salaries, for log total monetary expenditure | The same forms, on a sample twenty times larger than the FES extract | **A case with a strong instrument and a large sample**, in which the report can say more than "weakly identified"; tests clustered by primary sampling unit |
+| **Demand for refrigerated orange juice** ([Montgomery 1997](https://doi.org/10.1287/mksc.16.4.315)) | Public: the `orangeJuice` data of the R package [`bayesm`](https://cran.r-project.org/package=bayesm) (Dominick's Finer Foods: 83 stores, 11 products, 121 weeks, 106,139 store-product-weeks with price, margin, feature and deal). `fetch_data.py --only oj` extracts it from the CRAN tarball into `data/orangejuice_yx.csv` (git-ignored) | Log wholesale cost, price × (1 − margin), for the product's price | Constant-elasticity or semi-log demand, the two forms in common use; they imply different pass-through | **A case in which the rows are not independent:** the cost varies almost only by week, so the tests are clustered by week |
 | **Gasoline demand** ([Blundell, Horowitz & Parey 2012](https://doi.org/10.3982/QE91); earlier nonparametric estimates in [Hausman & Newey 1995](https://doi.org/10.2307/2171777)) | US National Household Travel Survey 2001 (public) | Distance from the Gulf of Mexico (price shifter) | Price responsiveness that varies with price and income | **Secondary:** comparison with shape-restricted NPIV. Not run; deferred (§11) |
 | Returns to schooling ([Angrist & Krueger 1991](https://doi.org/10.2307/2937954)) | Public: the Mastering 'Metrics extract `ak91.dta` (329,509 men born 1930–39), downloaded by `fetch_data.py` into `data/` (git-ignored) | Quarter of birth | None usable for functional form | **Stress test only.** The instruments are weak ([Bound, Jaeger & Baker 1995](https://doi.org/10.1080/01621459.1995.10476536)), discrete, and shift schooling only near the compulsory-schooling margin, so they cannot identify a functional form over the whole range. Success means the method reports weak identification instead of a confident formula |
 
@@ -363,11 +365,11 @@ The four held-out laws are used only in §12.8. They and designs D7 and D8 were 
 
 - **Open-source package:** symbolic IV on top of PySR: the criteria (a)–(c), the candidate generators including the template library, MMSC selection with the structure term, split-sample inference and the identification diagnostic (all in `src/symiv`, §13), plus the Monte Carlo benchmark suite (designs D1–D6 × laws). The public API and its documentation remain to be written (§11).
 - **Paper:** an ML venue (NeurIPS / ICML causality tracks) needs §8 plus Theorems 1–2. An econometrics journal (*Journal of Econometrics*, *The Econometrics Journal*) needs full proofs of Theorems 1–2, and ideally the consistency part of Theorem 3.
-- **Data:** no confidential data and no institutional access. Both applications use public extracts (the `Engel95` data of the R package `np` for the Engel curves; the Mastering 'Metrics extract for Angrist–Krueger), downloaded by the user into `data/` and not redistributed. The full FES/LCF files at the UK Data Service are not needed.
+- **Data:** no confidential data and no institutional access. The applications use public files (the `Engel95` data of the R package `np` and INEGI's open ENIGH 2022 microdata for the Engel curves; the `orangeJuice` data of the R package `bayesm`; the Mastering 'Metrics extract for Angrist–Krueger), downloaded by the user into `data/` and not redistributed. The full FES/LCF files at the UK Data Service are not needed.
 
 ### 9.1 Scope of the paper
 
-**In the paper:** the selection rule with the structure term, the template library and the identification diagnostic (§6.3–§6.4, §12.6); Theorems 1 and 2 with their corollaries, Proposition 5, Theorem 3 (a) and (b) on a compact support, and Proposition 4 (a)–(b) ([THEORY.md](THEORY.md)); the Monte Carlo, the budget experiment, the comparison of selection statistics and the evaluation of the method as presented (§12.1–§12.4, §12.6–§12.8); the simulated economic environments, the Engel curves and the Angrist–Krueger stress test (§12.5).
+**In the paper:** the selection rule with the structure term, the template library and the identification diagnostic (§6.3–§6.4, §12.6); Theorems 1 and 2 with their corollaries, Proposition 5, Theorem 3 (a) and (b) on a compact support, and Proposition 4 (a)–(b) ([THEORY.md](THEORY.md)); the Monte Carlo, the budget experiment, the comparison of selection statistics and the evaluation of the method as presented (§12.1–§12.4, §12.6–§12.8); the simulated economic environments, the Engel curves on two surveys, the orange-juice demand and the Angrist–Krueger stress test (§12.9, §12.5).
 
 **Beyond the paper**, stated there as open problems or future work and marked *(beyond the paper)* wherever they appear in this file and in THEORY.md:
 - rates of convergence for growing formula size (THEORY.md Proposition 3.3 reduces them to a sieve modulus; bounding it is open);
@@ -399,9 +401,9 @@ The four held-out laws are used only in §12.8. They and designs D7 and D8 were 
 
 ## 11. Checkpoints
 
-The work was organized in ten phases, from the literature check (Phase 0) to the paper and the package (Phase 7), a comparison of selection statistics (Phase 8) and an evaluation of the resulting method on the main grid, across instrument strengths and on held-out laws and designs (Phase 9). Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
+The work was organized in eleven phases, from the literature check (Phase 0) to the paper and the package (Phase 7), a comparison of selection statistics (Phase 8), an evaluation of the resulting method on the main grid, across instrument strengths and on held-out laws and designs (Phase 9), and two further applications to real data (Phase 10). Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
 
-The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so their numbers are those of that rule. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics. Phase 9 uses the rule of Phases 4 to 7 with the templates among the candidates.
+The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so their numbers are those of that rule. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics. Phases 9 and 10 use the rule of Phases 4 to 7 with the templates among the candidates; Phase 10 clusters the weights and the tests.
 
 ### Phase 0: literature and novelty
 - [x] OpenAlex, arXiv, GitHub and web searches (2026-09-26)
@@ -523,7 +525,16 @@ See §9.1: listed there so they do not read as blockers, and marked *(beyond the
 - [x] Instrument strengths between the weak and the default design: D1 with $\pi \in \{0.2, 0.3, 0.5\}$, log and power laws, 30 seeds (180 new searches)
 - [x] Four laws and two designs fixed and committed before any run on them (commit `21805a1`), so that no setting of the method was chosen on them: 480 new searches
 - [x] How often the formula is right for each verdict of the diagnostic, and how far the wrong ones are
-- [ ] A real application in which the instrument is strong and the method returns a formula the literature does not already have *(beyond the paper)*
+- [x] A real application in which the instrument is strong and the method returns a formula of its own: Phase 10
+
+### Phase 10: two applications with clustered tests (done 2026-12-04; results in §12.9)
+- [x] Cluster-robust moment variance (`symiv.criteria.clustered`): the pilot weight, the two-step weight, the S statistic and the Wald standard errors use the sums of the moment contributions within clusters; `tests/test_clustered.py`
+- [x] Orange-juice demand at Dominick's, 11 products × 2 sets of controls (22 runs): the cost instrument varies almost only by week; with the tests clustered by week every run is weakly identified, and with the store-weeks treated as independent the two textbook forms are rejected for 9 to 11 of the 11 products. No formula is delivered, and the report says why
+- [x] Engel curves on ENIGH 2022, 8 shares × 3 samples (24 runs), sample and design fixed before any run: 6 identified, 6 weakly identified, 12 rejected; for food at home a formula that passes its test while the Working–Leser and quadratic forms are rejected
+- [x] Hold-out check: the method run on half of the primary sampling units and the selected formula, constants fixed, tested on the other half
+- [ ] The US Consumer Expenditure Survey was the first choice for the larger Engel sample; its download site refuses automated clients, so it was not used
+- [ ] Survey weights; other instruments for expenditure; a model for the shares with many zeros (participation and amount); a comparison across instrument bases *(beyond the paper)*
+- [ ] An application with a strong instrument for a price: the orange-juice data have 121 weeks of cost variation, too few for the shape of demand *(beyond the paper)*
 
 ## 12. Results
 
@@ -926,7 +937,56 @@ Recovery rises steadily with the strength of the instrument, with no threshold. 
 - No weak-instrument run is reported as identified (0 of 250), and the confidence set contains the true form in 1,310 of the 1,326 runs in which it is a candidate (98.8%).
 - **False alarms are more frequent with the templates.** Among the strong-instrument runs whose selection is right, 18% are flagged (75 of 419), against 7% in §12.4. On the 256 runs common to both analyses the rate rises from 7% to 10%; the rest is composition: 39 of the 46 recoveries of the saturation law are reported as weakly identified, and 22 of the 29 recoveries of the power law under the discrete instrument. For the log, power and two-regressor laws in D1–D3 the rate is 10 of 288 (3%).
 
-**Not done.** One sample size; three intermediate instrument strengths on one design and two laws; four held-out laws and two held-out designs. A real application in which the instrument is strong and the method returns a formula that is not already in the literature is still missing (§11).
+**Not done.** One sample size; three intermediate instrument strengths on one design and two laws; four held-out laws and two held-out designs. A real application with a strong instrument is in §12.9.
+
+### 12.9 Two applications with clustered tests (Phase 10)
+
+Both applications use the method of §12.8 (plain and distilled PySR, the library path and the templates; pilot-weight $J$, BIC and the structure term; the identification report). Their observations are not independent, so the moment variance is the cluster-robust one in the pilot weight, the two-step weight, the S statistic and the Wald standard errors (`symiv.criteria.clustered`). Full tables: [`experiments/phase10/enigh.md`](experiments/phase10/enigh.md), [`enigh_holdout.md`](experiments/phase10/enigh_holdout.md), [`summary.md`](experiments/phase10/summary.md).
+
+**Engel curves on ENIGH 2022 (§8.3).** 32,007 nuclear households with a head aged 25–55 and wage income (14,439 without members under 18, 17,568 with), a sample fixed before any run; share of a category in quarterly monetary expenditure on log expenditure $x$ (hundreds of pesos), instrumented by log household wages; $K = 24$–$32$ spline instruments, first-stage $F$ 342–579; clustered by primary sampling unit (9,003). Survey weights are not used.
+
+| Share | Selected, all households | Zeros | Verdict: all / no minors / with minors | Working–Leser rejected | Quadratic rejected |
+|---|---|---|---|---|---|
+| food at home | $-0.765 + 6.49/\max(4.95, x)$ | 0% | **identified** / weak / weak | yes / no / yes | yes / no / yes |
+| food away | $-0.166 + 0.0376x$ | 55% | **identified** / **identified** / rejected | no / no / yes | no / no / yes |
+| clothing | $x\max(0.0069, 0.350^x)$ | 20% | rejected / **identified** / rejected | yes / no / yes | yes / no / yes |
+| energy | $0.167 - 0.033(\log x)^2 - 4.34e^{-x}$ | 4% | **identified** / weak / weak | yes / no / yes | yes / no / yes |
+| public transport | $0.0024/\max(0.045, x - 6.25)$ | 51% | rejected / rejected / weak | yes / yes / yes | yes / yes / yes |
+| vehicle fuel | $\min(0.134, 0.000062e^{1.24x}) - 0.013$ | 39% | rejected / rejected / rejected | yes / yes / yes | yes / yes / yes |
+| communications | $-1.66 + 1.88\log x - 0.515(\log x)^2$ | 6% | rejected / weak / **identified** | yes / yes / yes | yes / no / yes |
+| leisure | $\max(0.0082, 0.092\log x - 0.149)$ | 59% | rejected / rejected / rejected | yes / yes / yes | yes / no / yes |
+
+- **Verdicts:** 6 identified, 6 weakly identified, 12 rejected, of 24 runs (on the FES extract of §12.5: 1, 17 and 3 of 21). The Working–Leser form is rejected in 19 runs and the quadratic in 17.
+- **Food at home: a formula that is neither textbook form.** In the full sample the selection is $-0.765 + 6.49/\max(4.95, x)$: flat at 0.54 for the 7% of households below about 14,200 pesos a quarter, then falling with log expenditure at a decreasing rate (slope −0.25 at the 10th percentile, −0.19 at the median, −0.15 at the 90th). It passes its S test (30.1 against 46.2); Working–Leser (70.5) and the quadratic (54.2) are rejected; 4 of the 33 other candidates pass, none farther than 0.11 sd; the AR intervals of the three constants are bounded ([−0.85, −0.70], [6.1, 7.0], [4.6, 5.2]). It came from the distilled sieve curve. The subsamples give the same shape with other formulas, $\max(0.12,\ 1.52 - 0.198\max(4.93, x))$ with minors and $2.10 - \log\max(4.53, x)$ without, both weakly identified because the AR interval of the kink is unbounded below.
+- **Food away from home:** the selection is the Working–Leser line, not rejected and reported as identified in the full sample and without minors.
+- **Half of the runs are rejected.** For vehicle fuel (all three samples), communications in the full sample and food away with minors, no candidate satisfies the moment conditions; elsewhere the selection fails and a few longer formulas pass. Shares on which 39–59% of households spend nothing are a mixture of participation and amount, for which one function of log expenditure with an additive error need not exist; zeros are not the whole explanation (food away, 55% zeros, is fitted by a line; communications, 6%, by no candidate in the full sample).
+
+**Hold-out check.** The sampling units are split at random in two halves (16,022 and 15,985 households). The method, search included, is run on the first; each formula, constants fixed, is tested on the second by the AR statistic of its moments ($K = 25$, critical value 37.7; the test ignores the estimation error of the constants and so rejects somewhat too often).
+
+| Share | Selected on the first half | Verdict there | AR on the second half: selected | Working–Leser | Quadratic |
+|---|---|---|---|---|---|
+| food at home | $1.779^x\exp(-1.289^x)$ | identified | **31.8** | 51.0 | 46.4 |
+| food away | $-0.314 + 0.209\log x$ | identified | 49.1 | 46.1 | 51.1 |
+| clothing | $0.0068x$ | weak | 66.4 | 66.6 | 67.1 |
+| energy | $\max(5.87, x)^{-1.69}$ | rejected | **33.6** | 57.0 | **31.9** |
+| public transport | a five-constant formula | weak | 38.5 | 91.6 | 56.8 |
+| vehicle fuel | $\max(0.0067,\ 0.585 - \max(2.97, x - 3.81)/x)$ | identified | 70.1 | 119.4 | 95.7 |
+| communications | $-1.70 + 1.92\log x - 0.527(\log x)^2$ | identified | **33.5** | 204.5 | 41.9 |
+| leisure | $0.00021/(e^{-0.69x} - 0.0018)$ | rejected | 38.6 | 45.6 | 39.7 |
+
+Bold: not rejected at 5%.
+
+- **Food at home holds out of sample as a function, not as a form.** The first half selects a different formula, which passes on the second half where both textbook forms are rejected. It differs from the full-sample formula by 0.09 sd of the curve between the 1st and 99th percentiles of expenditure, but has no flat segment, and its slope is −0.17, −0.19 and −0.17 at the 10th, 50th and 90th percentiles. The two samples agree on the function and on the rejection of the two textbook forms; the kink and the monotone flattening are features of one formula among those the data accept.
+- **The check is mixed elsewhere.** The selected formula passes for 3 shares of 8, is rejected at the margin for 2 (public transport, leisure) and clearly for 3 (clothing, vehicle fuel, food away). Of the 4 formulas reported as identified on the first half, 2 pass on the second (food at home, communications) and 2 fail (food away, vehicle fuel): "identified" on 16,000 households is not a guarantee out of sample.
+
+**The shape of demand for orange juice (§8.3).** Dominick's, 83 stores, 121 weeks, 11 products, 9,649 store-weeks each; log units sold = $f_0$(price) + store effect + controls + $u$; instruments: the constant and a spline basis of log wholesale cost, residualized on the store dummies and the controls ($K = 6$); two sets of controls (feature and deal; these and the other products' log prices); clustered by week.
+
+- **The instrument varies by week.** 82–98% of the variance of the residualized log cost is common to all stores in a week (68–93% with the other prices as controls). The first-stage $F$ of the log-log specification is 646–7,138 clustered by store and 7–151 clustered by week.
+- **Without clustering every form is rejected.** With the store-weeks treated as independent, the constant-elasticity and semi-log forms are rejected for 11 of 11 products and the selected form for 10 (median S 140–159 against 12.6); with the other prices as controls, for 9, 9 and 10 of 11.
+- **With clustering nothing is identified.** All 22 runs are weakly identified. The constant-elasticity form is rejected for 1 product in one specification, the semi-log form for none; 9 to 42 other candidates pass each test; in 6 runs the selection is a constant, a demand that does not depend on the price, which the moments do not reject.
+- The 2SLS elasticities of the log-log specification are −0.8 to −2.4 (feature and deal controls). The level of the elasticity is estimated; its variation with the price, in 121 weeks of cost variation, is not.
+
+**Not done.** Survey weights; other instruments for expenditure; a model of the shares with zeros; a comparison across instrument bases and numbers of instruments; a hold-out check with several splits. The orange-juice application delivers no formula; an application with a strong instrument for a price is still missing.
 
 ## 13. Code
 
@@ -968,8 +1028,10 @@ experiments/
   phase8_hetero.py    Phase 8: the same comparison under conditionally heteroskedastic errors: search, analysis, report (§12.7)
   phase8_sandwich.py  Phase 8: the estimated weight against its limit on the 360 runs of the heteroskedastic design, no searches (§12.7)
   phase9.py           Phase 9: the method as presented on the main grid, across instrument strengths and on held-out laws and designs: search, analysis, report (§12.8)
-  fetch_data.py       downloads the two public application files into data/ (§8.3)
-  phase2/ ... phase9/  one JSON record per run, and summary.md
+  phase10_enigh.py    Phase 10: Engel curves on ENIGH 2022, 8 shares x 3 subsamples, clustered by primary sampling unit; --holdout runs the half-sample check (§12.9)
+  phase10_oj.py       Phase 10: the shape of demand for orange juice at Dominick's, 11 products x 2 sets of controls, clustered by week (§12.9)
+  fetch_data.py       downloads the four public application files into data/ (§8.3)
+  phase2/ ... phase10/  one JSON record per run, and summary.md
 tests/            pytest; `pytest -m julia` runs the PySR tests, `pytest -m slow` the DeepIV test
 THEORY.md         Phase 5: assumptions, theorems and proofs (§7)
 lean/             Lean 4 + Mathlib formalization of the deterministic content of the theory: one file per result (except Lemma 2, Corollary 1.1 and Lemma 4(b)) under SymbolicIV/, FORMALIZATION_PLAN.md, REPORT.md (the 7 GB build cache under lean/.lake is git-ignored)
