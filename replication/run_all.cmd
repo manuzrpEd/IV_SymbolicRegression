@@ -6,7 +6,7 @@ rem From a terminal:                     replication\run_all.cmd
 rem Detached, so it survives the terminal closing:
 rem   powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
 rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experiments\phase4\logs\<step>.out.log and .err.log.
-rem About 40 hours on a 4-core laptop, one process per step. Phases 3 and 4 can instead be run as two shards side by side
+rem About 49 hours on a 4-core laptop, one process per step. Phases 3 and 4 can instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -51,4 +51,11 @@ echo %date% %time% phase 6 done >> %LOGS%\run_all.out.log
 %PY% -u experiments\phase7_budget.py --part search >> %LOGS%\phase7-search.out.log 2>> %LOGS%\phase7-search.err.log
 %PY% -u experiments\phase7_budget.py --part analyze --workers 8 >> %LOGS%\phase7-analysis.out.log 2>> %LOGS%\phase7-analysis.err.log
 %PY% -u experiments\phase7_budget.py --part report > %LOGS%\phase7-report.out.log 2> %LOGS%\phase7-report.err.log
-echo %date% %time% phase 7 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 7 done >> %LOGS%\run_all.out.log
+
+%PY% -u experiments\phase8_commonscale.py --workers 8 >> %LOGS%\phase8-commonscale.out.log 2>> %LOGS%\phase8-commonscale.err.log
+%PY% -u experiments\phase8_commonscale.py --report > %LOGS%\phase8-commonscale-report.out.log 2> %LOGS%\phase8-commonscale-report.err.log
+%PY% -u experiments\phase8_hetero.py --part search >> %LOGS%\phase8-hetero-search.out.log 2>> %LOGS%\phase8-hetero-search.err.log
+%PY% -u experiments\phase8_hetero.py --part analyze --workers 8 >> %LOGS%\phase8-hetero-analysis.out.log 2>> %LOGS%\phase8-hetero-analysis.err.log
+%PY% -u experiments\phase8_hetero.py --part report > %LOGS%\phase8-hetero-report.out.log 2> %LOGS%\phase8-hetero-report.err.log
+echo %date% %time% phase 8 done; all done >> %LOGS%\run_all.out.log

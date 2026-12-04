@@ -31,11 +31,13 @@ def distill(
     y: np.ndarray,
     crit: MomentCriterion,
     bound: float = 10.0,
+    selection: dict | None = None,
     **search,
 ) -> Distillation:
+    """`selection`: keyword arguments for `select_mmsc` (its `weight` and `structure`)."""
     from symiv.search import pareto_front, plain_regressor
 
     model = plain_regressor(**search)
     model.fit(X, f_hat(X))
     exprs, complexities = pareto_front(model)
-    return Distillation(model.sympy(), select_mmsc(exprs, X, y, crit, complexities=complexities, bound=bound))
+    return Distillation(model.sympy(), select_mmsc(exprs, X, y, crit, complexities=complexities, bound=bound, **(selection or {})))

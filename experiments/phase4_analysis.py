@@ -46,7 +46,8 @@ from symiv.criteria import MomentCriterion, gmm_criterion, mmr_criterion  # noqa
 from symiv.dgp import simulate  # noqa: E402
 from symiv.dgp.laws import LAWS  # noqa: E402
 from symiv.expressions import parametrize  # noqa: E402
-from symiv.gmm import fit_gmm  # noqa: E402
+from symiv import selection  # noqa: E402
+from symiv.gmm import fit_gmm, pilot_weight  # noqa: E402
 from symiv.metrics import elasticity, extrapolation_error, implied_constants, relative_error  # noqa: E402
 from symiv.recovery import form_recovered  # noqa: E402
 from symiv.selection import PENALTIES, mmsc  # noqa: E402
@@ -100,6 +101,10 @@ def analyze(rec: dict, extra_sets: dict[str, list[str]] | None = None) -> dict:
         crits["K2"] = gmm_criterion(s.Z, K=2 * crits["default"].K) if d == 1 else gmm_criterion(s.Z, basis="poly", degree=5)
         crits["mmr"] = mmr_criterion(s.Z, m=100, seed=rec["seed"])
 
+    # The weight of the J statistic: one per criterion, the same for every candidate (None: two-step, own weight).
+    weights = {cname: pilot_weight(X, y, crit, kind=selection.WEIGHT) if selection.WEIGHT else None
+               for cname, crit in crits.items()}
+
     # Candidate sets.
     sets = {g: list(fr["exprs"]) for g, fr in rec["fronts"].items()}
     if d == 1:
@@ -132,7 +137,7 @@ def analyze(rec: dict, extra_sets: dict[str, list[str]] | None = None) -> dict:
         c["recovered"], c["rel_error_form"] = rr.recovered, rr.rel_error
         c["fits"] = {}
         for cname, crit in crits.items():
-            fit = fit_gmm(form, X, y, crit, n_starts=4 if cname == "default" else 2, seed=rec["seed"])
+            fit = fit_gmm(form, X, y, crit, n_starts=4 if cname == "default" else 2, seed=rec["seed"], weight=weights[cname])
             c["fits"][cname] = (fit.theta, fit.J, fit.K, fit.p)
         if not big:
             c["cv"] = cross_fitted_q(form, X, y, crits["default"].A, rec["seed"])
@@ -156,7 +161,8 @@ def analyze(rec: dict, extra_sets: dict[str, list[str]] | None = None) -> dict:
         return c["cv"]
 
     crit_of = {"bic_K2": "K2", "bic_mmr": "mmr"}
-    true_fits = {cname: fit_gmm(law.parametric, X, y, crit, theta0=np.array(law.values)) for cname, crit in crits.items()}
+    true_fits = {cname: fit_gmm(law.parametric, X, y, crit, theta0=np.array(law.values), weight=weights[cname])
+                 for cname, crit in crits.items()}
     true_bic = mmsc(true_fits["default"], n, "bic")
 
     out = {k: rec[k] for k in ("grid", "design", "law", "n", "seed", "setting", "params", "ops")}

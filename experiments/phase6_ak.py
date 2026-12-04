@@ -39,7 +39,8 @@ from symiv.baselines.library_iv import library_path_candidates  # noqa: E402
 from symiv.criteria import MomentCriterion  # noqa: E402
 from symiv.criteria.instruments import orthonormalize  # noqa: E402
 from symiv.expressions import parametrize, variables  # noqa: E402
-from symiv.gmm import fit_gmm  # noqa: E402
+from symiv import selection  # noqa: E402
+from symiv.gmm import fit_gmm, pilot_weight  # noqa: E402
 from symiv.identification import ar_interval, identification_report, s_statistic, wald_se  # noqa: E402
 from symiv.selection import PENALTIES, mmsc  # noqa: E402
 
@@ -109,10 +110,11 @@ def candidates(X, y, crit, seed=0):
 def select(cands, X, y, crit):
     n = len(y)
     kappa_s = np.log(N_SYMBOLS["default"] + 1)
+    W = pilot_weight(X, y, crit, kind=selection.WEIGHT) if selection.WEIGHT else None  # one weight for every candidate
     scored = []
     for e in {str(parametrize(e, 1).expr()): e for g in ("plain", "distill", "library") for e in cands[g]}.values():
         form = parametrize(e, 1)
-        fit = fit_gmm(form, X, y, crit, n_starts=2)
+        fit = fit_gmm(form, X, y, crit, n_starts=2, weight=W)
         if not np.isfinite(fit.J):
             continue
         bic = mmsc(fit, n, "bic")

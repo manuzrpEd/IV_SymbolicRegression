@@ -29,6 +29,8 @@ from symiv.metrics import elasticity, extrapolation_error, extrapolation_grid, i
 from symiv.recovery import form_recovered
 from symiv.selection import select_ls, select_mmsc
 
+OLD_RULE = dict(weight=None, structure=0.0)  # the rule these runs used: two-step J, BIC without the structure term
+
 OUT_DIR = Path(__file__).parent / "phase3"  # one runs-<shard>.jsonl per process
 N = 2000
 CELLS = {  # (design, setting): design parameters
@@ -130,7 +132,7 @@ def run(u: dict, deep_threads: int) -> dict:
         holder = {}
 
         def run_distill(f_hat=f_hat):
-            holder["d"] = distill(f_hat, X, y, crit, **SEARCH)
+            holder["d"] = distill(f_hat, X, y, crit, selection=OLD_RULE, **SEARCH)
             return describe_formula(holder["d"].pick, law, X)
 
         attempt(f"distill_{name}_pick", run_distill)
@@ -162,7 +164,7 @@ def run(u: dict, deep_threads: int) -> dict:
         def symbolic_iv():
             model = fit_symbolic_iv(X, y, crit, **SEARCH)
             exprs, cx = pareto_front(model)
-            sel = select_mmsc(exprs, X, y, crit, complexities=cx)
+            sel = select_mmsc(exprs, X, y, crit, complexities=cx, **OLD_RULE)
             d = diagnose(sel.best, law, X, y, crit)
             return dict(describe_formula(sel.best.fitted_expr, law, X), outcome=d.outcome)
 

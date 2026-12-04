@@ -5,19 +5,31 @@ This document is written for referees, data editors and anyone who wants to re-r
 [README.md](README.md) §12 and [THEORY.md](THEORY.md) §7. It states where every number comes from, what is needed
 to recompute it, how long that takes, and which parts reproduce exactly and which only in distribution.
 
-Everything reported was produced by the scripts in this repository between 2026-09-30 and 2026-10-02 on one laptop
-(§3.2). Every result file is committed under `experiments/phase*/`, and none was edited by hand: the summaries are
-written by the report scripts from the run records, and README §12 quotes those summaries.
+Everything reported was produced by the scripts in this repository on one laptop (§3.2): the searches of Phases 2
+to 7 between 2026-09-30 and 2026-10-02, and the searches of Phase 8 and every analysis downstream of the Phase 4, 6
+and 7 searches on 2026-12-03 and 2026-12-04, when the selection statistic was changed to the pilot robust weight
+(README §6.3, §12.7). Every result file is committed under `experiments/phase*/`, and none was edited by hand: the
+summaries are written by the report scripts from the run records, and README §12 quotes those summaries.
 
-Two checks are possible, and both are described in §5:
+**Which selection rule each phase uses.** Phases 4 to 8 select with the defaults of `symiv.selection`
+(`WEIGHT = "robust"`, `STRUCTURE = 0.5`): Hansen's J with one heteroskedasticity-robust weight from a pilot
+sieve-2SLS fit, shared by all candidates, plus the BIC penalty and the structure term, with the other rules computed
+for comparison. Phases 2 and 3 were run with the earlier rule, the two-step statistic (a weight per candidate) with
+BIC and no structure term; they did not save their candidate fronts and were not rerun, and their scripts pin that
+rule so that a rerun reproduces their tables: `OLD_RULE = dict(weight=None, structure=0.0)` near the top of
+`experiments/phase2.py` and `experiments/phase3.py`, passed to `select_mmsc(..., **OLD_RULE)` and
+`distill(..., selection=OLD_RULE)`.
 
-- **Check A, recompute from the saved searches** (about 5 hours, deterministic). Every symbolic-regression search
-  saved its Pareto front. Everything downstream of the fronts (constant refits, selection, metrics, the identification
-  diagnostic, the inference simulations, the reports and figures) is pure Python with fixed seeds, and rerunning it
-  must give the committed files byte for byte (§5.3 says what was verified).
-- **Check B, rerun from scratch** (about 40 hours of compute). The searches themselves are stochastic (§3.4), so
-  Check B reproduces the recovery rates in distribution, within the intervals printed in each summary, and the
-  data-only statistics exactly.
+The replication is the full rerun; a shorter recomputation checks it:
+
+- **The full rerun** (§5.4; about 49 hours of compute). It runs every search and every analysis from an empty
+  results directory. The searches themselves are stochastic (§3.4), so the rerun reproduces the recovery rates in
+  distribution, within the intervals printed in each summary, and the data-only statistics exactly (§5.7).
+- **The check: recompute from the saved searches** (§5.5; about 11 hours). Every symbolic-regression search from
+  Phase 4 on saved its Pareto front. Everything downstream of the fronts (constant refits, selection, metrics, the
+  identification diagnostic, the inference simulations, the reports and figures) is pure Python with fixed seeds, and
+  recomputing it from the committed fronts should give the committed rows again (§3.4 says what was verified and
+  what was not).
 
 Contents: 1 Package · 2 Data · 3 Requirements (software, hardware, runtime, randomness) · 4 Code · 5 Instructions ·
 6 Tables and figures · 7 Inventory · 8 Known issues · 9 Licence and contact.
@@ -28,16 +40,16 @@ Contents: 1 Package · 2 Data · 3 Requirements (software, hardware, runtime, ra
 
 | Path | Content |
 |---|---|
-| `src/symiv/` | The method: data-generating processes, instrument bases and the GMM criterion, the PySR wrappers and the Julia loss, two-step GMM refits, selection rules, recovery and error metrics, the identification diagnostic, the template library, the baselines. |
+| `src/symiv/` | The method: data-generating processes, instrument bases and the GMM criterion, the PySR wrappers and the Julia loss, GMM refits with the pilot robust weight or the candidate's own two-step weight, selection rules, recovery and error metrics, the identification diagnostic, the template library, the baselines. |
 | `experiments/*.py` | One script per experiment stage (§4). Each writes one JSON line per run and a Markdown summary. |
-| `experiments/phase2/` … `phase7/` | The run records (`*.jsonl`, `*.json`), the summaries (`*.md`) and the two figures (`*.png`) that README §12 quotes (§7 lists them with record counts). |
-| `tests/` | 97 pytest tests: 94 pure-Python tests run by default, 2 PySR integration tests (marker `julia`) and 1 DeepIV training test (marker `slow`). |
+| `experiments/phase2/` … `phase8/` | The run records (`*.jsonl`, `*.json`), the summaries (`*.md`) and the two figures (`*.png`) that README §12 quotes (§7 lists them with record counts). |
+| `tests/` | 98 pytest tests: 95 pure-Python tests run by default, 2 PySR integration tests (marker `julia`) and 1 DeepIV training test (marker `slow`). |
 | `README.md`, `THEORY.md` | The research plan with results (§12) and the theory with proofs and a referee log. |
 | `replication/requirements-frozen.txt` | The exact Python environment of the reported runs (`pip freeze`). |
 | `replication/julia/Project.toml`, `Manifest.toml` | The exact Julia environment that PySR installed (SymbolicRegression.jl 2.5.1 and its dependency tree). |
 | `replication/checksums.sha256` | SHA-256 of every committed result file, to check a download is intact. |
 | `replication/clear_results.py` | Removes or moves aside the committed results so a rerun starts from scratch (§5.4). |
-| `replication/run_all.cmd`, `run_all.sh` | The whole chain of §5.4 in order, Windows and POSIX. |
+| `replication/run_all.cmd`, `run_all.sh` | The chain of §5.4 for Phases 2 to 8 in order, Windows and POSIX. |
 | `experiments/resume_jobs.cmd` | Resumes the last compute chain after an interruption (Windows). |
 | `data/` | Not in git. The two public application files, downloaded by `experiments/fetch_data.py` (§2). |
 
@@ -45,7 +57,7 @@ Contents: 1 Package · 2 Data · 3 Requirements (software, hardware, runtime, ra
 
 ## 2. Data availability and provenance
 
-**Simulated data (README §12.1 to §12.4, §12.6, and the simulated environments of §12.5).** All samples are generated
+**Simulated data (README §12.1 to §12.4, §12.6, §12.7, and the simulated environments of §12.5).** All samples are generated
 by `symiv.dgp.simulate(design, law, n, seed)` from the designs D1 to D6 and the laws defined in `src/symiv/dgp/`
 (README §8.1 and §8.2). No external data enter these sections. The draws use NumPy's `default_rng(seed)`; §3.4 says
 what that guarantees.
@@ -107,7 +119,7 @@ mechanism was used for the reported runs, which took the versions juliapkg resol
 
 One laptop: Intel Core i7-1165G7 (4 cores, 8 threads, 2.8 GHz), 32 GB RAM, SSD, no GPU. The analysis scripts use
 8 worker processes (`--workers 8`); peak memory was not measured, and no step was memory-bound on this machine.
-Disk: the committed results are 41 MB, the two data files 8 MB; the virtual environment is 2.1 GB, of which Julia,
+Disk: the committed results are 61 MB, the two data files 8 MB; the virtual environment is 2.1 GB, of which Julia,
 SymbolicRegression.jl and their compiled caches are 1.0 GB.
 
 ### 3.3 Runtime, as measured
@@ -122,21 +134,30 @@ logs; wall times are from the log timestamps. "Shards" means two processes run s
 | Phase 3, `phase3.py` | 300 | 8.0 h summed over the 15 methods | two shards, about 4 h wall |
 | Phase 4, `phase4.py --grid breadth nscale nomax cf` | 528 | 11.8 h of search | two shards, about 6 h wall |
 | Phase 4, `phase4.py --grid headline` | 570 | 8.2 h of search | one process, 8 h 9 min wall |
-| Phase 4, `phase4_analysis.py --workers 8` | 1,098 fronts | about 2 h 20 min in total | 8 workers |
-| Phase 4, `phase4_analysis.py --separation --workers 8` | 523 lines | about 25 min | 8 workers |
-| Phase 5, `phase5_inference.py`, `phase5_split.py` | 4,500 and 672 rows | a few minutes each (not logged) | 8 workers |
-| Phase 5, `phase5_identification.py --workers 8` | 630 | 15 min | 8 workers |
+| Phase 4, `phase4_analysis.py --workers 8` | 1,098 fronts | 3 h 22 min | 8 workers |
+| Phase 4, `phase4_analysis.py --separation --workers 8` | 523 lines | about 25 min (measured on 2026-10-01; this step was not repeated after the change of statistic, §7) | 8 workers |
+| Phase 5, `phase5_inference.py --workers 8` | 10,241 fits on 629 runs | 5 min | 8 workers |
+| Phase 5, `phase5_split.py --workers 8` | 672 selections | 4 min | 8 workers |
+| Phase 5, `phase5_identification.py --workers 8` | 630 | 41 min | 8 workers |
 | Phase 5, `phase5_discrete.py` | 8 fits | 2 s | |
-| Phase 6, `phase6_simulated.py` (search, analyze, report) | 140 | 20 min of search + 12 min of analysis | |
-| Phase 6, `phase6_ak.py` | 2 instrument sets | 15 min | |
-| Phase 6, `phase6_engel.py --data data/engel95.csv` | 21 | 13 min of search + 3 min of selection and tests | |
-| Phase 6, `phase6_engel.py --synthetic` | 1 | 5 min | |
-| Phase 7, `phase7_budget.py` (search, analyze, report) | 88 runs × 2 restarts, 352 analyses | 3 h 20 min of search + 1 h 26 min of analysis | |
+| Phase 6, `phase6_simulated.py` (search, analyze, report) | 140 | 20 min of search + 38 min of analysis | 8 workers for the analysis |
+| Phase 6, `phase6_ak.py` | 2 instrument sets | 19 min | |
+| Phase 6, `phase6_engel.py --data data/engel95.csv` | 21 | 13 min of search + 10 min of selection and tests (the 10 min measured with `--reanalyze` on the saved fronts) | |
+| Phase 6, `phase6_engel.py --synthetic` | 1 | about 4 min | |
+| Phase 7, `phase7_budget.py` (search, analyze, report) | 88 runs × 2 restarts, 352 analyses | 3 h 20 min of search + 3 h 8 min of analysis | 8 workers for the analysis |
+| Phase 8, `phase8_commonscale.py --workers 8` | 1,050 saved Phase 4 runs, five statistics each | 1 h 46 min | 8 workers |
+| Phase 8, `phase8_hetero.py --part search` | 360 | 3 h 3 min of search | one process |
+| Phase 8, `phase8_hetero.py --part analyze --workers 8` | 360 | 37 min | 8 workers |
 | Every report script | | seconds | |
-| `pytest` / `pytest -m julia` / `smoke_pysr.py` | 94 / 2 / 1 | 20 s / about 1 min / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
+| `pytest` / `pytest -m julia` / `smoke_pysr.py` | 95 / 2 / 1 | 20 s / about 1 min / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
 
-In total about 40 hours of compute; about 30 hours of wall time with two shards for Phases 3 and 4. Check A
-(§5.3) needs about 5 hours of it, almost all in the Phase 4 and Phase 7 analyses.
+In total about 49 hours of compute; about 39 hours of wall time with two shards for Phases 3 and 4. The searches
+take about 37 hours of it and the analyses about 12. The check of §5.5, which recomputes from the saved fronts,
+needs about 8.5 hours for Phases 4 to 7 and about 11 hours with the two Phase 8 analyses, almost all in the Phase 4,
+Phase 7 and Phase 8 analyses. The analyses with the pilot robust weight take longer than the two-step analyses did
+(the Phase 4 analysis 3 h 22 min against 2 h 20 min, the Phase 7 analysis 3 h 8 min against 1 h 26 min, the
+diagnostic 41 min against 15): with a given weight `fit_gmm` starts the second step from two points for every
+candidate, and the pilot fit is computed once per sample.
 
 ### 3.4 Randomness: what reproduces exactly
 
@@ -156,10 +177,13 @@ release they are expected to agree but that is not guaranteed.
 | Identification diagnostic | the random starts of its refits use the run's seed (Phase 5), 0 (Engel) |
 | Phase 6 simulated | 0–19 per law |
 | Phase 6 Engel, Phase 7 | PySR `random_state` 0 (Engel) and `1000·seed + k` for restart k (Phase 7) |
+| Phase 8 rescoring | the samples of the Phase 4 runs it rescores; no new draws |
+| Phase 8 heteroskedastic design | 0–29 per cell (360 runs); the seed is the outer loop, so an interrupted search leaves every cell with the same number of seeds |
+| Pilot weight | the folds that choose the pilot's sieve dimension use seed 0 (`symiv.gmm.pilot_weight`) |
 
 **Searches.** PySR runs multithreaded (`parallelism="multithreading"` in `symiv.search.SEARCH_DEFAULTS`; the thread
 count is PySR's default `PYTHON_JULIACALL_THREADS=auto`, all logical cores, or the value set for a shard). Phases 2
-to 6, except the Engel application, pass no `random_state`. PySR is deterministic only with `deterministic=True`,
+to 6, except the Engel application, and the Phase 8 searches pass no `random_state`. PySR is deterministic only with `deterministic=True`,
 `parallelism="serial"` and a fixed `random_state`, which would have multiplied the search time; so **the Pareto fronts
 are not bit-reproducible**, with or without the `random_state` that Phases 6 (Engel) and 7 pass. A rerun gives
 different candidate formulas and therefore different recovery, coverage and beater rates. The rates are reported with
@@ -167,21 +191,30 @@ different candidate formulas and therefore different recovery, coverage and beat
 cells 12 or 20.
 
 **Everything after the search is deterministic.** The run records store every front as SymPy strings (`fronts`),
-and every later stage (refits by two-step GMM with seeded starts, selection, metrics, the diagnostic, inference on
-fresh samples, the reports) reads those strings. On the original machine the following were verified on 2026-10-02:
+and every later stage (the pilot fit and its weight, refits by GMM with seeded starts, selection, metrics, the
+diagnostic, inference on fresh samples, the reports) reads those strings and uses no unseeded randomness.
 
-- the six report scripts (`phase2_report`, `phase3_report`, `phase4_report` including both figures,
-  `phase5_report`, `phase6_simulated --part report`, `phase7_budget --part report`) and `phase5_discrete.py`
-  rewrite their committed outputs byte for byte;
-- `phase4_analysis.analyze` on saved fronts returns rows identical to the committed `analysis.jsonl` rows;
-- `phase6_engel.py --reanalyze` rewrites `engel.json` and `engel.md` identically except the `seconds` field, which
-  records wall time;
-- `phase5_identification.py --recompute` (630 rows, 19 min with another job running) and `phase6_simulated.py
-  --part analyze --recompute` (140 rows, 13 min) rewrite their files with exactly the committed rows; only the row
-  order differs, because the workers finish in a different sequence (§5.3 says how to compare).
+What was verified, and with which statistic:
+
+- **With the pilot robust weight (the committed results).** `phase8_commonscale.py` computes the pilot-weight
+  selection separately from `phase4_analysis.py`, from the same fronts, and the two agree on recovery in 9,992 of
+  9,992 (run, candidate set, rule) comparisons (`phase8/summary.md` §1); the two computations differ only in where
+  the second-step minimization starts. A second, byte-for-byte recomputation of the committed pilot-weight files
+  on the original machine was not made: each analysis was run once.
+- **With the two-step statistic (the results before the change, on 2026-10-02).** The report scripts
+  (`phase2_report`, `phase3_report`, `phase4_report` including both figures, `phase5_report`, `phase6_simulated
+  --part report`, `phase7_budget --part report`) and `phase5_discrete.py` rewrote their committed outputs byte for
+  byte; `phase4_analysis.analyze` on saved fronts returned rows identical to the committed rows; `phase6_engel.py
+  --reanalyze` rewrote `engel.json` and `engel.md` identically except the `seconds` field, which records wall time;
+  `phase5_identification.py --recompute` and `phase6_simulated.py --part analyze --recompute` rewrote their files
+  with exactly the committed rows, in a different row order because the workers finish in a different sequence
+  (§5.5 says how to compare). The code path is the same now except for the weight, so the same is expected of the
+  pilot-weight results, but it is an expectation and not a check that was run.
+- **Phases 2 and 3** are unchanged since 2026-10-02: their run records and summaries are the committed ones, and
+  `phase2_report.py` and `phase3_report.py` rewrite the summaries from the records.
 
 Across machines, BLAS libraries can change the last digits of refitted constants; the summaries round to one or two
-decimals and are expected to match exactly. Data-only statistics, listed in §5.6 as anchors, do not depend on the
+decimals and are expected to match exactly. Data-only statistics, listed in §5.7 as anchors, do not depend on the
 search and must match in any replication.
 
 **Phase 3 baselines** also use seeded NumPy and torch generators (`torch.manual_seed(seed)` in `deepiv.py`); with a
@@ -198,8 +231,8 @@ summation order can differ.
 |---|---|
 | `dgp/` | laws and designs D1–D6; `simulate(design, law, n, seed)` returns y, X, Z, the law and the hidden parts (§8.1, §8.2) |
 | `criteria/` | spline and polynomial instrument bases, Nyström features, the criterion ‖A′r‖²/n with K ≈ n^{1/3} (§6.2) |
-| `gmm.py` | two-step GMM refit with bounded constants and seeded starts; Hansen's J (§6.3) |
-| `selection.py` | MMSC and BIC + structure over a candidate set; least-squares selection for plain SR (§6.3) |
+| `gmm.py` | GMM refit with bounded constants and seeded starts; Hansen's J with a weight given by the caller and shared by all candidates (`pilot_weight`, then `fit_gmm(..., weight=W)`: the selection statistic) or with the candidate's own two-step weight (`weight=None`: estimation of the selected formula, the baselines, Phases 2–3) (§6.3) |
+| `selection.py` | MMSC and BIC + structure over a candidate set, with the defaults `WEIGHT = "robust"` and `STRUCTURE = 0.5`; `select_mmsc(..., weight=None, structure=0.0)` is the rule of Phases 2–3; least-squares selection for plain SR (§6.3) |
 | `recovery.py`, `metrics.py` | form recovery, SRBench's SymPy check; function, extrapolation and elasticity errors; implied constants (§8.1) |
 | `diagnostics.py` | success / search failure / statistical failure (§7) |
 | `identification.py` | first-stage F, AR intervals, the formula confidence set, the verdict (§6.4; THEORY §3.2) |
@@ -212,8 +245,9 @@ summation order can differ.
 Conventions shared by every script: one JSON line per run, keyed by the run's design, law, n, seed and setting;
 a script **skips runs already in its output file**, so an interrupted job resumes and a finished one does nothing
 (§5.4 says how to start from scratch); `--shard i --of m` splits a grid over processes; `--limit N` stops after N
-runs (for timing); `--workers` sets the analysis processes. Logs of long jobs go to `experiments/phase4/logs/`
-(git-ignored).
+runs (for timing); `--workers` sets the analysis processes. Logs of long jobs go to `experiments/phase4/logs/` and
+`experiments/phase8/logs/` (git-ignored). `phase2.py` and `phase3.py` select with `OLD_RULE` (the two-step statistic,
+BIC, no structure term); every other script uses the defaults of `symiv.selection`.
 
 | Script | Does | Reads | Writes | Flags |
 |---|---|---|---|---|
@@ -235,6 +269,8 @@ runs (for timing); `--workers` sets the analysis processes. Logs of long jobs go
 | `phase6_ak.py` | the Angrist–Krueger stress test | `data/ak91.dta` | `phase6/ak.json`, `ak.md` | |
 | `phase6_engel.py` | Engel curves, 7 shares × 3 subsamples; `--synthetic` is a self-test on planted data | `data/engel95.csv`, `phase6/engel.json` (with `--reanalyze`) | `phase6/engel.json`, `engel.md`; `engel_synthetic.md` | `--data --shares --subsamples --logexp --instrument --kids --synthetic --reanalyze --out` |
 | `phase7_budget.py` | search budget and templates: `--part search`, `analyze`, `report` | Phase 4 and Phase 6 fronts (base arms), `phase7/runs-budget.jsonl` | `phase7/runs-budget.jsonl`, `analysis.jsonl`, `budget.md` | `--part --limit --workers --out-dir --smoke` |
+| `phase8_commonscale.py` | five versions of the selection statistic (two-step, common scale with the true and with the sieve variance, own scale, pilot robust weight) on the saved Phase 4 fronts with n ≤ 10,000; `--report` writes the summary | `phase4/runs-*.jsonl`, `phase4/analysis.jsonl` (for the check of its §1) | `phase8/commonscale.jsonl`; `phase8/summary.md` | `--workers --report --limit` |
+| `phase8_hetero.py` | the same five statistics under conditionally heteroskedastic errors (D1 strong setting, error scaled by exp(het·Z − het²)): `--part search`, `analyze`, `report` | `phase8/runs-hetero.jsonl` | `phase8/runs-hetero.jsonl`, `hetero.jsonl`, `hetero.md` | `--part --workers --limit` |
 
 A Phase 4 run record has the keys `grid, design, law, n, seed, setting, params, ops, gens, K, sieve, fronts, times,
 errors`; `fronts` maps each generator (`plain`, `onestep`, `distill`, and `cf` in the control-function grid) to its
@@ -263,7 +299,7 @@ build with `--index-url https://download.pytorch.org/whl/cpu`.
 ### 5.2 Verify the installation
 
 ```
-pytest                                     # expected: 94 passed, 3 deselected, in about 20 s
+pytest                                     # expected: 95 passed, 3 deselected, in about 20 s
 pytest -m julia                            # the two PySR tests, about a minute (the Julia loss equals the Python criterion; the front is SymPy)
 python experiments/smoke_pysr.py --design D1 --law power --n 2000     # about 6 minutes
 ```
@@ -275,59 +311,71 @@ formulas differ from run to run (§3.4). What should hold: the selection has the
 0.7 and an error of a few hundredths of a sd, while plain PySR's pick, whether or not it has the power form, sits
 farther from f₀ because it fits the conditional mean (0.093 against 0.014 in the run recorded for this guide).
 
-### 5.3 Check A: recompute everything from the saved searches
-
-Because the scripts skip finished work, recomputing means either using a `--recompute` flag or removing the output
-file first (the committed copy stays in git). The data file is needed for the Engel step only.
+### 5.3 Fetch the data
 
 ```
-python experiments/phase2_report.py
-python experiments/phase3_report.py
-del experiments\phase4\analysis.jsonl             # rm on POSIX
-python experiments/phase4_analysis.py --workers 8                 # about 2 h 20 min
-python experiments/phase4_analysis.py --separation --workers 8    # about 25 min
-python experiments/phase4_report.py
-del experiments\phase5\inference.jsonl experiments\phase5\split.jsonl
-python experiments/phase5_inference.py --workers 8
-python experiments/phase5_split.py --workers 8
-python experiments/phase5_identification.py --workers 8 --recompute   # 15 min
-python experiments/phase5_discrete.py
-python experiments/phase5_report.py
-python experiments/phase6_simulated.py --part analyze --workers 8 --recompute   # 12 min
-python experiments/phase6_simulated.py --part report
-python experiments/fetch_data.py --only engel
-python experiments/phase6_engel.py --data data/engel95.csv --reanalyze          # 3 min
-del experiments\phase7\analysis.jsonl
-python experiments/phase7_budget.py --part analyze --workers 8    # about 1 h 30 min
-python experiments/phase7_budget.py --part report
+python experiments/fetch_data.py           # data/ak91.dta and data/engel95.csv (§2); needs the apps extra and network
 ```
 
-Expected outcome: `git status` shows no change, with these exceptions: the `seconds` fields of `engel.json` and the
-"N s" at the end of the detail lines in `engel.md`; and the **row order** of the JSONL files written by several
-workers (`identification.jsonl` and the `analysis.jsonl` files), which differs from run to run while the rows are the
-same. To compare ignoring order:
+Only Phase 6 reads these files (the Angrist–Krueger and Engel steps); every other step simulates its data.
+`run_all` runs this command as its first step.
 
-```
-python -c "import json,subprocess as s;f='experiments/phase5/identification.jsonl';a=sorted(s.run(['git','show','HEAD:'+f],capture_output=True,text=True,encoding='utf-8').stdout.splitlines());b=sorted(open(f,encoding='utf-8').read().splitlines());print('identical rows' if a==b else 'DIFFERENT')"
-```
+### 5.4 The full rerun
 
-(replace the path for the other files). The reports read the rows in any order and are unchanged.
+This is the replication: every search and every analysis, from an empty results directory.
 
-### 5.4 Check B: rerun from scratch
-
-1. Move the committed results aside (or delete them; `git checkout -- experiments` restores them at any time):
+1. Move the committed results aside (or delete them; `git checkout -- experiments` restores the tracked ones at any
+   time):
 
    ```
-   python replication/clear_results.py                       # lists the 38 files
+   python replication/clear_results.py                       # lists the 43 files
    python replication/clear_results.py --move-to replication/reference    # or --yes to delete
    ```
 
-2. Fetch the data: `python experiments/fetch_data.py` (§2).
+2. Fetch the data (§5.3), unless the chain of step 3 is used, which does it.
 
-3. Run the chain. `replication\run_all.cmd` (Windows) or `bash replication/run_all.sh` runs every step of §4.2 in
-   order with one process per step, about 40 hours, writing logs to `experiments/phase4/logs/`. Each step is the
-   command that produced the committed results; the chain as a whole was assembled for this guide and was not run
-   end to end in one invocation. On Windows a job that must outlive the terminal is started detached:
+3. Run the chain for Phases 2 to 8. `replication\run_all.cmd` (Windows) or `bash replication/run_all.sh` runs the
+   steps below and those of step 4 in order with one process per step, about 49 hours, writing logs to `experiments/phase4/logs/`:
+
+   ```
+   python experiments/fetch_data.py
+   python experiments/phase2.py --part main                 # then --part sensitivity; selects with OLD_RULE
+   python experiments/phase2_report.py
+   python experiments/phase3.py                             # selects with OLD_RULE
+   python experiments/phase3_report.py
+   python experiments/phase4.py --grid breadth nscale nomax cf
+   python experiments/phase4.py --grid headline
+   python experiments/phase4_analysis.py --workers 8                 # 3 h 22 min
+   python experiments/phase4_analysis.py --separation --workers 8    # about 25 min
+   python experiments/phase4_report.py
+   python experiments/phase5_inference.py --workers 8                # 5 min
+   python experiments/phase5_split.py --workers 8                    # 4 min
+   python experiments/phase5_identification.py --workers 8           # 41 min
+   python experiments/phase5_discrete.py
+   python experiments/phase5_report.py
+   python experiments/phase6_simulated.py --part search              # then --part analyze --workers 8 (38 min), --part report
+   python experiments/phase6_ak.py                                   # 19 min
+   python experiments/phase6_engel.py --data data/engel95.csv        # about 23 min
+   python experiments/phase6_engel.py --synthetic                    # about 4 min
+   python experiments/phase7_budget.py --part search                 # then --part analyze --workers 8 (3 h 8 min), --part report
+   ```
+
+   Each step is the command that produced the committed results; the chain as a whole was assembled for this guide
+   and was not run end to end in one invocation.
+
+4. Phase 8 is the last part of the chain (it reads the Phase 4 fronts and `phase4/analysis.jsonl`). To run it on
+   its own:
+
+   ```
+   python experiments/phase8_commonscale.py --workers 8              # 1 h 46 min; resumable
+   python experiments/phase8_commonscale.py --report                 # writes phase8/summary.md
+   python experiments/phase8_hetero.py --part search                 # 3 h 3 min; seeds 0-29 of the 12 cells
+   python experiments/phase8_hetero.py --part analyze --workers 8    # 37 min
+   python experiments/phase8_hetero.py --part report                 # writes phase8/hetero.md
+   ```
+
+
+   On Windows a job that must outlive the terminal is started detached:
 
    ```
    powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
@@ -344,21 +392,75 @@ python -c "import json,subprocess as s;f='experiments/phase5/identification.json
    then continue with `phase3_report.py`, `phase4.py --grid headline` and the rest of the chain. Any interrupted
    step is resumed by running the same command again.
 
-4. Compare with the committed results: `git diff --stat`, then `git diff experiments/phase4/summary.md` and the
-   other summaries. §5.6 says what to expect.
+5. Compare with the committed results: `git diff --stat`, then `git diff experiments/phase4/summary.md` and the
+   other summaries. §5.7 says what to expect.
 
-### 5.5 Partial reruns
+### 5.5 A check: recompute from the saved searches
+
+This does not replace §5.4; it checks that the committed summaries follow from the committed searches, in about 11
+hours and without Julia. Because the scripts skip finished work, recomputing means either using a `--recompute` flag
+or removing the output file first (the committed copy stays in git). The data file is needed for the Engel step
+only. Phases 2 and 3 saved no fronts, so for them only the reports are regenerated from the run records.
+
+```
+python experiments/phase2_report.py
+python experiments/phase3_report.py
+del experiments\phase4\analysis.jsonl             # rm on POSIX
+python experiments/phase4_analysis.py --workers 8                 # 3 h 22 min
+python experiments/phase4_analysis.py --separation --workers 8    # about 25 min
+python experiments/phase4_report.py
+del experiments\phase5\inference.jsonl experiments\phase5\split.jsonl
+python experiments/phase5_inference.py --workers 8                # 5 min
+python experiments/phase5_split.py --workers 8                    # 4 min
+python experiments/phase5_identification.py --workers 8 --recompute   # 41 min
+python experiments/phase5_discrete.py
+python experiments/phase5_report.py
+python experiments/phase6_simulated.py --part analyze --workers 8 --recompute   # 38 min
+python experiments/phase6_simulated.py --part report
+python experiments/fetch_data.py --only engel
+python experiments/phase6_engel.py --data data/engel95.csv --reanalyze          # 10 min
+del experiments\phase7\analysis.jsonl
+python experiments/phase7_budget.py --part analyze --workers 8    # 3 h 8 min
+python experiments/phase7_budget.py --part report
+del experiments\phase8\commonscale.jsonl experiments\phase8\hetero.jsonl
+python experiments/phase8_commonscale.py --workers 8              # 1 h 46 min
+python experiments/phase8_commonscale.py --report
+python experiments/phase8_hetero.py --part analyze --workers 8    # 37 min
+python experiments/phase8_hetero.py --part report
+```
+
+The Angrist–Krueger step and the synthetic Engel test are not in this list: they save no fronts and rerun their
+searches, so they belong to §5.4.
+
+Expected outcome: the rows and the summaries are those committed, with these exceptions: the `seconds` fields of
+`engel.json` and the "N s" at the end of the detail lines in `engel.md`; and the **row order** of the JSONL files
+written by several workers (`identification.jsonl`, `inference.jsonl`, `split.jsonl`, `commonscale.jsonl`,
+`hetero.jsonl` and the `analysis.jsonl` files), which differs from run to run while the rows are the same. §3.4
+says which part of this expectation was verified. To compare ignoring order:
+
+```
+python -c "import json,subprocess as s;f='experiments/phase5/identification.jsonl';a=sorted(s.run(['git','show','HEAD:'+f],capture_output=True,text=True,encoding='utf-8').stdout.splitlines());b=sorted(open(f,encoding='utf-8').read().splitlines());print('identical rows' if a==b else 'DIFFERENT')"
+```
+
+(replace the path for the other files). The reports read the rows in any order and are unchanged.
+
+### 5.6 Partial reruns
 
 - The Phase 2 Monte Carlo with 5 seeds per cell (20 runs, about 15 minutes): `python experiments/phase2.py --part
   main --seeds 5` after moving `experiments/phase2/runs.jsonl` aside, then `phase2_report.py`.
-- The identification diagnostic alone: `phase5_identification.py --recompute` (15 min; only the Phase 4 fronts and
+- The identification diagnostic alone: `phase5_identification.py --recompute` (41 min; only the Phase 4 fronts and
   analysis are needed).
+- The comparison of statistics on a few runs: `phase8_commonscale.py --workers 8 --limit 20` after moving
+  `experiments/phase8/commonscale.jsonl` aside, then `--report`.
+- A Phase 2 or Phase 3 run under the current rule instead of the one those phases were run with: change `OLD_RULE`
+  at the top of `experiments/phase2.py` or `phase3.py` to `dict()`. The committed tables of README §12.1 and §12.2
+  are not of that rule.
 - A search grid into a separate directory, leaving the committed records untouched: `phase4.py --grid nomax --out-dir
   some/dir`.
 - The budget experiment on a tiny budget, to test the pipeline: `phase7_budget.py --part search --smoke --out-dir
   some/dir`, then `--part analyze` and `--part report` with the same `--out-dir`.
 
-### 5.6 What to expect from Check B
+### 5.7 What to expect from the full rerun
 
 **Must match exactly** (they depend on the data, not on the search): the oracle and wrong-form IV rows of Phase 3;
 the first-stage F statistics of every cell and of the applications (Engel: F = 31 to 59; Angrist–Krueger: 4.9 with
@@ -370,9 +472,11 @@ discrete-instrument table.
 **Match in distribution**: every recovery, coverage and beater rate, the selected formulas and their errors, the
 identification verdict shares. Each summary prints a 95% Wilson interval next to each rate; a replication should fall
 inside them in about 19 cases out of 20. The headline cells (README §12.3, 50 seeds) have intervals of ±7 to ±14
-points; 12-seed cells are wider. The qualitative findings of README §12 (D1 and D3 recover the laws while D5 does not;
-the structure term's gain; recovery rising with n; the Engel and labour-supply shapes; what the budget experiment
-shows) do not hinge on any single cell.
+points; 12-seed cells are wider. The qualitative findings of README §12 (the log and power laws are recovered in
+most runs under D1 and D3, and under the weak instrument of D5 in a minority of runs for the power law and with
+constants the data do not determine; the structure term's gain; recovery rising with n up to 5,000; the Engel and
+labour-supply shapes; what the budget experiment shows; the ranking of the selection statistics with and without
+heteroskedastic errors) do not hinge on any single cell.
 
 **Known to be fragile**: cells reported at 0% or 100% with 12 seeds can show one success or failure; the selected
 formula in an application can change among near-duplicates (README §12.5 reports the picks together with the
@@ -383,7 +487,10 @@ confidence set for that reason).
 ## 6. Tables and figures: where each one comes from
 
 README §12 quotes the summaries; the summaries are written from the run records; the records are written by the
-search and analysis scripts. Section numbers refer to the Markdown files.
+search and analysis scripts. Section numbers refer to the Markdown files. The paper's Monte Carlo, application and
+budget sections quote the same summaries as the README sections named in each row. Selection rule: the rows for
+README §12.1 and §12.2 use the two-step statistic with BIC and no structure term (`OLD_RULE`); every other row uses
+the pilot robust weight.
 
 | Reported in | Produced by | From | Source records |
 |---|---|---|---|
@@ -402,14 +509,26 @@ search and analysis scripts. Section numbers refer to the Markdown files.
 | README §12.5, Engel table and bullets | `phase6_engel.py` → `phase6/engel.md`, `engel.json`; the planted-share sentence ← `--synthetic` → `engel_synthetic.md` | | `data/engel95.csv` |
 | README §12.5, Angrist–Krueger bullets | `phase6_ak.py` → `phase6/ak.md`, `ak.json` | | `data/ak91.dta` |
 | README §12.6, table "Cell, Law, Base, Base + templates, Large, Large + templates" and the findings; THEORY §7 table (last row) | `phase7_budget.py --part report` → `phase7/budget.md` §1–4 | `phase7/analysis.jsonl` ← `--part analyze` | `phase7/runs-budget.jsonl` ← `--part search`; Phase 4 and 6 fronts for the base arms |
-| README §11 and §12 headline sentences ("98–100% from n = 5000", "0–2% over 50 seeds", "630 runs", …) | the same summaries | | |
+| README §12.7, table "Runs, Statistic, BIC, BIC + structure, …" and the paired counts; the paper's table "Form recovery under five selection statistics"; THEORY §7.1, the versions of the statistic on the same candidates | `phase8_commonscale.py --report` → `phase8/summary.md` §1 (check against Phase 4), §2 (the four groups of runs), §3–§5 (by candidate set, by cell, n-scaling cells), §6 (the sieve scale) | `phase8/commonscale.jsonl` ← `phase8_commonscale.py --workers 8` (1 h 46 min on 8 workers, resumable) | Phase 4 fronts with n ≤ 10,000; `phase4/analysis.jsonl` for §1 |
+| README §12.7, tables by h (heteroskedastic errors); the paper's heteroskedastic-design table; THEORY §7.1 | `phase8_hetero.py --part report` → `phase8/hetero.md` | `phase8/hetero.jsonl` ← `--part analyze`. The paired counts between statistics quoted in README §12.7 and THEORY §7.1 are not printed in `hetero.md`; they are counts over the rows of `hetero.jsonl` (per run, which statistic's BIC + structure selection has the true form) | `phase8/runs-hetero.jsonl` ← `--part search --limit 360` |
+| README §12.4, §12.5 and §12.7, comparisons with the two-step selection ("4%" and "every weak-instrument run" for the diagnostic; the planted line on synthetic Engel data) | the summaries of the earlier analysis, which are in git history only: `git show 868b48b:experiments/phase5/summary.md` and `git show 868b48b:experiments/phase6/engel_synthetic.md` (the last commit with the two-step results) | | |
+| README §11 and §12 headline sentences ("96–100% at n = 5000", "97% of the weak-instrument runs", "630 runs", …) | the same summaries | | |
 
 ---
 
 ## 7. Inventory of the committed results
 
-Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each file;
-`sha256sum -c replication/checksums.sha256` (or `Get-FileHash` on Windows) checks a copy of the repository.
+Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 43 files
+that `replication/clear_results.py` lists; `sha256sum -c replication/checksums.sha256` (or `Get-FileHash` on
+Windows) checks a copy of the repository. The file is regenerated, after any result changes, from the repository
+root by
+
+```
+python replication/clear_results.py | grep '^experiments' | tr '\\' '/' | tr -d '\r' | LC_ALL=C sort | xargs sha256sum -b > replication/checksums.sha256
+```
+
+(Git Bash on Windows, or any POSIX shell). The hashes are of the files as they are on the machine that produced
+them, where the text files have Windows line endings; §8 says what that means for a checkout elsewhere.
 
 | File | Records | Notes |
 |---|---|---|
@@ -422,10 +541,10 @@ Record counts are lines of the JSONL files. `replication/checksums.sha256` has t
 | `phase4/runs-nomax-0.jsonl`, `-1` | 24 + 24 | |
 | `phase4/runs-cf-0.jsonl`, `-1` | 24 + 24 | |
 | `phase4/runs-headline-0.jsonl` | 570 | seeds 12–49 of the 15 headline cells |
-| `phase4/analysis.jsonl` | 1,098 | one row per search run |
-| `phase4/separation.json` | 523 lines | one entry per cell, with the closest wrong formula and the margin at each n |
+| `phase4/analysis.jsonl` | 1,098 | one row per search run; selection with the pilot robust weight |
+| `phase4/separation.json` | 523 lines | one entry per cell, with the closest wrong formula and the margin at each n. Computed on 2026-10-01 and not recomputed after the change of statistic: its inputs are the candidate formulas and noise-free draws, not the J statistics, but that a rerun reproduces the file was not checked |
 | `phase4/summary.md`, `fig_nscale_light.png`, `fig_nscale_dark.png`, `fig_separation_light.png`, `fig_separation_dark.png` | | |
-| `phase5/inference.jsonl` | 4,500 | per (run, tree, sample) |
+| `phase5/inference.jsonl` | 10,242 lines = 10,241 fits + 1 error row | per (run, tree, sample), on 629 of the 630 breadth runs; the error row is the run whose fresh-sample refit failed numerically |
 | `phase5/split.jsonl` | 672 | |
 | `phase5/identification.jsonl` | 630 | one per breadth run (288 + 342 headline additions) |
 | `phase5/discrete.md`, `phase5/summary.md` | | |
@@ -433,8 +552,13 @@ Record counts are lines of the JSONL files. `replication/checksums.sha256` has t
 | `phase6/summary.md`, `ak.json`, `ak.md`, `engel.json`, `engel.md`, `engel_synthetic.md` | | |
 | `phase7/runs-budget.jsonl`, `analysis.jsonl` | 88 + 352 | 88 runs × 4 arms |
 | `phase7/budget.md` | | |
+| `phase8/commonscale.jsonl` | 1,050 | one row per saved Phase 4 run with n ≤ 10,000, with the selection under each of the five statistics |
+| `phase8/summary.md` | | written by `phase8_commonscale.py --report` |
+| `phase8/runs-hetero.jsonl` | 360 | the searches of the heteroskedastic design: 3 values of het × 2 laws × 2 sample sizes × seeds 0–29, with the fronts |
+| `phase8/hetero.jsonl` | 360 | one analysis row per search run |
+| `phase8/hetero.md` | | written by `phase8_hetero.py --part report` |
 
-Not in the package: `data/` (§2), `experiments/phase4/logs/` (job logs; the timings of §3.3 come from them),
+Not in the package: `data/` (§2), `experiments/phase4/logs/` and `experiments/phase8/logs/` (job logs; the timings of §3.3 come from them),
 `outputs/` (PySR's hall-of-fame files, which it writes during a search; safe to delete).
 
 ---
@@ -452,13 +576,21 @@ Not in the package: `data/` (§2), `experiments/phase4/logs/` (job logs; the tim
   `nohup`. Every script resumes where it stopped.
 - **A step does nothing.** Its output file already holds every run (§4.2). Use `--recompute` where it exists, or move
   the file aside, or `replication/clear_results.py`.
-- **Row order.** Analysis files written by several workers list rows in completion order; compare them sorted (§5.3).
+- **Row order.** Analysis files written by several workers list rows in completion order; compare them sorted (§5.5).
+- **Checksums fail on a checkout with LF line endings.** `replication/checksums.sha256` hashes the result files as
+  they are on the original Windows machine, where git's line-ending conversion gives the text files (`*.jsonl`,
+  `*.json`, `*.md`) CRLF endings. On a checkout that keeps LF endings (the default on Linux and macOS) the text
+  files hash differently although their content is the same; the four PNG figures are unaffected. To check such a
+  copy, compare after converting (`unix2dos`, or `sed 's/$/\r/'`), or compare the content with `git diff`.
+- **Phases 2 and 3 use another selection rule than the rest.** Their scripts pin the rule they were run with
+  (`OLD_RULE`: two-step statistic, BIC, no structure term), so their tables are not comparable cell by cell with
+  those of README §12.3 on; README §12.7 compares the two statistics on identical candidates.
 - **The np tarball URL returns 404.** A newer np has reached CRAN and 0.70-5 moved to the archive; `fetch_data.py`
   tries the archive URL automatically. If the archive copy is also gone, pass `--np-version` with the current version.
 - **The Mastering 'Metrics URL has moved.** Download `ak91.dta` from the book's data page and place it in `data/`;
   the checksum in §2 confirms it is the same file.
 - **NumPy other than 2.5.3.** Simulated samples may differ in the last bits if NumPy changed a `Generator` method;
-  the recovery rates are unaffected in distribution, and the deterministic anchors of §5.6 move only in their last
+  the recovery rates are unaffected in distribution, and the deterministic anchors of §5.7 move only in their last
   digits.
 - **Timestamps** in the logs and in this guide are local time (UTC+1).
 

@@ -1,4 +1,9 @@
-"""Two-step GMM refit of a formula's constants, with Hansen's J statistic (README §6.3)."""
+"""GMM refit of a formula's constants, with Hansen's J statistic (README §6.3).
+
+Two weights: one given by the caller and shared by every candidate formula (`pilot_weight`; the selection
+statistic), or the efficient weight from the formula's own first-step residuals (two-step GMM; estimation and
+inference for one formula).
+"""
 
 from __future__ import annotations
 
@@ -15,9 +20,9 @@ _INVALID = 1e6  # residual used where a formula is undefined (log of a negative,
 
 @dataclass
 class GMMFit:
-    theta: np.ndarray  # efficient two-step estimate
+    theta: np.ndarray  # second-step estimate: the minimizer of J
     Q: float  # first-step criterion ||A'r||^2 / n, minimized
-    J: float  # Hansen's J with the weight from first-step residuals, at theta
+    J: float  # ||W A'r||^2 at theta, with W the given weight or the efficient weight from first-step residuals
     K: int  # number of moments
     p: int  # number of free constants
 
@@ -53,12 +58,17 @@ def fit_gmm(
     theta0: np.ndarray | None = None,
     n_starts: int = 4,
     seed: int = 0,
+    weight: np.ndarray | None = None,
 ) -> GMMFit:
-    """Refit the constants of `form` by two-step GMM with |theta_j| <= bound.
+    """Refit the constants of `form` by GMM with |theta_j| <= bound.
 
     Step 1 minimizes Q_n (the criterion PySR searched with) from `theta0`
     (default: the form's own constants) and n_starts - 1 perturbed starts.
-    Step 2 minimizes J with the efficient weight from step-1 residuals.
+    Step 2 minimizes J = ||W A'r||^2. With `weight` = None, W is the efficient weight
+    from step-1 residuals (two-step GMM) and the minimization starts at the step-1
+    constants. With `weight` given (a K x K matrix W, e.g. from `pilot_weight`), the
+    same W scores every formula, and the minimization starts at the step-1 constants
+    and at `theta0`; the lower J is kept.
     """
     n, p = len(y), form.n_constants
     lo, hi = -bound, bound
@@ -78,7 +88,8 @@ def fit_gmm(
         r = residuals(theta)
         if r is None:
             return GMMFit(theta, np.inf, np.inf, crit.K, 0)
-        return GMMFit(theta, crit.value(r), hansen_j(crit, r, efficient_weight_sqrt(crit, r)), crit.K, 0)
+        W_sqrt = efficient_weight_sqrt(crit, r) if weight is None else weight
+        return GMMFit(theta, crit.value(r), hansen_j(crit, r, W_sqrt), crit.K, 0)
 
     rng = np.random.default_rng(seed)
     start = np.asarray(form.values if theta0 is None else theta0, dtype=float)
@@ -96,8 +107,28 @@ def fit_gmm(
     if r1 is None:
         return GMMFit(step1.x, np.inf, np.inf, crit.K, p)
 
-    W_sqrt = efficient_weight_sqrt(crit, r1)
-    step2 = robust_least_squares(scaled_moments, np.clip(step1.x, lo + eps, hi - eps), args=(W_sqrt,), bounds=(lo, hi))
-    if step2 is None:  # keep the first-step estimate, with J evaluated there
-        return GMMFit(step1.x, 2 * step1.cost, hansen_j(crit, r1, W_sqrt), crit.K, p)
-    return GMMFit(step2.x, 2 * step1.cost, 2 * step2.cost, crit.K, p)
+    W_sqrt = efficient_weight_sqrt(crit, r1) if weight is None else weight
+    best_theta, best_j = step1.x, hansen_j(crit, r1, W_sqrt)  # the first-step estimate, with J evaluated there
+    for s in [step1.x] if weight is None else [step1.x, starts[0]]:
+        step2 = robust_least_squares(scaled_moments, np.clip(s, lo + eps, hi - eps), args=(W_sqrt,), bounds=(lo, hi))
+        if step2 is not None and (weight is None or 2 * step2.cost < best_j):
+            best_theta, best_j = step2.x, 2 * step2.cost
+    return GMMFit(best_theta, 2 * step1.cost, float(best_j), crit.K, p)
+
+
+def pilot_weight(X: np.ndarray, y: np.ndarray, crit: MomentCriterion, kind: str = "robust", seed: int = 0) -> np.ndarray:
+    """A weight W for `fit_gmm(..., weight=W)` that does not depend on the candidate formula.
+
+    The residuals r of a sieve-2SLS fit of y on X (symiv.baselines.fit_sieve_iv) with the criterion's instruments
+    stand in for the errors. kind = "robust": W = (A' diag(r^2) A)^{-1/2}, the heteroskedasticity-robust efficient
+    weight. kind = "scalar": W = (sigma_hat^2 A'A)^{-1/2} with sigma_hat^2 the mean of r^2, the efficient weight under
+    homoskedasticity; for orthonormal instruments it is I / sigma_hat and J = n Q_n / sigma_hat^2, one common scale.
+    """
+    from symiv.baselines.npiv import fit_sieve_iv  # here, not at the top: symiv.baselines imports symiv.selection
+
+    r = y - fit_sieve_iv(X, y, crit, seed=seed)(X)
+    if kind == "robust":
+        return efficient_weight_sqrt(crit, r)
+    if kind == "scalar":
+        return inverse_sqrt(crit.A.T @ crit.A) / np.sqrt(np.mean(r ** 2))
+    raise ValueError(f"kind must be 'robust' or 'scalar', not {kind!r}")

@@ -117,15 +117,21 @@ Two neighbours come close and must be beaten, not ignored (§3.2):
 - **Unchanged:** the theorems of §7 are about the selection rule, so they apply to any generator whose candidates include the true form.
 
 **Revised after the full grid (§12.3).**
-- **The instrument does its work when formulas are scored, not when they are generated.** Plain PySR's squared-error front, scored by MMSC, recovered the law as often as the IV-specific generators in designs D1, D2 and D4. In the strong-endogeneity power-law cell, PySR's own pick never recovered the form (0/12 at every $n$), yet its front contained the form in every run and MMSC selected it in 67–100% of runs. IV-specific generators matter where endogeneity changes the shape of $E[y \mid X]$ (simultaneity, D3).
+- **The instrument does its work when formulas are scored, not when they are generated.** Plain PySR's squared-error front, scored by MMSC, recovered the law as often as the IV-specific generators in designs D1, D2 and D4. In the strong-endogeneity power-law cells, PySR's own pick recovered the form in no run at any $n$, yet its front contained the form in every run and MMSC with the structure term selected it in 90–100% of runs. IV-specific generators matter where endogeneity changes the shape of $E[y \mid X]$ (simultaneity, D3).
 - **Pooling did not beat the distilled front alone.** It adds coverage, but also wrong formulas that outscore the truth.
-- **The selection rule needs a structure term.** Plain BIC lets near-duplicates of the law win even at $n = 50\,000$. Adding $w \cdot \text{nodes} \cdot \ln m$ (a per-node version of Theorem 2's $\log\lvert\mathcal S_L\rvert$) raised recovery from 51% to 60% and gave 98–100% from $n = 5000$ in the $n$-scaling cells.
+- **The selection rule needs a structure term.** Plain BIC lets near-duplicates of the law win even at $n = 50\,000$. Adding $w \cdot \text{nodes} \cdot \ln m$ (a per-node version of Theorem 2's $\log\lvert\mathcal S_L\rvert$) raised recovery from 55% to 64% and gave 96–100% at $n = 5000$ in the $n$-scaling cells. It does not remove every near-duplicate: from $n = 10\,000$ one still wins in one or two runs of twelve (83–100% recovery).
 - **The method to present:** generate candidates cheaply (plain PySR, and PySR distilled from a sieve-2SLS curve), then select by MMSC with the structure term. Contribution: the selection rule, its theory (§7) and diagnostics.
 
-**Revised after the budget experiment (§12.6, 2026-10-02).**
-- **A fixed template library of economic shapes joins the candidate generators.** Scored like any candidate, it gives full coverage of the textbook shapes at no search cost and raises recovery where the moments separate the law (the quadratic labour law 20% → 75%; the saturation law 42% → 67%).
-- **A larger free search does not.** Eight times the budget raised coverage from 25% to 55% of runs but recovery only from 10% to 19%: the extra candidates bring extra wrong formulas that outscore the truth, Theorem 2's complexity channel and the pooling result of §12.3 again. The size of the candidate pool is a cost; candidates should be pruned before pooling, not added wholesale.
+**Revised after the budget experiment (§12.6).**
+- **A fixed template library of economic shapes joins the candidate generators.** Scored like any candidate, it gives full coverage of the textbook shapes at no search cost and raises recovery where the moments separate the law (the quadratic labour law 20% → 90%; the saturation law in D1 33% → 58%).
+- **A larger free search helps without the templates and adds nothing with them.** Eight times the budget raised coverage from 25% to 55% of runs and recovery from 11% to 28%. With the templates in the pool the same budget changes nothing overall (34% against 35%): the extra candidates bring extra wrong formulas that outscore the truth, Theorem 2's complexity channel and the pooling result of §12.3 again. The size of the candidate pool remains a cost.
 - **Two limits are stated, not fixed:** a threshold law whose kink the instruments barely see (the kink law in D1–D3), and a bend that lies at the edge of the data ($\pi = 0.5$ labour supply). The diagnostic of §6.4 flags part of these cases; the rest are honest failures of identification, not of the method.
+
+**Revised after the comparison of selection statistics (§12.7).**
+- **The $J$ statistic of the selection rule takes one weight for all candidates.** It is Hansen's $J$ with a heteroskedasticity-robust weight estimated from the residuals of a pilot sieve-2SLS fit (§6.3). The usual two-step $J$, whose weight comes from each candidate's own residuals, scores a badly fitting formula leniently and loses recovery where the instruments separate the law weakly (60% against 64% on the balanced grid; 2% against 66% for the log law under the weak instrument).
+- **A scalar common scale is not the answer either.** It is the best statistic under homoskedastic errors and fails under heteroskedastic ones (92% → 73% → 43% recovery as the heteroskedasticity grows, against 85%, 88% and 82% for the pilot weight).
+- **The pilot weight is not uniformly better than the two-step statistic.** On the heteroskedastic design the two tie (26 runs won, 26 lost), and three results are less favourable to the method under the pilot weight than under the two-step statistic; §12.7 lists them.
+- **The first Monte Carlo and the baseline comparison (§12.1, §12.2) use the two-step statistic and no structure term.** They did not save their candidate fronts, so they could not be rescored.
 
 ## 5. Model and identification
 
@@ -162,14 +168,27 @@ Residual $r_i = y_i - f(X_i)$. Each criterion is minimized over formulas and the
 
 PySR returns a Pareto front (the best criterion at each complexity). Select from it with a consistent GMM model-selection criterion rather than an ad hoc $\lambda \cdot C(f)$:
 
-- Refit the constants of each front member by efficient GMM and compute $\mathrm{MMSC}_n(s) = J_n(s) - (K - p_s)\ln n$ ([Andrews & Lu 2001](https://doi.org/10.1016/S0304-4076(00)00077-4)), where $J_n$ is Hansen's statistic and $p_s$ is the **number of free constants**, not the node count (nodes only break ties). With $K$ fixed across candidates this is $J_n(s) + p_s \ln n$ up to a constant.
+- Refit the constants of each candidate by GMM and compute $\mathrm{MMSC}_n(s) = J_n(s) - (K - p_s)\ln n$ ([Andrews & Lu 2001](https://doi.org/10.1016/S0304-4076(00)00077-4)), where $p_s$ is the **number of free constants**, not the node count. With $K$ fixed across candidates this is $J_n(s) + p_s \ln n$ up to a constant. The rule used from the full grid on (§12.3–§12.7) adds a structure term:
+
+  $$\mathrm{crit}_n(s) = J_n(s) + p_s\ln n + w \cdot \text{nodes}_s \cdot \ln m, \qquad w = 0.5,$$
+
+  with $m$ the number of symbols in the alphabet. Ties go to fewer constants, then fewer nodes.
+- **The statistic $J_n(s)$ scores every candidate with one weight** (the *pilot robust weight*):
+
+  $$J_n(s) = n\min_{\theta}\ \hat g(s,\theta)^\top \hat\Omega^{-1}\hat g(s,\theta), \qquad \hat\Omega = \frac1n\sum_i b(Z_i)b(Z_i)^\top\bigl(y_i - \tilde f(X_i)\bigr)^2,$$
+
+  where $\hat g(s,\theta) = \frac1n\sum_i b(Z_i)\,(y_i - f_s(X_i;\theta))$ and $\tilde f$ is a pilot estimate that does not depend on the candidates: the sieve-2SLS curve of $y$ on $X$ with the same instruments. This is Hansen's $J$ with a heteroskedasticity-robust weight that is the same for every candidate (`symiv.gmm.pilot_weight`; the default of `symiv.selection.select_mmsc`). Two other versions appear in the results:
+  - the **two-step** statistic, Hansen's $J$ of each candidate after its own two-step GMM, with the robust weight of that candidate's first-step residuals. It is the statistic of the first Monte Carlo and of the baseline comparison (§12.1, §12.2), which also have no structure term. A weight that depends on the candidate scores a badly fitting formula leniently: its large residuals enter its own weight;
+  - the **common-scale** statistic $n\hat Q_s/\hat\sigma^2$, with the 2SLS weight and one scalar scale for all candidates. The finite-sample theory (§7) is stated for it. It is efficient under homoskedastic errors and the wrong weight otherwise.
+
+  §12.7 compares the three on the same candidates.
 - For MMR: $n\,Q_n(s) + c\, p_s \ln n$, with $c$ calibrated by simulation.
 - Cross-check: the moment criterion on held-out data (not held-out MSE, which favours $E[y \mid X]$). As a selection rule it did worse than BIC (§12.3).
-- First Monte Carlo (§12.1): BIC recovered the true form most often (66–92%), then HQIC (52–68%), then AIC (28–40%). Even BIC lets contrived formulas with one extra constant through, because it does not account for the search over formula structures (§7).
-- Full grid (§12.3):
-  - **Add a structure term.** BIC plus $w \cdot \text{nodes} \cdot \ln m$, with $m$ the number of symbols and $w = 0.5$, is the best rule tested: 60% recovery against 51% for BIC on the pooled candidates (46 runs won, 8 lost; $p < 0.001$). It removes the near-duplicates that BIC admits at any $n$. It costs recovery on the saturation law, whose true form is long.
-  - **What did not help:** the cross-fitted moment criterion (28%), because over-parameterized formulas that contain the truth tie on held-out moments; doubling $K$ (no change).
-  - **Kernel instruments (criterion (c))** were slightly better than splines (54% vs. 51%, $p = 0.015$).
+- First Monte Carlo (§12.1; two-step statistic, no structure term): BIC recovered the true form most often (66–92%), then HQIC (52–68%), then AIC (28–40%). Even BIC lets contrived formulas with one extra constant through, because it does not account for the search over formula structures (§7).
+- Full grid (§12.3; pilot robust weight):
+  - **Add a structure term.** BIC plus $0.5 \cdot \text{nodes} \cdot \ln m$ is the best rule tested ($w = 1$ did equally well): 64% recovery against 55% for BIC on the pooled candidates (48 runs won, 5 lost; $p < 0.001$). It removes most of the near-duplicates that BIC admits at any $n$, not all of them. It costs recovery on the saturation law, whose true form is long.
+  - **What did not help:** the cross-fitted moment criterion (28%), because over-parameterized formulas that contain the truth tie on held-out moments; doubling $K$ (56% against 55%; 17 runs won, 11 lost; $p = 0.35$).
+  - **Kernel instruments (criterion (c))** did as well as splines, no better (55% against 55%; 17 runs won, 17 lost).
 
 ### 6.4 Inference after selection
 
@@ -178,11 +197,11 @@ Selection and inference use different data:
 1. Split the sample: part A for search and selection, part B for everything reported.
 2. On B: refit the selected formula's constants by efficient GMM; standard errors; Hansen $J$ test; weak-identification-robust (Anderson–Rubin type, [Stock & Wright 2000](https://doi.org/10.1111/1468-0262.00151)) confidence sets for the constants. The specification-test role that a [Horowitz (2006)](https://doi.org/10.1111/j.1468-0262.2006.00670.x) test would play is taken by $J$ and by the $S$ tests of item 4; Horowitz is cited, not run.
 3. This is valid conditional on the selected formula. Uniformly valid inference after selection without splitting is not claimed ([Leeb & Pötscher 2005](https://doi.org/10.1017/S0266466605050036); [Berk et al. 2013](https://doi.org/10.1214/12-aos1077)) *(beyond the paper)*.
-4. **Identification diagnostic** (`symiv.identification`; simulations in §12.4; [THEORY.md](THEORY.md) Proposition 5). After selection, report the first-stage $F$ of $X$ on the instruments, Anderson–Rubin intervals for the constants, and the **formula confidence set**: the candidate formulas whose Stock–Wright $S$ statistic the data do not reject. It contains the true form with probability at least $1 - \alpha$ whatever the instrument strength, so when a wrong formula is selected while the true form was a candidate, the set shows a second formula with probability at least $1 - \alpha$. The verdict is "identified", "weakly identified" (listing the formulas the data also allow) or "rejected" (no candidate of the selected form fits the moments). Under the weak instrument (D5) the method then reports weak identification instead of a formula (§12.4).
+4. **Identification diagnostic** (`symiv.identification`; simulations in §12.4; [THEORY.md](THEORY.md) Proposition 5). After selection, report the first-stage $F$ of $X$ on the instruments, Anderson–Rubin intervals for the constants, and the **formula confidence set**: the candidate formulas whose Stock–Wright $S$ statistic the data do not reject. It contains the true form with probability at least $1 - \alpha$ whatever the instrument strength, so when a wrong formula is selected while the true form was a candidate, the set shows a second formula with probability at least $1 - \alpha$. The verdict is "identified", "weakly identified" (listing the formulas the data also allow) or "rejected" (no candidate of the selected form fits the moments). Under the weak instrument (D5) the report flags 97% of the runs as weakly identified or rejected; where the instrument is strong and the selection right it flags 7% (§12.4).
 
 ### 6.5 Interpretation on real data
 
-Real laws are rarely exactly in $\mathcal F_L$. Under misspecification, the GMM pseudo-true formula depends on the instrument basis and on $W$ ([Hall & Inoue 2003](https://doi.org/10.1016/S0304-4076(03)00089-7)); unlike least squares, there is no single natural projection. Report the selected formula across several bases (polynomial, spline, kernel) and weights, and treat stability as part of the evidence. As an empirical counterpart of $\delta_L$, report the criterion gap between the selected formula and the runner-up. **Done (§12.5):** the Engel application uses one basis (splines, $K = 9$–$12$) with the two-step weight, and reports the formula confidence set and the fixed-form $S$ tests in place of a basis comparison; the stability check across bases and weights is left for the paper's robustness appendix *(beyond the paper)*.
+Real laws are rarely exactly in $\mathcal F_L$. Under misspecification, the GMM pseudo-true formula depends on the instrument basis and on $W$ ([Hall & Inoue 2003](https://doi.org/10.1016/S0304-4076(03)00089-7)); unlike least squares, there is no single natural projection. Report the selected formula across several bases (polynomial, spline, kernel) and weights, and treat stability as part of the evidence. As an empirical counterpart of $\delta_L$, report the criterion gap between the selected formula and the runner-up. **Done (§12.5):** the Engel application uses one basis (splines, $K = 9$–$12$) and one weight (the pilot robust weight of §6.3 for selection, the continuously-updated robust weight for the tests), and reports the formula confidence set and the fixed-form $S$ tests in place of a basis comparison; the stability check across bases and weights is left for the paper's robustness appendix *(beyond the paper)*.
 
 ### 6.6 Implementation (PySR)
 
@@ -198,13 +217,14 @@ Real laws are rarely exactly in $\mathcal F_L$. Under misspecification, the GMM 
 ## 7. Theory plan
 
 > **What is proved ([THEORY.md](THEORY.md); three passes: the author's two, then two fresh-context referees, with a review log of what each pass found).**
-> - **Theorem 1 (i)–(iii) is proved.** It holds for any candidate generator whose candidates contain a minimal true formula. Corollary 1.1 gives the parametric rate when the law is in the class. The split-sample intervals, $J$ test and AR sets of (iii) were simulated (§12.4): nominal on fresh samples, distorted on the selection sample, and only the AR sets survive the weak instrument.
+> - **Theorem 1 (i)–(iii) is proved.** It holds for any candidate generator whose candidates contain a minimal true formula. Corollary 1.1 gives the parametric rate when the law is in the class. The split-sample intervals, $J$ test and AR sets of (iii) were simulated (§12.4): close to nominal on fresh samples, distorted on the selection sample, and only the AR sets survive the weak instrument.
+> - **Which statistic the theorems cover.** Theorem 1 is stated for one criterion with a scale common to all candidates. The pilot-weight statistic of §6.3 is that case when the eigenvalues of its weight stay bounded and bounded away from zero. For a sieve dimension chosen from a finite grid this holds if the sieve fit of each dimension settles on a limit, which is not verified for the sample-quantile knots of the code (THEORY.md, Remark 5 after Theorem 1). Proposition 1.2 proves the same consistency and rate for the two-step statistic. Theorem 2 extends to a fixed weight by an argument that is sketched, not written out; for the pilot weight its bound holds on an event whose probability is not bounded, and not in the heteroskedastic design of §12.7, whose errors have unbounded conditional variance; for the two-step statistic its conditions are loose.
 > - **Theorem 2 is proved with explicit constants**, for GMM with orthonormal instruments, sub-Gaussian errors and a bounded Lipschitz class, with two failure channels:
 >   - a separation margin $n\delta_s/\sigma^2 - (p_0 - p_s)\kappa_n$, plus deviation terms of the same order $\log n$, for wrong formulas;
 >   - a complexity condition for longer or more heavily parameterized formulas.
 >
->   A per-node structure penalty removes the formula size from the bound up to the local deviation term, leaving $L$ only in $3\log L$ and in the level of that term (Corollary 2.2; the theory's $w \approx 5.8$ is conservative against the empirical $0.5$). Proposition 2.4 extends the bound to the code's sample-orthonormalized criterion and an estimated scale. Corollary 2.3 (candidates from an independent sample) was simulated: the mechanism holds, but the structure term on the full sample does better (§12.4).
-> - **Proposition 5** (new): an Anderson–Rubin confidence set for the formula, valid whatever the instrument strength, is the identification diagnostic of §6.4. On the full-grid runs it flags every weak-instrument run and 4% of the strong-instrument runs whose selection was right, and covers the true form in 99% of the runs where it was a candidate (§12.4).
+>   A per-node structure penalty removes the formula size from the bound up to the local deviation term, leaving $L$ only in $3\log L$ and in the level of that term (Corollary 2.2; the theory's $w \approx 5.8$ is conservative against the empirical $0.5$). Proposition 2.4 extends the bound to the code's sample-orthonormalized criterion and an estimated scale. Corollary 2.3 (candidates from an independent sample) was simulated: the mechanism holds, but for the power law, where recovery is hardest, selection on the full sample with the structure term does better (§12.4).
+> - **Proposition 5** (new): an Anderson–Rubin confidence set for the formula, valid whatever the instrument strength, is the identification diagnostic of §6.4. On the full-grid runs it flags 97% of the weak-instrument runs and 7% of the strong-instrument runs whose selection was right, and covers the true form in 99% of the runs where it was a candidate (§12.4).
 > - **Discrete instruments** (Proposition 4, parts (a)–(b)): formulas with $J$ or more constants can zero the criterion. Part (c) is a conjecture with its transversality hypothesis stated.
 > - **Theorem 3(a)** (fixed $L$, misspecified) and **Theorem 3(b)** (growing $L$, compact support, any number of regressors) are proved; `max` gives a spline sieve for one regressor and Bernstein polynomials give one for several. Proposition 3.3 reduces rates to a modulus of injectivity on the formula sieve; bounding it is open.
 > - **Machine-checked (2026-10-15):** the deterministic content of every result above (except Lemma 2, Corollary 1.1 and Lemma 4(b), whose proofs apply cited theorems) is formalized in Lean 4 with Mathlib ([lean/](lean/), [lean/REPORT.md](lean/REPORT.md)); the probabilistic tools Mathlib lacks enter as hypotheses. The check found a missing assumption in Theorem 3(a) ($\hat\sigma^2 = O_p(1)$) and a vacuous quantifier order in Proposition 4(b); both are repaired (THEORY.md §9, fourth pass).
@@ -232,19 +252,19 @@ Let $T h = E[h(X) \mid Z]$.
 - Uniformly valid inference after selection without sample splitting.
 
 **Evidence from the first Monte Carlo (§12.1).** Failures were statistical, not search failures (2 of 200 runs). Both kinds of error that Theorem 2 has to cover appeared:
-- a simpler wrong formula winning when separation is small ($x + c$ against $2x^{0.7}$ with $\pi = 0.7$, $n = 2000$);
+- a simpler wrong formula winning when separation is small ($x + c$ against $2x^{0.7}$ with $\pi = 0.7$, $n = 2000$); part of this failure is a property of the two-step statistic those runs selected with, not of weak separation alone (§12.7);
 - a contrived formula with one extra constant winning because it fits the moments slightly better. The best of many structures beats a per-constant $\ln n$ penalty, which is why the bound carries a $\log\lvert\mathcal S_L\rvert$ term.
 
 **Evidence from the baselines (§12.2).** The theorems are about the selection rule, not the search. The baseline comparison shows that is where the value lies: the same rule applied to candidates from a distilled NPIV fit did better than the one-step search. For the theory, the candidate set can come from any generator; what matters is whether it contains the true form and how many competitors it adds (the $\lvert\mathcal S\rvert$ in Theorem 2).
 
 **Evidence from the full grid (§12.3).**
-- **Theorem 1 holds in the data only with a structure term.**
-  - With BIC + structure, recovery reached 98–100% at $n = 5000$ (50 seeds) and 100% from $n = 10\,000$ to $50\,000$ for every generator in the $n$-scaling cells.
-  - With BIC alone, 1–3 of 12 runs still chose a near-duplicate at every $n$. These formulas have the same number of constants as $f_0$ but more nodes. An example is $(x\,e^{x/\max(c,\,x)})^{\theta}$, which equals $e^{\theta}x^{\theta}$ wherever $x > c$.
+- **The limit of Theorem 1 is approached only with a structure term, and not fully.**
+  - With BIC + structure, recovery reached 96–100% at $n = 5000$ (50 seeds) for every generator in the $n$-scaling cells, and 83–100% from $n = 10\,000$ to $50\,000$ (12 seeds per cell).
+  - With BIC alone, 1–3 of 12 runs chose a near-duplicate of the power law at every $n$ from $10\,000$. These formulas have the same number of constants as $f_0$ but more nodes. An example is $(x\,e^{x/\max(c,\,x)})^{\theta}$, which equals $e^{\theta}x^{\theta}$ wherever $x > c$. With the structure term one such formula still wins in one or two runs of twelve.
 - **The separation that predicts selection is not $\delta_L$ over all wrong trees.** Measured that way it was about 0 in every cell, and unrelated to recovery (Spearman 0.10), for two reasons:
   - trees with more constants than $f_0$ approximate it arbitrarily well;
   - with a 4-point instrument (D4), a tree with 4 constants can set the criterion to zero (Proposition 4(a)–(b), when its moment equations have a solution within the constant bound).
-- **The quantity that matters is a penalty-adjusted margin:** $\min_s\,[\,n\delta_s/\sigma_u^2 - (p_0 - p_s)\ln n\,]$ over wrong trees with $p_s \le p_0$. Across 32 cells it tracked recovery given coverage (Spearman 0.56, $p < 0.001$): 74% when positive, 23% when not.
+- **The quantity that matters is a penalty-adjusted margin:** $\min_s\,[\,n\delta_s/\sigma_u^2 - (p_0 - p_s)\ln n\,]$ over wrong trees with $p_s \le p_0$. Across 32 cells it tracked recovery given coverage (Spearman 0.57, $p < 0.001$): 76% when positive, 26% when not.
 - **Revised target for Theorem 2.** The bound should have two terms:
   - a separation term over wrong trees with $p_s \le p_0$, using this margin;
   - a complexity term ($\log\lvert\mathcal S_L\rvert$) for the noise-fitting channel of trees with more constants.
@@ -277,7 +297,7 @@ The econometrician sees only $(y, X, Z)$.
 | Saturation | $a x/(b + x)$ | No |
 | Two regressors | $A\,x_1^{\alpha} x_2^{\beta}$, two instruments | No |
 
-**Vary** (as planned): instrument strength $\pi$; $n \in \{10^3, 10^4, 10^5\}$; endogeneity $\rho$; noise; $J$ (D4); constant bound $C$; operator set; $K$ for (b) and bandwidth for (c). **Varied (§12.1–§12.3):** $\pi$ and $\rho$ jointly (default, strong and weak settings); $n$ from 1,000 to 50,000; the operator set (without `max`); $K$ (in the first Monte Carlo, and $2K$ at selection); $C$ (first Monte Carlo); spline against kernel instruments. **Not varied:** the noise level, $J$ in D4, $\rho$ on its own and $C$ beyond the first Monte Carlo: a robustness appendix if cheap (§9.1).
+**Vary** (as planned): instrument strength $\pi$; $n \in \{10^3, 10^4, 10^5\}$; endogeneity $\rho$; noise; $J$ (D4); constant bound $C$; operator set; $K$ for (b) and bandwidth for (c). **Varied (§12.1–§12.3):** $\pi$ and $\rho$ jointly (default, strong and weak settings); $n$ from 1,000 to 50,000; the operator set (without `max`); $K$ (in the first Monte Carlo, and $2K$ at selection); $C$ (first Monte Carlo); spline against kernel instruments; the weight of the selection statistic, on the saved candidates and on a variant of D1 with conditionally heteroskedastic errors (§12.7). **Not varied:** the noise level, $J$ in D4, $\rho$ on its own and $C$ beyond the first Monte Carlo: a robustness appendix if cheap (§9.1).
 
 **Metrics**
 
@@ -307,7 +327,7 @@ The econometrician sees only $(y, X, Z)$.
   - Its bias matches $\rho/(1+\pi^2)$.
   - On the full grid (§12.3): wherever it finds the log-law form, its slope is 2.38–2.80 against a true value of 2; under simultaneity (D3) it never finds the form.
 - Library IV matches symbolic IV on the log law and fails on power, kink and saturation. **Confirmed once the library is scored by MMSC.**
-  - Its Lasso path scored by MMSC recovers the log law in 75–100% of runs in D1–D4.
+  - Its Lasso path scored by MMSC recovers the log law in 75–94% of runs in D1–D4.
   - Cross-validated Lasso managed only 28–52% (§12.2).
   - It never recovers the other laws.
 - One-step symbolic IV beats NPIV → distillation when the NPIV fit is unstable (weak instruments, small $n$, extrapolation). If it does not, the paper is repositioned (§3.2). **Refuted when the distilled candidates are scored by MMSC; repositioned (§4).** On the full grid (§12.3), even plain SR's candidates did as well when scored by MMSC.
@@ -315,7 +335,7 @@ The econometrician sees only $(y, X, Z)$.
   - It gives the lowest errors on D1; on D2 its form recovery falls to 0% (power law) and 42% (log law).
   - Raising $\gamma$ did not make it fail more, because $\gamma$ also strengthens the first stage (§12.3).
 - Recovery tracks $n\,\delta_L^2$. **Supported in a corrected form (§7, §12.3):** recovery tracks a penalty-adjusted margin over wrong formulas with at most $p_0$ constants, not $\delta_L$ over all trees.
-- Degradation under weak instruments is documented as part of the contribution. **Documented.** With $\pi = 0.1$ (D5), recovery is 0–2% for every law over 50 seeds, and selected formulas err by 0.3–1.0 sd in sample. The identification diagnostic (§6.4) flags every D5 run, so the method reports weak identification there instead of a formula (§12.4).
+- Degradation under weak instruments is documented as part of the contribution. **Documented.** With $\pi = 0.1$ (D5), the selected formula has the true form in 66% of runs for the log law and 24% for the power law (50 seeds each), and in none for the other three laws. A recovered form is not an identified function there: selected formulas err by 0.2–0.6 sd in sample, and the recovered log formulas have a median slope of 2.31 against the true 2. The identification diagnostic (§6.4) flags 97% of the D5 runs as weakly identified or rejected (§12.4).
 
 ### 8.2 Simulated economic environments
 
@@ -339,12 +359,13 @@ The econometrician sees only $(y, X, Z)$.
 
 ### 9.1 Scope of the paper
 
-**In the paper:** the selection rule with the structure term, the template library and the identification diagnostic (§6.3–§6.4, §12.6); Theorems 1 and 2 with their corollaries, Proposition 5, Theorem 3 (a) and (b) on a compact support, and Proposition 4 (a)–(b) ([THEORY.md](THEORY.md)); the Monte Carlo and the budget experiment (§12.1–§12.4, §12.6); the simulated economic environments, the Engel curves and the Angrist–Krueger stress test (§12.5).
+**In the paper:** the selection rule with the structure term, the template library and the identification diagnostic (§6.3–§6.4, §12.6); Theorems 1 and 2 with their corollaries, Proposition 5, Theorem 3 (a) and (b) on a compact support, and Proposition 4 (a)–(b) ([THEORY.md](THEORY.md)); the Monte Carlo, the budget experiment and the comparison of selection statistics (§12.1–§12.4, §12.6, §12.7); the simulated economic environments, the Engel curves and the Angrist–Krueger stress test (§12.5).
 
 **Beyond the paper**, stated there as open problems or future work and marked *(beyond the paper)* wherever they appear in this file and in THEORY.md:
 - rates of convergence for growing formula size (THEORY.md Proposition 3.3 reduces them to a sieve modulus; bounding it is open);
 - Theorem 3 (b) on an unbounded support;
-- Theorem 2 for the exact kernel criterion, and for the estimation error of an efficient weight under heteroskedasticity;
+- Theorem 2 for the exact kernel criterion, and for the estimation error of an efficient weight under heteroskedasticity, which is the case of the pilot-weight statistic the experiments select with (§6.3);
+- the choice of the pilot for that weight (a sieve-2SLS curve with a cross-validated dimension), which was not varied, and the convergence of the fixed-dimension sieve fit behind its weight, which is not verified;
 - Conjecture 4 (c), generic identification with fewer constants than instrument support points;
 - the reinforcement-learning search variant (§6.6);
 - non-separable models and the IV-quantile extension (§5, §10);
@@ -355,12 +376,13 @@ The econometrician sees only $(y, X, Z)$.
 
 | Risk | Mitigation |
 |---|---|
-| Weak instruments; identification failure (completeness not holding) | Designs D4–D5; weak-ID-robust confidence sets; report the criterion gap to the runner-up; Angrist–Krueger stress test. **Outcome:** the identification diagnostic of §6.4 flags every D5 run and 4% of the strong-instrument runs whose selection was right (§12.4) |
+| Weak instruments; identification failure (completeness not holding) | Designs D4–D5; weak-ID-robust confidence sets; report the criterion gap to the runner-up; Angrist–Krueger stress test. **Outcome:** the identification diagnostic of §6.4 flags 97% of the D5 runs and 7% of the strong-instrument runs whose selection was right (§12.4) |
 | Oscillatory formulas exploit ill-posedness | Bounded constants, restricted operators, nesting constraints (§6.1) |
 | Criterion ties at zero with finite $K$ | $K$ much larger than the number of constants and growing with $n$, or MMR (§6.2) |
 | Noisier, non-convex search (the moment criterion is flatter than MSE) | Several restarts; seed with the plain-SR front; report search failures separately (§7). **Outcome (§12.1):** only 2 of 200 failures were search failures at $n = 2000$ |
-| Selection, not search, is the bottleneck: a penalty too weak for the size of the search space (contrived formulas win) or too strong for weak separation (simpler wrong formulas win) | **Outcome (§12.3):** a structure term fixes the first failure (60% vs. 51% recovery; 98–100% from $n = 5000$). The cross-fitted criterion, larger $K$ and dropping `max` did not help. The second failure is what the separation margin measures (§12.3) |
-| The search never proposes the law (laws with a threshold or a ratio) | **Realized (§12.3):** no generator produced the kink law in more than 33% of runs, and the saturation law appeared in 25–58% of runs in D1–D4. **Tested (§12.6):** a fixed library of economic-shape templates gives full coverage and recovers the quadratic labour law (20% → 75%) and the saturation law (42% → 67%) where the moments separate them; an eight-fold search budget raises coverage (25% → 55%) but not recovery (10% → 19%), because more candidates bring more wrong formulas that outscore the truth. The kink law stays unrecovered: a limit the paper states |
+| Selection, not search, is the bottleneck: a penalty too weak for the size of the search space (contrived formulas win) or too strong for weak separation (simpler wrong formulas win) | **Outcome (§12.3):** a structure term repairs most of the first failure (64% vs. 55% recovery; 96–100% at $n = 5000$, 83–100% beyond, where a near-duplicate still wins in one or two runs of twelve). The cross-fitted criterion, larger $K$ and dropping `max` did not help. The second failure is what the separation margin measures (§12.3); a selection statistic whose weight depends on the candidate makes it worse (§12.7) |
+| The search never proposes the law (laws with a threshold or a ratio) | **Realized (§12.3):** no generator produced the kink law in more than 33% of runs, and the saturation law appeared in 25–58% of runs in D1–D4. **Tested (§12.6):** a fixed library of economic-shape templates gives full coverage and recovers the quadratic labour law (20% → 90%) and the saturation law in D1 (33% → 58%) where the moments separate them; an eight-fold search budget raises coverage (25% → 55%) and, without the templates, recovery (11% → 28%), but adds nothing once the templates are in the pool (34% against 35%), because more candidates also bring more wrong formulas that outscore the truth. The kink law is recovered in one run of 24 with its template in the pool and in none without: a limit the paper states |
+| The selection statistic favours badly fitting formulas, or depends on homoskedastic errors | **Tested (§12.7):** the two-step $J$, with a weight per candidate, loses recovery where separation is weak; a scalar common scale collapses under heteroskedastic errors (92% → 43%). The method uses one robust weight from a pilot fit. It is not uniformly better than the two-step statistic (a tie on the heteroskedastic design), and the pilot was not varied |
 | Library IV or NPIV → distillation match the method | Laws outside any finite library; if the one-step method does not win, reposition (§3.2). **Realized for distillation (§12.2):** distillation + MMSC beat the one-step search, so the contribution was repositioned to IV-scored selection over candidates (§4) |
 | Misspecification on real data | Stability across instrument bases and weights (§6.5) |
 | Additive-error assumption fails | Out of scope for the paper; IV quantile extension (§5) *(beyond the paper)* |
@@ -369,7 +391,9 @@ The econometrician sees only $(y, X, Z)$.
 
 ## 11. Checkpoints
 
-The work was organized in eight phases, from the literature check (Phase 0) to the paper and the package (Phase 7). Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
+The work was organized in nine phases, from the literature check (Phase 0) to the paper and the package (Phase 7) and a comparison of selection statistics (Phase 8). Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
+
+The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so their numbers are those of that rule. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics.
 
 ### Phase 0: literature and novelty
 - [x] OpenAlex, arXiv, GitHub and web searches (2026-09-26)
@@ -413,22 +437,22 @@ The work was organized in eight phases, from the literature check (Phase 0) to t
 - [x] Run on the Phase 2 D1 cells (same data) and on D2, 50 seeds each: 300 runs, 0 method errors
 
 ### Phase 4: full grid (done 2026-10-01; headline cells raised to 50 seeds 2026-10-02; results in §12.3)
-- [x] Pooled candidates: pooling raised coverage (79% vs. 74% for the distilled front) but brought about three times as many wrong formulas that beat the truth. Recovery: 51% pooled vs. 58% distilled (BIC)
-- [x] Why distilled candidates select better: their fronts hold fewer formulas that outscore the truth (1.0 vs. 1.6 per run) and contain the true form more often (74% vs. 65%), as hypothesized
-- [x] Library + MMSC: the Lasso path scored by MMSC recovers the log law in 75–100% of runs (D1–D4), against 28–52% with cross-validation. The Phase 3 failures were the tuning; the library's limit is coverage
+- [x] Pooled candidates: pooling raised coverage (79% vs. 74% for the distilled front) but brought about three times as many wrong formulas that beat the truth. Recovery: 55% pooled vs. 58% distilled (BIC); 64% for both with the structure term
+- [x] Why distilled candidates select better: their fronts hold fewer formulas that outscore the truth (0.9 vs. 1.3 per run) and contain the true form more often (74% vs. 65%), as hypothesized
+- [x] Library + MMSC: the Lasso path scored by MMSC recovers the log law in 75–94% of runs (D1–D4), against 28–52% with cross-validation. The Phase 3 failures were the tuning; the library's limit is coverage
 - [x] Control-function SR on D2 with $\gamma \in \{0.45, 0.6\}$: power-law recovery stays at 0%; log-law recovery rises (83%, 100%), because $\gamma$ also strengthens the first stage. Inconclusive by design
 - [x] All laws × D1–D5 at $n = 2000$ (5 laws, 24 cells, 12 seeds)
-- [x] Recovery as $n$ grows ($1\,000 \to 50\,000$), strong setting: 98–100% from $n = 5000$ with the structure term (50 seeds at $n \le 5000$ since 2026-10-02); BIC alone plateaus at 75–92% (near-duplicates)
-- [x] Selection rules: structure term (best: +9 points); cross-fitted criterion (worst: −23 points)
-- [x] Default $K$: doubling $K$ at the selection stage changes nothing (51% vs. 51%); keep $n^{1/3}$
-- [x] Operator ablation without `max`: no gain (all paired differences within 3 runs, $p \ge 0.25$); contrived winners use other operators
-- [x] Criterion (c) vs. (b): kernel instruments slightly better at selection (54% vs. 51%, $p = 0.015$)
-- [x] Separation: $\delta_L$ over all wrong trees is uninformative; a penalty-adjusted margin over wrong trees with $\le p_0$ constants tracks recovery (Spearman 0.56)
+- [x] Recovery as $n$ grows ($1\,000 \to 50\,000$), strong setting: 96–100% at $n = 5000$ with the structure term (50 seeds at $n \le 5000$) and 83–100% beyond (12 seeds); BIC alone plateaus at 75–92% for the power law (near-duplicates), and with the structure term a near-duplicate still wins in one or two runs of twelve from $n = 10\,000$
+- [x] Selection rules: structure term (best: +9 points); cross-fitted criterion (worst: −27 points)
+- [x] Default $K$: doubling $K$ at the selection stage makes no detectable difference (56% vs. 55%, $p = 0.35$); keep $n^{1/3}$
+- [x] Operator ablation without `max`: no gain (all paired differences within 3 runs, $p \ge 0.5$); contrived winners use other operators
+- [x] Criterion (c) vs. (b): kernel instruments no better than splines at selection (55% vs. 55%; 17 runs won, 17 lost)
+- [x] Separation: $\delta_L$ over all wrong trees is uninformative; a penalty-adjusted margin over wrong trees with $\le p_0$ constants tracks recovery (Spearman 0.57)
 - [x] Write up the first results (§12.3)
 - [ ] Remaining variations: $\rho$ on its own (it moved only with $\pi$), the noise level, $J$ in D4, the bound $C$ beyond Phase 2, and 20 seeds instead of 12 in the non-headline cells *(beyond the paper: a robustness appendix if cheap, §9.1)*
 - [ ] Control function: a design that breaks its assumption without strengthening the instrument (e.g. vary $\gamma$ at a fixed variance of $X$ given $Z$) *(beyond the paper)*
-- [x] Search coverage for the kink and saturation laws: templates, a larger budget, more restarts: done 2026-10-02 (§12.6). Templates recover the saturation law in 67% of D1 runs (from 42%); an eight-fold budget raises coverage but not recovery; nothing recovers the kink law at $n = 2000$
-- [ ] Structure term: tune $w$ and the per-node cost; check the loss on long true forms (saturation) *(beyond the paper; with the template library the saturation law is recovered in 67% of D1 runs, §12.6)*
+- [x] Search coverage for the kink and saturation laws: templates, a larger budget, more restarts: done 2026-10-02 (§12.6). Templates recover the saturation law in 58% of D1 runs (from 33%); an eight-fold budget raises coverage and, without the templates, recovery (11% → 28%); the kink law is recovered in one run at $n = 2000$, with its template in the pool
+- [ ] Structure term: tune $w$ and the per-node cost; check the loss on long true forms (saturation) *(beyond the paper; with the template library the saturation law is recovered in 58% of D1 runs, §12.6)*
 - [x] Weak-identification warning: done in Phase 5 (`symiv.identification`, §6.4, §12.4): first-stage strength, AR intervals and the formula confidence set
 
 ### Phase 5: theory (three passes done 2026-10-01; [THEORY.md](THEORY.md), simulations in §12.4)
@@ -440,9 +464,9 @@ The work was organized in eight phases, from the literature check (Phase 0) to t
 - [x] Discrete-instrument proposition: parts (a)–(b) proved (formulas with $\ge J$ constants can zero the criterion; checked numerically on D4); part (c) is a conjecture with its transversality hypothesis stated
 - [x] Theorem 3 (a): fixed $L$, misspecified law, convergence to the pseudo-true set
 - [x] Theorem 3 (b): consistency as $L$ grows, proved directly on a compact support; approximation within a Lipschitz ball by `max` hinges (one regressor) and by Bernstein polynomials (any number of regressors)
-- [x] Simulated Theorem 1 (iii) on the Phase 4 fronts: nominal coverage on fresh samples; 83–90% on the selection sample; under the weak instrument only AR sets keep their coverage
-- [x] Tested Corollary 2.3: fewer wrong candidates beat the truth when selection uses an independent sample, but full-sample selection with the structure term recovers more
-- [x] Proposition 5: an identification-robust confidence set for the formula, the diagnostic built on it (`symiv.identification`, §6.4), and its evaluation on all 630 Phase 4 breadth runs (after the 50-seed extension; recomputed 2026-10-02): every D5 run flagged, 4% false alarms, 99% coverage of the true form
+- [x] Simulated Theorem 1 (iii) on the Phase 4 fronts: coverage of the constants 91–94% on fresh samples (nominal 95%); 85–89% on the selection sample in D1–D3; under the weak instrument only AR sets keep their coverage
+- [x] Tested Corollary 2.3: fewer wrong candidates beat the truth when selection uses an independent sample, but for the power law full-sample selection with the structure term recovers more; for the log law the two are level
+- [x] Proposition 5: an identification-robust confidence set for the formula, the diagnostic built on it (`symiv.identification`, §6.4), and its evaluation on all 630 Phase 4 breadth runs (after the 50-seed extension): 97% of the D5 runs flagged, 7% false alarms, 99% coverage of the true form
 - [x] Rates: parametric when the law is in the class (Corollary 1.1); for growing $L$, reduced to a modulus of injectivity on the formula sieve (Proposition 3.3)
 - [ ] Bound that modulus for formula sieves (the open rate problem; $\mathcal F_L - f_0$ is not a linear space) *(beyond the paper)*
 - [ ] Theorem 3 (b) on unbounded supports: envelope-respecting approximants and a deviation bound with an unbounded envelope *(beyond the paper)*
@@ -452,10 +476,10 @@ The work was organized in eight phases, from the literature check (Phase 0) to t
 
 ### Before the paper (required; all done by 2026-10-02)
 - [x] Weak-identification diagnostic (2026-10-01): first-stage $F$, AR intervals for the constants and the formula confidence set of THEORY.md Proposition 5, in `symiv.identification`; evaluated on every Phase 4 breadth run (§12.4)
-- [x] **More seeds in the headline cells** (done 2026-10-02; §12.3). The 15 cells the paper leans on (D1 default and strong × log and power; D3 × log and power; D5 × all five laws; the $n$-scaling cells at $n \le 5000$) now have 50 seeds: 570 extra searches in 8 hours, no errors. The headline numbers moved little and their intervals shrank to ±7–14 points: D1 100% for both laws; D3 88% (log) and 60% (power, from 33% at 12 seeds, with coverage 84%); D5 0–2% for every law; $n$-scaling with the structure term 50% → 74% → 98% for the power law and 90% → 94% → 100% for the log law at $n = 1000, 2000, 5000$
+- [x] **More seeds in the headline cells** (done 2026-10-02; §12.3). The 15 cells the paper leans on (D1 default and strong × log and power; D3 × log and power; D5 × all five laws; the $n$-scaling cells at $n \le 5000$) now have 50 seeds: 570 extra searches in 8 hours, no errors. Their intervals are ±7–14 points: D1 98% for both laws; D3 86% (log) and 56% (power, with coverage 84%); D5 66% (log), 24% (power) and 0% for the other three laws; $n$-scaling with the structure term 76% → 88% → 98% for the power law and 86% → 90% → 98% for the log law at $n = 1000, 2000, 5000$ (pooled candidates)
 - [x] The simulated economic environments (demand with a cost shifter; labour supply) and the Angrist–Krueger stress test are done (§12.5)
-- [x] One real application with a known functional form (2026-10-01): the Engel curves on BCK 2007's public FES 1995 extract (§12.5). The food share is compatible with Working–Leser in all three samples, the motor share needs a quadratic term, and on 628–1,655 households the method reports no share as identified (three verdicts are "rejected", the rest "weakly identified") rather than a confident formula
-- [x] **A search budget that reaches three-constant formulas.** Selection chose the true form whenever it was a candidate, but the search proposed the quadratic-in-logs labour law in only 20–45% of runs, the kink law in at most 33% and the saturation law in 25–58% of the D1–D4 runs (§12.3, §12.5): the Phase 2–6 budget (40 iterations, maximum size 15, default operators) is what every result so far was obtained with. Before the paper, rerun the cells with a three-constant or threshold law under a larger budget (more iterations and populations, size up to 25, restarts with different seeds) and with templates for the economic shapes (`a + b log w + c (log w)^2`, `a x + b max(x − c, 0)`); report coverage before and after, since coverage, not selection, is the binding constraint in those cells. **Done 2026-10-02** (`experiments/phase7_budget.py`, §12.6): an eight-fold budget raised coverage from 25% to 55% of runs but recovery only from 10% to 19% ($p = 0.10$), because the extra candidates bring extra beaters; the template library (`symiv.templates`) gave full coverage and raised recovery to 27% overall and to 75% for the quadratic labour law with the strong shifter, at no extra search cost. The kink law stays unrecovered under every arm, and the quadratic law at $\pi = 0.5$ is found but not selected: separation, not search, is the limit there, and the paper says so. Templates join the method; a larger search does not
+- [x] One real application with a known functional form (2026-10-01): the Engel curves on BCK 2007's public FES 1995 extract (§12.5). The food share is compatible with Working–Leser in all three samples, the motor share needs a quadratic term, and on 628–1,655 households the method reports one of the 21 runs as identified (three verdicts are "rejected", seventeen "weakly identified") rather than a confident formula
+- [x] **A search budget that reaches three-constant formulas.** In the labour-supply control, selection chose the true form whenever it was a candidate, but the search proposed the quadratic-in-logs labour law in only 20–45% of runs, the kink law in at most 33% and the saturation law in 25–58% of the D1–D4 runs (§12.3, §12.5): the Phase 2–6 budget (40 iterations, maximum size 15, default operators) is what every result so far was obtained with. Before the paper, rerun the cells with a three-constant or threshold law under a larger budget (more iterations and populations, size up to 25, restarts with different seeds) and with templates for the economic shapes (`a + b log w + c (log w)^2`, `a x + b max(x − c, 0)`); report coverage before and after, since coverage, not selection, is the binding constraint in those cells. **Done 2026-10-02** (`experiments/phase7_budget.py`, §12.6): an eight-fold budget raised coverage from 25% to 55% of runs and recovery from 11% to 28% ($p = 0.004$), with more beaters per run; the template library (`symiv.templates`) gave full coverage and raised recovery to 35% overall and to 90% for the quadratic labour law with the strong shifter, at no extra search cost; with the templates in the pool the larger budget adds nothing (34%). The kink law is recovered in one run (D1, with its template), and the quadratic law at $\pi = 0.5$ is found by the large budget in 90% of runs and selected in 20%: separation, not search, is the limit there, and the paper says so. Templates join the method; a larger search is optional
 - [x] Reading of the proofs by fresh-context referees (2026-10-01; Phase 5 list above, THEORY.md §9). A human reading before submission is advisable but not required to finish the paper
 - [x] **Machine check in Lean 4** (2026-10-15; [lean/](lean/), report in [lean/REPORT.md](lean/REPORT.md)): the deterministic content of every result except Lemma 2, Corollary 1.1 and Lemma 4(b) is formalized with Mathlib and compiles without `sorry`; the probabilistic tools Mathlib lacks enter as hypotheses. It found a missing assumption in Theorem 3(a) and a vacuous quantifier order in Proposition 4(b), both repaired on the AfterDraft branch (THEORY.md §9, fourth pass)
 
@@ -463,16 +487,26 @@ The work was organized in eight phases, from the literature check (Phase 0) to t
 See §9.1: listed there so they do not read as blockers, and marked *(beyond the paper)* in place.
 
 ### Phase 6: applications (done 2026-10-01; the secondary gasoline application deferred)
-- [x] Simulated demand and labour-supply environments (2026-10-01; §12.5): design D6 and five new laws; demand curves recovered in 70–100% of runs with oracle-level error and the right elasticity; the backward-bending laws show the limits (the bend must be inside the data and the instrument's reach; 3-constant forms are proposed by the search in only 20–45% of runs)
+- [x] Simulated demand and labour-supply environments (2026-10-01; §12.5): design D6 and five new laws; demand curves recovered in 75–100% of runs with near-oracle error and the right elasticity; the backward-bending laws show the limits (the bend must be inside the data and the instrument's reach; 3-constant forms are proposed by the search in only 20–45% of runs)
 - [x] Engel curves, pipeline (2026-10-01): `phase6_engel.py` selects the formula, tests the Working–Leser and quadratic forms, and runs the identification report; self-tested on synthetic FES-like data (§12.5)
 - [x] Engel curves, data (2026-10-01): BCK 2007's own FES 1995 sample is public (the `Engel95` data of the R package `np`; `fetch_data.py`), so no registration was needed. Seven budget shares × three samples (all couples, without children, with children), 21 runs; results in §12.5. The NPIV curve itself is not replicated (BCK's sieve and ours differ); the Working–Leser and quadratic forms are tested by their S tests and the quadratic term's AR interval
 - [ ] Gasoline demand (secondary; deferred, not run): the NHTS 2001 household file is public but the price variable must be merged from an external source and the instrument definition confirmed in BHP 2012 before anything can be run
-- [x] Angrist–Krueger stress test (2026-10-01): replicates $F = 4.9$, OLS 0.071, 2SLS 0.089; with both instrument sets the method reports weak identification instead of a formula, and the AR interval for the return includes zero (§12.5)
+- [x] Angrist–Krueger stress test (2026-10-01): replicates $F = 4.9$, OLS 0.071, 2SLS 0.089; with the 30 instruments the method reports weak identification instead of a formula, with the 3 it selects a constant and rejects it, and with both the AR interval for the return includes zero (§12.5)
 
 ### Phase 7: package and paper
 - [x] Replication guide (2026-10-02): [REPLICATION.md](REPLICATION.md), with the frozen Python and Julia environments, data checksums, measured runtimes, the table-to-script map and the rerun scripts in `replication/`
 - [ ] Package API and documentation; release the benchmark suite
 - [x] Paper draft (2026-10-11): [paper/main.tex](paper/main.tex), compiled to [paper/main.pdf](paper/main.pdf) (40 pages), proofread twice against the sources (one independent fresh-context read, one by the author's assistant); to be posted as a preprint (SSRN, MPRA, Zenodo; [paper/SUBMISSION.md](paper/SUBMISSION.md)). Venue per §9 after the author's own reading
+
+### Phase 8: the selection statistic (done 2026-12-04; results in §12.7)
+- [x] The statistic in the theory compared with the one in the code: the experiments selected with the two-step $J$, a weight per candidate, while the theorems assume one criterion for all candidates. THEORY.md Proposition 1.2 proves consistency for the two-step statistic
+- [x] Rescoring of the saved Phase 4 fronts ($n \le 10\,000$; 1,050 runs, no new searches) under five statistics: two-step, common scale with the true and with a sieve-residual variance, own scale, pilot robust weight
+- [x] A design with conditionally heteroskedastic errors (D1 strong setting, errors scaled by $\exp(hZ - h^2)$, $h \in \{0, 0.5, 1\}$; 360 new runs), which separates the scalar common scale from the pilot robust weight
+- [x] The pilot robust weight adopted as the selection statistic (`symiv.gmm.pilot_weight`; defaults `symiv.selection.WEIGHT = "robust"`, `STRUCTURE = 0.5`), and the analyses of Phases 4 to 7 recomputed with it from the saved fronts
+- [x] What moved against the method with the pilot weight, reported in §12.7: the diagnostic's false alarms (7%, against 4% under the two-step statistic) and its detection of the weak instrument (97% of runs, against all of them); a near-duplicate of the power law that wins in one or two runs of twelve at $n \ge 10\,000$ despite the structure term; the synthetic Engel check, which selects a near-duplicate of the planted line
+- [ ] Phases 2 and 3 with the pilot weight and the structure term: not possible without new searches, since their fronts were not saved; their scripts pin the rule they were run with (`OLD_RULE`)
+- [ ] Other pilots for the weight (the sieve-2SLS curve with a cross-validated dimension is the only one tried), and other forms of heteroskedasticity, designs and laws on the heteroskedastic design
+- [ ] A finite-sample bound for the pilot-weight statistic (a concentration result for its weight), and a machine check of Proposition 1.2 and of the remark that extends Theorem 1 to the pilot weight *(beyond the paper)*
 
 ## 12. Results
 
@@ -480,7 +514,7 @@ Every number in this section is produced by the scripts of §13 from the committ
 
 ### 12.1 First Monte Carlo (Phase 2)
 
-Design D1, $n = 2000$, 50 seeds per cell; the same PySR budget and operators for both methods; formulas selected by BIC-type rules after refitting constants (§6.3). Full tables, including HQIC and AIC, oracle fits and outcome counts: [`experiments/phase2/summary.md`](experiments/phase2/summary.md). Errors are RMS$(\hat f - f_0)$ in units of the in-sample sd of $f_0$; extrapolation is on $[q_{99}, 3q_{99}]$ of $X$.
+Design D1, $n = 2000$, 50 seeds per cell; the same PySR budget and operators for both methods; formulas selected by BIC-type rules after refitting constants, with the two-step $J$ statistic and no structure term (§6.3; these runs did not save their fronts, so they keep the rule they were run with, and §12.7 measures what the statistic costs). Full tables, including HQIC and AIC, oracle fits and outcome counts: [`experiments/phase2/summary.md`](experiments/phase2/summary.md). Errors are RMS$(\hat f - f_0)$ in units of the in-sample sd of $f_0$; extrapolation is on $[q_{99}, 3q_{99}]$ of $X$.
 
 | Law, setting | True form recovered: plain PySR (own pick / BIC) | True form recovered: symbolic IV (BIC), 95% CI | In-sample error: plain / symbolic IV / oracle IV | Extrapolation error: plain / symbolic IV | Constant (truth): plain / symbolic IV |
 |---|---|---|---|---|---|
@@ -500,7 +534,7 @@ Design D1, $n = 2000$, 50 seeds per cell; the same PySR budget and operators for
    - Form recovery alone would have hidden this bias.
 2. **Symbolic IV is close to the oracle IV fit of the true form.** Its errors are within about 1.5× of that fit and its constants are unbiased. Its errors are 7–12× smaller than plain SR in sample and 2.5–18× smaller in extrapolation.
 3. **Symbolic IV recovers the true form in 66–92% of runs. The failures come from selection, not search:** only 2 of 200 were search failures. The rest are of two opposite kinds:
-   - a simpler wrong formula when separation is weak (7 of the 17 power-law failures in the strong setting are $x + c$);
+   - a simpler wrong formula when separation is weak (7 of the 17 power-law failures in the strong setting are $x + c$); the two-step statistic contributes to this failure, since it scores a badly fitting formula leniently (§12.7);
    - a contrived formula, often built with `max`, whose extra constant fits the moments slightly better.
 4. **The penalty matters.** Recovery was 66–92% with BIC, 52–68% with HQIC and 28–40% with AIC; the median MMSC gap to the runner-up shrinks from 2–5 to below 1. Even BIC ignores the search over structures (§7); Phase 4 added a structure-aware penalty (§12.3).
 5. **Sensitivity** (power law, strong setting, 20 seeds):
@@ -510,7 +544,7 @@ Design D1, $n = 2000$, 50 seeds per cell; the same PySR budget and operators for
 
 ### 12.2 Baselines (Phase 3)
 
-The Phase 2 D1 cells (same data) plus design D2, where the control-function assumption fails but the IV condition holds. There are 50 seeds per cell ($n = 2000$), except DeepIV (20). Full tables, including oracle and wrong-form IV, elasticities, extrapolation, runtimes, and each method's paired win rate against symbolic IV: [`experiments/phase3/summary.md`](experiments/phase3/summary.md).
+The Phase 2 D1 cells (same data) plus design D2, where the control-function assumption fails but the IV condition holds. There are 50 seeds per cell ($n = 2000$), except DeepIV (20). "MMSC" in this section is the rule of §12.1: the two-step $J$ statistic with the BIC penalty and no structure term. Full tables, including oracle and wrong-form IV, elasticities, extrapolation, runtimes, and each method's paired win rate against symbolic IV: [`experiments/phase3/summary.md`](experiments/phase3/summary.md).
 
 Each formula entry is: true form recovered, then median in-sample error (units of sd of $f_0$). Curves give no formula, so only their error is shown.
 
@@ -544,7 +578,7 @@ Each formula entry is: true form recovered, then median in-sample error (units o
 
 ### 12.3 Full grid (Phase 4)
 
-**Searches:** 1,098: the 528 of the Phase 4 run, 12 seeds per cell (about 12 hours), plus 570 run on 2026-10-02 to raise the 15 headline cells to 50 seeds (`phase4.py --grid headline`, about 8 hours; §11, "Before the paper"). Every Pareto front was saved, and the selection rules were applied afterwards to the same fronts. Comparisons across rules and candidate sets (the second and third tables below, the ablation and the separation analysis) use the balanced grid of 12 seeds; the per-cell tables use every seed. The grids:
+**Searches:** 1,098: the 528 of the Phase 4 run, 12 seeds per cell (about 12 hours), plus 570 run on 2026-10-02 to raise the 15 headline cells to 50 seeds (`phase4.py --grid headline`, about 8 hours; §11, "Before the paper"). Every Pareto front was saved, and the selection rules were applied afterwards to the same fronts, with the pilot-robust-weight $J$ statistic of §6.3 in every rule. Comparisons across rules and candidate sets (the second and third tables below, the ablation and the separation analysis) use the balanced grid of 12 seeds; the per-cell tables use every seed. The grids:
 - **Breadth:** five laws × designs D1–D5 at $n = 2000$.
 - **$n$-scaling:** power and log laws in the D1 strong setting, $n = 1000$ to $50\,000$.
 - **Operator ablation:** no `max`.
@@ -570,22 +604,22 @@ Full tables, including per-cell errors, the operator ablation and the separation
 
 | Law | D1 confounding | D2 heterosk. first stage | D3 simultaneity | D4 discrete $Z$ ($J = 4$) | D5 weak $Z$ ($\pi = 0.1$) |
 |---|---|---|---|---|---|
-| $1 + 2\log x$ | **100%** (100%) | 100% (100%) | **88%** (100%) | 92% (100%) | **2%** (100%) |
-| $2x^{0.7}$ | **100%** (100%) | 100% (100%) | **60%** (84%) | 67% (100%) | **0%** (100%) |
-| $x - 0.8\max(x - 1.5, 0)$ | 0% (8%) | 0% (33%) | 0% (0%) | 0% (0%) | **0%** (0%) |
-| $3x/(1 + x)$ | 25% (58%) | 25% (33%) | 8% (42%) | 0% (25%) | **0%** (4%) |
-| $1.5\,x_1^{0.3}x_2^{0.5}$ | 100% (100%) | 92% (100%) | – | 83% (100%) | **0%** (4%) |
+| $1 + 2\log x$ | **98%** (100%) | 100% (100%) | **86%** (100%) | 92% (100%) | **66%** (100%) |
+| $2x^{0.7}$ | **98%** (100%) | 100% (100%) | **56%** (84%) | 92% (100%) | **24%** (100%) |
+| $x - 0.8\max(x - 1.5, 0)$ | 8% (8%) | 0% (33%) | 0% (0%) | 0% (0%) | **0%** (0%) |
+| $3x/(1 + x)$ | 25% (58%) | 25% (33%) | 17% (42%) | 0% (25%) | **0%** (4%) |
+| $1.5\,x_1^{0.3}x_2^{0.5}$ | 100% (100%) | 92% (100%) | – | 92% (100%) | **0%** (4%) |
 
-**Selection rules × candidate sets** (all 456 runs with $n \le 5000$; recovery rate):
+**Selection rules × candidate sets** (all 456 runs with $n \le 5000$ of the balanced grid; recovery rate):
 
 | Rule | Plain PySR front | One-step IV front | Distilled front | Library path | All pooled |
 |---|---|---|---|---|---|
-| MMSC-BIC | 52% | 48% | 58% | 31% | 51% |
-| MMSC-HQIC | 52% | 41% | 55% | 27% | 44% |
-| MMSC-AIC | 43% | 23% | 40% | 19% | 24% |
-| **BIC + structure ($w = 0.5$)** | 51% | 54% | **63%** | 32% | **60%** |
-| BIC, $2K$ instruments | 53% | 49% | 59% | 31% | 51% |
-| BIC, kernel instruments | 53% | 51% | 59% | 32% | 54% |
+| MMSC-BIC | 56% | 53% | 58% | 30% | 55% |
+| MMSC-HQIC | 52% | 44% | 55% | 27% | 48% |
+| MMSC-AIC | 44% | 27% | 43% | 15% | 30% |
+| **BIC + structure ($w = 0.5$)** | 57% | 60% | **64%** | 31% | **64%** |
+| BIC, $2K$ instruments | 54% | 53% | 58% | 29% | 56% |
+| BIC, kernel instruments | 53% | 53% | 56% | 29% | 55% |
 | Cross-fitted criterion | 36% | 31% | 41% | 20% | 28% |
 
 The columns cover different runs: the plain front exists only up to $n = 10\,000$, and the one-step front is absent from the control-function grid. Same-run comparisons are in the findings.
@@ -595,42 +629,43 @@ The columns cover different runs: the plain front exists only up to $n = 10\,000
 **Findings**
 
 1. **The instrument does its work when formulas are scored, not when they are generated.**
-   - On the same runs (breadth, D1–D4), MMSC-BIC recovered the law from plain PySR's front about as often as from the IV-specific fronts: 52%, against 47% (one-step), 52% (distilled) and 48% (pooled).
-   - In the strong-endogeneity $n$-scaling cells, PySR's own pick recovered the power law in no run at any $n$ (50 seeds per cell at $n \le 5000$, 12 beyond). Yet its front contained the true form in every run, and MMSC selected it in 66–100% of runs (BIC + structure; 78–100% with BIC alone).
-   - Where PySR's own pick does get the form, its constants are biased: the log-law slope is 2.38–2.41 in D1, D2 and D4 against 2.00 with MMSC, and its in-sample errors are 5–16× larger.
+   - On the same runs (breadth, D1–D4), MMSC-BIC recovered the law from plain PySR's front about as often as from the IV-specific fronts: 51%, against 50% (one-step), 51% (distilled) and 49% (pooled).
+   - In the strong-endogeneity $n$-scaling cells, PySR's own pick recovered the power law in no run at any $n$ (50 seeds per cell at $n \le 5000$, 12 beyond). Yet its front contained the true form in every run, and MMSC selected it in 90–100% of runs (BIC + structure; 83–98% with BIC alone).
+   - Where PySR's own pick does get the form, its constants are biased: the log-law slope is 2.38–2.41 in D1, D2 and D4 against 2.00–2.01 with MMSC, and its in-sample errors are 5–16× larger.
    - IV-specific generators matter where endogeneity changes the shape of $E[y \mid X]$. Under simultaneity (D3), the plain front contains the true form in 25% of runs, against 44–48% for the one-step and distilled fronts.
    - The cheap generators are also faster: over the full grid, whose samples reach $n = 50\,000$, a median of 9 s per plain or distilled search against 61 s for the one-step search (26 s against 4 s at $n = 2000$ in §12.1).
 2. **A structure term is needed, as Theorem 2's $\log\lvert\mathcal S_L\rvert$ suggests.**
-   - BIC + $0.5 \cdot \text{nodes} \cdot \ln m$ raised pooled recovery from 51% to 60% (46 runs won, 8 lost; McNemar $p < 0.001$).
-   - In the $n$-scaling cells it gave 98–100% recovery at $n = 5000$ (50 seeds: 100% for the plain and one-step fronts, 98% for the distilled and pooled sets) and 100% from $n = 10\,000$ (12 seeds) for every generator.
-   - With BIC alone, recovery of $2x^{0.7}$ plateaus: 86–90% of the 50 runs at $n = 5000$ and 75–92% of the 12 runs at each $n$ from $10\,000$ to $50\,000$. The rest chose a near-duplicate, for example $(x\,e^{x/\max(c,\,x)})^{0.7}$ or $x^{0.75}(x e^{-x} + 1.74)$. These have the same number of constants as the truth, differ from it only at small $x$, and are separated by their size, not by the moments.
-   - The term costs recovery on the saturation law, whose true form $ax/(b + x)$ is long: pooled recovery in D1 fell from 42% to 25%.
+   - BIC + $0.5 \cdot \text{nodes} \cdot \ln m$ raised pooled recovery from 55% to 64% (48 runs won, 5 lost; McNemar $p < 0.001$).
+   - In the $n$-scaling cells it gave 96–100% recovery at $n = 5000$ (50 seeds) for every generator, and 83–100% from $n = 10\,000$, where each cell has 12 seeds and loses at most two of them.
+   - With BIC alone, recovery of $2x^{0.7}$ from the distilled and pooled candidates plateaus: 82–88% of the 50 runs at $n = 5000$ and 75–92% of the 12 runs at each $n$ from $10\,000$ to $50\,000$. The rest chose a near-duplicate, for example $(x\,e^{x/\max(c,\,x)})^{0.7}$ or $x^{0.75}(x e^{-x} + 1.74)$. These have the same number of constants as the truth, differ from it only at small $x$, and are separated by their size, not by the moments.
+   - **The term resolves most of this, not all.** With it, recovery of the power law is 98–100% at $n = 5000$ but 83–92% from $n = 10\,000$: a near-duplicate of this kind, $x^{0.75}(x e^{-x} + 1.74)$ at $n = 10\,000$ and $(x(x e^{-x} + c))^{\theta}$ with $\theta \approx 0.73$ at $20\,000$ and $50\,000$, still wins in one run of twelve (two for the pooled candidates at $n = 10\,000$).
+   - The term costs recovery on the saturation law, whose true form $ax/(b + x)$ is long: pooled recovery in D1 fell from 42% to 25%. The templates of §12.6 more than repair that.
 3. **Other rules:**
-   - HQIC (44%), AIC (24%) and the cross-fitted criterion (28%) are worse than BIC. Cross-fitting fails because over-parameterized formulas that contain the truth tie with it on held-out moments.
-   - Doubling $K$ at the selection stage changed nothing (16 runs won, 17 lost).
-   - Kernel instruments (criterion (c)) were slightly better than splines (54% vs. 51%; 19 won, 6 lost; $p = 0.015$).
+   - HQIC (48%), AIC (30%) and the cross-fitted criterion (28%) are worse than BIC (55%). Cross-fitting fails because over-parameterized formulas that contain the truth tie with it on held-out moments.
+   - Doubling $K$ at the selection stage made no detectable difference (56% against 55%; 17 runs won, 11 lost; $p = 0.35$).
+   - Neither did kernel instruments (criterion (c)) in place of splines (55% against 55%; 17 won, 17 lost).
 4. **Why distilled fronts select better** (the Phase 3 hypothesis, confirmed):
    - They contain the true form more often than one-step fronts (74% vs. 65%).
-   - They hold fewer wrong formulas that outscore the truth under BIC (1.0 vs. 1.6 per run; at least one in 32% vs. 44% of runs).
-   - **Pooling** raises coverage to 79%, but nearly triples these wrong formulas (2.9 per run). Recovery given coverage falls from 84% to 72%, so the pooled set does not beat the distilled front alone.
+   - They hold fewer wrong formulas that outscore the truth under BIC (0.9 vs. 1.3 per run; at least one in 32% vs. 40% of runs).
+   - **Pooling** (a median of 28 candidates per run) raises coverage to 79%, but triples these wrong formulas (2.7 per run). Recovery given coverage falls from 84% to 75%, so the pooled set does not beat the distilled front alone (64% for both with the structure term).
 5. **The library baseline's limit is coverage, not the IV logic.**
-   - Its Lasso path scored by MMSC recovers the log law in 100/100/92/75% of runs in D1–D4, against 28–52% with cross-validated Lasso (Phase 3).
-   - Given coverage it recovers 96% of the time.
+   - Its Lasso path scored by MMSC recovers the log law in 94/92/92/75% of runs in D1–D4, against 28–52% with cross-validated Lasso (Phase 3, in D1 and D2).
+   - Given coverage it recovers 92% of the time.
    - It contains the true form in only 35% of runs, because only the log law is in its library.
-6. **Dropping `max` does not help.** In paired comparisons on the same data, no difference exceeded 3 runs ($p \ge 0.25$); without `max`, contrived winners use other operators.
+6. **Dropping `max` does not help.** In paired comparisons on the same data, no difference exceeded 3 runs ($p \ge 0.5$); without `max`, contrived winners use other operators.
 7. **Separation explains the selection failures, in a corrected form (§7).**
    - $\delta_L$ over all wrong trees was about 0 in every cell and unrelated to recovery (Spearman 0.10).
-   - The penalty-adjusted margin $\min_s [n\delta_s/\sigma_u^2 - (p_0 - p_s)\ln n]$, over wrong trees with $p_s \le p_0$, tracked recovery among runs whose candidates contained the true form: Spearman 0.56 ($p < 0.001$) across 32 cells; 74% recovery when the margin is positive, 23% when it is not.
-   - **Caveat:** the margin is a worst case over the wrong formulas that any run produced.
+   - The penalty-adjusted margin $\min_s [n\delta_s/\sigma_u^2 - (p_0 - p_s)\ln n]$, over wrong trees with $p_s \le p_0$, tracked recovery among runs whose candidates contained the true form: Spearman 0.57 ($p < 0.001$) across 32 cells; 76% recovery when the margin is positive, 26% when it is not.
+   - **Caveat:** the margin is a worst case over the wrong formulas that any run produced. It is computed with the 2SLS weight and the error variance as the scale (the common-scale comparison of §6.3), while the runs were selected with the pilot robust weight.
 8. **Where it fails:**
-   - **Search failures:** the kink law was recovered in no pooled run; no generator produced it in more than 33% of runs. The saturation law appeared in 25–58% of runs in D1–D4.
-   - **Weak instruments (D5):** recovery is 0–2% for every law (50 seeds). Selected formulas err by 0.3–1.0 sd in sample and 2.2–6.2 out of sample (medians). Plain PySR's own pick is more accurate for two of the five laws in sample and for four of five out of sample. The method should report weak identification here rather than a formula (§6.4), and since Phase 5 it does (§12.4).
+   - **Search failures:** the kink law was recovered in one pooled run of 98 (in D1); no generator produced it in more than 33% of runs. The saturation law appeared in 25–58% of runs in D1–D4.
+   - **Weak instruments (D5):** the selected formula has the true form in 66% of runs for the log law and 24% for the power law (50 seeds each), and in none for the other three laws, which were candidates in at most 4% of runs. A recovered form is not an identified function there. Across the five laws the selected formulas err by 0.2–0.6 sd in sample and 0.6–7.3 out of sample (medians), and the recovered log formulas have a median slope of 2.31 against the true 2. Plain PySR's own pick is less accurate in sample for every law and more accurate out of sample for two of the five. The method should report weak identification here rather than a formula (§6.4); it does in 97% of these runs (§12.4).
 9. **The control-function test was inconclusive.**
    - With $\gamma = 0.45$ and $0.6$, control-function SR still never recovered the power law (0%). Its in-sample error fell to 0.003, and its log-law recovery rose to 83% and 100%.
    - In D2, a larger $\gamma$ also increases the variance of $X$ given $Z$, so the design does not isolate the failure of the control-function assumption.
 10. **Accuracy** (breadth, D1–D4, balanced grid, pooled + structure):
-    - Median in-sample error is 0.040, against 0.129 for the sieve-2SLS curve.
-    - Out of sample, the error is 0.074 when the form is recovered, 0.85 when it is not, and 0.76 for the sieve curve.
+    - Median in-sample error is 0.036, against 0.129 for the sieve-2SLS curve.
+    - Out of sample, the error is 0.090 when the form is recovered, 0.70 when it is not, and 0.76 for the sieve curve.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="experiments/phase4/fig_separation_dark.png"><img alt="Recovery given coverage against the penalty-adjusted separation margin, one point per cell. Cells with a positive margin mostly recover the law; cells with a negative margin mostly do not. The numbers are in experiments/phase4/summary.md, section 7." src="experiments/phase4/fig_separation_light.png"></picture>
 
@@ -638,33 +673,37 @@ The columns cover different runs: the plain front exists only up to $n = 10\,000
 
 Three experiments on the saved Phase 4 fronts, no new searches. Full tables: [`experiments/phase5/summary.md`](experiments/phase5/summary.md); details and interpretation: [THEORY.md §7.1](THEORY.md).
 
-**Inference after selection (Theorem 1 (iii)).** For each breadth run, the law's own form and the formula selected by pooled candidates + BIC + structure (when it has the true form) were estimated by two-step GMM on 10 fresh samples and on the selection sample itself; 4,500 fits.
+**Inference after selection (Theorem 1 (iii)).** For each breadth run, the law's own form and the formula selected by pooled candidates + BIC + structure (when it has the true form) were estimated by two-step GMM on 10 fresh samples and on the selection sample itself: 10,241 fits on 629 runs (one run failed numerically). The selection uses the pilot robust weight; the estimation of the one selected formula uses that formula's own two-step weight.
 
 | | Constants covered (95% nominal) | $f$(median) | Elasticity | $J$ rejects (5%) | AR covers |
 |---|---|---|---|---|---|
-| D1–D4, selected tree, fresh samples | 92–98% | 94–95% | 92–94% | 3–7% | 93–97% |
-| D1–D4, selected tree, same sample | 83–94% | 87–100% | 88–96% | 0–6% | 94–97% |
-| D5 weak $Z$, true form, fresh samples | 76% | 68% | 64% | 10% | 97% |
+| D1–D4, true form (oracle), fresh samples | 92–95% | 93–94% | 92–96% | 4–6% | 93–97% |
+| D1–D4, selected tree, fresh samples | 91–94% | 93–94% | 91–94% | 4–6% | 93–97% |
+| D1–D4, selected tree, same sample | 85–93% | 88–93% | 88–96% | 0–3% | 97% |
+| D5 weak $Z$, true form, fresh samples | 71% | 63% | 61% | 9% | 96% |
 
-- On independent samples, intervals, $J$ and AR sets are nominal, and the standard errors are calibrated.
-- On the selection sample, coverage of the constants drops to 83–90% in D1–D3: the post-selection distortion that splitting avoids.
-- Under the weak instrument, Wald intervals fail and AR sets do not, as the theorem says.
+- On independent samples, intervals, $J$ and AR sets are close to nominal, for the selected tree as for the oracle, and the standard errors are calibrated (in D1–D4 the standard deviation of $\hat\theta - \theta_0$ across fresh samples is 0.90–0.99 times the mean reported standard error).
+- On the selection sample, coverage of the constants drops to 85–89% in D1–D3 (93% with the discrete instrument): the post-selection distortion that splitting avoids.
+- Under the weak instrument, Wald intervals fail and AR sets do not, as the theorem says. The same holds in the 45 weak-instrument runs whose selected formula has the true form: on fresh samples its Wald intervals cover the constants 65% of the time and the AR set 96%.
+- 295 of the 302 selected trees had a unique set of constants reproducing $f_0$, as the theorem's regularity assumption requires; the seven exceptions are log-law formulas built with `max`.
 
-**Candidates from one sample, selection on another (Corollary 2.3).** D1 strong, the $n = 1000$ fronts, 12 seeds: wrong candidates that outscore the truth fall from 1.9 to 1.4 per run (power law) and from 0.4 to 0.1 (log law), and recovery at equal selection size rises by 10–25 points. But same-sample selection on the full $n = 2000$ with the structure term recovers more (67% vs. 47% for the power law, pooled), because halving the sample halves the separation. Splitting is the right tool for inference, not for selection.
+**Candidates from one sample, selection on another (Corollary 2.3).** D1 strong, the $n = 1000$ fronts, 12 seeds. When the same candidates are selected on five fresh samples of $n = 1000$ instead of the sample they were fitted to, the wrong candidates that outscore the truth fall from 2.25 to 0.80 per run (power law) and from 0.33 to 0.23 (log law) in the pooled set. Recovery at equal selection size changes by −10 to +25 points across the eight cells (median +7.5): it rises by 23–25 points in three of the four power-law cells and falls by 5–10 points for the distilled log-law candidates, which same-sample selection already recovered in 92–100% of runs. Same-sample selection on the full $n = 2000$ with the structure term recovers more than split selection for the power law (92% against 83% with the pooled candidates, 100% against 88% with the distilled ones), where halving the sample halves a separation that is already small, but not for the log law (92% against 93%, and 83% against 90%). Splitting is the right tool for inference; for selection it did not improve on the full sample where recovery is hardest, and with 12 candidate sets per cell the differences are within sampling error.
 
-**The identification diagnostic (THEORY.md Proposition 5; `symiv.identification`).** On every breadth run (630 after the 50-seed extension), with the pooled candidates and the BIC + structure selection, on the run's own data ($\tau = 0.2$; recomputed on 2026-10-02 with the final distance scale):
+**The identification diagnostic (THEORY.md Proposition 5; `symiv.identification`).** On every breadth run (630 after the 50-seed extension), with the pooled candidates and the BIC + structure selection, on the run's own data ($\tau = 0.2$):
 
-| | Runs | Flagged as weakly identified or rejected | True form in the confidence set |
-|---|---|---|---|
-| D5 weak instrument, all runs | 250 | **100%** | 99% |
-| D1–D4, form recovered | 257 | 4% | 99% |
-| D1–D4, statistical failure | 43 | 30% | 100% |
-| D1–D4, search failure | 80 | 54% | – |
+| | Runs | Flagged as weakly identified or rejected | Of which rejected | True form in the confidence set |
+|---|---|---|---|---|
+| D5 weak instrument, all runs | 250 | **97%** | 11% | 99% |
+| D1–D4, form recovered | 258 | 7% | 1% | 100% (257 of 258) |
+| D1–D4, statistical failure | 42 | 24% | 5% | 95% (40 of 42) |
+| D1–D4, search failure | 80 | 49% | 5% | – |
 
-- The method now reports weak identification on every D5 run instead of a formula: the median first-stage $F$ is 3, and the data allow formulas 0.8 sd away from the selected one (median of the farthest).
-- Where the instrument is strong and the selection right, 4% of runs are flagged: the AR level.
-- The confidence set covers the true form in 99% of the 404 runs where it was a candidate (nominal $\ge 95\%$).
-- It cannot detect a search failure whose wrong formula fits the moments: 46% of the search failures pass as identified, mostly D3 with the kink and saturation laws. Statistical failures it misses (70%) are near-duplicates within 0.2 sd of the truth, where the function is right and only the tree is not minimal.
+- **The weak instrument is caught in 243 of the 250 D5 runs (97%), not in all.** The median first-stage $F$ is 3, 87% of the candidates are not rejected, and the data allow formulas 0.9 sd away from the selected one (median of the farthest). 86% of the runs are reported "weakly identified", 11% "rejected" and 3% "identified". In those seven runs, five of which selected the true form, every candidate the data do not reject lies within $\tau$ of the selected formula while that formula is 0.16–0.32 sd from $f_0$: the report understates the uncertainty there. Of the 45 D5 runs whose selected formula has the true form, 40 are flagged.
+- **False alarms are 7%.** Where the instrument is strong and the selection right, 18 of 258 runs are flagged (95% interval 4–11%): 16 as weakly identified and 2 as rejected. At $\tau = 0.1$ the rate would be 17%, with 48% of the statistical failures caught instead of 24%.
+- The confidence set covers the true form in 400 of the 404 runs where it was a candidate (99%; nominal $\ge 95\%$).
+- **Statistical failures:** the true form was in the confidence set in 40 of the 42, and the diagnostic reports it as a different formula in 24%. In 31 of the other 32 the selected formula is within 0.2 sd of the truth: near-duplicates, where the function is right and only the tree is not minimal.
+- **It cannot detect a search failure whose wrong formula fits the moments:** 51% of the search failures pass as identified (25 of the 41 with the kink law, 25 of the 41 in D3), because the wrong formula fits the moments and the other candidates agree with it.
+- **Discrete instrument (D4):** 37% of runs are "weakly identified" despite $F \approx 640$: with $K = 4$ moments the S test has little power.
 
 ### 12.5 Applications (Phase 6)
 
@@ -672,67 +711,129 @@ Three experiments on the saved Phase 4 fronts, no new searches. Full tables: [`e
 
 | Environment | Law | Plain PySR, own pick: recovered / error | Pooled + BIC | **Pooled + BIC + structure** | Error: selected / oracle IV | Elasticity at the median: truth / selected | First-stage $F$ |
 |---|---|---|---|---|---|---|---|
-| Demand, D6 | $3p^{-0.5}$ | 0% / 0.43 | 95% | **100%** | 0.029 / 0.029 | −0.50 / −0.49 | 332 |
-| Demand, D6 | $6 - 1.5\log p$ | 0% / 0.33 | 90% | **100%** | 0.024 / 0.024 | −0.62 / −0.62 | 338 |
-| Demand, D6 | $6/(1 + p)$ | 0% / 0.57 | 65% | **70%** | 0.041 / 0.025 | −0.78 / −0.77 | 330 |
-| Labour, $\pi = 0.5$ | $8w\,e^{-0.5w}$ | 0% / 0.42 | 60% | **75%** | 0.040 / 0.033 | 0.50 / 0.49 | 40 |
-| Labour, $\pi = 0.5$ | $5 + 2\log w - 0.6(\log w)^2$ | 0% / 0.30 | 10% | **0%** | 0.347 / 0.051 | 0.40 / 0.29 | 40 |
-| Labour, $\pi = 1$ (control) | $8w\,e^{-0.5w}$ | 60% / 0.21 | 75% | **75%** | 0.027 / 0.025 | 0.50 / 0.51 | 161 |
-| Labour, $\pi = 1$ (control) | $5 + 0.5\log w - 0.6(\log w)^2$ | 10% / 0.37 | 20% | **20%** | 0.190 / 0.032 | 0.10 / 0.10 | 161 |
+| Demand, D6 | $3p^{-0.5}$ | 0% / 0.43 | 95% | **100%** | 0.032 / 0.029 | −0.50 / −0.49 | 332 |
+| Demand, D6 | $6 - 1.5\log p$ | 0% / 0.33 | 80% | **100%** | 0.026 / 0.024 | −0.62 / −0.61 | 338 |
+| Demand, D6 | $6/(1 + p)$ | 0% / 0.57 | 60% | **75%** | 0.041 / 0.025 | −0.78 / −0.77 | 330 |
+| Labour, $\pi = 0.5$ | $8w\,e^{-0.5w}$ | 0% / 0.42 | 75% | **80%** | 0.037 / 0.033 | 0.50 / 0.49 | 40 |
+| Labour, $\pi = 0.5$ | $5 + 2\log w - 0.6(\log w)^2$ | 0% / 0.30 | 15% | **10%** | 0.110 / 0.051 | 0.40 / 0.34 | 40 |
+| Labour, $\pi = 1$ (control) | $8w\,e^{-0.5w}$ | 60% / 0.21 | 75% | **75%** | 0.026 / 0.025 | 0.50 / 0.50 | 161 |
+| Labour, $\pi = 1$ (control) | $5 + 0.5\log w - 0.6(\log w)^2$ | 10% / 0.37 | 20% | **20%** | 0.097 / 0.032 | 0.10 / 0.11 | 161 |
 
-- **Demand curves are recovered.** With a cost shifter, the constant-elasticity and log-linear demand curves are recovered in every run, with the oracle's error and the right price elasticity; plain PySR never recovers them (its picks carry the simultaneity bias, errors 0.3–0.6 sd). The hyperbolic demand $6/(1 + p)$ is recovered in 70% of runs; the misses are near-duplicates such as $3.3p^{-0.74}$, with the elasticity still right.
-- **Backward-bending labour supply exposes a limit.** With $\pi = 0.5$ only 7% of wages lie past the peak of the quadratic-in-logs law, and the law is never recovered: in 7 of the 9 runs where it was a candidate, a simpler wrong formula beat it (Theorem 2's separation channel), and the selected formulas are worse in sample than plain PySR's (0.35 vs. 0.30 sd). The hump law, whose peak sits inside the data, is recovered in 75% of runs with near-oracle error.
-- **The control shows what identification needs.** With $\pi = 1$ and the quadratic's peak near the median wage, recovery rises only to 20%, and now every miss is a search failure: the 3-constant form was a candidate in just 20% of runs, and whenever it was, it was selected. The hump stays at 75%, again equal to its coverage. So for these shapes the binding constraint is the search's coverage of 3-constant forms, not selection; supplying the quadratic as a template raises recovery to 75%, and an eight-fold search budget to 60% (§12.6).
-- **What the identification diagnostic says.** Every demand run is "identified". The hump runs are "weakly identified" in 85% of cases at $\pi = 0.5$ and in 95% at $\pi = 1$, even where the form was recovered: candidates 0.2–0.4 sd away fit the moments as well as the truth (in one run better: $S = 3.5$ against 11.1), because a bump is a feature that the smoothing of $E[\cdot \mid Z]$ nearly erases. So the recovered hump is correct but not pinned down by the data, and the method says so. For the quadratic at $\pi = 0.5$, 45% of the wrong selections fail their own S test and another 30% are flagged as weakly identified; 25% pass as identified. Building this environment also exposed a weakness of the S test, a formula that misfits 2% of the sample badly inflates its own robust weight and escapes rejection, which is now handled by winsorizing the residuals inside the weight (THEORY.md §3.2).
+- **Demand curves are recovered.** With a cost shifter, the constant-elasticity and log-linear demand curves are recovered in every run, with close to the oracle's error (0.03 sd) and the right price elasticity; plain PySR never recovers them (its picks carry the simultaneity bias, errors 0.3–0.6 sd). The hyperbolic demand $6/(1 + p)$ is recovered in 75% of runs; the misses are near-duplicates such as $3.2p^{-0.73}$, with the elasticity still right.
+- **Backward-bending labour supply exposes a limit.** With $\pi = 0.5$ only 7% of wages lie past the peak of the quadratic-in-logs law, and the law is recovered in 2 runs of 20: in 7 of the 9 runs where it was a candidate, a wrong formula such as $7.0 - 2.3/(w + 0.13)$ beat it (Theorem 2's separation channel). The selected formulas are closer to the truth than plain PySR's (0.11 against 0.30 sd) but twice as far as the oracle's (0.05). The hump law, whose peak sits inside the data, is recovered in 80% of runs with near-oracle error.
+- **The control shows what identification needs.** With $\pi = 1$ and the quadratic's peak near the median wage, recovery rises only to 20%, and now every miss is a search failure: the 3-constant form was a candidate in just 20% of runs, and whenever it was, it was selected. The hump is recovered in 75% of runs, again equal to its coverage. So for these shapes the binding constraint is the search's coverage of 3-constant forms, not selection; supplying the quadratic as a template raises recovery to 90%, and an eight-fold search budget to 75% (§12.6).
+- **What the identification diagnostic says.** Every demand run is "identified". The hump runs are "weakly identified" in every case at $\pi = 0.5$ and in 95% at $\pi = 1$, even where the form was recovered: candidates 0.3–0.9 sd away at $\pi = 0.5$ (0.3 sd at the median at $\pi = 1$) are not rejected, because a bump is a feature that the smoothing of $E[\cdot \mid Z]$ nearly erases. So the recovered hump is correct but not pinned down by the data, and the method says so. For the quadratic at $\pi = 0.5$, of the 18 wrong selections 11 are flagged as weakly identified and 7 pass as identified; none fails its own S test. At $\pi = 1$, 75% of the quadratic's runs are reported "identified" although the form is recovered in 20%: the diagnostic does not see a search failure. Building this environment also exposed a weakness of the S test, a formula that misfits 2% of the sample badly inflates its own robust weight and escapes rejection, which is now handled by winsorizing the residuals inside the weight (THEORY.md §3.2).
 
-**Engel curves (§8.3): the method reports shapes and tests, not a confident formula.** Blundell, Chen & Kristensen's FES 1995 sample (1,655 married couples; 628 without children, 1,027 with; `experiments/phase6_engel.py`; full output in [experiments/phase6/engel.md](experiments/phase6/engel.md)): budget share on log total expenditure, instrumented by the head's log earnings ($K = 9$–$12$ spline instruments; first-stage $F$ = 31–59). Candidates from plain PySR, distillation, the library path and the template library, pooled; selection by BIC + structure; then the identification report, and the S tests of the Working–Leser (linear in log expenditure) and quadratic forms with an AR interval for the quadratic term. On synthetic FES-like data with a planted Working–Leser share the same pipeline recovers `0.452 − 0.060 log x` from `0.45 − 0.06 log x` and reports "identified".
+**Engel curves (§8.3): the method reports shapes and tests, not a confident formula.** Blundell, Chen & Kristensen's FES 1995 sample (1,655 married couples; 628 without children, 1,027 with; `experiments/phase6_engel.py`; full output in [experiments/phase6/engel.md](experiments/phase6/engel.md)): budget share on log total expenditure, instrumented by the head's log earnings ($K = 9$–$12$ spline instruments; first-stage $F$ = 31–59). Candidates from plain PySR, distillation, the library path and the template library, pooled; selection by BIC + structure; then the identification report, and the S tests of the Working–Leser (linear in log expenditure) and quadratic forms with an AR interval for the quadratic term. The selection uses the pilot robust weight of §6.3. On synthetic FES-like data with a planted Working–Leser share `0.45 − 0.06 log x` the same pipeline does not return the planted line: it selects the near-duplicate `0.9934^((log x)^2) − 0.696`, which lies within 0.10 sd of the line, reports "identified", and does not reject the Working–Leser form (S = 13.1 against 19.7). Selected with the two-step statistic, the same candidates return the planted line (§12.7).
 
 | Share | Selected, all couples | Shape | Verdict: all / no children / with children | Working–Leser rejected | Quadratic term's AR interval excludes 0 |
 |---|---|---|---|---|---|
 | food | `0.747^x` (share ∝ expenditure$^{-0.29}$) | decreasing | weak / weak / weak | no / no / no | no / no / no |
 | catering | constant 0.080 | flat | weak / weak / weak | no / no / no | no / no / no |
 | alcohol | `0.19 − 0.025 log x` (a template) | decreasing | weak / weak / weak | no / no / no | no / no / no |
-| fuel | `(log x)^{-5.3}` | decreasing | weak / weak / weak | no / no / at the margin (18.4 vs 18.3) | no / no / at the margin ([0.000, 0.084]) |
-| motor | `0.693^x`; within the confidence set: `0.025 / max(0.17, x − 5.74)` | decreasing | **rejected** / weak / **rejected** | **yes** / no / **yes** | **yes** / **yes** / **yes** |
+| fuel | `(log x)^{-5.3}` | decreasing | weak / identified / weak | no / no / at the margin (18.4 vs 18.3) | no / no / at the margin ([0.000, 0.084]) |
+| motor | `0.693^x`; within the confidence set: `0.015 / max(0.097, x − 5.87)` | decreasing | **rejected** / weak / **rejected** | **yes** / no / **yes** | **yes** / **yes** / **yes** |
 | fares | constant 0.015; within the set: `0.0028 x` | flat | **rejected** / weak / weak | no / no / no | no / no / no |
 | leisure | `0.00051 e^x` (share ∝ expenditure) | increasing | weak / weak / weak | no / no / no | no / no / no |
 
 - **The known answers hold.** The food share is compatible with Working–Leser in all three samples: the linear-in-log-expenditure form is never rejected and the quadratic term's AR interval always contains zero. The motor share needs a quadratic term: its AR interval excludes zero in all three samples and the Working–Leser form is rejected in two, the case Banks, Blundell & Lewbel (1997) make for some goods. Fuel sits at the margin in the with-children sample. Leisure is a luxury (increasing), food and fuel necessities (decreasing); catering and fares are flat within the data's power.
-- **No share is "identified".** With 628–1,655 households and shares whose noise dwarfs their structural variation, 24–40 candidates per share pass the S test, up to 0.25–2.8 sd of the selected curve apart; the report lists them instead of claiming one formula. The selection itself fails its own S test three times (motor twice, fares once); the pick restricted to the confidence set is then reported, a kinked hyperbola for motor and a line through the origin for fares.
-- **Plain PySR's own pick coincides with the IV selection** for food, fuel and motor in the full sample (`0.747^x`, `0.60^x`, `0.69^x`): on these data the conditional-mean and the structural shapes are close in the bulk of the sample, so the instrument's work shows in the tests and the set, not in the pick. The templates changed one pick (alcohol, all couples: the Working–Leser template replaced a quadratic in the level of log expenditure).
-- Cost: 21 runs in about 15 minutes: 13 minutes of searches, 3 of selection and tests.
+- **One of the 21 cases is "identified"** (fuel, couples without children: 31 of the 32 other candidates pass the S test and none is more than 0.18 sd from the selected `(log x)^{-5.5}`); 17 are "weakly identified" and 3 "rejected". With 628–1,655 households and shares whose noise dwarfs their structural variation, 20–40 other candidates per weakly identified share pass the S test, up to 0.25–2.6 sd of the selected curve apart; the report lists them instead of claiming one formula. The selection itself fails its own S test three times (motor twice, fares once); the pick restricted to the confidence set is then reported, a kinked hyperbola for motor and a line through the origin for fares.
+- **Plain PySR's own pick coincides with the IV selection** for food, motor and leisure in the full sample (`0.747^x`, `0.693^x`, `0.00051 e^x`; for fuel plain PySR picks `0.60^x`): on these data the conditional-mean and the structural shapes are close in the bulk of the sample, so the instrument's work shows in the tests and the set, not in the pick. The templates changed one pick (alcohol, all couples: the Working–Leser template replaced a quadratic in the level of log expenditure).
+- Cost: 21 runs in about 23 minutes: 13 minutes of searches, 10 of selection and tests.
 
-**Angrist–Krueger (1991) stress test (§8.3): the method reports weak identification, as it should.** 329,509 men born 1930–39; log weekly wage demeaned within birth year; schooling instrumented by quarter of birth (`experiments/phase6_ak.py`; full output in [experiments/phase6/ak.md](experiments/phase6/ak.md)).
+**Angrist–Krueger (1991) stress test (§8.3): the method returns no confident formula, as it should.** 329,509 men born 1930–39; log weekly wage demeaned within birth year; schooling instrumented by quarter of birth (`experiments/phase6_ak.py`; full output in [experiments/phase6/ak.md](experiments/phase6/ak.md)).
 - *Replication.* With the 30 within-cohort quarter-of-birth contrasts (AK's Table V), the first-stage $F$ is 4.9 (Bound, Jaeger & Baker report 4.7–4.9), the OLS return 0.071 and the 2SLS return 0.089 (AK: 0.071 and 0.089). With the 3 overall contrasts, $F = 34$ and 2SLS gives 0.103.
-- *Selection.* Both instrument sets select `log(0.075 (s + 1))`, a concave return profile (0.10 per year at 9 years of schooling, 0.07 at 13, 0.06 at 17), which is also plain PySR's own pick: the moments do not move the formula away from the conditional-mean shape.
-- *The diagnostic says "weakly identified" with both sets.* Every other candidate survives its S test (25 of 25 with 30 instruments; 23 of 23 with 3), the farthest 1.1–1.3 sd from the selected formula. The identification-robust AR interval for the linear return is $[-0.01, 0.44]$ against the Wald interval $[0.06, 0.16]$ with 30 instruments, and $[-0.01, 0.26]$ against $[0.03, 0.18]$ with 3: 2–5 times wider, and including zero. With 3 instruments ($K = 4$) a formula with four constants can fit the moments exactly (Proposition 4); with 30, the compulsory-schooling variation is too small to tell shapes apart. A confident formula would have been wrong here; the method does not give one.
+- *Selection.* With the 30 instruments the method selects `log(0.075 (s + 1))`, a concave return profile (0.10 per year at 9 years of schooling, 0.07 at 13, 0.06 at 17), which is also plain PySR's own pick: the moments do not move the formula away from the conditional-mean shape. With the 3 instruments BIC alone selects `log(s) − 2.588`, and BIC + structure a constant, 0.00024: no formula in schooling at all.
+- *The diagnostic: "weakly identified" with 30 instruments, "rejected" with 3.* With 30 instruments, 21 of the 27 other candidates are not rejected, the farthest 1.17 sd from the selected formula. With 3, the selected constant fails its own S test at the margin (9.6 against 9.5) and 16 of the 21 other candidates are not rejected, the farthest 4.71 sd away and the linear return of 0.103 among them. The identification-robust AR interval for the linear return is $[-0.01, 0.44]$ against the Wald interval $[0.06, 0.16]$ with 30 instruments, and $[-0.01, 0.26]$ against $[0.03, 0.18]$ with 3: 2–5 times wider, and including zero. With 3 instruments ($K = 4$) a formula with four constants can fit the moments exactly (Proposition 4); with 30, the compulsory-schooling variation is too small to tell shapes apart. A confident formula would have been wrong here; the method does not give one.
 - The sieve-2SLS curve shows the NPIV instability the plan anticipated: with 3 instruments it moves by $-1.0$ log points between 8 and 12 years and by $+2.5$ between 12 and 16.
 
 ### 12.6 Search budget and templates
 
-The cells where the Phase 2–6 search rarely proposed the law (§11, "Before the paper"): D1 and D3 × the kink and saturation laws (seeds 0–11, paired with the Phase 4 runs) and the two quadratic labour-supply laws (seeds 0–19, paired with Phase 6); 88 runs, four arms each, 352 analyses. Arms: the **base** budget (40 iterations, 31 populations, size ≤ 15, from the saved fronts); base **+ templates** (`symiv.templates`: 11 textbook shapes with free constants, scored like any candidate); a **large** budget (200 iterations, 40 populations, size ≤ 25, two restarts pooled: about eight times the compute, 2–2.7 minutes per run instead of 6–19 seconds); and large + templates. Plain PySR and distillation only, plus the library path; the one-step front is left out so the arms compare. Selection by BIC + structure. Script `experiments/phase7_budget.py`; full tables with intervals and paired tests in [experiments/phase7/budget.md](experiments/phase7/budget.md).
+The cells where the base search of §12.1–12.5 rarely proposed the law (§11, "Before the paper"): D1 and D3 × the kink and saturation laws (seeds 0–11, paired with the Phase 4 runs) and the two quadratic labour-supply laws (seeds 0–19, paired with Phase 6); 88 runs, four arms each, 352 analyses. Arms: the **base** budget (40 iterations, 31 populations, size ≤ 15, from the saved fronts); base **+ templates** (`symiv.templates`: 11 textbook shapes with free constants, scored like any candidate); a **large** budget (200 iterations, 40 populations, size ≤ 25, two restarts pooled: about eight times the compute, 2–2.7 minutes per run instead of 6–19 seconds); and large + templates. Plain PySR and distillation only, plus the library path; the one-step front is left out so the arms compare. Selection by BIC + structure. Script `experiments/phase7_budget.py`; full tables with intervals and paired tests in [experiments/phase7/budget.md](experiments/phase7/budget.md).
 
 **Coverage → recovery** (pooled candidates; coverage = some candidate has the true form):
 
 | Cell | Law | Base | Base + templates | Large | Large + templates |
 |---|---|---|---|---|---|
-| D1 | $x - 0.8\max(x - 1.5, 0)$ | 0% → 0% | 100% → 0% | 8% → 0% | 100% → 0% |
-| D1 | $3x/(1 + x)$ | 50% → 42% | 100% → **67%** | 42% → 17% | 100% → 50% |
+| D1 | $x - 0.8\max(x - 1.5, 0)$ | 0% → 0% | 100% → 8% | 8% → 0% | 100% → 8% |
+| D1 | $3x/(1 + x)$ | 50% → 33% | 100% → **58%** | 42% → 17% | 100% → 42% |
 | D3 | $x - 0.8\max(x - 1.5, 0)$ | 0% → 0% | 100% → 0% | 0% → 0% | 100% → 0% |
-| D3 | $3x/(1 + x)$ | 25% → 0% | 100% → 8% | 42% → 17% | 100% → 8% |
-| Labour, $\pi = 0.5$ | $5 + 2\log w - 0.6(\log w)^2$ | 45% → 0% | 100% → 0% | 90% → 5% | 100% → 0% |
-| Labour, $\pi = 1$ | $5 + 0.5\log w - 0.6(\log w)^2$ | 20% → 20% | 100% → **75%** | 95% → 60% | 100% → 60% |
-| **All 88 runs** | | 25% → 10% | 100% → **27%** | 55% → 19% | 100% → 22% |
-| Recovery given coverage | | 41% | 27% | 35% | 22% |
-| Candidates per run (median) | | 24–30 | 34–40 | 57–68 | 68–80 |
-| Wrong formulas that outscore the truth, per run | | 2.9 | 3.8 | 4.8 | 5.8 |
+| D3 | $3x/(1 + x)$ | 25% → 0% | 100% → 25% | 42% → 33% | 100% → 25% |
+| Labour, $\pi = 0.5$ | $5 + 2\log w - 0.6(\log w)^2$ | 45% → 10% | 100% → 10% | 90% → 20% | 100% → 20% |
+| Labour, $\pi = 1$ | $5 + 0.5\log w - 0.6(\log w)^2$ | 20% → 20% | 100% → **90%** | 95% → 75% | 100% → 85% |
+| **All 88 runs** | | 25% → 11% | 100% → **35%** | 55% → 28% | 100% → 34% |
+| Recovery given coverage | | 45% | 35% | 52% | 34% |
+| Candidates per run (median) | | 23–30 | 34–40 | 57–68 | 68–80 |
+| Wrong formulas that outscore the truth, per run | | 2.1 | 2.5 | 3.8 | 4.2 |
 
-Paired on the same data: large vs. base, coverage +33 / −7 runs ($p < 0.001$), recovery +13 / −5 ($p = 0.10$); base + templates vs. base, recovery +15 / −0 ($p < 0.001$); large + templates vs. large, +4 / −2 ($p = 0.69$).
+Paired on the same data: large vs. base, coverage +33 / −7 runs ($p < 0.001$), recovery +20 / −5 ($p = 0.004$); base + templates vs. base, recovery +21 / −0 ($p < 0.001$); large + templates vs. large, +6 / −1 ($p = 0.125$); base + templates vs. large, +11 / −5 ($p = 0.21$).
 
-1. **A larger search budget buys coverage, not recovery.** Eight times the compute raised coverage from 25% to 55% of runs, and found the three-constant quadratic labour law in 90–95% of runs instead of 20–45%. Recovery rose only from 10% to 19%, not significantly, because the extra candidates bring extra wrong formulas that outscore the truth: 4.8 per run instead of 2.9, and recovery given coverage fell from 41% to 35%. In the D1 saturation cell the large budget *lost* 4 runs the base budget had recovered (42% → 17%). This is Theorem 2's complexity channel and the Phase 4 pooling result again: the size of the candidate pool is a cost in itself.
-2. **Templates buy coverage for free, and recovery where the moments separate the law.** With the true form always a candidate, the quadratic labour law at $\pi = 1$ went from 20% to 75% ($p = 0.001$; the template or an equivalent rearrangement is the pick in 15 of 20 runs) and the saturation law in D1 from 42% to 67%. Base + templates is the best arm overall (27%), at the base cost. Adding the large budget's candidates to the templates makes things worse (22%): more candidates, more beaters.
-3. **Where nothing helps, the limit is separation.** The kink law is never recovered: even with the template in the pool, a one- or two-constant formula such as $x^{0.54}$ beats the three-constant kink under BIC + structure, because the moments barely distinguish them (the kink pays about 22 more in penalty and gains less than that in $J$); in D3, where only 6% of the regressor's mass lies past the kink, the identity $x$ wins. The quadratic labour law at $\pi = 0.5$ is found by the large budget in 90% of runs and selected in 5%: only 7% of wages lie past its peak (§12.5). The paper states both as limits: a threshold or a bend has to be inside the data and inside the instrument's reach.
-4. **The method to present:** cheap generators (plain PySR and distillation at the base budget, and the library path) plus the template library, selection by BIC + structure, then the identification diagnostic. A larger free search is optional; if used, its candidates should be pruned before pooling, not added wholesale.
+1. **A larger search budget buys coverage and, without templates, recovery.** Eight times the compute raised coverage from 25% to 55% of runs, and found the three-constant quadratic labour law in 90–95% of runs instead of 20–45%. Recovery rose from 11% to 28% ($p = 0.004$), most of it in one cell: the quadratic labour law at $\pi = 1$, from 20% to 75% (+12 / −1, $p = 0.003$). The extra candidates also bring extra wrong formulas that outscore the truth, 3.8 per run instead of 2.1, and in the D1 saturation cell the large budget lost 3 runs the base budget had recovered and gained 1 (33% → 17%): the size of the candidate pool is a cost (Theorem 2's complexity channel), here smaller than the gain in coverage.
+2. **Templates buy the same for free, and with them the larger budget adds nothing.** With the true form always a candidate, the quadratic labour law at $\pi = 1$ went from 20% to 90% ($p < 0.001$; the template or an equivalent rearrangement is the pick in 18 of 20 runs) and the saturation law in D1 from 33% to 58%. Base + templates is the best arm overall (35%), at the base cost; adding the large budget's candidates to the templates gives 34% (+4 / −5 runs).
+3. **Where nothing helps, the limit is separation.** The kink law is recovered in one run of 24, and only with its template in the pool: a one-constant formula such as $x^{0.56}$ beats the three-constant kink under BIC + structure, because the moments barely distinguish them (the kink pays about 24 more in penalty and gains less than that in $J$); in D3, where only 6% of the regressor's mass lies past the kink, formulas such as $1.8x/\max(1.8, x)$ win, with an error of 0.13–0.14 sd. The quadratic labour law at $\pi = 0.5$ is found by the large budget in 90% of runs and selected in 20% (10% at the base budget): only 7% of wages lie past its peak (§12.5). The paper states both as limits: a threshold or a bend has to be inside the data and inside the instrument's reach.
+4. **The method to present:** cheap generators (plain PySR and distillation at the base budget, and the library path) plus the template library, selection by BIC + structure, then the identification diagnostic. A larger free search is optional: without templates it raised recovery on the laws the base search rarely proposes, and with them it added nothing.
+
+### 12.7 The selection statistic (Phase 8)
+
+Which $J$ should enter the criterion of §6.3? Five versions were scored on identical candidates, with the same constants bound, penalties and recovery check, so that only the weight inside the statistic differs:
+
+- **two-step**: Hansen's $J$ with a robust weight estimated from each candidate's own residuals (the statistic of §12.1–12.2);
+- **common scale, true variance**: the 2SLS criterion divided by the true error variance (infeasible; a benchmark);
+- **common scale, sieve variance**: the same divided by the residual variance of a sieve-2SLS fit (feasible; over the runs it is 1.02 times the true variance at the median, 0.57–2.26 from the 5th to the 95th percentile);
+- **own scale**: the same divided by the candidate's own residual variance;
+- **pilot robust weight**: one heteroskedasticity-robust weight from a pilot sieve-2SLS fit, shared by all candidates (the method's statistic, §6.3).
+
+**Rescoring the saved fronts.** 1,050 saved runs of §12.3 with $n \le 10{,}000$, no new searches (`experiments/phase8_commonscale.py`; full tables, by cell and by candidate set, in [experiments/phase8/summary.md](experiments/phase8/summary.md)). Pooled candidates; recovery of the true form:
+
+| Runs | Statistic | BIC | **BIC + structure** | Recovery given coverage | Wrong formulas that outscore the truth, per run | Median error of the pick |
+|---|---|---|---|---|---|---|
+| Balanced grid, 12 seeds per cell, $n \le 5000$ (456) | Two-step | 51% | 60% | 79% | 3.31 | 0.030 |
+| | Common scale, true variance | 56% | 65% | 86% | 2.71 | 0.027 |
+| | Common scale, sieve variance | 54% | 64% | 85% | 2.86 | 0.030 |
+| | Own scale | 48% | 56% | 75% | 3.46 | 0.039 |
+| | **Pilot robust weight** | 55% | **64%** | 85% | 3.04 | 0.031 |
+| Strong instruments, D1–D4, all seeds (380) | Two-step | 56% | 68% | 86% | 1.98 | 0.025 |
+| | Common scale, true variance | 57% | 69% | 87% | 1.78 | 0.024 |
+| | Common scale, sieve variance | 57% | 69% | 87% | 1.91 | 0.024 |
+| | Own scale | 53% | 65% | 82% | 2.07 | 0.026 |
+| | **Pilot robust weight** | 57% | **68%** | 86% | 2.05 | 0.027 |
+| Weak instrument, D5, all seeds (250) | Two-step | 0% | 0% | 1% | 12.30 | 1.000 |
+| | Common scale, true variance | 9% | 17% | 41% | 10.11 | 0.527 |
+| | Common scale, sieve variance | 9% | 16% | 39% | 10.06 | 0.518 |
+| | Own scale | 0% | 0% | 1% | 13.06 | 1.000 |
+| | **Pilot robust weight** | 9% | **18%** | 43% | 10.08 | 0.520 |
+| $n$-scaling cells, D1 strong setting, all seeds (324) | Two-step | 72% | 85% | 85% | 0.60 | 0.022 |
+| | Common scale, true variance | 77% | 94% | 94% | 0.39 | 0.021 |
+| | Common scale, sieve variance | 77% | 94% | 94% | 0.38 | 0.021 |
+| | Own scale | 72% | 89% | 89% | 0.56 | 0.022 |
+| | **Pilot robust weight** | 74% | **89%** | 89% | 0.64 | 0.023 |
+
+Paired on the same runs, BIC + structure, against the two-step statistic (runs won / lost, exact McNemar): pilot weight +34 / −14 on the balanced grid ($p = 0.006$), +12 / −11 in D1–D4 ($p = 1$), +44 / −0 in D5, +28 / −16 in the $n$-scaling cells ($p = 0.10$); common scale with the sieve variance +34 / −14, +10 / −5, +40 / −0 and +31 / −3; own scale −15 on the balanced grid (+15 / −30, $p = 0.04$). As a check of the computation, the pilot-weight column agrees with the selections of §12.3, computed separately from the same fronts, in 9,992 of 9,992 comparisons.
+
+**Conditionally heteroskedastic errors.** The designs above have errors whose variance hardly depends on the instrument, where a common scalar scale is efficient. A new design makes it depend on it: D1 in the strong-endogeneity setting with the error multiplied by $\exp(hZ - h^2)$, so that the error variance at $Z = 1$ is $e^{4h}$ times that at $Z = -1$ (7.4 for $h = 0.5$, 55 for $h = 1$). Power and log laws, $n = 1000$ and 2000, 30 seeds: 360 new searches (plain PySR, distillation and the library path, pooled; `experiments/phase8_hetero.py`; by cell in [experiments/phase8/hetero.md](experiments/phase8/hetero.md)). Recovery with BIC + structure (BIC alone in parentheses), 120 runs per row:
+
+| $h$ | Two-step | Common scale, true variance | Common scale, sieve variance | Own scale | **Pilot robust weight** |
+|---|---|---|---|---|---|
+| 0 | 80% (71%) | 92% (81%) | 92% (82%) | 87% (71%) | **85%** (74%) |
+| 0.5 | 87% (83%) | 70% (57%) | 73% (62%) | 61% (42%) | **88%** (78%) |
+| 1 | 89% (74%) | 41% (29%) | 43% (33%) | 28% (22%) | **82%** (78%) |
+
+| $h$ | Wrong formulas that outscore the truth under BIC, per run: two-step / common scale, sieve / pilot | Median error of the pick: two-step / common scale, sieve / pilot |
+|---|---|---|
+| 0 | 0.53 / 0.27 / 0.62 | 0.031 / 0.027 / 0.030 |
+| 0.5 | 0.49 / 1.18 / 0.62 | 0.029 / 0.036 / 0.032 |
+| 1 | 0.54 / 4.17 / 1.15 | 0.012 / 0.197 / 0.020 |
+
+Paired, BIC + structure: pilot weight against two-step, +26 / −26 over the 360 runs (+14 / −8 at $h = 0$, +7 / −5 at $h = 0.5$, +5 / −13 at $h = 1$, $p = 0.10$); pilot weight against the common scale with the sieve variance, +2 / −11 at $h = 0$ ($p = 0.02$), +19 / −1 at $h = 0.5$, +49 / −2 at $h = 1$.
+
+1. **A weight estimated from each candidate's own residuals scores a badly fitting formula leniently.** Its weight matrix contains the misfit, so a wrong formula's $J$ is deflated. Where the instruments separate the law well this costs nothing (D1–D4: 68% with either robust weight); where they do not it decides the selection. Under the weak instrument the two-step statistic selects the true form in one run of 250, and in 47 of the 50 log-law runs its pick has one constant; the pilot weight selects the log form in 66% of those runs and the power form in 24%. For the power law at $n = 1000$ in the strong-endogeneity setting, recovery is 50% with the two-step statistic and 76% with the pilot weight (74% and 88% at $n = 2000$). The own-scale statistic has the same defect and is the worst of the five on the balanced grid.
+2. **A common scalar scale is the best statistic under homoskedastic errors and fails under heteroskedastic ones.** It leads in the $n$-scaling cells (94% against 89% for the pilot weight and 85% for two-step) and at $h = 0$ (92% against 85% and 80%). With $h = 1$ it recovers 43% against 82–89% for the two robust weights, with four wrong formulas outscoring the truth per run and a median error of 0.20 sd. The true variance does no better than the sieve estimate, so the failure is the scalar weight's and not the estimate's.
+3. **The pilot robust weight is the only version that fails in neither setting, and it is not uniformly best.** On the saved fronts it recovers as much as the two-step statistic where the instruments separate the law well and more where they do not, and under heteroskedasticity it stays close to it while the scalar scales collapse; at $h = 1$ it is behind (82% against 89%; 5 runs won, 13 lost, $p = 0.10$), and under homoskedastic errors it is behind the common scale (2 won, 11 lost at $h = 0$). Over the 360 heteroskedastic-design runs the two robust weights tie, 26 runs each.
+4. **What the change of statistic cost.** Three results are worse under the pilot weight than under the two-step statistic, on the same candidates:
+   - *The identification diagnostic.* With the two-step selection it flagged every weak-instrument run and 4% of the correct strong-instrument selections; with the pilot weight it flags 97% and 7% (§12.4). In the seven weak-instrument runs it does not flag, every candidate the data do not reject lies within $\tau$ of the selected formula.
+   - *Large samples.* In the $n$-scaling cells at $n = 10{,}000$ the pilot weight with the structure term recovers the power law in 83% of runs and the log law in 92%, against 100% for the two-step and common-scale statistics, and at $n = 20{,}000$ and 50,000 a near-duplicate of the power law still wins in one run of twelve (§12.3).
+   - *Synthetic Engel data.* The pipeline test of §12.5 returns a near-duplicate of the planted Working–Leser line, within 0.10 sd of it, and not the line, which the two-step statistic selected.
+5. **Limits.** The pilot is one choice, a sieve-2SLS curve whose number of terms is chosen by cross-validation on the moment criterion; other pilots were not tried. The heteroskedastic design is one design with two laws and two sample sizes. The experiments of §12.1 and §12.2 were not rerun and use the two-step statistic with BIC and no structure term. For what the theory covers, see §7 and THEORY.md (Remark 5 to Theorem 1; the remark after Corollary 2.5): consistency holds for the pilot weight when the eigenvalues of the weight stay bounded and bounded away from zero, which follows from a fixed-dimension convergence of the sieve fit that is not verified, and the finite-sample bound holds for it only on an event whose probability is not bounded.
 
 ## 13. Code
 
@@ -742,8 +843,10 @@ For referees and replicators, [REPLICATION.md](REPLICATION.md) has the exact sof
 src/symiv/
   dgp/            laws and designs D1-D6 (§8.1, §8.2)
   criteria/       instrument bases, Nystrom features, the criterion ||A'r||^2 / n (§6.2)
-  gmm.py          two-step GMM refit with bounded constants; Hansen's J (§6.3)
-  selection.py    MMSC selection over the Pareto front; least-squares selection for plain SR (§6.3)
+  gmm.py          GMM refit with bounded constants; Hansen's J with the pilot robust weight (pilot_weight) or the
+                  candidate's own two-step weight (§6.3)
+  selection.py    MMSC selection over the Pareto front (defaults: pilot robust weight, structure term 0.5);
+                  least-squares selection for plain SR (§6.3)
   recovery.py     form recovery and SRBench's SymPy check (§8.1)
   metrics.py      function, extrapolation and elasticity errors; implied constants (§8.1)
   diagnostics.py  success / search failure / statistical failure (§7)
@@ -768,8 +871,10 @@ experiments/
   phase6_ak.py        Phase 6: the Angrist–Krueger stress test on the 1980 census extract (§8.3)
   phase6_engel.py     Phase 6: Engel curves on the FES 1995 extract, 7 shares x 3 subsamples; --synthetic runs a self-test (§8.3)
   phase7_budget.py    Before the paper: a larger search budget and the template library on the 3-constant and threshold laws (§12.6)
+  phase8_commonscale.py  Phase 8: five versions of the selection statistic on the saved Phase 4 fronts (§12.7)
+  phase8_hetero.py    Phase 8: the same comparison under conditionally heteroskedastic errors: search, analysis, report (§12.7)
   fetch_data.py       downloads the two public application files into data/ (§8.3)
-  phase2/ ... phase7/  one JSON record per run, and summary.md
+  phase2/ ... phase8/  one JSON record per run, and summary.md
 tests/            pytest; `pytest -m julia` runs the PySR tests, `pytest -m slow` the DeepIV test
 THEORY.md         Phase 5: assumptions, theorems and proofs (§7)
 lean/             Lean 4 + Mathlib formalization of the deterministic content of the theory: one file per result (except Lemma 2, Corollary 1.1 and Lemma 4(b)) under SymbolicIV/, FORMALIZATION_PLAN.md, REPORT.md (the 7 GB build cache under lean/.lake is git-ignored)
@@ -797,18 +902,22 @@ python experiments/phase3.py --shard 0 --of 2     # and --shard 1 --of 2 in para
 python experiments/phase3_report.py
 python experiments/phase4.py --grid breadth nscale nomax cf --shard 0 --of 2   # and --shard 1 --of 2 in parallel,
                                                   # each with PYTHON_JULIACALL_THREADS=4; about 6 hours of wall time
-python experiments/phase4_analysis.py --workers 8               # about 2.5 hours for all 1,098 fronts
+python experiments/phase4_analysis.py --workers 8               # about 3 h 20 min for all 1,098 fronts
 python experiments/phase4_analysis.py --separation --workers 8  # about 25 minutes
 python experiments/phase4_report.py
-python experiments/phase5_inference.py --workers 8  # minutes; then phase5_split.py and phase5_report.py
-python experiments/phase5_identification.py --workers 8; python experiments/phase5_report.py
-python experiments/phase6_simulated.py --part search; then --part analyze --workers 8; --part report   # about 1 hour
+python experiments/phase5_inference.py --workers 8  # about 5 minutes; then phase5_split.py (4 minutes) and phase5_report.py
+python experiments/phase5_identification.py --workers 8; python experiments/phase5_report.py           # about 40 minutes
+python experiments/phase6_simulated.py --part search; then --part analyze --workers 8; --part report   # about 1.5 hours
 python experiments/fetch_data.py                  # ak91.dta and engel95.csv into data/ (needs ".[apps]")
-python experiments/phase6_ak.py; python experiments/phase6_engel.py --data data/engel95.csv            # about 30 minutes
+python experiments/phase6_ak.py; python experiments/phase6_engel.py --data data/engel95.csv            # about 45 minutes
 python experiments/phase4.py --grid headline      # the paper's cells to 50 seeds: about 8 hours; then phase4_analysis.py,
                                                   # phase4_report.py, phase5_identification.py, phase5_report.py
-python experiments/phase7_budget.py --part search; then --part analyze --workers 8; --part report      # about 5 hours
+python experiments/phase7_budget.py --part search; then --part analyze --workers 8; --part report      # about 6.5 hours
+python experiments/phase8_commonscale.py --workers 8; then --report                                    # about 1 h 45 min
+python experiments/phase8_hetero.py --part search; then --part analyze --workers 8; --part report      # about 3 h 40 min
 ```
+
+The times are measured with 8 workers on the machine described in REPLICATION.md §3, which has every step's time. The scripts of §12.1 and §12.2 (`phase2.py`, `phase3.py`) pin the selection rule those experiments were run with, the two-step statistic with BIC and no structure term, so that rerunning them reproduces their tables; every later script uses the defaults of `symiv.selection`.
 
 Phase 4 runs for longer than a terminal session should be trusted with. On Windows, start each search as a detached process with logs, e.g. `Start-Process .venv\Scripts\python.exe -ArgumentList "-u","experiments\phase4.py",... -WindowStyle Hidden -RedirectStandardOutput experiments\phase4\logs\search-0.out.log -RedirectStandardError experiments\phase4\logs\search-0.err.log`; elsewhere use `nohup ... &`. Every script skips finished runs, so an interrupted job resumes where it stopped. `logs/` is git-ignored.
 

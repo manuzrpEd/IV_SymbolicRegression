@@ -11,18 +11,19 @@
 \toprule
 Law, set & Rule & \makecell{Same-sample\\$n = 1000$} & \makecell{Split\\$1000 + 1000$} & \makecell{Same-sample\\$n = 2000$} & Beaters \\
 \midrule
-$2x^{0.7}$, pooled & BIC & 33\% & 45\% & 33\% & 1.92 / 1.37 / 1.50 \\
-$2x^{0.7}$, pooled & BIC + structure & 42\% & 47\% & \textbf{67\%} & \\
-$2x^{0.7}$, distilled & BIC & 50\% & 73\% & 67\% & 0.50 / 0.33 / 0.42 \\
-$2x^{0.7}$, distilled & BIC + structure & 58\% & 72\% & \textbf{83\%} & \\
-$1 + 2\log x$, pooled & BIC & 58\% & 83\% & 100\% & 0.42 / 0.12 / 0.17 \\
-$1 + 2\log x$, pooled & BIC + structure & 83\% & 92\% & \textbf{100\%} & \\
-$1 + 2\log x$, distilled & BIC & 100\% & 98\% & 92\% & 0.00 / 0.00 / 0.08 \\
+$2x^{0.7}$, pooled & BIC & 42\% & 65\% & 50\% & 2.25 / 0.80 / 1.00 \\
+$2x^{0.7}$, pooled & BIC + structure & 58\% & 83\% & \textbf{92\%} & \\
+$2x^{0.7}$, distilled & BIC & 58\% & 82\% & 75\% & 0.58 / 0.22 / 0.58 \\
+$2x^{0.7}$, distilled & BIC + structure & 83\% & 88\% & \textbf{100\%} & \\
+$1 + 2\log x$, pooled & BIC & 67\% & 72\% & 92\% & 0.33 / 0.23 / 0.17 \\
+$1 + 2\log x$, pooled & BIC + structure & 83\% & \textbf{93\%} & 92\% & \\
+$1 + 2\log x$, distilled & BIC & 92\% & 87\% & 83\% & 0.00 / 0.03 / 0.08 \\
+$1 + 2\log x$, distilled & BIC + structure & 100\% & \textbf{90\%} & 83\% & \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Each cell of Table~\ref{tab:split} has 12 candidate sets, so the split figures (60 selections) are not 60 independent trials. The mechanism of \res{Corollary}{2.3} is real: wrong candidates that beat the true form become rarer when they were not fitted to the selection sample's noise, fewer even than in same-sample selection at $n = 2000$. But with the structure term, same-sample selection on the full sample beats split selection in all three BIC + structure cells, because halving the selection sample halves $n\delta_s$ in channel (I) of \res{Theorem}{2}, and the failures that remain in these cells are separation failures, which splitting makes worse.
+Each cell of Table~\ref{tab:split} has 12 candidate sets, so the split figures (60 selections) are not 60 independent trials. The mechanism of \res{Corollary}{2.3} is visible for the power law: wrong candidates that beat the true form become rarer when they were not fitted to the selection sample's noise (2.25 to 0.80 per run in the pooled set, 0.58 to 0.22 in the distilled set), fewer even than in same-sample selection at $n = 2000$. For the log law, which has few such candidates to begin with, the counts barely move. With the structure term, same-sample selection on the full sample beats split selection in the two power-law cells (92\% against 83\% and 100\% against 88\%), as expected if the failures that remain there are separation failures, since halving the selection sample halves $n\delta_s$ in channel (I) of \res{Theorem}{2}. In the two log-law cells split selection does as well or better (93\% against 92\% and 90\% against 83\%). With 12 candidate sets per cell, none of these differences is large relative to sampling error.
 
 \begin{table}[ht]
 \centering\small
@@ -32,9 +33,9 @@ Each cell of Table~\ref{tab:split} has 12 candidate sets, so the split figures (
 \toprule
 & $\tau = 0.2$ (default) & $\tau = 0.1$ \\
 \midrule
-False alarms & 4\% & 14\% \\
-Statistical failures caught & 30\% & 58\% \\
-Weak-instrument runs flagged & 100\% & 100\% \\
+False alarms & 7\% & 17\% \\
+Statistical failures caught & 24\% & 48\% \\
+Weak-instrument runs flagged & 97\% & 100\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -52,11 +53,12 @@ First Monte Carlo (Section~\ref{sec:mc-first}) & 280 & 2.4 h of search \\
 Baselines (Section~\ref{sec:mc-baselines}) & 300 & 8.0 h over all baselines and variants \\
 Full grid, 12 seeds (Section~\ref{sec:mc-grid}) & 528 & 11.8 h of search \\
 Headline cells to 50 seeds & 570 & 8.2 h of search \\
-Analysis of the 1{,}098 fronts, separation margins & & 2 h 20 min + 25 min, 8 workers \\
-Simulations of the theory (Sections~\ref{sec:mc-theory}--\ref{sec:mc-discrete}) & 5{,}802 fits & about 25 min \\
-Simulated environments (Section~\ref{sec:apps-sim}) & 140 & 20 min of search + 12 min of analysis \\
-Engel curves, Angrist--Krueger (Sections~\ref{sec:engel}--\ref{sec:ak}) & 21 + 2 & 15 min + 15 min \\
-Search budget and templates (Section~\ref{sec:budget}) & 88 $\times$ 2 restarts & 3 h 20 min of search + 1 h 26 min of analysis \\
+Analysis of the 1{,}098 fronts, separation margins & & 3 h 22 min + 25 min, 8 workers \\
+Simulations of the theory (Sections~\ref{sec:mc-theory}--\ref{sec:mc-discrete}) & 11{,}543 fits & about 50 min \\
+Simulated environments (Section~\ref{sec:apps-sim}) & 140 & 20 min of search + 38 min of analysis \\
+Engel curves, Angrist--Krueger (Sections~\ref{sec:engel}--\ref{sec:ak}) & 21 + 2 & 13 min of search + 10 min, and 19 min \\
+Search budget and templates (Section~\ref{sec:budget}) & 88 $\times$ 2 restarts & 3 h 20 min of search + 3 h 8 min of analysis \\
+Comparison of statistics (Section~\ref{sec:mc-statistic}) & 1{,}050 rescored, 360 new & 1 h 46 min; 3 h of search + 37 min of analysis \\
 \bottomrule
 \end{tabular}}
 \end{table}

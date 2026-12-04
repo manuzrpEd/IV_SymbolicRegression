@@ -50,12 +50,31 @@ Given a sample criterion $Q_n$ (Section~\ref{sec:criteria}), the estimator works
 \item \textbf{Refit.} Each candidate tree $s$ gets $\hat\theta_s \in \argmin_{\theta \in \Theta_s}Q_n(f_s(\cdot;\theta))$; write $\hat Q_s = Q_n(f_s(\cdot;\hat\theta_s))$.
 \item \textbf{Select.}
 \begin{equation}
-\hat s \in \argmin_{s \in \hat\Sc}\ \crit_n(s), \qquad \crit_n(s) = \frac{n\hat Q_s}{\hat\sigma^2} + \pen_n(s), \qquad \pen_n(s) = p_s\kappa_n + w\,\ell_s\log m.
+\hat s \in \argmin_{s \in \hat\Sc}\ \crit_n(s), \qquad \crit_n(s) = J_n(s) + \pen_n(s), \qquad \pen_n(s) = p_s\kappa_n + w\,\ell_s\log m.
 \label{eq:crit}
 \end{equation}
 Ties go to fewer constants, then fewer nodes.
-\item \textbf{Estimate.} $\hat f = f_{\hat s}(\cdot;\hat\theta_{\hat s})$.
+\item \textbf{Estimate.} $\hat f$ is the selected formula with its refitted constants.
 \end{enumerate}
-The ingredients: $\hat\Sc \subseteq \Sc_L$ is the candidate set, from any generator (Section~\ref{sec:generators}); $\hat\sigma^2 \to_p \sigma_*^2 \in (0, \infty)$ is the scale that turns $nQ_n$ into a $J$ statistic (exactly so with the 2SLS weight under conditional homoskedasticity, or with the efficient weight; \res{Theorem}{1} needs only an $O_p(1)$ bound at the truth, not the $\chi^2$ calibration); $\kappa_n$ is the per-constant penalty, $\ln n$ (BIC), $2.01\ln\ln n$ (HQIC) or $2$ (AIC); and $w \ge 0$ is the weight of the structure term. With $\kappa_n = \ln n$ and $w = 0$ the rule is the MMSC-BIC of \citet{andrewslu2001}, since $J_n - (K - p)\ln n = \crit_n - K\ln n$, with $p$ the number of free constants, not the node count. ``BIC + structure'' is $w = 0.5$, the value used throughout; $w = 1$ did equally well. Section~\ref{sec:theory} explains the role of each term.
+The statistic $J_n(s)$ scores the fit of every candidate with one weight. For the GMM criterion with instruments $b(Z) \in \R^K$ and moments $\hat g(s,\theta) = n^{-1}\sum_ib(Z_i)(y_i - f_s(X_i;\theta))$,
+\begin{equation}
+J_n(s) = n\min_{\theta \in \Theta_s}\hat g(s,\theta)'\hat\Omega^{-1}\hat g(s,\theta), \qquad \hat\Omega = \frac1n\sum_ib(Z_i)b(Z_i)'\bigl(y_i - \tilde f(X_i)\bigr)^2, \qquad \hat f = f_{\hat s}(\cdot;\tilde\theta_{\hat s}),
+\label{eq:pilot}
+\end{equation}
+where $\tilde f$ is a pilot estimate that does not depend on the candidates, in the implementation the sieve 2SLS curve of Section~\ref{sec:generators}, $\tilde\theta_s$ is the minimizer, and $\hat\Omega^{-1}$ is read as the pseudo-inverse when $\hat\Omega$ is singular. This is Hansen's $J$ with a heteroskedasticity-robust weight that is the same for every candidate. In the notation of the three steps it is $n\hat Q_s$ for the criterion $Q_n(f) = \hat g(f)'\hat\Omega^{-1}\hat g(f)$, a GMM criterion in the sense of \res{Lemma}{2}(a) whenever $\hat\Omega$ converges in probability to a positive definite matrix (and identifying under (A2$_K$)), for which $\tilde f$ need not be consistent (Section~\ref{sec:thm1}).
+
+Two other versions of the statistic appear in the paper. The \emph{common-scale} version is
+\begin{equation}
+J_n(s) = \frac{n\hat Q_s}{\hat\sigma^2}, \qquad \hat f = f_{\hat s}(\cdot;\hat\theta_{\hat s}),
+\label{eq:common-scale}
+\end{equation}
+with $Q_n$ any criterion of Section~\ref{sec:criteria} and $\hat\sigma^2 \to_p \sigma_*^2 \in (0, \infty)$ a scale common to all candidates. The results of Section~\ref{sec:theory} are stated for it; \eqref{eq:pilot} is the case with the weight $\hat\Omega^{-1}$ inside the criterion and $\hat\sigma^2 = 1$, and the 2SLS weight with $\hat\sigma^2$ a residual variance is the case that is efficient under conditional homoskedasticity. The \emph{two-step} version weights each candidate by the heteroskedasticity-robust matrix of its own first-step residuals:
+\begin{equation}
+J_n(s) = n\,\hat g(s,\tilde\theta_s)'\hat\Omega_s^{-1}\hat g(s,\tilde\theta_s), \qquad \hat\Omega_s = \frac1n\sum_ib(Z_i)b(Z_i)'\bigl(y_i - f_s(X_i;\hat\theta_s)\bigr)^2, \qquad \hat f = f_{\hat s}(\cdot;\tilde\theta_{\hat s}),
+\label{eq:two-step}
+\end{equation}
+where $\hat\theta_s$ minimizes the criterion with the 2SLS weight and $\tilde\theta_s$ is a second-step estimate that lowers the weighted criterion from its value at $\hat\theta_s$. This is Hansen's $J$ of each candidate after its own two-step GMM. It was the selection statistic of the first version of this paper, and it remains the statistic of the two early experiments of Sections~\ref{sec:mc-first} and~\ref{sec:mc-baselines}, which were not rerun. \res{Proposition}{1.2} shows that selection with it is consistent, but a weight that depends on the candidate scores a badly fitting formula leniently, and Section~\ref{sec:mc-statistic} compares the three versions on the same candidates: the two-step statistic loses recovery where the instruments separate the law weakly, and the 2SLS weight with a common scale fails under heteroskedastic errors.
+
+The other ingredients: $\hat\Sc \subseteq \Sc_L$ is the candidate set, from any generator (Section~\ref{sec:generators}); \res{Theorem}{1} needs only an $O_p(1)$ bound on the statistic at the truth, not its $\chi^2$ calibration; $\kappa_n$ is the per-constant penalty, $\ln n$ (BIC), $2.01\ln\ln n$ (HQIC) or $2$ (AIC); and $w \ge 0$ is the weight of the structure term. With $\kappa_n = \ln n$ and $w = 0$ the rule is the MMSC-BIC of \citet{andrewslu2001}, since $J_n - (K - p)\ln n = \crit_n - K\ln n$, with $p$ the number of free constants, not the node count. ``BIC + structure'' is $w = 0.5$, the value used throughout; $w = 1$ did equally well. Section~\ref{sec:theory} explains the role of each term.
 
 The event $\{\hat\Sc \cap \Sc_0^{\min} \ne \emptyset\}$, that the candidates contain a minimal true tree, is called \emph{coverage}. If it fails, the failure is a \emph{search failure}; if it holds and a wrong or non-minimal tree is selected, the failure is a \emph{statistical failure}. Coverage is a property of the generator, not of the selection rule, and the Monte Carlo reports the two separately.

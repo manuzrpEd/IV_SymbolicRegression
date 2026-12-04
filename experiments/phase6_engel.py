@@ -42,7 +42,8 @@ from symiv.baselines import fit_sieve_iv  # noqa: E402
 from symiv.baselines.library_iv import library_path_candidates  # noqa: E402
 from symiv.criteria import gmm_criterion  # noqa: E402
 from symiv.expressions import parametrize, variables  # noqa: E402
-from symiv.gmm import fit_gmm  # noqa: E402
+from symiv import selection  # noqa: E402
+from symiv.gmm import fit_gmm, pilot_weight  # noqa: E402
 from symiv.identification import ar_interval, identification_report, s_statistic, wald_se  # noqa: E402
 from symiv.selection import mmsc  # noqa: E402
 from symiv.templates import template_candidates  # noqa: E402
@@ -93,6 +94,7 @@ def run_one(y: np.ndarray, X: np.ndarray, Z: np.ndarray, seed: int = 0, searched
 
     # One scored candidate per distinct form; a candidate remembers every source that proposed it.
     kappa_s = np.log(N_SYMBOLS["default"] + 1)
+    W = pilot_weight(X, y, crit, kind=selection.WEIGHT) if selection.WEIGHT else None  # one weight for every candidate
     scored: dict[str, dict] = {}
     for src, exprs in sources.items():
         for e in exprs:
@@ -101,7 +103,7 @@ def run_one(y: np.ndarray, X: np.ndarray, Z: np.ndarray, seed: int = 0, searched
             if k in scored:
                 scored[k]["sources"].append(src)
                 continue
-            fit = fit_gmm(form, X, y, crit, n_starts=2)
+            fit = fit_gmm(form, X, y, crit, n_starts=2, weight=W)
             if not np.isfinite(fit.J):
                 continue
             bic = mmsc(fit, n, "bic")

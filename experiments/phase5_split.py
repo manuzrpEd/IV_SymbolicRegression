@@ -38,7 +38,8 @@ from phase4_analysis import N_SYMBOLS  # noqa: E402
 
 from symiv.dgp import simulate  # noqa: E402
 from symiv.expressions import parametrize  # noqa: E402
-from symiv.gmm import fit_gmm  # noqa: E402
+from symiv import selection  # noqa: E402
+from symiv.gmm import fit_gmm, pilot_weight  # noqa: E402
 from symiv.selection import mmsc  # noqa: E402
 
 OUT_DIR = Path(__file__).parent / "phase5"
@@ -54,7 +55,8 @@ def select(run: dict, info: dict, seed: int, label: str) -> list[dict]:
     X, y, n, law = s.X, s.y, s.n, s.law
     crit = default_criterion(s)
     kappa_s = np.log(N_SYMBOLS[run["ops"]] + X.shape[1])
-    true_bic = mmsc(fit_gmm(law.parametric, X, y, crit, theta0=np.array(law.values)), n, "bic")
+    W = pilot_weight(X, y, crit, kind=selection.WEIGHT) if selection.WEIGHT else None  # one weight for every candidate
+    true_bic = mmsc(fit_gmm(law.parametric, X, y, crit, theta0=np.array(law.values), weight=W), n, "bic")
     cands: dict[str, set] = {}
     for g in GENS:
         for e in run["fronts"].get(g, {}).get("exprs", []):
@@ -62,7 +64,7 @@ def select(run: dict, info: dict, seed: int, label: str) -> list[dict]:
     scored = []
     for c, gens in cands.items():
         form = parametrize(c, X.shape[1])
-        fit = fit_gmm(form, X, y, crit, n_starts=4, seed=run["seed"])
+        fit = fit_gmm(form, X, y, crit, n_starts=4, seed=run["seed"], weight=W)
         bic = mmsc(fit, n, "bic") if np.isfinite(fit.J) else np.inf
         scored.append(dict(expr=c, gens=gens, bic=bic, s05=bic + 0.5 * info[c]["nodes"] * kappa_s, **info[c]))
     out = []

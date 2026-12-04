@@ -10,15 +10,17 @@ from symiv.dgp.laws import Law, get_law
 
 DESIGN_DEFAULTS: dict[str, dict[str, float]] = {
     # Confounding: X = exp(pi Z + v), u = rho v + sigma eps.
-    "D1": dict(pi=1.0, rho=0.8, sigma=0.5),
+    # het (D1, D2, D4, D5; 0 = off): the error is scaled by exp(het Z - het^2), so Var(u | Z) grows with Z while
+    # E[u | Z] = 0 still holds; for a standard normal Z the unconditional variance of u is the same for every het.
+    "D1": dict(pi=1.0, rho=0.8, sigma=0.5, het=0.0),
     # Heteroskedastic first stage: X = exp(pi Z + exp(gamma Z) v). IV holds, control function fails.
-    "D2": dict(pi=1.0, rho=0.8, sigma=0.5, gamma=0.3),
+    "D2": dict(pi=1.0, rho=0.8, sigma=0.5, gamma=0.3, het=0.0),
     # Simultaneity: y = f0(X) + u and y = -kappa log X + gamma Z + e, solved for X.
     "D3": dict(gamma=1.0, kappa=1.0, sigma_u=0.5, sigma_e=0.5),
     # Discrete instrument with J support points; otherwise as D1.
-    "D4": dict(pi=1.0, rho=0.8, sigma=0.5, J=4),
+    "D4": dict(pi=1.0, rho=0.8, sigma=0.5, J=4, het=0.0),
     # Weak instrument: D1 with small pi.
-    "D5": dict(pi=0.1, rho=0.8, sigma=0.5),
+    "D5": dict(pi=0.1, rho=0.8, sigma=0.5, het=0.0),
     # Demand with a cost shifter (the mirror image of D3): y = f0(X) + u is a decreasing demand curve,
     # supply is y = kappa log X + gamma Z + e, shifted by Z; solved for the price X.
     "D6": dict(gamma=1.0, kappa=1.0, sigma_u=0.5, sigma_e=0.5),
@@ -72,6 +74,8 @@ def simulate(design: str, law: str | Law, n: int, seed: int = 0, **params: float
         scale = np.exp(p["gamma"] * Z) if design == "D2" else 1.0
         X = np.exp(p["pi"] * Z + scale * v)
         u = p["rho"] * v.sum(axis=1) / np.sqrt(d) + p["sigma"] * eps
+        if p["het"]:
+            u = u * np.exp(p["het"] * Z.sum(axis=1) / np.sqrt(d) - p["het"] ** 2)
         y = law(X) + u
         hidden = {"v": v, "u": u}
 
@@ -117,6 +121,8 @@ def conditional_mean(sample: Sample) -> np.ndarray:
     """
     if sample.design not in ("D1", "D5"):
         raise ValueError("closed form only for D1 and D5")
+    if sample.params["het"]:
+        raise ValueError("closed form only for het = 0")
     d = sample.X.shape[1]
     c = sample.params["rho"] / (np.sqrt(d) * (1.0 + sample.params["pi"] ** 2))
     return sample.f0 + c * np.log(sample.X).sum(axis=1)

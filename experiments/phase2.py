@@ -28,6 +28,8 @@ from symiv.metrics import elasticity, extrapolation_error, implied_constants, re
 from symiv.recovery import form_recovered
 from symiv.selection import PENALTIES, rerank, select_ls, select_mmsc
 
+OLD_RULE = dict(weight=None, structure=0.0)  # the rule these runs used: two-step J, BIC without the structure term
+
 OUT = Path(__file__).parent / "phase2" / "runs.jsonl"
 N = 2000
 SETTINGS = {
@@ -97,7 +99,7 @@ def run(u: dict) -> dict:
     exprs, cx = pareto_front(model)
     out["time_iv"] = time.time() - t
     out["front_size"] = len(exprs)
-    by_bic = select_mmsc(exprs, s.X, s.y, crit, complexities=cx, bound=u["C"])
+    by_bic = select_mmsc(exprs, s.X, s.y, crit, complexities=cx, bound=u["C"], **OLD_RULE)
     out["iv"] = {}
     for pen in PENALTIES:
         sel = by_bic if pen == "bic" else rerank(by_bic, N, pen)
