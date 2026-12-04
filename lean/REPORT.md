@@ -1,4 +1,4 @@
-# Report of the Lean 4 check (first run 2026-10-15; second run 2026-10-16)
+# Report of the Lean 4 check (first run 2026-10-15; second run 2026-10-16; third run 2026-12-04)
 
 Toolchain: Lean 4.35.0, Mathlib v4.35.0 (`lean-toolchain`, `lake-manifest.json`). `lake build` of the
 library `SymbolicIV` (14 modules, 4,762 lines) completed successfully in about two minutes after the Mathlib
@@ -8,7 +8,10 @@ only (two over-long lines; Mathlib's note that the files do not use the module s
 (2026-10-16) added U15 (`Thm2Conditioning.lean`), the lemmas `prop4b_restated` and `prop4b_restated_fin`
 to U10, and a general codomain for U14's statistic: 15 modules, about 5,030 lines, 110 `#print axioms`
 lines, all standard, and `lake build` succeeds. Its findings about the paper are recorded in THEORY.md §9
-(fifth pass).
+(fifth pass). The third run (2026-12-04) added U16 (`PilotWeight.lean`, 235 lines, twelve theorems): 16
+modules, 5,262 lines, 122 `#print axioms` lines, all standard, and `lake build` succeeds (9,064 jobs).
+U16 was written and compiled by one agent; the independent second check of the earlier units has not
+been run on it.
 
 How the run was organized: for each unit of [FORMALIZATION_PLAN.md](FORMALIZATION_PLAN.md) one agent wrote
 the file and compiled it; a second, independent agent then tried to show that the Lean statement is not the
@@ -41,6 +44,7 @@ checks is the paper's reasoning from those tools onward.
 | U13 | `Lemma3Algebra.lean` | Lemma 3 constants; Corollary 2.5 sandwich; trace bounds | faithful | yes | yes | standard |
 | U14 | `Thm1iiiSelected.lean` | Theorem 1(iii), selected-tree step | faithful | yes | yes | standard |
 | U15 | `Thm2Conditioning.lean` | Theorem 2, the conditioning clause: Lemma 3(b),(d) integrated on the event of (a), five events assembled (second run, 2026-10-16) | faithful with extra hypotheses (measurability of the events; the a.e. form of the conditional bound) | yes | yes | standard |
+| U16 | `PilotWeight.lean` | Theorem 1, fifth remark (the pilot weight), second paragraph: the deterministic core of the eigenvalue-bound argument (third run, 2026-12-04) | not independently checked; one added hypothesis (the true-tree bound in the consistency step) | yes | yes | standard |
 
 ## What the formalization says about the paper
 
@@ -162,6 +166,34 @@ AfterDraft branch.
   Added: measurability of the events (the event of (a) with respect to σ(Z_{1:n})) and the a.e. form
   of the conditional bound. The conditional union bound over trees that produces the aggregate event
   (d) is taken as given.
+- **U16 `PilotWeight.lean`** (third run). For one fixed sample, with the weight a function w on the
+  moment space such that a‖v‖² ≤ w(v) ≤ b‖v‖² (a = 1/λ_max(Ω̂), b = 1/λ_min(Ω̂)): J_n(s*) ≤ n w(ĝ(f₀))
+  gives J_n(s*) ≤ b n‖ĝ(f₀)‖² (`true_tree_bound`); δ ≤ ‖ĝ(s,θ)‖² for every θ gives J_n(s) ≥ a n δ,
+  pointwise, at an attained value and for the infimum (`wrong_tree_bound`, `wrong_tree_bound_of_eq`,
+  `wrong_tree_bound_iInf`); the wrong tree loses when a n δ + pen(s) > b n‖ĝ(f₀)‖² + pen(s*), and the
+  over-parameterized true tree when pen(s) − pen(s*) > b n‖ĝ(f₀)‖² (`selection_wrong`, `selection_over`
+  and their assembled forms); a first step with ‖ĝ(θ̂)‖² ≤ ‖ĝ(f₀)‖² followed by any second step with
+  w(ĝ(θ̃)) ≤ w(ĝ(θ̂)) keeps the true-tree bound (`descent_bound`), and with a first step that minimizes
+  a weighted criterion a₁‖v‖² ≤ w₁(v) ≤ b₁‖v‖² the bound holds with the extra factor b₁/a₁
+  (`descent_bound_weighted`); a weight chosen by any rule from a finite grid has the bounds min_j a_j > 0
+  and max_j b_j (`finite_grid`); and the selected candidate has
+  ‖ĝ_sel‖² ≤ (b n‖ĝ(f₀)‖² + pen(s*))/(a n) (`consistency_step`). Taken as hypotheses: the two-sided
+  bounds on w, stated for a quadratic form and not derived from the eigenvalues of a symmetric matrix;
+  the first-step and descent inequalities; δ; in `consistency_step`, J_n(s*) ≤ n w(ĝ(f₀)) in addition
+  to the selection inequality (without it the conclusion fails); [Nonempty Θ] for the infimum form.
+  Signs are asked only where used (n ≥ 0, a ≥ 0 or a > 0, b ≥ 0); a ≤ b is never used. Not covered:
+  every probabilistic statement of the remark, namely that the eigenvalue bounds hold with probability
+  tending to one, the convergence of the sieve pilot of each fixed dimension to a limit with a positive
+  definite Ω_*, n‖ĝ(f₀)‖² = O_p(1), and the uniform law that gives δ > 0 at a wrong tree; nor the first
+  paragraph of the remark (the limit Ω_*, the χ² and weighted-χ² limits). Finding for the paper,
+  class (b): the remark's display J_n(s*) ≤ ‖√n ĝ(f₀)‖²/λ_min(Ω̂) is for the exact minimum in the
+  pilot statistic. For the first consequence (a second step that only descends from the 2SLS first
+  step) the first step minimizes ĝ'Ŵĝ, which gives ĝ(θ̂)'Ŵĝ(θ̂) ≤ ĝ(f₀)'Ŵĝ(f₀) and not
+  ‖ĝ(θ̂)‖ ≤ ‖ĝ(f₀)‖, so the bound that holds is ‖√n ĝ(f₀)‖² cond(Ŵ)/λ_min(Ω̂), with the condition
+  number of the 2SLS weight; it is still O_p(1) because Ŵ →_p W positive definite, the step the proof
+  of Proposition 1.2 takes at its first display. Also, the paper's pseudo-inverse for a singular Ω̂ has
+  no positive lower bound a; the remark's hypothesis (the inverse of the smallest eigenvalue bounded
+  in probability) excludes that case with probability tending to one.
 - **U14 `Thm1iiiSelected.lean`.** The selected-tree inequality from the independence of the A and B
   σ-algebras, finiteness of the tree set and boundedness of φ (`selected_tree_bound`). Added: |c| ≤ ‖φ‖_∞
   for the constant c = E φ(N) (automatic in the paper, necessary once c is arbitrary).
@@ -173,7 +205,9 @@ AfterDraft branch.
   numbers of Lemma 2, and the GMM asymptotics of Newey and McFadden used by Corollary 1.1 and Theorem 1(iii).
 - Lemma 2 (the two criteria satisfy (C1)–(C3)), Corollary 1.1, the asymptotic parts of Theorem 1(iii) and
   of Proposition 5(a), the two guards of Proposition 5 (sample envelope, winsorized weight) beyond the two
-  matrix inequalities, and Lemma 4(b) (Bernstein polynomials). The tower-property clause of Theorem 2's proof, unverified in the first run, is U15 (second run).
+  matrix inequalities, and Lemma 4(b) (Bernstein polynomials). For the pilot-weight remark (U16): the
+  probabilistic half (eigenvalue bounds with probability tending to one, the fixed-dimension sieve pilot,
+  the O_p(1) and uniform-law steps) and the Rayleigh-quotient step from eigenvalues to the two-sided bounds. The tower-property clause of Theorem 2's proof, unverified in the first run, is U15 (second run).
 - The paper's numerical paragraph ("Numbers" after Corollary 2.2) was recomputed in floating point, not in
   Lean: ε_n(3) = 0.314, log(3m)/log m = 1.477, w ≈ 5.8, wℓ̄₀ log m ≈ 80, the 15-node term ≈ 201, the
   channel-(I) terms 40.2 and 3.45, consistent with the paper's rounded figures (5.8, 80, 201, 40, 3.5).

@@ -67,4 +67,5 @@ step phase8-commonscale-report experiments/phase8_commonscale.py --report
 step phase8-hetero-search experiments/phase8_hetero.py --part search
 step phase8-hetero-analysis experiments/phase8_hetero.py --part analyze --workers 8
 step phase8-hetero-report experiments/phase8_hetero.py --part report
+step phase8-sandwich      experiments/phase8_sandwich.py
 log "phase 8 done; all done"

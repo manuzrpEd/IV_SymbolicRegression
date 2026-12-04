@@ -148,6 +148,7 @@ logs; wall times are from the log timestamps. "Shards" means two processes run s
 | Phase 8, `phase8_commonscale.py --workers 8` | 1,050 saved Phase 4 runs, five statistics each | 1 h 46 min | 8 workers |
 | Phase 8, `phase8_hetero.py --part search` | 360 | 3 h 3 min of search | one process |
 | Phase 8, `phase8_hetero.py --part analyze --workers 8` | 360 | 37 min | 8 workers |
+| Phase 8, `phase8_sandwich.py` | 360 runs regenerated from their seeds, no searches | 1 min | one process |
 | Every report script | | seconds | |
 | `pytest` / `pytest -m julia` / `smoke_pysr.py` | 95 / 2 / 1 | 20 s / about 1 min / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
 
@@ -271,6 +272,7 @@ BIC, no structure term); every other script uses the defaults of `symiv.selectio
 | `phase7_budget.py` | search budget and templates: `--part search`, `analyze`, `report` | Phase 4 and Phase 6 fronts (base arms), `phase7/runs-budget.jsonl` | `phase7/runs-budget.jsonl`, `analysis.jsonl`, `budget.md` | `--part --limit --workers --out-dir --smoke` |
 | `phase8_commonscale.py` | five versions of the selection statistic (two-step, common scale with the true and with the sieve variance, own scale, pilot robust weight) on the saved Phase 4 fronts with n ≤ 10,000; `--report` writes the summary | `phase4/runs-*.jsonl`, `phase4/analysis.jsonl` (for the check of its §1) | `phase8/commonscale.jsonl`; `phase8/summary.md` | `--workers --report --limit` |
 | `phase8_hetero.py` | the same five statistics under conditionally heteroskedastic errors (D1 strong setting, error scaled by exp(het·Z − het²)): `--part search`, `analyze`, `report` | `phase8/runs-hetero.jsonl` | `phase8/runs-hetero.jsonl`, `hetero.jsonl`, `hetero.md` | `--part --workers --limit` |
+| `phase8_sandwich.py` | the event of the reading of Theorem 2 for the pilot weight: for each of the 360 runs of the heteroskedastic design, the extreme eigenvalues of Ω\*^{1/2} Ω̂^{-1} Ω\*^{1/2} (the tightest constants λ₋, λ₊ of the sandwich), for the pilot weight against its limit and against the efficient weight, for a robust weight with the true errors, and for the second moment of the instruments; no searches | none: it regenerates the data of each run from its seed and draws a population sample of 10⁶ per cell (it does not read `runs-hetero.jsonl`) | `phase8/sandwich.jsonl`, `sandwich.md` | none |
 
 A Phase 4 run record has the keys `grid, design, law, n, seed, setting, params, ops, gens, K, sieve, fronts, times,
 errors`; `fronts` maps each generator (`plain`, `onestep`, `distill`, and `cf` in the control-function grid) to its
@@ -328,7 +330,7 @@ This is the replication: every search and every analysis, from an empty results 
    time):
 
    ```
-   python replication/clear_results.py                       # lists the 43 files
+   python replication/clear_results.py                       # lists the 45 files
    python replication/clear_results.py --move-to replication/reference    # or --yes to delete
    ```
 
@@ -372,6 +374,7 @@ This is the replication: every search and every analysis, from an empty results 
    python experiments/phase8_hetero.py --part search                 # 3 h 3 min; seeds 0-29 of the 12 cells
    python experiments/phase8_hetero.py --part analyze --workers 8    # 37 min
    python experiments/phase8_hetero.py --part report                 # writes phase8/hetero.md
+   python experiments/phase8_sandwich.py                             # 1 min; writes phase8/sandwich.jsonl and sandwich.md
    ```
 
 
@@ -427,6 +430,7 @@ python experiments/phase8_commonscale.py --workers 8              # 1 h 46 min
 python experiments/phase8_commonscale.py --report
 python experiments/phase8_hetero.py --part analyze --workers 8    # 37 min
 python experiments/phase8_hetero.py --part report
+python experiments/phase8_sandwich.py                             # 1 min; reads no saved file, overwrites its two outputs
 ```
 
 The Angrist–Krueger step and the synthetic Engel test are not in this list: they save no fronts and rerun their
@@ -511,6 +515,7 @@ the pilot robust weight.
 | README §12.6, table "Cell, Law, Base, Base + templates, Large, Large + templates" and the findings; THEORY §7 table (last row) | `phase7_budget.py --part report` → `phase7/budget.md` §1–4 | `phase7/analysis.jsonl` ← `--part analyze` | `phase7/runs-budget.jsonl` ← `--part search`; Phase 4 and 6 fronts for the base arms |
 | README §12.7, table "Runs, Statistic, BIC, BIC + structure, …" and the paired counts; the paper's table "Form recovery under five selection statistics"; THEORY §7.1, the versions of the statistic on the same candidates | `phase8_commonscale.py --report` → `phase8/summary.md` §1 (check against Phase 4), §2 (the four groups of runs), §3–§5 (by candidate set, by cell, n-scaling cells), §6 (the sieve scale) | `phase8/commonscale.jsonl` ← `phase8_commonscale.py --workers 8` (1 h 46 min on 8 workers, resumable) | Phase 4 fronts with n ≤ 10,000; `phase4/analysis.jsonl` for §1 |
 | README §12.7, tables by h (heteroskedastic errors); the paper's heteroskedastic-design table; THEORY §7.1 | `phase8_hetero.py --part report` → `phase8/hetero.md` | `phase8/hetero.jsonl` ← `--part analyze`. The paired counts between statistics quoted in README §12.7 and THEORY §7.1 are not printed in `hetero.md`; they are counts over the rows of `hetero.jsonl` (per run, which statistic's BIC + structure selection has the true form) | `phase8/runs-hetero.jsonl` ← `--part search --limit 360` |
+| README §12.7, point 5 (table of λ₋ / λ₊ / ratio by h); the paper's paragraph "The event on which the reading of Theorem 2 … holds for the pilot weight can be measured" in the comparison-of-statistics section; THEORY §7.1 (the bullet on the measured event), the remark after Corollary 2.5 and §8 | `phase8_sandwich.py` → `phase8/sandwich.md`: the "all" rows of the sections on the pilot weight against its limit, the true errors and the second moment of the instruments; "in no run" is the column "Runs inside [0.67, 1.50]"; the range 0.13–0.88 is in the last section (h = 0, power law) | `phase8/sandwich.jsonl` ← the same command | simulated: seeds 0–29 of the 12 cells of the heteroskedastic design, and a population sample of 10⁶ draws per cell |
 | README §12.4, §12.5 and §12.7, comparisons with the two-step selection ("4%" and "every weak-instrument run" for the diagnostic; the planted line on synthetic Engel data) | the summaries of the earlier analysis, which are in git history only: `git show 868b48b:experiments/phase5/summary.md` and `git show 868b48b:experiments/phase6/engel_synthetic.md` (the last commit with the two-step results) | | |
 | README §11 and §12 headline sentences ("96–100% at n = 5000", "97% of the weak-instrument runs", "630 runs", …) | the same summaries | | |
 
@@ -518,7 +523,7 @@ the pilot robust weight.
 
 ## 7. Inventory of the committed results
 
-Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 43 files
+Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 45 files
 that `replication/clear_results.py` lists; `sha256sum -c replication/checksums.sha256` (or `Get-FileHash` on
 Windows) checks a copy of the repository. The file is regenerated, after any result changes, from the repository
 root by
@@ -557,6 +562,8 @@ them, where the text files have Windows line endings; §8 says what that means f
 | `phase8/runs-hetero.jsonl` | 360 | the searches of the heteroskedastic design: 3 values of het × 2 laws × 2 sample sizes × seeds 0–29, with the fronts |
 | `phase8/hetero.jsonl` | 360 | one analysis row per search run |
 | `phase8/hetero.md` | | written by `phase8_hetero.py --part report` |
+| `phase8/sandwich.jsonl` | 360 | one row per run of the heteroskedastic design, regenerated from its seed: the extreme eigenvalues that measure the estimated weight against its limit |
+| `phase8/sandwich.md` | | written by `phase8_sandwich.py` in the same invocation |
 
 Not in the package: `data/` (§2), `experiments/phase4/logs/` and `experiments/phase8/logs/` (job logs; the timings of §3.3 come from them),
 `outputs/` (PySR's hall-of-fame files, which it writes during a search; safe to delete).

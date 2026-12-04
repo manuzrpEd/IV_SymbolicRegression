@@ -269,3 +269,25 @@ Required:
 3. The five sets `A`, `(A ∩ B_b)ᶜ`, `C_cᶜ`, `C_c'ᶜ`, `(A ∩ B_d)ᶜ` each have complement of probability at
    most `e^{-t}` and intersect to `G`, which is the form consumed by `Thm2Assembly.prob_not_mem_le`.
 Stretch: none.
+
+## U16 Theorem 1, the pilot-weight remark (paper theory.tex, fifth remark after Theorem 1, second paragraph; proof of Proposition 1.2)
+
+File `PilotWeight.lean` (third run, 2026-12-04). The remark says that convergence of the pilot weight
+is not needed: bounds on `λ_max(Ω̂)` and `1/λ_min(Ω̂)` are enough. Setting: one fixed sample; moments
+in a real normed space `E`; the weight a function `w : E → ℝ` (read `w v = v' Ω̂⁻¹ v`) with
+`a ‖v‖^2 ≤ w v ≤ b ‖v‖^2`, `0 < a ≤ b`; `n > 0`; `g0` the sample moment at the true function, `g θ`
+the sample moment of a tree at `θ`.
+Required:
+1. `Jstar ≤ n w g0` gives `Jstar ≤ b (n ‖g0‖^2)`.
+2. `δ ≤ ‖g θ‖^2` for every `θ` gives `a (n δ) ≤ n w (g θ)`, and the same for the infimum over `θ`.
+3. `a (n δ) + pen_s > b (n ‖g0‖^2) + pen_star` gives `Js + pen_s > Jstar + pen_star`; and
+   `Js ≥ 0`, `pen_s − pen_star > b (n ‖g0‖^2)` give the same for an over-parameterized true tree.
+4. `‖g θhat‖^2 ≤ ‖g0‖^2` and `w (g θtilde) ≤ w (g θhat)` give `n w (g θtilde) ≤ b (n ‖g0‖^2)`; the
+   version for a first step that minimizes a weighted criterion carries its condition number.
+5. A weight chosen by any index from a finite grid of forms `w j` with bounds `a j > 0`, `b j` has
+   the bounds `min_j a j > 0`, `max_j b j`.
+6. `J_sel + pen_sel ≤ Jstar + pen_star`, `pen_sel ≥ 0`, `J_sel = n w g_sel` (and the hypothesis of 1)
+   give `‖g_sel‖^2 ≤ (b (n ‖g0‖^2) + pen_star) / (a n)`.
+Not in scope: the probabilistic statements (the bounds holding with probability tending to one, the
+fixed-dimension sieve pilot, `O_p(1)`, the uniform law), and the step from eigenvalues to the bounds.
+Stretch: none.

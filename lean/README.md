@@ -37,10 +37,10 @@ ends with `#print axioms` on its main theorems; the expected output lists only `
   `exact?`, `apply?`, `rw?` and `simp?` tactics inside the file (their suggestions appear in the compile
   output), `#check`, and https://loogle.lean-lang.org (`https://loogle.lean-lang.org/json?q=<query>`).
 
-## Status (first run 2026-10-15, second run 2026-10-16; details in [REPORT.md](REPORT.md))
+## Status (first run 2026-10-15, second run 2026-10-16, third run 2026-12-04; details in [REPORT.md](REPORT.md))
 
-`lake build` succeeds for all fifteen modules (Lean 4.35.0, Mathlib v4.35.0); every file is free of
-`sorry`, and all 110 `#print axioms` lines (100 in the first run; U15 and the two restated Proposition 4(b) lemmas add ten) list only `propext`, `Classical.choice`, `Quot.sound`.
+`lake build` succeeds for all sixteen modules (Lean 4.35.0, Mathlib v4.35.0); every file is free of
+`sorry`, and all 122 `#print axioms` lines (100 in the first run; U15 and the two restated Proposition 4(b) lemmas add ten; U16, added in the third run, adds twelve) list only `propext`, `Classical.choice`, `Quot.sound`.
 
 | Unit | File | Result | Verdict of the independent check |
 |---|---|---|---|
@@ -59,6 +59,7 @@ ends with `#print axioms` on its main theorems; the expected output lists only `
 | U13 | `Lemma3Algebra.lean` | Lemma 3 constants; Corollary 2.5 sandwich | faithful |
 | U14 | `Thm1iiiSelected.lean` | Theorem 1(iii), selected-tree step | faithful |
 | U15 | `Thm2Conditioning.lean` | Theorem 2, conditioning clause (added 2026-10-16) | faithful, with measurability and the a.e. form of the conditional bound as hypotheses |
+| U16 | `PilotWeight.lean` | Theorem 1, remark on the pilot weight: deterministic core (added 2026-12-04) | statements read against the remark by the session that wrote the remark, not by a fresh-context checker; the weight is a quadratic form with two-sided bounds, and the bound on the true tree's statistic is added to the consistency step |
 
 What the check found in the paper, and what changed as a result, is in REPORT.md and in THEORY.md §9
 (fourth pass).

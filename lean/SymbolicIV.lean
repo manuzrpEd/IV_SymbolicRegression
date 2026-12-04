@@ -13,3 +13,4 @@ import SymbolicIV.TreeCount
 import SymbolicIV.Lemma3Algebra
 import SymbolicIV.Thm1iiiSelected
 import SymbolicIV.Thm2Conditioning
+import SymbolicIV.PilotWeight
