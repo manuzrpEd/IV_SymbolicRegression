@@ -30,3 +30,6 @@ replication/reference/
 
 # Lean 4 / Mathlib build artefacts (7 GB; recreated by lake exe cache get)
 lean/.lake/
+
+# Figures of the paper are kept
+!paper/figures/*.pdf
