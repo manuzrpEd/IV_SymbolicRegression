@@ -57,10 +57,10 @@ The same D1 cells plus design D2, 50 seeds each (DeepIV 20), against: oracle 2SL
 \begin{table}[ht]
 \centering\scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\caption{Baselines ($n = 2000$, 50 seeds per cell; DeepIV 20). Each formula entry is: true form recovered, then median in-sample error in units of sd$(f_0)$. Curves give no formula, so only their error is shown.}
+\caption{Baselines ($n = 2000$, 50 seeds per cell; DeepIV 20). Each formula entry is: true form recovered, then median in-sample error in units of sd$(f_0)$; the KIV / DeepIV entry is the two recovery rates. Curves give no formula, so only their error is shown.}
 \label{tab:phase3}
 \fittable{%
-\begin{tabular}{@{}llccccccccc@{}}
+\begin{tabular}{@{}llcccccccc@{}}
 \toprule
 Cell & $f_0$ & \makecell{One-step\\IV} & \makecell{Sieve 2SLS\\$\to$ PySR,\\MMSC} & \makecell{KIV /\\DeepIV\\$\to$ PySR,\\MMSC} & \makecell{Sieve 2SLS\\$\to$ PySR,\\PySR's pick} & \makecell{Control-\\function\\SR} & \makecell{Library +\\sparse IV} & \makecell{SRIT-\\style} & \makecell{Curves: sieve /\\KIV / DeepIV} \\
 \midrule
@@ -101,7 +101,7 @@ $1.5\,x_1^{0.3}x_2^{0.5}$ & 100\% (100\%) & 92\% (100\%) & -- & 92\% (100\%) & \
 
 \begin{table}[ht]
 \centering\small
-\caption{Selection rules by candidate sets: recovery rate over all 456 runs with $n \le 5000$ of the balanced grid. The columns cover different runs (the plain front exists only up to $n = 10{,}000$; the one-step front is absent from the control-function grid); same-run comparisons are in the text.}
+\caption{Selection rules by candidate sets: recovery rate over all 456 runs with $n \le 5000$ of the balanced grid. The columns cover different runs (the one-step front is absent from the control-function grid); same-run comparisons are in the text.}
 \label{tab:rules}
 \fittable{%
 \begin{tabular}{@{}lccccc@{}}
@@ -188,7 +188,7 @@ Two limits apply. The comparison of statistics on the heteroskedastic design cov
 
 Two simulated environments extend the grid to shapes that were not in it, with 20 seeds per law at $n = 2000$, candidates from plain PySR, distillation and the library path pooled, and selection by BIC + structure.
 
-\emph{Demand with a cost shifter} (design D6, the mirror image of D3): quantity $q = f_0(p) + u$ is a decreasing demand curve, the supply equation $q = \kappa\log p + \gamma Z + e$ is shifted by a cost shifter $Z$, and the price is set by equilibrium. Demand laws: constant elasticity $3p^{-0.5}$, log-linear $6 - 1.5\log p$ (in the library), and hyperbolic $6/(1 + p)$.
+\emph{Demand with a cost shifter} (design D6, the mirror image of D3): quantity $q = f_0(p) + u$ is a decreasing demand curve, the supply equation $q = \kappa\log p + \delta Z + e$, with the parameters of D3, is shifted by a cost shifter $Z$, and the price is set by equilibrium. Demand laws: constant elasticity $3p^{-0.5}$, log-linear $6 - 1.5\log p$ (in the library), and hyperbolic $6/(1 + p)$.
 
 \emph{Backward-bending labour supply}: hours $h = f_0(w) + u$, the wage endogenous because unobserved taste for work is correlated with productivity, the instrument an exogenous wage shifter; design D1 with $\pi = 0.5$ and the laws $8we^{-0.5w}$ (a hump) and $5 + 2\log w - 0.6(\log w)^2$ (the textbook quadratic in logs); and a control with $\pi = 1$ and a flatter quadratic, $5 + 0.5\log w - 0.6(\log w)^2$, whose peak lies near the median wage.
 

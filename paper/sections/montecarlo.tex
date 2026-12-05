@@ -8,19 +8,19 @@ The econometrician sees only $(y, X, Z)$. Each design draws $n$ observations fro
 
 \begin{table}[ht]
 \centering\small
-\caption{Monte Carlo designs. $Z, v, \varepsilon \sim N(0,1)$ independent unless stated; default $\pi = 1$, $\rho = 0.8$; the strong-endogeneity setting has $\pi = 0.7$, $\rho = 1.2$.}
+\caption{Monte Carlo designs. $Z, v, \varepsilon \sim N(0,1)$ independent unless stated; default $\pi = 1$, $\rho = 0.8$, $\sigma = 0.5$; the strong-endogeneity setting has $\pi = 0.7$, $\rho = 1.2$. Design D6, a demand system used only in Section~\ref{sec:apps-sim}, is defined there.}
 \label{tab:designs}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
 \toprule
 Design & Data-generating process & Purpose \\
 \midrule
 D1 Confounding & $X = \exp(\pi Z + v)$; $u = \rho v + \sigma\varepsilon$ & Baseline; $X > 0$ so log and power laws are defined; $\E[y \mid X]$ has an extra $\frac{\rho}{1 + \pi^2}\log X$ term; control-function assumptions hold \\
-D2 Heteroskedastic first stage & $X = \exp(\pi Z + \sigma(Z)v)$, $\sigma(Z) = e^{\gamma Z}$, $\gamma = 0.3$ & IV condition holds; the control function fails, since $\E[u \mid \hat v, Z] = \rho\hat v/\sigma(Z)$ depends on~$Z$ \\
-D3 Simultaneity & $y = f_0(X) + u$ (supply, increasing) and $y = -\kappa\log X + \gamma Z + e$ (demand, shifted by $Z$); equilibrium $X$ solved numerically & Endogeneity from equilibrium, not from an omitted variable \\
-D4 Discrete instrument & $Z$ uniform on $J = 4$ points & Restricted identification with few support points (\res{Proposition}{4}) \\
+D2 Heteroskedastic first stage & $X = \exp(\pi Z + s(Z)v)$, $s(Z) = e^{\gamma Z}$, $\gamma = 0.3$ & IV condition holds; the control function fails, since $\E[u \mid \hat v, Z] = \rho\hat v/s(Z)$ depends on~$Z$ \\
+D3 Simultaneity & $y = f_0(X) + u$ (supply, increasing) and $y = -\kappa\log X + \delta Z + e$ (demand, shifted by $Z$), $\kappa = \delta = 1$, $u$ and $e$ independent normal with standard deviation 0.5; equilibrium $X$ solved numerically & Endogeneity from equilibrium, not from an omitted variable \\
+D4 Discrete instrument & $Z$ uniform on $J = 4$ equally spaced points of $[-1, 1]$ & Restricted identification with few support points (\res{Proposition}{4}) \\
 D5 Weak instrument & D1 with $\pi = 0.1$ & The method should report weak identification rather than a formula \\
 \midrule
-D7 Uniform instrument, heavy tails (held out) & D1 with $Z$ uniform on $(-\sqrt3, \sqrt3)$ and $v$, $\varepsilon$ Student-$t(5)$ scaled to unit variance; $\pi = 0.8$, $\rho = 0.6$ & A design on which no setting of the method was chosen \\
+D7 Uniform instrument, heavy tails (held out) & D1 with $Z$ uniform on $(-\sqrt3, \sqrt3)$ and $v$, $\varepsilon$ Student-$t(5)$ scaled to unit variance; $\pi = 0.8$, $\rho = 0.6$, $\sigma = 0.7$ & A design on which no setting of the method was chosen \\
 D8 Nonlinear first stage (held out) & $\log X = \pi(Z^2 - 1)/\sqrt2 + v$ & $X$ is uncorrelated with $Z$; the instrument works only through the nonlinear terms of the sieve \\
 \bottomrule
 \end{tabular}
@@ -167,7 +167,7 @@ Held-out cells, true form not a candidate & 184 & 78\% & 4\% & -- \\
 \end{tabular}}
 \end{table}
 
-\emph{Coverage.} The confidence set contains the true form in 1{,}310 of the 1{,}326 runs in which it is a candidate (98.8\%; nominal $\ge 95\%$), under the weak instrument as under the strong ones: \res{Proposition}{5}(a).
+\emph{Coverage of the confidence set.} The confidence set contains the true form in 1{,}310 of the 1{,}326 runs in which it is a candidate (98.8\%; nominal $\ge 95\%$), under the weak instrument as under the strong ones: \res{Proposition}{5}(a).
 
 \emph{Weak instruments.} Every one of the 250 runs under the weak instrument is flagged, including the 50 whose selected formula has the true form. The median first-stage $F$ is 2.6, 83\% of the candidates are not rejected, and the farthest member of the set differs from the selected formula by 0.9 sd (median); 212 runs are reported as weakly identified, with the formulas the data also allow listed, and 38 as rejected.
 

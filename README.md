@@ -506,7 +506,7 @@ See §9.1: listed there so they do not read as blockers, and marked *(beyond the
 ### Phase 7: package and paper
 - [x] Replication guide (2026-10-02): [REPLICATION.md](REPLICATION.md), with the frozen Python and Julia environments, data checksums, measured runtimes, the table-to-script map and the rerun scripts in `replication/`
 - [ ] Package API and documentation; release the benchmark suite
-- [x] Paper revised (2026-12-05): the Monte Carlo is organized by claim, with the evaluation of the method (§12.8) first and the comparisons behind its components (§12.1–§12.7) after; results are numbered by LaTeX, with the correspondence to the names of [THEORY.md](THEORY.md) and the Lean files in [REPLICATION.md](REPLICATION.md) §6.2; 60 pages
+- [x] Paper revised (2026-12-05): the Monte Carlo is organized by claim, with the evaluation of the method (§12.8) first and the comparisons behind its components (§12.1–§12.7) after; results are numbered by LaTeX, with the correspondence to the names of [THEORY.md](THEORY.md) and the Lean files in [REPLICATION.md](REPLICATION.md) §6.2; 63 pages
 - [x] Paper draft (2026-10-11): [paper/main.tex](paper/main.tex), compiled to [paper/main.pdf](paper/main.pdf) (40 pages in that first version), proofread twice against the sources (one independent fresh-context read, one by the author's assistant); to be posted as a preprint (SSRN, MPRA, Zenodo; [paper/SUBMISSION.md](paper/SUBMISSION.md)). Venue per §9 after the author's own reading
 
 ### Phase 8: the selection statistic (done 2026-12-04; results in §12.7)
