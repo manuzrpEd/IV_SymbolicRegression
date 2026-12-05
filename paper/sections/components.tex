@@ -21,6 +21,7 @@ Section & Question & Searches & Candidates & Statistic, penalty \\
 \ref{sec:mc-theory} & Inference on the selected formula & 10{,}241 fits on saved fronts & as in Section~\ref{sec:mc-grid} & two-step GMM on fresh samples \\
 \ref{sec:mc-split} & Selection on a separate sample & saved fronts & as in Section~\ref{sec:mc-grid} & pilot; BIC, BIC + structure \\
 \ref{sec:mc-discrete} & What a four-point instrument cannot exclude & none & one fixed formula & noise-free moments \\
+\ref{sec:mc-arms} & The sources of candidates under the final rule & 1{,}560 rescored & five subsets of the four sources & pilot weight, BIC + structure \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -285,3 +286,52 @@ This experiment tests \res{Corollary}{2.3} in the D1 strong setting, with the $n
 \label{sec:mc-discrete}
 
 \res{Proposition}{4} is visible in design D4 ($J = 4$), where the criterion has $K = 4$. On 20{,}000 noise-free draws, the wrong four-constant formula $c_0 + c_1\sqrt x + c_2x + c_3x^2$ fitted to the moments sets the criterion to $10^{-33}$--$10^{-32}$ for the power, kink and saturation laws while missing $f_0$ by 0.12, 0.15 and 0.42 standard deviations: \res{Proposition}{4}(a). For the log law the solution of the four moment equations lies outside the constant bound $\abs{c} \le 10$, so the bound, not the moments, keeps the criterion positive. Under D1's continuous instrument the same formula is separated from each law.
+
+\subsection{The sources of candidates under the final rule}
+\label{sec:mc-arms}
+
+The method pools four sources of candidates, and the comparisons above were made before the templates and the final statistic were in place. This experiment asks what each source contributes to the method as fixed. On the 1{,}560 runs of Section~\ref{sec:mc}, with no new search, every candidate is refitted and scored once under the run's pilot weight, which does not depend on the candidates, and the rule selects from five sets: all four sources (the method), the templates alone, the plain front with the templates, all sources without the templates, and the distilled front with the templates. The first and the fourth reproduce the selections of Section~\ref{sec:mc} in all 1{,}560 runs.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Form recovery by candidate set under the final rule, on the runs of Section~\ref{sec:mc} (runs recovered of the runs in the row). The two-regressor law has no templates and no library path, so the templates-only set is not defined for it.}
+\label{tab:arms}
+\fittable{%
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+Runs & $n$ & \makecell{All four\\(the method)} & \makecell{Templates\\only} & \makecell{Plain +\\templates} & \makecell{All but\\templates} & \makecell{Distilled +\\templates} \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Main grid, strong instruments (D1--D4)}} \\
+$1 + 2\log x$ & 160 & 152 (95\%) & 158 (99\%) & 155 (97\%) & 152 (95\%) & 155 (97\%) \\
+$2x^{0.7}$ & 160 & 139 (87\%) & 156 (98\%) & 156 (98\%) & 138 (86\%) & 139 (87\%) \\
+$x - 0.8\max(x - 1.5, 0)$ & 120 & 5 (4\%) & 30 (25\%) & 21 (18\%) & 0 (0\%) & 8 (7\%) \\
+$3x/(1 + x)$ & 120 & 46 (38\%) & 73 (61\%) & 64 (53\%) & 13 (11\%) & 51 (42\%) \\
+$1.5\,x_1^{0.3}x_2^{0.5}$ & 90 & 77 (86\%) & -- & 83 (92\%) & 77 (86\%) & 67 (74\%) \\
+All laws & 650 & 419 (64\%) & -- & 479 (74\%) & 380 (58\%) & 420 (65\%) \\
+One-regressor laws & 560 & 342 (61\%) & 417 (74\%) & 396 (71\%) & 303 (54\%) & 353 (63\%) \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Weaker instruments}} \\
+D5, log and power laws & 100 & 50 (50\%) & 91 (91\%) & 78 (78\%) & 52 (52\%) & 53 (53\%) \\
+$\pi = 0.2$--$0.5$, log and power laws & 180 & 121 (67\%) & 164 (91\%) & 151 (84\%) & 123 (68\%) & 125 (69\%) \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Held-out grid}} \\
+Log and power laws, D7 and D8 & 120 & 115 (96\%) & 120 (100\%) & 117 (98\%) & 115 (96\%) & 116 (97\%) \\
+$3 - 1.2/x$ & 90 & 89 (99\%) & 1 (1\%) & 89 (99\%) & 89 (99\%) & 85 (94\%) \\
+$1 + 2x^{0.4}$ & 90 & 34 (38\%) & 0 (0\%) & 36 (40\%) & 34 (38\%) & 29 (32\%) \\
+$2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ & 180 & 0 (0\%) & 0 (0\%) & 0 (0\%) & 0 (0\%) & 0 (0\%) \\
+\midrule
+All runs & 1{,}560 & 828 (53\%) & -- & 950 (61\%) & 793 (51\%) & 828 (53\%) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:arms} has three results, and two of them go against the method as it was fixed.
+
+\emph{A menu alone does better than the method on the laws of the menu, and fails outside it.} The log, power, kink and saturation laws are among the eleven templates. On the one-regressor runs of the main grid with strong instruments, selecting among the templates alone, with no search at all, recovers the law in 74\% of runs (95\% interval 71--78) against 61\% (57--65) for the method: 76 runs gained and one lost on the same data. Under weaker instruments the difference is larger, 91\% against 50\% for the log and power laws under the weak instrument and 91\% against 67\% at the intermediate strengths. The searched candidates cost recovery there, since each run in which the menu selects the law and the method does not is a run in which a searched formula outscored the true form. On the four laws that are not on the menu the order reverses: the menu recovers one run of 360 and the method 123. A menu also gives only partial warning that the law is not on it: the template it selects is rejected by its own S test in 90\% of the runs of the inverse law and 51\% of those of $1 + 2x^{0.4}$, but in 7\% and 4\% of the runs of the other two held-out laws, where a template approximates the law well enough to pass. The search is thus what the method adds for laws that the researcher did not think of, and what it costs for laws that the researcher did.
+
+\emph{The plain front with the templates does better than the four sources pooled.} Over all runs it recovers 61\% against 53\% (137 runs gained, 15 lost; exact McNemar $p < 0.001$): 74\% against 64\% on the main grid with strong instruments, 84\% against 67\% at the intermediate strengths, and the same on the held-out grid (242 runs of 480 against 238). The distilled front and the library path therefore lower recovery as members of the pool: they add few true forms that the plain front and the templates lack, and they add formulas that outscore the true form. This revises, for the method as fixed, the reading of Section~\ref{sec:mc-grid}, where the distilled front selected best: that comparison was made without the templates and on fronts taken one at a time. The distilled front with the templates does as well as the four sources (65\% against 64\% on the main grid) and worse for the two-regressor law.
+
+\emph{The instrument is not needed to generate candidates.} The plain front uses no instrument, and with the templates it is the best of the five sets on every block of the table except the laws of the menu, where the menu alone is better. This is the statement of Section~\ref{sec:mc-grid} in a stronger form.
+
+The method evaluated in Section~\ref{sec:mc} is the one fixed before these runs, with four sources, and its rates there are not replaced by the best column of Table~\ref{tab:arms}, which was found on the evaluation runs themselves. The comparison says that a simpler method, the squared-error search and a menu of templates scored by the moment criterion, would probably have done better, and that claim needs runs of its own.
