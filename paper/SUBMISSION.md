@@ -1,8 +1,9 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
 What to do, in order, with the text to paste. Read `main.pdf` first: at least the abstract, the theorem
-statements (Section 3) and the headline tables (Tables 3–11). Then commit the repository, tag the release,
-and post. Everything below is done by you in a browser; nothing is automated.
+statements (Section 3) and the tables of Section 5. Then tag the release and post. Everything below is done
+by you in a browser; nothing is automated. Sections 2 to 4 describe a first posting; the first version was
+posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6.
 
 ## 0. Before posting
 
@@ -21,7 +22,7 @@ and post. Everything below is done by you in a browser; nothing is automated.
 
 **Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Symbolic regression finds the formula that best predicts an outcome, so under endogeneity it returns a formula for the conditional mean, not the structural law. This paper scores the formula search with instrumental-variable moment conditions instead: candidate formulas from cheap generators are refitted by GMM on sieve instruments, selected by a GMM model-selection criterion with a structure penalty, and reported with an Anderson–Rubin confidence set over formulas that says whether the data identify the result. The selection rule is consistent for any generator whose candidates contain the true form, with a finite-sample bound that attributes its failures to weak separation or to fitting moment noise, and the confidence set covers the true form without any rank condition. In a Monte Carlo over five designs and five laws, the method recovers the log, power and two-regressor laws in 92–100% of runs under confounding and a heteroskedastic first stage, while the squared-error search never recovers the power law under strong endogeneity, and it flags every weak-instrument run as weakly identified or rejected. On the Engel curves of the 1995 Family Expenditure Survey it reproduces the known Working–Leser and quadratic shapes; on Angrist and Krueger's quarter-of-birth instruments it reports weak identification instead of a formula.
+Symbolic regression finds the formula that best predicts an outcome, so under endogeneity it returns a formula for the conditional mean, not the structural law. This paper scores the formula search with instrumental-variable moment conditions instead: candidate formulas from cheap generators are refitted by GMM on sieve instruments with one robust weight common to all candidates, selected by a GMM model-selection criterion with a structure penalty, and reported with an Anderson–Rubin confidence set over formulas that says whether the data identify the result. The selection rule is consistent for any generator whose candidates contain the true form, with a finite-sample bound that attributes its failures to weak separation or to fitting moment noise, and the confidence set covers the true form without any rank condition. In a Monte Carlo over five designs and five laws, the method recovers the log, power and two-regressor laws in 87–100% of runs under confounding and a heteroskedastic first stage, a saturation law in 38% of the strong-instrument runs and a kink law in 4%. With stronger endogeneity the squared-error search never selects the power law, although its list of candidates contains it and the moment criterion then selects it in 90–100% of runs. On four laws and two designs fixed before they were run, the designs change little and the laws a great deal: one is recovered in 99% of runs, one in 38% and two in none, because the search does not propose them. Under a weak instrument the method still selects the log form in two thirds of the runs, with constants the data do not determine, and the diagnostic reports no weak-instrument run as identified. When it does report “identified”, the formula has the true form in 77% of runs and is within 0.11 standard deviations of the law in 90%. On the Engel curves of the 1995 Family Expenditure Survey it reproduces the known Working–Leser and quadratic shapes, with too few households to identify a formula. On a Mexican survey of 32,007 households it rejects both textbook forms for the share of food at home and returns a formula of its own; run again on half of the sampling units it selects a different formula for nearly the same function, which passes the test on the other half where both textbook forms fail. In half of the runs on that survey it rejects its own selection, and of four formulas reported as identified on the first half two fail on the second. On weekly store sales of orange juice the cost instrument varies by week, and once the tests are clustered accordingly the report is that the shape of demand is not identified. On Angrist and Krueger's quarter-of-birth instruments it returns no confident formula: the report is weak identification with thirty instruments and rejection of the selected formula with three.
 
 **Keywords.** symbolic regression; instrumental variables; nonparametric IV; GMM model selection; weak
 identification
@@ -29,7 +30,7 @@ identification
 **JEL codes.** C14 (semiparametric and nonparametric methods), C26 (instrumental variables), C52 (model
 evaluation, validation and selection)
 
-**Date.** 11 October 2026. **Status.** Working paper, preliminary draft.
+**Date.** This version 5 December 2026; first version 11 October 2026. **Status.** Working paper, preliminary draft.
 
 **Code and data statement.** Code, run records and replication guide at
 https://github.com/manuzrpEd/IV_SymbolicRegression (make the repository public at the same time as the
@@ -95,3 +96,24 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 - Make the GitHub repository public when the first preprint is live, so that the links in the PDF resolve.
 - For a double-blind venue later (NeurIPS, ICML), the submitted PDF must carry no names, acknowledgements
   or links to this repository; use an anonymized copy of the repository for that submission.
+
+## 6. Posting the revised version (5 December 2026)
+
+The title, author, keywords and JEL codes are unchanged. The abstract is new: paste the one in Section 1 on
+every platform. The PDF has 60 pages and its results are numbered differently from the first version
+(`REPLICATION.md` section 6.2 has the correspondence).
+
+1. Build the PDF and check the date on the title page. Tag the release:
+   `git tag -a v0.2 -m "Working paper, revised 5 December 2026"` and `git push origin v0.2`.
+2. **SSRN.** On the paper's page in https://hq.ssrn.com choose the option to revise the submission, upload
+   the new `paper/main.pdf`, replace the abstract and set the revision date. The abstract ID and the DOI
+   stay the same; SSRN screens the revision before it replaces the public file.
+3. **MPRA.** If the first deposit was published, open it under "Manage deposits" and deposit the revision
+   as a new version of that item. If it is still waiting for the editor or was returned, replace the file and
+   the abstract in that deposit instead.
+4. **Zenodo.** Open the record (DOI 10.5281/zenodo.23304890) and choose "New version". Remove the old files,
+   upload `git archive --format=zip --output=IV_SymbolicRegression-v0.2.zip v0.2` and `paper/main.pdf`, set
+   the version to 0.2 and the publication date, and paste the new abstract in the description. The new
+   version gets its own DOI; the concept DOI that covers all versions does not change.
+5. Afterwards put the new Zenodo DOI, the version number 0.2.0 and the release date into `CITATION.cff`, add
+   the MPRA URL if there is one, and commit.
