@@ -1,7 +1,8 @@
 # Machine-checked proofs (Lean 4 + Mathlib)
 
 This directory holds Lean 4 formalizations of results of [THEORY.md](../THEORY.md) and of the paper
-([paper/](../paper/)). Each file in `SymbolicIV/` is self-contained (it imports only Mathlib), states one
+([paper/](../paper/)). Results are named as in THEORY.md; the paper numbers them in order of appearance, and
+[REPLICATION.md](../REPLICATION.md) §6.2 gives the correspondence. Each file in `SymbolicIV/` is self-contained (it imports only Mathlib), states one
 result or one group of lemmas with explicit hypotheses, and proves it without `sorry`. What is
 formalized, what is assumed as a hypothesis, and what was found is summarized in
 [REPORT.md](REPORT.md) and in the status table below.

@@ -22,7 +22,7 @@ rule so that a rerun reproduces their tables: `OLD_RULE = dict(weight=None, stru
 
 The replication is the full rerun; a shorter recomputation checks it:
 
-- **The full rerun** (§5.4; about 53 hours of compute). It runs every search and every analysis from an empty
+- **The full rerun** (§5.4; about 62 hours of compute). It runs every search and every analysis from an empty
   results directory. The searches themselves are stochastic (§3.4), so the rerun reproduces the recovery rates in
   distribution, within the intervals printed in each summary, and the data-only statistics exactly (§5.7).
 - **The check: recompute from the saved searches** (§5.5; about 13 hours). Every symbolic-regression search from
@@ -168,8 +168,9 @@ logs; wall times are from the log timestamps. "Shards" means two processes run s
 | Every report script | | seconds | |
 | `pytest` / `pytest -m julia` / `smoke_pysr.py` | 99 / 2 / 1 | 20 s / about 1 min / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
 
-In total about 53 hours of compute; about 43 hours of wall time with two shards for Phases 3 and 4. The searches
-take about 39 hours of it and the analyses about 14 (the Phase 10 steps do both in one pass). The check of §5.5, which recomputes from the saved fronts,
+In total about 62 hours of compute, the sum of the rows above; about 49 hours of wall time with two shards for Phases 3 and 4
+and the Phase 9 searches and analysis side by side. The searches take about 41 hours of it, the analyses about 17, and the
+Phase 10 steps, which do both in one pass, about 3.5. The check of §5.5, which recomputes from the saved fronts,
 needs about 8.5 hours for Phases 4 to 7 about 11 hours with the two Phase 8 analyses and about 13 with the ENIGH reanalysis of Phase 10, almost all in the Phase 4,
 Phase 7 and Phase 8 analyses. The analyses with the pilot robust weight take longer than the two-step analyses did
 (the Phase 4 analysis 3 h 22 min against 2 h 20 min, the Phase 7 analysis 3 h 8 min against 1 h 26 min, the
@@ -355,7 +356,7 @@ This is the replication: every search and every analysis, from an empty results 
 2. Fetch the data (§5.3), unless the chain of step 3 is used, which does it.
 
 3. Run the chain for Phases 2 to 10. `replication\run_all.cmd` (Windows) or `bash replication/run_all.sh` runs the
-   steps below and those of step 4 in order with one process per step, about 53 hours, writing logs to `experiments/phase4/logs/`:
+   steps below and those of step 4 in order with one process per step, about 62 hours, writing logs to `experiments/phase4/logs/`:
 
    ```
    python experiments/fetch_data.py
@@ -543,7 +544,8 @@ confidence set for that reason).
 
 README §12 quotes the summaries; the summaries are written from the run records; the records are written by the
 search and analysis scripts. Section numbers refer to the Markdown files. The paper's Monte Carlo, application and
-budget sections quote the same summaries as the README sections named in each row. Selection rule: the rows for
+budget sections quote the same summaries as the README sections named in each row; §6.1 lists the paper's tables
+and figures by their numbers there, and §6.2 the numbering of its results. Selection rule: the rows for
 README §12.1 and §12.2 use the two-step statistic with BIC and no structure term (`OLD_RULE`); every other row uses
 the pilot robust weight.
 
@@ -568,10 +570,70 @@ the pilot robust weight.
 | README §12.7, tables by h (heteroskedastic errors); the paper's heteroskedastic-design table; THEORY §7.1 | `phase8_hetero.py --part report` → `phase8/hetero.md` | `phase8/hetero.jsonl` ← `--part analyze`. The paired counts between statistics quoted in README §12.7 and THEORY §7.1 are not printed in `hetero.md`; they are counts over the rows of `hetero.jsonl` (per run, which statistic's BIC + structure selection has the true form) | `phase8/runs-hetero.jsonl` ← `--part search --limit 360` |
 | README §12.7, point 5 (table of λ₋ / λ₊ / ratio by h); the paper's paragraph "The event on which the reading of Theorem 2 … holds for the pilot weight can be measured" in the comparison-of-statistics section; THEORY §7.1 (the bullet on the measured event), the remark after Corollary 2.5 and §8 | `phase8_sandwich.py` → `phase8/sandwich.md`: the "all" rows of the sections on the pilot weight against its limit, the true errors and the second moment of the instruments; "in no run" is the column "Runs inside [0.67, 1.50]"; the range 0.13–0.88 is in the last section (h = 0, power law) | `phase8/sandwich.jsonl` ← the same command | simulated: seeds 0–29 of the 12 cells of the heteroskedastic design, and a population sample of 10⁶ draws per cell |
 | README §12.4, §12.5 and §12.7, comparisons with the two-step selection ("4%" and "every weak-instrument run" for the diagnostic; the planted line on synthetic Engel data) | the summaries of the earlier analysis, which are in git history only: `git show 868b48b:experiments/phase5/summary.md` and `git show 868b48b:experiments/phase6/engel_synthetic.md` (the last commit with the two-step results) | | |
-| README §12.8, every table and bullet; the paper's section "The method as presented: main grid, instrument strength and held-out laws" and the figures of its abstract, introduction and conclusion that come from it | `phase9.py --part report` → `phase9/summary.md` §1–4 (the comparison with §12.4 on the 256 common runs also reads `phase5/identification.jsonl`) | `phase9/analysis.jsonl` ← `--part analyze` | `phase9/runs-*.jsonl` ← `--part search`; `phase4/runs-*.jsonl` (breadth grid) |
+| README §12.8, every table and bullet; the paper's Section 5 ("Monte Carlo evidence on the method") and the figures of its abstract, introduction and conclusion that come from it | `phase9.py --part report` → `phase9/summary.md` §1–4 (the comparison with §12.4 on the 256 common runs also reads `phase5/identification.jsonl`) | `phase9/analysis.jsonl` ← `--part analyze` | `phase9/runs-*.jsonl` ← `--part search`; `phase4/runs-*.jsonl` (breadth grid) |
 | README §12.9, the ENIGH table and bullets; the paper's Table "Engel curves on ENIGH 2022" and its section "Engel curves on a larger survey" | `phase10_enigh.py` → `phase10/enigh.md`, `enigh.json`; the hold-out paragraph ← `--holdout` → `enigh_holdout.md`, `enigh_holdout.json` | | `data/enigh2022.csv` |
 | README §12.9, the orange-juice bullets; the paper's section "The shape of a demand curve when the instrument varies by week" | `phase10_oj.py --part report` → `phase10/summary.md` ← `runs.jsonl`, `independence.jsonl` | | `data/orangejuice_yx.csv` |
 | README §11 and §12 headline sentences ("96–100% at n = 5000", "97% of the weak-instrument runs", "630 runs", …) | the same summaries | | |
+
+
+### 6.1 The paper's tables and figures
+
+The paper presents the evaluation of the method first (its Section 5) and the comparisons that led to its components
+after (its Section 6), which is not the order of the phases. Each table and figure of the paper, by its number there:
+
+| In the paper | Summary file that holds its numbers | README section |
+|---|---|---|
+| Table 1 (designs), Table 2 (laws) | definitions: `src/symiv/dgp/designs.py`, and `experiments/phase9.py` for D7, D8 and the held-out laws | §8.1, §12.8 |
+| Table 3 (recovery on the main grid) and the text of Section 5.2 | `phase9/summary.md` §1, and the bullet "Median error of the method's pick" in §4 | §12.8 |
+| Table 4 (instrument strength) | `phase9/summary.md` §2 | §12.8 |
+| Table 5 (held-out laws and designs) | `phase9/summary.md` §3 | §12.8 |
+| Table 6 (the report by the outcome of the run) and the five paragraphs after it | `phase9/summary.md` §4: the table "The report by the outcome of the run", the bullets after it and the table "False alarms". The comparison without the templates (7%, 18 of 258, seven weak-instrument runs reported as identified) is `phase5/summary.md` §3 | §12.8, §12.4 |
+| Table 7 (the formula by the verdict) | `phase9/summary.md` §4, first two tables | §12.8 |
+| Table 8 (the experiments of Section 6) | a list; run counts as in §3.3 above | |
+| Table 9 (plain SR against the one-step search) | `phase2/summary.md` | §12.1 |
+| Table 10 (baselines) | `phase3/summary.md` | §12.2 |
+| Table 11 (the four fronts pooled), Table 12 (rules by candidate sets) | `phase4/summary.md` §1, §2 and §3 | §12.3 |
+| Figure 1 (recovery against sample size), Figure 2 (separation margin) | `phase4/fig_nscale_light.png`, `phase4/fig_separation_light.png`; `phase4/summary.md` §4 and §7 | §12.3 |
+| Table 13 (five selection statistics) and the measured event | `phase8/summary.md`, `phase8/hetero.md`, `phase8/sandwich.md` | §12.7 |
+| Table 14 (demand and labour-supply shapes) | `phase6/summary.md` | §12.5 |
+| Table 15 (search budget and templates) | `phase7/budget.md` | §12.6 |
+| Table 16 (inference after selection) | `phase5/summary.md` §1 | §12.4 |
+| Section 6.8 and Table 19 (selection on a separate sample) | `phase5/summary.md` §2 | §12.4 |
+| Section 6.9 (a four-point instrument) | `phase5/discrete.md` | THEORY §5 |
+| Table 17 (Engel curves, FES) | `phase6/engel.md`, `engel_synthetic.md` | §12.5 |
+| Table 18 (Engel curves, ENIGH) and the hold-out paragraph | `phase10/enigh.md`, `phase10/enigh_holdout.md` | §12.9 |
+| Section 7.3 (orange juice) | `phase10/summary.md` | §12.9 |
+| Section 7.4 (Angrist–Krueger) | `phase6/ak.md` | §12.5 |
+| Table 20 (two values of τ) | `phase5/summary.md` §3 | §12.4 |
+| Table 21 (compute) | §3.3 above | |
+
+### 6.2 Numbering of the results
+
+The paper numbers its results in order of appearance, one counter per kind. THEORY.md, the Lean files under `lean/`
+and the comments in the code keep the earlier names, in which a result is numbered after the theorem it belongs to.
+In the paper's source each statement carries the label `res:<earlier name>`, so the correspondence below is read
+from `paper/main.aux` after a build.
+
+| THEORY.md and Lean | Paper |
+|---|---|
+| Lemma 1, Lemma 2 | Lemma 1, Lemma 2 |
+| Theorem 1 (i), (ii) | Theorem 1 |
+| Corollary 1.1 | Corollary 1 |
+| Proposition 1.2 | Proposition 1 |
+| Theorem 1 (iii) | Theorem 2 |
+| Proposition 5 | Proposition 2 |
+| Proposition 2.1 | Proposition 3 |
+| Theorem 2 | Theorem 3 |
+| Corollary 2.2, Corollary 2.3 | Corollary 2, Corollary 3 |
+| Proposition 2.4 | Proposition 4 |
+| Corollary 2.5 | Corollary 4 |
+| Proposition 4 | Proposition 5 |
+| Conjecture 4(c) | Conjecture 1 |
+| Theorem 3(a), Theorem 3(b) | Theorem 4, Theorem 5 |
+| Lemma 4 | Lemma 3 |
+| Proposition 3.3 | Proposition 6 |
+| Lemma 3 (concentration, in the appendix) | Lemma A.1 |
+| Assumption (A5) | Assumption (A4) |
 
 ---
 
@@ -677,6 +739,6 @@ citation. For double-blind review, remove this section from the submitted copy.
 
 ## 10. Machine-checked proofs (Lean 4)
 
-The deterministic content of the theory (THEORY.md; Appendix A of the paper) is formalized in Lean 4 with Mathlib under `lean/`: one file per result (except Lemma 2, Corollary 1.1 and Lemma 4(b), whose proofs apply cited theorems) in `lean/SymbolicIV/`, the specification of what each file proves in `lean/FORMALIZATION_PLAN.md`, and the outcome in `lean/REPORT.md`. The probabilistic tools that Mathlib does not provide (the matrix Bernstein inequality, the Hsu–Kakade–Zhang quadratic-form inequality, McDiarmid's inequality, the central limit theorem and Slutsky's lemma) enter as named hypotheses; everything from those tools onward is checked by the kernel.
+The deterministic content of the theory (THEORY.md; Appendix A of the paper) is formalized in Lean 4 with Mathlib under `lean/`: one file per result (except Lemma 2, Corollary 1.1 and Lemma 4(b), whose proofs apply cited theorems; the names are those of THEORY.md, see §6.2) in `lean/SymbolicIV/`, the specification of what each file proves in `lean/FORMALIZATION_PLAN.md`, and the outcome in `lean/REPORT.md`. The probabilistic tools that Mathlib does not provide (the matrix Bernstein inequality, the Hsu–Kakade–Zhang quadratic-form inequality, McDiarmid's inequality, the central limit theorem and Slutsky's lemma) enter as named hypotheses; everything from those tools onward is checked by the kernel.
 
 To re-check: install elan (https://github.com/leanprover/elan), then from `lean/` run `lake exe cache get` (downloads the prebuilt Mathlib, about 7 GB, into the git-ignored `lean/.lake/`) and `lake build`. The toolchain is pinned by `lean/lean-toolchain` (Lean 4.35.0) and `lean/lake-manifest.json` (Mathlib v4.35.0). A successful build ends with `Build completed successfully`; every `#print axioms` line in the output must list only `propext`, `Classical.choice` and `Quot.sound`. On the author's laptop the full build takes about two minutes after the cache download.

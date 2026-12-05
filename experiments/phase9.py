@@ -415,6 +415,50 @@ def report() -> None:
       f"{rate(r['diagnostic']['truth_in_set'] for r in covered)}.")
     w(f"- Weak-instrument runs (D5) flagged as weakly identified or rejected: {rate(flagged([r for r in main if r['design'] == 'D5']))}.")
     w("")
+    w("The report by the outcome of the run. \"Flagged\" is a verdict of weakly identified or rejected; the last column is over "
+      "the runs in which the true form is a candidate.\n")
+    w("| Runs | Outcome | Runs | Flagged | Of which rejected | True form in the confidence set |")
+    w("|---|---|---|---|---|---|")
+    d5 = [r for r in main if r["design"] == "D5"]
+
+    def kind(r: dict) -> str:
+        a = r["arms"]["tmpl"]
+        return "form recovered" if a["recovered"] else ("true form a candidate, not selected" if a["coverage"] else "true form not a candidate")
+
+    for label, rs, split in (("Main grid, D5", d5, False), ("Ladder, π = 0.2–0.5", ladder, True), ("Main grid, D1–D4", strong, True),
+                             ("Held-out laws and designs", held, True)):
+        parts = [(k, [r for r in rs if kind(r) == k]) for k in ("form recovered", "true form a candidate, not selected",
+                                                                 "true form not a candidate")] if split else [("all runs", rs)]
+        for k, sub in parts:
+            if not sub:
+                continue
+            cand = [r for r in sub if r["arms"]["tmpl"]["coverage"]]
+            tis = f"{sum(bool(r['diagnostic']['truth_in_set']) for r in cand)} of {len(cand)}" if cand else "–"
+            w(f"| {label} | {k} | {len(sub)} | {sum(flagged(sub))} ({pct(flagged(sub))}) | "
+              f"{sum(r['diagnostic']['verdict'] == 'rejected' for r in sub)} ({pct(r['diagnostic']['verdict'] == 'rejected' for r in sub)}) | {tis} |")
+    w("")
+    wrong_cand = [r for r in rows if r["arms"]["tmpl"]["coverage"] and not r["arms"]["tmpl"]["recovered"]]
+    wrong_strong = [r for r in strong + held if r["arms"]["tmpl"]["coverage"] and not r["arms"]["tmpl"]["recovered"]]
+    quiet = [r for r in strong if r["arms"]["tmpl"]["coverage"] and not r["arms"]["tmpl"]["recovered"]
+             and r["diagnostic"]["verdict"] == "identified"]
+    d4 = [r for r in main if r["design"] == "D4"]
+    d4w = [r for r in d4 if r["diagnostic"]["verdict"] == "weakly identified"]
+    w(f"- Runs in which the true form is a candidate and another formula is selected: {len(wrong_cand)}; true form in the confidence set: "
+      f"{sum(bool(r['diagnostic']['truth_in_set']) for r in wrong_cand)}. Among them, under strong instruments (main grid D1–D4 and held-out "
+      f"cells): {len(wrong_strong)}, in the set {sum(bool(r['diagnostic']['truth_in_set']) for r in wrong_strong)}, flagged {pct(flagged(wrong_strong))}.")
+    w(f"- Main grid, D1–D4, true form a candidate and not selected, reported \"identified\": {len(quiet)}; selected formula within 0.2 sd of "
+      f"the law: {sum(r['arms']['tmpl']['rel_error'] < 0.2 for r in quiet)}.")
+    w(f"- D5: median first-stage F {np.median([r['diagnostic']['first_stage_F'][0] for r in d5]):.1f}; median share of the candidates in the "
+      f"confidence set {100 * np.median([r['diagnostic']['n_in_set'] / r['arms']['tmpl']['n_candidates'] for r in d5]):.0f}%; median distance "
+      f"of the farthest member of the set from the selected formula {med(r['diagnostic']['max_distance'] for r in d5)} sd; "
+      f"flagged among the runs whose form is right: {rate(flagged([r for r in d5 if r['arms']['tmpl']['recovered']]))}.")
+    w(f"- D4: {len(d4w)} of {len(d4)} runs weakly identified; median first-stage F {np.median([r['diagnostic']['first_stage_F'][0] for r in d4]):.0f}; "
+      f"median distance of the farthest member of the set among them {med(r['diagnostic']['max_distance'] for r in d4w)} sd.")
+    w(f"- Held-out cells whose selected formula has the true form: flagged {rate(flagged([r for r in held if r['arms']['tmpl']['recovered']]))}.")
+    w(f"- Median error of the method's pick over the main grid, D1–D4: {med(r['arms']['tmpl']['rel_error'] for r in strong)} in sample; "
+      f"beyond the data, {med(r['arms']['tmpl']['extrap_error'] for r in strong if r['arms']['tmpl']['recovered'])} when the form is "
+      f"recovered and {med(r['arms']['tmpl']['extrap_error'] for r in strong if not r['arms']['tmpl']['recovered'])} when it is not.")
+    w("")
     w("False alarms: runs of the main grid, D1–D4, whose selected formula has the true form and which are reported as weakly identified or rejected.\n")
     w("| Runs | Recovered | Flagged |")
     w("|---|---|---|")

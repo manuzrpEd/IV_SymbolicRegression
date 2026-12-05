@@ -144,6 +144,27 @@ By law, among the runs with verdict "identified" (all grids):
 - True form in the confidence set, over the runs in which it is a candidate: 1310/1326 (99%, 98–99).
 - Weak-instrument runs (D5) flagged as weakly identified or rejected: 250/250 (100%, 98–100).
 
+The report by the outcome of the run. "Flagged" is a verdict of weakly identified or rejected; the last column is over the runs in which the true form is a candidate.
+
+| Runs | Outcome | Runs | Flagged | Of which rejected | True form in the confidence set |
+|---|---|---|---|---|---|
+| Main grid, D5 | all runs | 250 | 250 (100%) | 38 (15%) | 200 of 201 |
+| Ladder, π = 0.2–0.5 | form recovered | 121 | 96 (79%) | 2 (2%) | 119 of 121 |
+| Ladder, π = 0.2–0.5 | true form a candidate, not selected | 59 | 54 (92%) | 1 (2%) | 56 of 59 |
+| Main grid, D1–D4 | form recovered | 419 | 75 (18%) | 4 (1%) | 418 of 419 |
+| Main grid, D1–D4 | true form a candidate, not selected | 230 | 124 (54%) | 21 (9%) | 226 of 230 |
+| Main grid, D1–D4 | true form not a candidate | 1 | 0 (0%) | 0 (0%) | – |
+| Held-out laws and designs | form recovered | 238 | 18 (8%) | 6 (3%) | 233 of 238 |
+| Held-out laws and designs | true form a candidate, not selected | 58 | 31 (53%) | 7 (12%) | 58 of 58 |
+| Held-out laws and designs | true form not a candidate | 184 | 144 (78%) | 7 (4%) | – |
+
+- Runs in which the true form is a candidate and another formula is selected: 498; true form in the confidence set: 490. Among them, under strong instruments (main grid D1–D4 and held-out cells): 288, in the set 284, flagged 54%.
+- Main grid, D1–D4, true form a candidate and not selected, reported "identified": 106; selected formula within 0.2 sd of the law: 98.
+- D5: median first-stage F 2.6; median share of the candidates in the confidence set 83%; median distance of the farthest member of the set from the selected formula 0.893 sd; flagged among the runs whose form is right: 50/50 (100%, 93–100).
+- D4: 82 of 150 runs weakly identified; median first-stage F 645; median distance of the farthest member of the set among them 0.276 sd.
+- Held-out cells whose selected formula has the true form: flagged 18/238 (8%, 5–12).
+- Median error of the method's pick over the main grid, D1–D4: 0.032 in sample; beyond the data, 0.075 when the form is recovered and 0.753 when it is not.
+
 False alarms: runs of the main grid, D1–D4, whose selected formula has the true form and which are reported as weakly identified or rejected.
 
 | Runs | Recovered | Flagged |

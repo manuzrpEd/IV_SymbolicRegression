@@ -5,7 +5,7 @@
 # From a terminal:                     bash replication/run_all.sh
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
-# About 53 hours on a 4-core laptop, one process per step. Phases 3 and 4 can instead be run as two shards side by side
+# About 62 hours on a 4-core laptop, one process per step. Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."

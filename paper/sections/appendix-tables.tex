@@ -27,7 +27,7 @@ Each cell of Table~\ref{tab:split} has 12 candidate sets, so the split figures (
 
 \begin{table}[ht]
 \centering\small
-\caption{The identification diagnostic at two values of the distance threshold $\tau$ (630 breadth-grid runs). ``False alarms'' are flagged runs among strong-instrument runs whose selection was right; ``caught'' are statistical failures reported as a different formula.}
+\caption{The identification diagnostic at two values of the distance threshold $\tau$ (the 630 runs and the candidates of Section~\ref{sec:mc-grid}, without templates). ``False alarms'' are flagged runs among strong-instrument runs whose selection was right; ``caught'' are statistical failures reported as a different formula.}
 \label{tab:tau}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -49,17 +49,19 @@ Weak-instrument runs flagged & 97\% & 100\% \\
 \toprule
 Step & Runs & Time \\
 \midrule
-First Monte Carlo (Section~\ref{sec:mc-first}) & 280 & 2.4 h of search \\
+Squared-error search and one-step search (Section~\ref{sec:mc-first}) & 280 & 2.4 h of search \\
 Baselines (Section~\ref{sec:mc-baselines}) & 300 & 8.0 h over all baselines and variants \\
-Full grid, 12 seeds (Section~\ref{sec:mc-grid}) & 528 & 11.8 h of search \\
-Headline cells to 50 seeds & 570 & 8.2 h of search \\
+Generators and penalties, 12 seeds (Section~\ref{sec:mc-grid}) & 528 & 11.8 h of search \\
+Fifteen cells to 50 seeds & 570 & 8.2 h of search \\
 Analysis of the 1{,}098 fronts, separation margins & & 3 h 22 min + 25 min, 8 workers \\
-Simulations of the theory (Sections~\ref{sec:mc-theory}--\ref{sec:mc-discrete}) & 11{,}543 fits & about 50 min \\
+Inference, split selection, discrete instrument (Sections~\ref{sec:mc-theory}, \ref{sec:mc-split}, \ref{sec:mc-discrete}) & 11{,}543 fits & about 50 min \\
 Simulated environments (Section~\ref{sec:apps-sim}) & 140 & 20 min of search + 38 min of analysis \\
-Engel curves, Angrist--Krueger (Sections~\ref{sec:engel}--\ref{sec:ak}) & 21 + 2 & 13 min of search + 10 min, and 19 min \\
+Engel curves on the FES, Angrist--Krueger (Sections~\ref{sec:engel} and~\ref{sec:ak}) & 21 + 2 & 13 min of search + 10 min, and 19 min \\
+Engel curves on ENIGH, with the hold-out check (Section~\ref{sec:enigh}) & 24 + 8 & 2 h 19 min and 37 min \\
+Orange juice (Section~\ref{sec:oj}) & 22 & 37 min + 2 min for the unclustered tests \\
 Search budget and templates (Section~\ref{sec:budget}) & 88 $\times$ 2 restarts & 3 h 20 min of search + 3 h 8 min of analysis \\
 Comparison of statistics (Section~\ref{sec:mc-statistic}) & 1{,}050 rescored, 360 new & 1 h 46 min; 3 h of search + 37 min of analysis \\
-The method as presented (Section~\ref{sec:mc-final}) & 630 saved, 930 new & 4.1 h of search + about 5.3 h of analysis \\
+Evaluation of the method (Section~\ref{sec:mc}) & 630 saved, 930 new & 4.1 h of search + about 5.3 h of analysis \\
 \bottomrule
 \end{tabular}}
 \end{table}

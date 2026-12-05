@@ -1,7 +1,7 @@
-\section{Monte Carlo}
+\section{Monte Carlo evidence on the method}
 \label{sec:mc}
 
-The econometrician sees only $(y, X, Z)$. Each design draws $n$ observations from a known law $f_0$; the method and the baselines are run on the same data; recovery, errors and the diagnostic are recorded per run. Every search's Pareto front was saved, so the selection rules were compared afterwards on the same fronts.
+The econometrician sees only $(y, X, Z)$. Each design draws $n$ observations from a known law $f_0$, the method is run on them, and recovery, errors and the identification report are recorded per run. This section evaluates the method of Sections~\ref{sec:model} and~\ref{sec:impl} with every setting fixed: how often it recovers the law (Section~\ref{sec:mc-final}), how that depends on the strength of the instrument (Section~\ref{sec:mc-ladder}) and on the law and the design (Section~\ref{sec:mc-heldout}), and what its report is worth (Section~\ref{sec:mc-verdict}). Section~\ref{sec:components} then reports the comparisons behind each component of the method, against the squared-error search and nine baselines, across candidate generators, penalties and selection statistics, and across search budgets, and tests the inference on the selected formula.
 
 \subsection{Designs, laws and metrics}
 \label{sec:mc-design}
@@ -19,239 +19,192 @@ D2 Heteroskedastic first stage & $X = \exp(\pi Z + \sigma(Z)v)$, $\sigma(Z) = e^
 D3 Simultaneity & $y = f_0(X) + u$ (supply, increasing) and $y = -\kappa\log X + \gamma Z + e$ (demand, shifted by $Z$); equilibrium $X$ solved numerically & Endogeneity from equilibrium, not from an omitted variable \\
 D4 Discrete instrument & $Z$ uniform on $J = 4$ points & Restricted identification with few support points (\res{Proposition}{4}) \\
 D5 Weak instrument & D1 with $\pi = 0.1$ & The method should report weak identification rather than a formula \\
+\midrule
+D7 Uniform instrument, heavy tails (held out) & D1 with $Z$ uniform on $(-\sqrt3, \sqrt3)$ and $v$, $\varepsilon$ Student-$t(5)$ scaled to unit variance; $\pi = 0.8$, $\rho = 0.6$ & A design on which no setting of the method was chosen \\
+D8 Nonlinear first stage (held out) & $\log X = \pi(Z^2 - 1)/\sqrt2 + v$ & $X$ is uncorrelated with $Z$; the instrument works only through the nonlinear terms of the sieve \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[ht]
 \centering\small
-\caption{Laws. ``In a finite library'' asks whether sparse IV over a fixed dictionary can represent the law.}
+\caption{Laws. ``In a finite library'' asks whether sparse IV over a fixed dictionary can represent the law; ``template'' whether one of the eleven templates of Section~\ref{sec:generators} has its form. The four held-out laws were fixed before any run on them.}
 \label{tab:laws}
-\begin{tabular}{@{}llll@{}}
+\fittable{%
+\begin{tabular}{@{}lllll@{}}
 \toprule
-Law & Formula & Constants & In a finite library? \\
+Law & Formula & Constants & In a finite library? & Template? \\
 \midrule
-Log & $1 + 2\log x$ & 2 & Yes \\
-Power & $2x^{0.7}$ & 2 & No: nonlinear in $\theta$ \\
-Kink & $x - 0.8\max(x - 1.5, 0)$ & 3 & No: unknown knot \\
-Saturation & $3x/(1 + x)$ & 2 & No \\
-Two regressors & $1.5\,x_1^{0.3}x_2^{0.5}$, two instruments & 3 & No \\
+Log & $1 + 2\log x$ & 2 & Yes & Yes \\
+Power & $2x^{0.7}$ & 2 & No: nonlinear in $\theta$ & Yes \\
+Kink & $x - 0.8\max(x - 1.5, 0)$ & 3 & No: unknown knot & Yes \\
+Saturation & $3x/(1 + x)$ & 2 & No & Yes \\
+Two regressors & $1.5\,x_1^{0.3}x_2^{0.5}$, two instruments & 3 & No & No \\
+\midrule
+Inverse (held out) & $3 - 1.2/x$ & 2 & Yes & No \\
+Shifted power (held out) & $1 + 2x^{0.4}$ & 3 & No & No \\
+Shifted log (held out) & $2\log(1 + 1.5x)$ & 2 & No & No \\
+Exponential saturation (held out) & $3(1 - e^{-0.8x})$ & 2 & No & No \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 Tables~\ref{tab:designs} and~\ref{tab:laws} list the designs and laws. The primary metric is \emph{form recovery}: the selected formula reproduces $f_0$ exactly once its constants are refit to the noise-free $f_0$, and has no more constants than $f_0$; this is robust to rearrangement ($\log(cx^k)$ against $a + b\log x$) and to noise in the estimated constants. Form recovery alone would hide the case where plain SR finds the right form with biased constants, so we also report the RMS error $\norm{\hat f - f_0}$ in units of the in-sample standard deviation of $f_0$, in sample and on $[q_{99}, 3q_{99}]$ of $X$ (extrapolation), the implied constants and the elasticity $xf'(x)/f(x)$ at the median, the share of failures that are search failures (the true formula was not a candidate) against statistical failures (it was, and lost), and runtime. Rates carry 95\% Wilson intervals in the repository's summaries.
 
-\subsection{First Monte Carlo: the bias and the selection rule}
-\label{sec:mc-first}
+The method is fixed as follows: candidates from plain PySR, from PySR distilled from the sieve-2SLS curve, from the library path and from the eleven templates (Section~\ref{sec:generators}); selection by the pilot-weight statistic~\eqref{eq:pilot} with the BIC penalty and the structure term ($w = 0.5$); the identification report of Section~\ref{sec:impl-report} with $\tau = 0.2$; $n = 2000$. The evaluation has 1{,}560 runs in three parts.
 
-Design D1 with the power and log laws, $n = 2000$, 50 seeds per cell, in the default and the strong-endogeneity settings; the same PySR budget and operators for plain SR and for the one-step IV search. This experiment and the baselines of Section~\ref{sec:mc-baselines} were run first and did not save their Pareto fronts, so they keep the selection rule they were run with: the two-step statistic~\eqref{eq:two-step} with the BIC penalty and no structure term. Everything from Section~\ref{sec:mc-grid} on selects with the pilot-weight statistic~\eqref{eq:pilot}; Section~\ref{sec:mc-statistic} measures the difference.
+\begin{itemize}
+\item \emph{Main grid.} The five laws on designs D1--D5 (the two-regressor law without D3), 24 cells with at least 30 seeds in each and 50 in the D1 and D3 cells of the log and power laws and in every D5 cell: 900 runs.
+\item \emph{Instrument strength.} D1 with $\pi \in \{0.2, 0.3, 0.5\}$ and the log and power laws, 30 seeds each, 180 runs; with D5 ($\pi = 0.1$) and D1 ($\pi = 1$) of the main grid they form a ladder of five strengths.
+\item \emph{Held-out laws and designs.} The four held-out laws on D1, and the log and power laws and the four held-out laws on D7 and D8, 30 seeds per cell, 480 runs.
+\end{itemize}
 
-\begin{table}[ht]
-\centering\small
-\caption{Plain SR against symbolic IV on D1 ($n = 2000$, 50 seeds). Errors are RMS$(\hat f - f_0)$ in units of sd$(f_0)$; ``plain'' errors and constants are for PySR's own pick; constants are medians of those implied in the true form. 95\% Wilson intervals for symbolic IV in parentheses.}
-\label{tab:phase2}
-\fittable{%
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Law, setting & \makecell{Form recovered:\\plain (own pick / BIC)} & \makecell{Form recovered:\\symbolic IV (BIC)} & \makecell{In-sample error:\\plain / IV / oracle IV} & \makecell{Extrapolation:\\plain / IV} & \makecell{Constant (truth):\\plain / IV} \\
-\midrule
-$2x^{0.7}$, default & 100\% / 10\% & 86\% (74--93) & 0.088 / 0.013 / 0.013 & 0.55 / 0.09 & $a$ (2): 2.12 / 2.00 \\
-$2x^{0.7}$, strong & 0\% / 6\% & 66\% (52--78) & 0.330 / 0.039 / 0.027 & 0.74 / 0.30 & $a$ (2): 2.15 / 1.98 \\
-$1 + 2\log x$, default & 100\% / 88\% & 92\% (81--97) & 0.202 / 0.020 / 0.012 & 0.55 / 0.03 & $b$ (2): 2.40 / 2.00 \\
-$1 + 2\log x$, strong & 100\% / 88\% & 80\% (67--89) & 0.406 / 0.033 / 0.023 & 1.12 / 0.06 & $b$ (2): 2.81 / 2.01 \\
-\bottomrule
-\end{tabular}}
-\end{table}
+The third part exists because every setting of the method (the structure weight, the threshold $\tau$, the selection statistic, the templates) was chosen on designs D1--D5 and the first five laws, and for the templates also on two labour-supply laws, in the comparisons of Section~\ref{sec:components}. The held-out laws, the held-out designs and the analysis script were committed to the repository before any run on them was made; no template has the form of a held-out law, and only $3 - 1.2/x$ is in the term library of the library path. Of the 900 main-grid runs, 630 reuse searches made for the comparisons of Section~\ref{sec:mc-grid} and 270 are new searches that bring every cell to 30 seeds; the selection and the report are those of the fixed method in all of them. Each run was scored under three candidate sets that share every fitted candidate: with the templates (the method), without them, and with only the templates that cannot represent the law of the run, which separates what a template contributes by containing the truth from what the other templates cost.
 
-Table~\ref{tab:phase2} shows four things. First, plain SR estimates the conditional mean, quantitatively so: its log-law slope is 2.40 and 2.81 against $2 + \rho/(1 + \pi^2) = 2.40$ and $2.81$; for the power law its BIC pick has the conditional-mean shape ($2.06x^{0.69} + 0.39\log x$ against $\E[y \mid X] = 2x^{0.7} + 0.40\log X$), and PySR's default pick drops the small term, which is why it ``recovers'' the form with its constant $a$ biased by 6\%; under strong endogeneity it never finds the form. Second, symbolic IV is close to the oracle IV fit of the true form: errors within about 1.5 times the oracle's, unbiased constants, errors 7--12 times smaller than plain SR in sample and 2.5--18 times smaller in extrapolation. Third, its failures come from selection, not search: only 2 of 200 were search failures, and the rest are of the two kinds \res{Theorem}{2} describes, a simpler wrong formula when separation is weak ($x + c$ against $2x^{0.7}$ in the strong setting) and a contrived formula, often built with \code{max}, whose extra constant fits the moments slightly better. Fourth, the penalty matters: recovery was 66--92\% with BIC, 52--68\% with HQIC and 28--40\% with AIC, as \res{Theorem}{1}, Remark~2, predicts. In a sensitivity check of the one-step search (power law, strong setting, 20 seeds) more instruments in the search criterion helped, 30\% at $K = 8$, 60\% at $K = 13$ and 70\% at $K = 25$, while the bound $C \in \{3, 10, 100\}$ made no detectable difference; Section~\ref{sec:mc-grid} finds that doubling $K$ at the selection stage alone changes nothing. A one-step IV search took a median of 26 seconds against 4 for plain PySR.
-
-\subsection{Baselines}
-\label{sec:mc-baselines}
-
-The same D1 cells plus design D2, 50 seeds each (DeepIV 20), against: oracle 2SLS with the true form and 2SLS with a wrong form (linear, log, power); sieve 2SLS, kernel IV \citep{singh2019} with split-sample tuning, and DeepIV \citep{hartford2017}; PySR distilled from each curve, with PySR's own pick and with our selection rule on the original data; library IV with cross-validated Lasso; control-function SR, which fits $f(x) + g(\hat v)$ with $\hat v$ the first-stage residual by PySR's template mechanism \citep{neweypowellvella1999}; and an SRIT-style reimplementation of \citet{yan_srit}, plain PySR followed by HSIC pruning of inputs (the original code is not available and used a commercial engine).
-
-\begin{table}[ht]
-\centering\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\caption{Baselines ($n = 2000$, 50 seeds per cell; DeepIV 20). Each formula entry is: true form recovered, then median in-sample error in units of sd$(f_0)$. Curves give no formula, so only their error is shown.}
-\label{tab:phase3}
-\fittable{%
-\begin{tabular}{@{}llccccccccc@{}}
-\toprule
-Cell & $f_0$ & \makecell{Symbolic\\IV} & \makecell{Sieve 2SLS\\$\to$ PySR,\\MMSC} & \makecell{KIV /\\DeepIV\\$\to$ PySR,\\MMSC} & \makecell{Sieve 2SLS\\$\to$ PySR,\\PySR's pick} & \makecell{Control-\\function\\SR} & \makecell{Library +\\sparse IV} & \makecell{SRIT-\\style} & \makecell{Curves: sieve /\\KIV / DeepIV} \\
-\midrule
-D1 default & $2x^{0.7}$ & 86\%, 0.013 & 90\%, 0.014 & 64\% / 90\% & 16\%, 0.052 & 84\%, 0.006 & 0\%, 0.037 & 0\%, 0.282 & 0.076 / 0.721 / 0.395 \\
-D1 default & $1 + 2\log x$ & 92\%, 0.020 & 98\%, 0.016 & 64\% / 95\% & 8\%, 0.032 & 100\%, 0.011 & 36\%, 0.024 & 98\%, 0.400 & 0.032 / 0.375 / 0.126 \\
-D1 strong & $2x^{0.7}$ & 66\%, 0.039 & 74\%, 0.036 & 62\% / 80\% & 4\%, 0.101 & 72\%, 0.015 & 0\%, 0.054 & 0\%, 0.505 & 0.110 / 0.765 / 0.447 \\
-D1 strong & $1 + 2\log x$ & 80\%, 0.033 & 86\%, 0.030 & 42\% / 80\% & 2\%, 0.072 & 100\%, 0.021 & 28\%, 0.051 & 86\%, 0.599 & 0.076 / 0.436 / 0.201 \\
-D2 & $2x^{0.7}$ & 86\%, 0.006 & 100\%, 0.005 & 56\% / 90\% & 52\%, 0.039 & 0\%, 0.014 & 0\%, 0.082 & 0\%, 0.123 & 0.106 / 0.936 / 0.671 \\
-D2 & $1 + 2\log x$ & 88\%, 0.020 & 100\%, 0.016 & 78\% / 100\% & 12\%, 0.029 & 42\%, 0.034 & 52\%, 0.017 & 40\%, 0.369 & 0.031 / 0.333 / 0.127 \\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-Table~\ref{tab:phase3} makes the central point. Distilling a sieve-2SLS fit and scoring the resulting formulas by our rule on the original data recovered the true form in 74--100\% of runs, more often than the one-step IV search in every cell: on the same data, 37 runs were recovered only by distillation plus selection and 12 only by the one-step search (exact McNemar $p = 0.0005$). The same distilled candidates with PySR's own pick, the version in the literature, recovered the form in 2--52\%. Even the poor kernel-IV curve gives 42--78\% once its candidates are scored by the moment criterion. Control-function SR has the lowest errors where its assumption holds (D1) and fails where it does not (D2: 0\% and 42\% recovery, the curve's shape wrong while close in sample), as the designs were built to show; IV-based selection works in both. Library IV approximates well (in-sample errors 0.017--0.082) but rarely recovers exact laws: never the power law, which is not in its library, and the log law in 28--52\% because cross-validated Lasso adds terms. Black-box curves are less accurate and extrapolate badly: sieve 2SLS is the best of them (0.03--0.11), kernel IV struggles at these instrument strengths (0.33--0.94; with $\pi = 3$ its error is about 0.05, so this is ill-posedness, not a bug), and beyond the data the curves err by 0.1--4.7 against 0.02--0.30 for the selected formulas. Guessing the form is costly: wrong-form IV fits have in-sample errors of 0.3--2.4. SRIT-style pruning does not fix endogeneity: it keeps $Z$ in all 300 runs, because $Z$ is informative about $y$ given $X$ when $X$ is confounded, and its implied $f$ carries the confounding term, with errors of 0.12--0.60, usually worse than plain SR.
-
-\subsection{The full grid}
-\label{sec:mc-grid}
-
-1{,}098 searches: five laws by designs D1--D5 at $n = 2000$ (the two-regressor law without D3), 24 cells called the \emph{breadth grid}; the power and log laws in the D1 strong setting at $n = 1000$ to $50{,}000$, an operator ablation without \code{max}, and a control-function grid on D2 with larger $\gamma$; 12 seeds per cell, raised to 50 in the fifteen cells the paper leans on (D1 and D3 with the log and power laws, every D5 cell, and the $n$-scaling cells at $n \le 5000$). Candidate sets: the plain front, the one-step IV front, the distilled front, the library path, and all pooled. Comparisons across rules and candidate sets use the balanced 12-seed grid; per-cell rates use every seed. Table~\ref{tab:breadth} gives recovery on the breadth grid for the pooled candidates of this section (the four fronts, without the templates of Section~\ref{sec:budget}), and Table~\ref{tab:rules} compares the selection rules across candidate sets.
+\subsection{Recovery on the main grid}
+\label{sec:mc-final}
 
 \begin{table}[ht]
 \centering\small
-\caption{True form recovered by the pooled candidates with BIC + structure ($w = 0.5$) at $n = 2000$; in parentheses, the share of runs whose candidates contain the true form. 50 seeds in the D1 and D3 cells of the log and power laws and in every D5 cell, 12 seeds elsewhere; a 50-seed rate carries a 95\% interval of about $\pm 7$ points at 90\% and $\pm 14$ at 60\%.}
-\label{tab:breadth}
+\caption{Form recovery of the method on the main grid ($n = 2000$; 30 runs per cell, 50 in the D1 and D3 cells of the log and power laws and in every D5 cell; a 50-run rate carries a 95\% interval of about $\pm 7$ points at 90\% and $\pm 14$ at 60\%). In parentheses, recovery from the same candidates without the templates, where it differs.}
+\label{tab:final-main}
 \fittable{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Law & D1 confounding & D2 heterosk.\ first stage & D3 simultaneity & D4 discrete $Z$ & D5 weak $Z$ \\
+Law & D1 & D2 & D3 & D4 & D5 (weak) \\
 \midrule
-$1 + 2\log x$ & \textbf{98\%} (100\%) & 100\% (100\%) & \textbf{86\%} (100\%) & 92\% (100\%) & \textbf{66\%} (100\%) \\
-$2x^{0.7}$ & \textbf{98\%} (100\%) & 100\% (100\%) & \textbf{56\%} (84\%) & 92\% (100\%) & \textbf{24\%} (100\%) \\
-$x - 0.8\max(x - 1.5, 0)$ & 8\% (8\%) & 0\% (33\%) & 0\% (0\%) & 0\% (0\%) & \textbf{0\%} (0\%) \\
-$3x/(1 + x)$ & 25\% (58\%) & 25\% (33\%) & 17\% (42\%) & 0\% (25\%) & \textbf{0\%} (4\%) \\
-$1.5\,x_1^{0.3}x_2^{0.5}$ & 100\% (100\%) & 92\% (100\%) & -- & 92\% (100\%) & \textbf{0\%} (4\%) \\
+$1 + 2\log x$ & 98\% & 97\% & 90\% & 97\% & 68\% \\
+$2x^{0.7}$ & 98\% & 100\% & 62\% (60\%) & 97\% & 32\% (36\%) \\
+$x - 0.8\max(x - 1.5, 0)$ & 7\% (0\%) & 10\% (0\%) & 0\% & 0\% & 0\% \\
+$3x/(1 + x)$ & 53\% (13\%) & 73\% (20\%) & 27\% (10\%) & 0\% & 0\% \\
+$1.5\,x_1^{0.3}x_2^{0.5}$ & 87\% & 97\% & -- & 73\% & 0\% \\
 \bottomrule
 \end{tabular}}
 \end{table}
+
+Table~\ref{tab:final-main} gives the rates. Under confounding and a heteroskedastic first stage (D1 and D2) the log, power and two-regressor laws are recovered in 87--100\% of runs, and under simultaneity and the discrete instrument (D3 and D4) in 62--97\%. The other two laws are not recovered reliably. The saturation law is selected in 38\% of its strong-instrument runs (46 of 120) and in none under the discrete instrument. The kink law, which the search proposed in 3 of 120 strong-instrument runs and which is a candidate in all of them through its template, is selected in 5 (4\%), and in none under simultaneity or the discrete instrument: a shorter formula fits the moments as well, the weak separation that Section~\ref{sec:budget} examines. Over the 650 strong-instrument runs the median error of the selected formula is 0.03 standard deviations of $f_0$ in sample; beyond the data, on $[q_{99}, 3q_{99}]$, it is 0.07 when the form is recovered and 0.75 when it is not. Under the weak instrument the form of the log law is selected in 68\% of runs and that of the power law in 32\%, and no other law is recovered in any D5 run. A recovered form is not an identified function there: the median error of the selected formula in D5 is half a standard deviation of the law (Table~\ref{tab:final-verdict}), and the report says so in every one of these runs (Section~\ref{sec:mc-verdict}).
+
+The templates help where they contain the law and the moments separate it, and change nothing elsewhere. Paired on the 650 strong-instrument runs, the method recovers 64\% against 58\% without the templates (39 runs gained, none lost; exact McNemar $p < 0.001$). The gain is the saturation law (38\% against 11\% over its 120 runs, 33 gained) and the kink law (5 gained, $p = 0.06$); for the log and power laws, which the search already proposes, it is one run in 320. With the law's own template left out, the remaining templates neither gain nor lose a single run in the 560 one-regressor runs: at this size of library, the extra candidates cost nothing under the selection rule. In the 250 weak-instrument runs the templates lose two runs and gain none. Among the strong-instrument runs with one regressor the selected formula comes from the distilled front in 233 runs, from the plain front in 188, from a template in 113 and from the library path in 26.
+
+\subsection{Instrument strength}
+\label{sec:mc-ladder}
 
 \begin{table}[ht]
 \centering\small
-\caption{Selection rules by candidate sets: recovery rate over all 456 runs with $n \le 5000$ of the balanced grid. The columns cover different runs (the plain front exists only up to $n = 10{,}000$; the one-step front is absent from the control-function grid); same-run comparisons are in the text.}
-\label{tab:rules}
+\caption{D1 with first-stage coefficient $\pi$ ($n = 2000$; 30 runs per cell, 50 at $\pi = 0.1$ and $\pi = 1$). The last column is the share of runs with the true form among those the diagnostic reports as identified.}
+\label{tab:final-ladder}
 \fittable{%
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}llcccccc@{}}
 \toprule
-Rule & Plain PySR front & One-step IV front & Distilled front & Library path & All pooled \\
+$\pi$ & \makecell{First-stage\\$F$ (median)} & \multicolumn{2}{c}{Form recovery} & \multicolumn{2}{c}{Median error (sd of $f_0$)} & \makecell{Reported\\identified} & \makecell{Right form when\\identified} \\
+& & log & power & log & power & & \\
 \midrule
-MMSC-BIC & 56\% & 53\% & 58\% & 30\% & 55\% \\
-MMSC-HQIC & 52\% & 44\% & 55\% & 27\% & 48\% \\
-MMSC-AIC & 44\% & 27\% & 43\% & 15\% & 30\% \\
-\textbf{BIC + structure ($w = 0.5$)} & 57\% & 60\% & \textbf{64\%} & 31\% & \textbf{64\%} \\
-BIC, $2K$ instruments & 54\% & 53\% & 58\% & 29\% & 56\% \\
-BIC, kernel instruments & 53\% & 53\% & 56\% & 29\% & 55\% \\
-Cross-fitted criterion & 36\% & 31\% & 41\% & 20\% & 28\% \\
+0.1 & 2.6 & 68\% & 32\% & 0.18 & 0.25 & 0 of 100 & -- \\
+0.2 & 7.1 & 70\% & 30\% & 0.07 & 0.21 & 0 of 60 & -- \\
+0.3 & 15 & 80\% & 50\% & 0.05 & 0.14 & 1 of 60 & 0 of 1 \\
+0.5 & 40 & 93\% & 80\% & 0.03 & 0.04 & 29 of 60 & 25 of 29 \\
+1 & 162 & 98\% & 98\% & 0.02 & 0.01 & 97 of 100 & 95 of 97 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{fig_nscale_light.png}
-\caption{Recovery against sample size in the D1 strong setting ($\pi = 0.7$, $\rho = 1.2$), for the distilled, plain-PySR and one-step candidates scored by BIC + structure, and for plain PySR's own pick; 50 seeds per point at $n \le 5000$, 12 beyond.}
-\label{fig:nscale}
-\end{figure}
+Table~\ref{tab:final-ladder} shows that recovery and the error of the selected formula improve steadily with the strength of the instrument, with no threshold: the power law, whose exponent the moments must pin down, needs a first-stage $F$ of about 40 to be recovered in four runs of five, and the log law is recovered in four of five from $F \approx 15$. The diagnostic is conservative along the ladder. It reports ``identified'' in one run of 220 at $F \le 15$ and in half of the runs at $F \approx 40$, where 87\% of the selections have the true form and the median error is 0.03 sd. A reader who waits for the verdict ``identified'' therefore discards formulas that are right more often than not at intermediate strengths: of the 147 runs with $\pi$ between 0.2 and 0.5 reported as weakly identified, 94 (64\%) have the true form. That is the intended direction of error for a report whose purpose is to stop a confident formula under a weak instrument, and it is a cost.
 
-The instrument does its work when formulas are scored, not when they are generated. On the same runs (D1--D4), MMSC-BIC recovered the law from plain PySR's front about as often as from the IV-specific fronts: 51\%, against 50\% (one-step), 51\% (distilled) and 49\% (pooled). In the strong-endogeneity $n$-scaling cells, PySR's own pick recovered the power law in no run at any $n$ (50 seeds per cell up to $n = 5000$, 12 beyond), yet its front contained the true form in every run and the moment criterion selected it in 90--100\% of runs (Figure~\ref{fig:nscale}). Where PySR's own pick does get the form, its constants are biased: the log-law slope is 2.38--2.41 in D1, D2 and D4 against 2.00--2.01 with the moment criterion, and its in-sample errors are 5--16 times larger. IV-specific generators matter where endogeneity changes the shape of $\E[y \mid X]$: under simultaneity (D3) the plain front contains the true form in 25\% of runs, against 44--48\% for the one-step and distilled fronts. The cheap generators are also faster: over the full grid, whose samples reach $n = 50{,}000$, a median of 9 seconds per plain or distilled search against 61 for the one-step search (26 against 4 at $n = 2000$ in Section~\ref{sec:mc-first}).
-
-A structure term is needed. BIC plus $0.5\,\ell_s\log m$ raised pooled recovery from 55\% to 64\% (Table~\ref{tab:rules}; 48 runs won, 5 lost; McNemar $p < 0.001$). In the $n$-scaling cells it gave 96--100\% recovery at $n = 5000$ (50 seeds) for every generator, and 83--100\% from $n = 10{,}000$, where each cell has 12 seeds and loses at most two of them. With BIC alone, recovery of $2x^{0.7}$ from the distilled and pooled candidates plateaus at 82--88\% at $n = 5000$ and 75--92\% from $10{,}000$ to $50{,}000$: the rest chose a near-duplicate such as $(xe^{x/\max(c, x)})^{0.7}$ or $x^{0.75}(xe^{-x} + 1.74)$, which has the same number of constants as the truth, differs from it only at small $x$, and is separated by its size, not by the moments. This is the case that falls under neither channel of \res{Theorem}{2}. The per-node penalty resolves most of it, not all: with the term, recovery of the power law is 98--100\% at $n = 5000$ but 83--92\% from $n = 10{,}000$, because a near-duplicate of this kind, $x^{0.75}(xe^{-x} + 1.74)$ at $n = 10{,}000$ and $(x(xe^{-x} + c))^{\theta}$ with $\theta \approx 0.73$ at $20{,}000$ and $50{,}000$, still wins in one run of twelve. The term costs recovery on the saturation law, whose true form $ax/(b + x)$ is long: pooled recovery in D1 fell from 42\% to 25\%; the templates of Section~\ref{sec:budget} more than repair that. HQIC (48\%), AIC (30\%) and the cross-fitted criterion (28\%) are worse than BIC (55\%); cross-fitting fails because over-parameterized formulas that contain the truth tie with it on held-out moments (\res{Theorem}{1}, Remark~4). Doubling $K$ made no detectable difference (56\% against 55\%; 17 runs won, 11 lost; $p = 0.35$), and neither did kernel instruments in place of splines (55\% against 55\%; 17 won, 17 lost).
-
-Distilled fronts select better than one-step fronts, and pooling does not help. Distilled fronts contain the true form more often than one-step fronts (74\% against 65\%) and hold fewer wrong formulas that outscore the truth under BIC (0.9 against 1.3 per run; at least one in 32\% against 40\% of runs). Pooling, a median of 28 candidates per run, raises coverage to 79\% but triples these wrong formulas (2.7 per run), so recovery given coverage falls from 84\% to 75\% and the pooled set does not beat the distilled front alone. The library baseline's limit is coverage, not the IV logic: its Lasso path scored by the moment criterion recovers the log law in 94/92/92/75\% of runs in D1--D4 (against 28--52\% with cross-validated Lasso in the D1 and D2 cells of Section~\ref{sec:mc-baselines}), and given coverage it recovers 92\% of the time, but it contains the true form in only 35\% of runs because only the log law is in its library. Dropping \code{max} does not help: in paired comparisons no difference exceeded 3 runs ($p \ge 0.5$), and without \code{max} contrived winners use other operators.
-
-Separation explains the selection failures, in a corrected form. The separation constant $\delta_L$ over all wrong trees was about zero in every cell, so it cannot tell apart the cells where selection works, for two reasons: trees with more constants than $f_0$ approximate it arbitrarily well, and with a four-point instrument a tree with four constants can set the criterion to zero (\res{Proposition}{4}). The quantity that matters is the penalty-adjusted margin of~\eqref{eq:margin}, $\min_s[n\delta_s/\sigma_u^2 - (p_0 - p_s)\ln n]$ with the error variance $\sigma_u^2$ as the normalization $\sigma^2$ of~\eqref{eq:margin} (the common-scale comparison; the runs themselves were selected with the pilot-weight statistic~\eqref{eq:pilot}), over wrong trees with $p_s \le p_0$, computed with the instruments the selection used on 20{,}000 noise-free draws, over the wrong formulas any run produced. Among runs whose candidates contained the true form it tracked recovery: Spearman 0.57 ($p < 0.001$) across 32 cells, 76\% recovery when the margin is positive and 26\% when it is not (Figure~\ref{fig:separation}). The margin is a worst case over the wrong formulas that were actually proposed, and the deviation terms of \res{Theorem}{2} explain why a small positive margin is not enough.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\textwidth]{fig_separation_light.png}
-\caption{Recovery given coverage against the penalty-adjusted separation margin, one point per cell of the breadth and $n$-scaling grids. Cells with a positive margin mostly recover the law; cells with a negative margin mostly do not.}
-\label{fig:separation}
-\end{figure}
-
-The method fails in two places. The kink law was recovered in one pooled run of 98 (in D1), and no generator produced it in more than 33\% of runs; the saturation law appeared in 25--58\% of runs in D1--D4: search failures, taken up in Section~\ref{sec:budget}. Under the weak instrument (D5) the selected formula has the true form in 66\% of runs for the log law and 24\% for the power law (50 seeds each), and in none for the other three laws, which were candidates in at most 4\% of runs. A recovered form is not an identified function there: across the five laws the selected formulas err by 0.2--0.6 sd in sample and 0.6--7.3 out of sample, the recovered log formulas have a median slope of 2.31 against the true 2, and plain PySR's own pick, less accurate in sample for every law, is more accurate out of sample for two of the five. The method should report weak identification there rather than a formula, and Section~\ref{sec:mc-ident} shows that it does in 97\% of these runs. The control-function grid was inconclusive by design: with $\gamma = 0.45$ and $0.6$ control-function SR still never recovered the power law, but its log-law recovery rose to 83\% and 100\% because a larger $\gamma$ also increases the variance of $X$ given $Z$. On accuracy (D1--D4, pooled + structure), the median in-sample error is 0.036 against 0.129 for the sieve-2SLS curve; out of sample it is 0.090 when the form is recovered, 0.70 when it is not, and 0.76 for the sieve curve.
-
-\subsection{Inference after selection}
-\label{sec:mc-theory}
-
-The remaining experiments test the theory on the saved fronts, with no new searches. The first tests \res{Theorem}{1(iii)}. For each run of the breadth grid at $n = 2000$, the law's own form and the formula selected by the pooled candidates with BIC + structure (when it has the true form) were estimated by two-step GMM on ten fresh samples and on the selection sample itself: 10{,}241 fits on 629 runs (one run failed numerically). Table~\ref{tab:inference} shows that on independent samples the intervals, the $J$ test and the AR sets are close to nominal, for the selected tree as for the oracle (the constants are covered in 91--94\% and 92--95\% of fits), and the standard errors are calibrated (in D1--D4 the standard deviation of $\hat\theta - \theta_0$ across fresh samples is 0.90--0.99 times the mean reported standard error). On the selection sample, coverage of the constants drops to 85--89\% in D1--D3 (93\% with the discrete instrument): the post-selection distortion that splitting removes \citep{leebpotscher2005}. Under the weak instrument, Wald intervals for the oracle tree cover the constants 71\% of the time, the function at the median 63\% and the elasticity 61\%, and the $J$ test over-rejects (9\%), while the AR set at the true constants covers 96\%: AR inference survives weak identification of the constants, Wald inference does not. The same holds in the 45 weak-instrument runs whose selected formula has the true form: on fresh samples its Wald intervals cover the constants 65\% of the time and the AR set 96\%. (A5)(a) held for 295 of the 302 selected trees, which had a unique set of constants reproducing $f_0$; the seven exceptions are log-law formulas built with \code{max}, in D1 and D3.
+\subsection{Held-out laws and designs}
+\label{sec:mc-heldout}
 
 \begin{table}[ht]
 \centering\small
-\caption{Inference after selection: coverage of nominal 95\% intervals and rejection rates of 5\% tests, 10{,}241 two-step GMM fits on 629 breadth-grid runs.}
-\label{tab:inference}
+\caption{Held-out laws and designs ($n = 2000$, 30 runs per cell; the D1 cells of the log and power laws are those of the main grid, with 50 runs): share of runs in which some candidate has the true form $\to$ form recovery, and the median error of the selected formula in sd of $f_0$.}
+\label{tab:final-heldout}
 \fittable{%
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}lccc@{}}
 \toprule
-& Constants covered & $f$(median) & Elasticity & $J$ rejects & AR covers \\
+Law & D1 & D7 (held out) & D8 (held out) \\
 \midrule
-D1--D4, oracle, fresh samples & 92--95\% & 93--94\% & 92--96\% & 4--6\% & 93--97\% \\
-D1--D4, selected tree, fresh samples & 91--94\% & 93--94\% & 91--94\% & 4--6\% & 93--97\% \\
-D1--D4, selected tree, same sample & 85--93\% & 88--93\% & 88--96\% & 0--3\% & 97\% \\
-D5 weak $Z$, true form, fresh samples & 71\% & 63\% & 61\% & 9\% & 96\% \\
+$1 + 2\log x$ & 100\% $\to$ 98\%; 0.015 & 100\% $\to$ 100\%; 0.014 & 100\% $\to$ 100\%; 0.017 \\
+$2x^{0.7}$ & 100\% $\to$ 98\%; 0.013 & 100\% $\to$ 100\%; 0.014 & 100\% $\to$ 83\%; 0.003 \\
+\midrule
+$3 - 1.2/x$ (held out) & 100\% $\to$ 97\%; 0.006 & 100\% $\to$ 100\%; 0.005 & 100\% $\to$ 100\%; 0.018 \\
+$1 + 2x^{0.4}$ (held out) & 100\% $\to$ 27\%; 0.11 & 97\% $\to$ 7\%; 0.19 & 90\% $\to$ 80\%; 0.02 \\
+$2\log(1 + 1.5x)$ (held out) & 0\% $\to$ 0\%; 0.07 & 0\% $\to$ 0\%; 0.09 & 0\% $\to$ 0\%; 0.08 \\
+$3(1 - e^{-0.8x})$ (held out) & 0\% $\to$ 0\%; 0.12 & 0\% $\to$ 0\%; 0.34 & 0\% $\to$ 0\%; 0.16 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\subsection{Candidates from one sample, selection on another}
-\label{sec:mc-split}
+Table~\ref{tab:final-heldout} separates two questions. The first is whether the method's settings were fitted to the designs they were chosen on. They were not, as far as two designs can show: the log and power laws are recovered in 115 of 120 runs (96\%) on the held-out designs against 98 of 100 on D1, including the design in which the instrument is uncorrelated with the regressor.
 
-This experiment tests \res{Corollary}{2.3} in the D1 strong setting, with the $n = 1000$ fronts and 12 seeds. When the same candidates are selected on five fresh samples of $n = 1000$ instead of the sample they were fitted to, the wrong candidates that outscore the truth fall from 2.25 to 0.80 per run (power law) and from 0.33 to 0.23 (log law) in the pooled set, and recovery at equal selection size changes by $-10$ to $+25$ points across eight cells (median $+7.5$): it rises by 23--25 points in three of the four power-law cells and falls by 5--10 points for the distilled log-law candidates, which same-sample selection already recovered in 92--100\% of runs. Same-sample selection on the full $n = 2000$ with the structure term recovers more than split selection for the power law (92\% against 83\% with the pooled candidates, 100\% against 88\% with the distilled ones), where halving the sample halves a separation $n\delta_s$ that is already small, but not for the log law (92\% against 93\% and 83\% against 90\%). Splitting is the right tool for inference; for selection it did not improve on the full sample in the cells where recovery is hardest, and with 12 candidate sets per cell the differences are within sampling error. The full table is in Appendix~\ref{app:tables}.
+The second is whether the recovery rates of the log and power laws describe laws in general. They do not. Of four laws chosen without looking at any result, one is recovered in 89 of 90 runs\footnote{One of the 30 recoveries in D7 is the formula $-1.2/x$ without the intercept: a draw of $x$ near zero dominates the variance of $f_0$ in that sample, and the recovery check, whose tolerance is relative to that variance, passes it.}, one in 27\%, 7\% and 80\% of runs depending on the design, and two in none of 180 runs (overall 123 of 360, 34\%). The two failures are of different kinds. For $2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ no generator proposed the true form in any run: at the base budget the search does not reach a logarithm or an exponential of a shifted or scaled argument together with the right outer constants, and no template supplies them. The selected formulas approximate the law instead, $\log((x + 1.07)^{2.42})$ or $2.85 - 2.96e^{-x}$ for example, with a median error of 0.07--0.09 sd for the first law and 0.12--0.34 sd for the second. For $1 + 2x^{0.4}$ the form is a candidate in 96\% of runs and loses in D1 and D7 to a power law without the intercept, such as $3.1x^{0.28}$, which has one constant fewer and which the moments barely separate from it: the failure of the kink law again, weak separation within the formula class, for a law that looks no harder than the power law of the main grid. In D8 the same law is recovered in 80\% of runs.
 
-\subsection{The identification diagnostic}
+The recovery rates of this paper are therefore conditional on the law. They are high for laws that the search proposes at the base budget and that the instruments separate from their shorter neighbours, and they say little about a law outside that set; what the method returns there is a formula that fits the moments, with an error of about a tenth of the standard deviation of the law.
+
+\subsection{The identification report}
+\label{sec:mc-verdict}
 \label{sec:mc-ident}
 
-To test \res{Proposition}{5}, the report was run on every breadth-grid run, 630 after the 50-seed extension, with the pooled candidates and the BIC + structure selection on the run's own data ($\tau = 0.2$).
+The report of Section~\ref{sec:impl-report} was computed on each of the 1{,}560 runs, on the run's own data. Table~\ref{tab:ident} reads it by the outcome of the run, which is what \res{Proposition}{5} speaks to, and Table~\ref{tab:final-verdict} by the verdict, which is what a user sees.
 
 \begin{table}[ht]
 \centering\small
-\caption{The identification diagnostic on the 630 breadth-grid runs.}
+\caption{The identification report by the outcome of the run, over the 1{,}560 runs. ``Flagged'' is a verdict of weakly identified or rejected. One strong-instrument run of the main grid in which no candidate had the true form (reported as identified) is not shown.}
 \label{tab:ident}
 \fittable{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-& Runs & Flagged (weakly identified or rejected) & Of which rejected & True form in $\Cc_\alpha$ \\
+& Runs & Flagged & Of which rejected & True form in $\Cc_\alpha$ \\
 \midrule
-D5 weak instrument, all runs & 250 & \textbf{97\%} & 11\% & 99\% \\
-D1--D4, selection recovered the form & 258 & 7\% & 1\% & 99.6\% \\
-D1--D4, statistical failure & 42 & 24\% & 5\% & 95\% \\
-D1--D4, search failure & 80 & 49\% & 5\% & -- \\
+D5 weak instrument, all runs & 250 & \textbf{100\%} & 15\% & 200 of 201 \\
+Ladder, $\pi = 0.2$--$0.5$, form recovered & 121 & 79\% & 2\% & 119 of 121 \\
+Ladder, $\pi = 0.2$--$0.5$, form not recovered & 59 & 92\% & 2\% & 56 of 59 \\
+\midrule
+Main grid D1--D4, form recovered & 419 & 18\% & 1\% & 418 of 419 \\
+Main grid D1--D4, true form a candidate, not selected & 230 & 54\% & 9\% & 226 of 230 \\
+Held-out cells, form recovered & 238 & 8\% & 3\% & 233 of 238 \\
+Held-out cells, true form a candidate, not selected & 58 & 53\% & 12\% & 58 of 58 \\
+Held-out cells, true form not a candidate & 184 & 78\% & 4\% & -- \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Table~\ref{tab:ident} shows: coverage, \res{Proposition}{5}(a), across the 404 runs in which the true form was a candidate it is in the confidence set in 400 (99\%; nominal $\ge 95\%$). The weak instrument is caught in 243 of the 250 D5 runs (97\%): the median first-stage $F$ is 3, 87\% of the candidates are not rejected, and the farthest member of the set differs from the selected formula by 0.9 sd (median); 86\% of the runs are reported ``weakly identified'' with the formulas the data also allow listed, 11\% ``rejected'' and 3\% ``identified''. In those seven runs, five of which selected the true form, every candidate the data do not reject lies within $\tau$ of the selected formula while that formula is 0.16--0.32 sd from $f_0$, so the report understates the uncertainty; among the 45 D5 runs whose selected formula has the true form, 40 are flagged. False alarms are 7\% of the strong-instrument runs whose selection was right (18 of 258, 16 reported as weakly identified and 2 as rejected; 95\% interval 4--11\%; at $\tau = 0.1$ it would be 17\%, with 48\% of the statistical failures caught instead of 24\%; Table~\ref{tab:tau}). Statistical failures, \res{Proposition}{5}(b): the true form was in the confidence set in 40 of the 42, and the diagnostic reports it as a different formula in 24\%; in 31 of the other 32 the selected formula is within 0.2 sd of the truth, near-duplicates where the function is identified and only the tree is not minimal. Search failures: 49\% flagged, because the candidates that fit the moments disagree among themselves; the rest, 25 of 41 with the kink law and 25 of 41 in D3, pass as ``identified'' because the wrong formula fits the moments and the other candidates agree with it, a case no diagnostic computed from the candidates can detect. With the discrete instrument (D4), 37\% of runs are ``weakly identified'' despite $F \approx 640$: with $K = 4$ moments the S test has little power, and the set contains formulas up to 0.13 sd away, \res{Proposition}{4} in the data.
+\emph{Coverage.} The confidence set contains the true form in 1{,}310 of the 1{,}326 runs in which it is a candidate (98.8\%; nominal $\ge 95\%$), under the weak instrument as under the strong ones: \res{Proposition}{5}(a).
 
-\subsection{Discrete instruments}
-\label{sec:mc-discrete}
+\emph{Weak instruments.} Every one of the 250 runs under the weak instrument is flagged, including the 50 whose selected formula has the true form. The median first-stage $F$ is 2.6, 83\% of the candidates are not rejected, and the farthest member of the set differs from the selected formula by 0.9 sd (median); 212 runs are reported as weakly identified, with the formulas the data also allow listed, and 38 as rejected.
 
-\res{Proposition}{4} is visible in design D4 ($J = 4$), where the criterion has $K = 4$. On 20{,}000 noise-free draws, the wrong four-constant formula $c_0 + c_1\sqrt x + c_2x + c_3x^2$ fitted to the moments sets the criterion to $10^{-33}$--$10^{-32}$ for the power, kink and saturation laws while missing $f_0$ by 0.12, 0.15 and 0.42 standard deviations: \res{Proposition}{4}(a). For the log law the solution of the four moment equations lies outside the constant bound $\abs{c} \le 10$, so the bound, not the moments, keeps the criterion positive. Under D1's continuous instrument the same formula is separated from each law.
+\emph{False alarms.} Among the strong-instrument runs of the main grid whose selection is right, 18\% are flagged (75 of 419; 71 as weakly identified and 4 as rejected), and 8\% in the held-out cells (18 of 238). The rate depends on the law. Of the 46 recoveries of the saturation law 39 are reported as weakly identified, since other formulas fit its moments as well, and so are 22 of the 29 recoveries of the power law under the discrete instrument; for the log, power and two-regressor laws in D1--D3 the rate is 10 of 288 (3\%). It also depends on the candidate set, because a candidate that the data do not reject and that lies further than $\tau$ from the selection is a reason to flag. Without the templates, on the 630 runs and the candidates of Section~\ref{sec:mc-grid}, the rate was 7\% (18 of 258), and it is 10\% with the templates on the runs common to both; on the other side, seven of the 250 weak-instrument runs were then reported as identified, and none is with the templates. A threshold of $\tau = 0.1$ would have raised the false alarms there from 7\% to 17\% and the share of wrong selections that are caught from 24\% to 48\% (Table~\ref{tab:tau}).
 
-\subsection{The selection statistic}
-\label{sec:mc-statistic}
+\emph{Wrong selections.} When the true form is a candidate and another formula is selected, the true form is in the confidence set in 284 of 288 strong-instrument runs, \res{Proposition}{5}(b), and the run is flagged in 54\%. In 98 of the 106 main-grid runs that are not flagged the selected formula is within 0.2 sd of the law: the report is right about the function and silent about the tree. When no candidate has the true form, as for two of the held-out laws, 78\% of runs are flagged, because the candidates that fit the moments disagree among themselves; the others pass as identified because a wrong formula fits the moments and the candidates that are not rejected agree with it, a case that no diagnostic computed from the candidates can detect.
 
-The results of Sections~\ref{sec:mc-grid}--\ref{sec:mc-ident} select with the pilot-weight statistic~\eqref{eq:pilot}. The first version of this paper selected with the two-step statistic~\eqref{eq:two-step}, whose weight comes from each candidate's own residuals, and \res{Theorem}{2} is stated for a common scale~\eqref{eq:common-scale}. This section compares them on identical candidates. The 1{,}050 saved runs with $n \le 10{,}000$ were rescored, with no new searches: every candidate was refitted once and ranked under five statistics, each with the BIC penalty and the structure term ($w = 0.5$). They are the two-step statistic; the common-scale statistic $n\hat Q_s/\sigma^2$ with the 2SLS weight and the true error variance, which is the statistic of Setting~(F) up to the sample orthonormalization of \res{Corollary}{2.5}; the same with $\hat\sigma^2$ the residual mean square of the sieve-2SLS curve, a feasible scale that depends on no candidate; an \emph{own-scale} statistic $n\hat Q_s/s_s^2$ with $s_s^2$ the candidate's own residual mean square; and the pilot-weight statistic. The pilot-weight column was computed separately from the main analysis and agrees with it in all 9{,}992 comparisons of a run, a candidate set and a rule. Because the errors of designs D1--D5 are homoskedastic given the instrument, a further 360 runs were made on D1 in the strong-endogeneity setting with the error multiplied by $\exp(hZ - h^2)$, $h \in \{0, 0.5, 1\}$, which leaves $\E[u \mid Z] = 0$ and the unconditional error variance unchanged and makes the conditional variance at $Z = 1$ larger than at $Z = -1$ by a factor $e^{4h}$ (7.4 and 55); the cells are the power and log laws at $n = 1000$ and $2000$, 30 seeds each, with plain and distilled PySR candidates and the library path.
+\emph{Discrete instrument.} In D4, 82 of the 150 runs are reported as weakly identified although the first-stage $F$ is about 640: with $K = 4$ moments the S test has little power, and the set contains formulas 0.28 sd from the selection (median). This is \res{Proposition}{4} in the data (Section~\ref{sec:mc-discrete}).
 
 \begin{table}[ht]
 \centering\small
-\caption{Form recovery under five selection statistics on the same refitted candidates (pooled candidates, BIC + structure, $w = 0.5$). Upper panel: the saved fronts of the main grid, no new searches. Lower panel: D1 in the strong-endogeneity setting with errors scaled by $\exp(hZ - h^2)$, new searches. ``Beaters'' are the wrong formulas that outscore the law's own form under BIC, per run, on the balanced grid.}
-\label{tab:statistic}
+\caption{The selected formula by the verdict of the diagnostic, over the 1{,}560 runs. ``Close'' is a wrong form within 0.1 sd of $f_0$. Errors in sd of $f_0$.}
+\label{tab:final-verdict}
 \fittable{%
-\begin{tabular}{@{}lccccc@{}}
+\begin{tabular}{@{}llcccccc@{}}
 \toprule
-& \makecell{Two-step} & \makecell{Common scale,\\true $\sigma_u^2$} & \makecell{Common scale,\\sieve $\hat\sigma^2$} & \makecell{Own scale} & \makecell{Pilot robust\\weight\\(results above)} \\
+Runs & Verdict & Runs & Right form & \makecell{Wrong,\\close} & \makecell{Wrong,\\far} & \makecell{Median\\error} & \makecell{90th pct.\\of error} \\
 \midrule
-Balanced grid, $n \le 5000$ (456 runs) & 60\% & 65\% & 64\% & 56\% & 64\% \\
-\quad beaters per run & 3.3 & 2.7 & 2.9 & 3.5 & 3.0 \\
-D1--D4, breadth grid (380 runs) & 68\% & 69\% & 69\% & 65\% & 68\% \\
-D1 strong setting, $n \le 10{,}000$ (324 runs) & 85\% & 94\% & 94\% & 89\% & 89\% \\
-\quad power law, $n = 1000$ (50 runs) & 50\% & 80\% & 80\% & 66\% & 76\% \\
-\quad power law, $n = 2000$ (50 runs) & 74\% & 96\% & 96\% & 88\% & 88\% \\
-D5 weak instrument (250 runs) & 0\% & 17\% & 16\% & 0\% & 18\% \\
-\quad log law (50 runs) & 2\% & 66\% & 64\% & 2\% & 66\% \\
+Main grid, D1--D4 (650) & identified & 451 & 76\% & 15\% & 9\% & 0.02 & 0.09 \\
+& weakly identified & 174 & 41\% & 2\% & 57\% & 0.15 & 0.29 \\
+& rejected & 25 & 16\% & 32\% & 52\% & 0.10 & 0.30 \\
+Main grid, D5 (250) & weakly identified & 212 & 24\% & 0\% & 76\% & 0.50 & 0.63 \\
+& rejected & 38 & 0\% & 0\% & 100\% & 0.61 & 0.64 \\
+Ladder, $\pi = 0.2$--$0.5$ (180) & identified & 30 & 83\% & 0\% & 17\% & 0.03 & 0.18 \\
+& weakly identified & 147 & 64\% & 1\% & 35\% & 0.08 & 0.28 \\
+& rejected & 3 & 67\% & 0\% & 33\% & 0.07 & 0.30 \\
+Held out (480) & identified & 287 & 77\% & 10\% & 13\% & 0.02 & 0.12 \\
+& weakly identified & 173 & 7\% & 32\% & 61\% & 0.13 & 0.35 \\
+& rejected & 20 & 30\% & 40\% & 30\% & 0.07 & 0.15 \\
 \midrule
-Homoskedastic errors, $h = 0$ (120 runs) & 80\% & 92\% & 92\% & 87\% & 85\% \\
-Heteroskedastic errors, $h = 0.5$ (120 runs) & 87\% & 70\% & 73\% & 61\% & 88\% \\
-Heteroskedastic errors, $h = 1$ (120 runs) & 89\% & 41\% & 43\% & 28\% & 82\% \\
+All (1{,}560) & identified & 768 & 77\% & 13\% & 11\% & 0.02 & 0.11 \\
+& weakly identified & 706 & 32\% & 9\% & 59\% & 0.17 & 0.58 \\
+& rejected & 86 & 14\% & 19\% & 67\% & 0.29 & 0.63 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Three conclusions follow from Table~\ref{tab:statistic}. The first is that a weight which depends on the candidate costs recovery where separation is weak and nothing where it is strong. On the D1--D4 cells of the breadth grid all statistics agree (68--69\%). On the balanced grid the pilot weight recovers 64\% against 60\% for the two-step statistic (34 runs won, 14 lost; exact McNemar $p = 0.006$), in the strong-endogeneity cells 89\% against 85\% (28 won, 16 lost; $p = 0.10$), and under the weak instrument the log law in 66\% of runs against 2\%. The runs it wins are those in which the two-step statistic chose a simpler wrong formula, typically $x + c$: under that statistic the selected formula in D5 has one constant in 47 of the 50 log-law runs. The mechanism is the one stated after \res{Proposition}{1.2}. A formula that fits badly has large residuals, they enter its own weight, and its $J$ is divided by roughly its residual variance over the error variance; a simple wrong formula is therefore scored leniently, and it also saves on the penalty. The own-scale statistic, a scalar version of the same idea, does no better than the two-step one (56\%), so the loss comes from letting each candidate set its own scale, not from the robust form of the weight.
+\emph{What the verdict says about the formula.} Table~\ref{tab:final-verdict} answers the question a user of the report would ask: given the verdict, how often is the formula right? When the report says ``identified'', the selected formula has the true form in 77\% of runs (589 of 768; 95\% interval 74--80\%), and the rate is the same on the main grid and on the held-out cells. The verdict is a statement about the function more than about the tree: 90\% of the runs reported as identified are within 0.11 sd of $f_0$, against a median error of 0.17 sd for those reported as weakly identified. It does not certify the form. By law, the share of ``identified'' runs with the true form is 96--99\% for the log law and for $3 - 1.2/x$, 86--89\% for the power and two-regressor laws, 49\% for $1 + 2x^{0.4}$, 26\% for the saturation law, 6\% for the kink law (3 of 52) and zero for $2\log(1 + 1.5x)$ (0 of 34): where another formula fits the moments as well as the law and the candidates that are not rejected agree with it, the report is ``identified'' and the formula is wrong, with a median error of 0.08--0.10 sd in those cells. Of the 234 runs in which no candidate had the true form, 41 (18\%) were reported as identified. The report is computed from the candidates and cannot see past them.
 
-The second is that a common scalar scale is the best statistic when the errors are homoskedastic and fails when they are not. In the upper panel, and at $h = 0$ in the lower one, it recovers as much as the pilot weight or more (94\% against 89\% in the strong-endogeneity cells; 92\% against 85\% at $h = 0$, 11 runs won and 2 lost, $p = 0.02$): one scalar is estimated more precisely than a $K \times K$ matrix, and under homoskedasticity nothing is lost by it. Under heteroskedastic errors the 2SLS weight is the wrong weight, the statistic of the true form is no longer on the scale the BIC penalty assumes, and wrong formulas pass: recovery falls to 73\% at $h = 0.5$ and 43\% at $h = 1$, with 1.2 and 4.2 wrong formulas outscoring the truth per run against 0.3 at $h = 0$, and the pilot weight wins 19 runs to 1 and 49 to 2. The sieve residual variance is itself a noisy scale (0.57 to 2.26 times the error variance across the runs of the upper panel, 5\% and 95\% quantiles), and does as well as the true variance throughout, so the failure is not one of estimating the scale.
-
-The third is that the pilot weight is not uniformly better than the two-step statistic. In the lower panel the two tie overall (26 runs won, 26 lost over the 360), with the pilot weight ahead at $h = 0$ (14 to 8) and behind at $h = 1$ (5 to 13; $p = 0.10$): with strongly heteroskedastic errors the sieve residuals give a noisier weight than the residuals of a formula that fits. The case for the pilot weight is therefore that it is never significantly worse in these comparisons, that it is much better where the instruments separate the law weakly, and that it is one criterion for all candidates, which is the setting of \res{Theorem}{1} and what the reading of \res{Theorem}{2} in Section~\ref{sec:thm2} requires.
-
-The event on which the reading of \res{Theorem}{2} in Section~\ref{sec:thm2} holds for the pilot weight can be measured, and it is far from what a useful bound needs. For the 360 runs of the heteroskedastic design we computed the tightest constants $\lambda_-$ and $\lambda_+$ with $\lambda_-\Omega_*^{-1} \preceq \hat\Omega^{-1} \preceq \lambda_+\Omega_*^{-1}$, taking $\hat\Omega$ from the run's own pilot residuals, $\Omega_*$ from a sample of $10^6$ draws with the sieve of the run's dimension, and a fixed bounded spline basis with population knots in place of the code's sample knots. Already the second moment of the instruments, which involves no residuals and is the sandwich of \res{Corollary}{2.5}, has median constants 0.78 and 1.85, with a median ratio $\lambda_+/\lambda_-$ of 2.4 across runs. A robust weight computed from the true errors has a median ratio of 3.7 at $h = 0$ and 5.5 at $h = 1$. The pilot weight against its own limit has median constants 0.63 and 5.3 at $h = 0$, a median ratio of 9.7, and median ratios of 25 at $h = 0.5$ and 161 at $h = 1$; in no run do both constants lie between $2/3$ and $3/2$. The common cause is that spline instruments have boundary columns that few observations populate, so a $K \times K$ weighted second-moment matrix has poorly determined directions at $n = 1000$ and $2000$; the pilot's residuals add to it, and for the power law the limit $\Omega_*$ is itself not the efficient weight (its smallest eigenvalue relative to $\Omega$ is between 0.13 and 0.88 at $h = 0$, depending on the sieve dimension chosen). At these sample sizes the bound therefore certifies nothing for the pilot weight, as it certifies nothing for the common scale (Section~\ref{sec:thm2}); the two channels are a qualitative reading of the failures, and the result that applies to the experiments is consistency, which needs only that the eigenvalues of $\hat\Omega$ stay bounded and bounded away from zero.
-
-Two limits apply. The comparison of statistics on the heteroskedastic design covers one design, two laws and one form of heteroskedasticity. And the two early experiments of Sections~\ref{sec:mc-first} and~\ref{sec:mc-baselines} were not rerun: they select with the two-step statistic and without the structure term, and part of the first failure reported there, the line $x + c$ chosen over the power law under strong endogeneity, is a property of that statistic rather than of weak separation alone, as the strong-endogeneity rows of Table~\ref{tab:statistic} show.
+The verdict errs in the other direction as well, by design. Along the ladder of Section~\ref{sec:mc-ladder} it flags 79\% of the runs whose form is right, and under the weak instrument all of them: a report whose purpose is to stop a confident formula when the instrument is weak withholds ``identified'' from many formulas that are correct.
