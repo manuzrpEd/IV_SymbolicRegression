@@ -33,3 +33,7 @@ lean/.lake/
 
 # Figures of the paper are kept
 !paper/figures/*.pdf
+
+# Anonymous review copy of the paper (built for referee checks)
+paper/review-anon.*
+paper/review/
