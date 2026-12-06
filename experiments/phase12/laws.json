@@ -1,0 +1,154 @@
+{
+ "seed": 20261206,
+ "tried": 1715,
+ "reasons": {
+  "constants": 886,
+  "no regressor": 528,
+  "scale": 136,
+  "kept": 12,
+  "not finite": 79,
+  "size": 32,
+  "form of log": 7,
+  "affine": 15,
+  "form of power": 5,
+  "form of expsat": 5,
+  "form of r05": 3,
+  "constants not identified": 5,
+  "form of r03": 1,
+  "form of inverse": 1
+ },
+ "laws": [
+  {
+   "name": "r01",
+   "expr": "(log(x0) - 2.7)/(exp(x0) + 0.832909122935104)",
+   "drawn": "((log(x0)) - ((2.7))) / ((log((2.3))) + (exp(x0)))",
+   "constants": 2,
+   "nodes": 11,
+   "on_menu": [],
+   "sd": 0.8729581790484102,
+   "increasing": false,
+   "draw": 44
+  },
+  {
+   "name": "r02",
+   "expr": "0.164187169088089*x0 + 0.164187169088089*log(x0)",
+   "drawn": "((x0) + (log(x0))) * ((exp((-2.8))) * ((2.7)))",
+   "constants": 2,
+   "nodes": 8,
+   "on_menu": [],
+   "sd": 1.3355172752450102,
+   "increasing": true,
+   "draw": 59
+  },
+  {
+   "name": "r03",
+   "expr": "exp(-0.357142857142857*x0*(x0 - 2.4))",
+   "drawn": "exp(((x0) - ((2.4))) / (((-2.8)) / (x0)))",
+   "constants": 2,
+   "nodes": 7,
+   "on_menu": [],
+   "sd": 0.5757346447451093,
+   "increasing": false,
+   "draw": 207
+  },
+  {
+   "name": "r04",
+   "expr": "log(3.2/(x0 + 0.7))",
+   "drawn": "log((((2.7)) + ((0.5))) / ((x0) - ((-0.7))))",
+   "constants": 2,
+   "nodes": 8,
+   "on_menu": [],
+   "sd": 0.8383592989958842,
+   "increasing": false,
+   "draw": 435
+  },
+  {
+   "name": "r05",
+   "expr": "log(3.5*x0 + 0.6)",
+   "drawn": "log(((x0) - ((-0.6))) - (((-2.5)) * (x0)))",
+   "constants": 2,
+   "nodes": 6,
+   "on_menu": [],
+   "sd": 1.1271343584886575,
+   "increasing": true,
+   "draw": 456
+  },
+  {
+   "name": "r06",
+   "expr": "0.8**exp(x0) + 0.8*x0 - log(x0)",
+   "drawn": "(((0.8)) ** (exp(x0))) - ((log(x0)) - ((x0) * ((0.8))))",
+   "constants": 2,
+   "nodes": 12,
+   "on_menu": [],
+   "sd": 5.149309904911935,
+   "increasing": false,
+   "draw": 624
+  },
+  {
+   "name": "r07",
+   "expr": "(-0.384615384615385*x0 + exp(x0))/x0**(0.8*x0)",
+   "drawn": "((x0) ** (((-0.8)) * (x0))) * ((exp(x0)) - ((x0) / ((2.6))))",
+   "constants": 2,
+   "nodes": 12,
+   "on_menu": [],
+   "sd": 0.7655060611111918,
+   "increasing": false,
+   "draw": 1009
+  },
+  {
+   "name": "r08",
+   "expr": "log(x0) - 1.4 + 2.45960311115695*exp(-x0)",
+   "drawn": "(exp(((0.9)) - (x0))) + (((-1.4)) + (log(x0)))",
+   "constants": 2,
+   "nodes": 10,
+   "on_menu": [],
+   "sd": 0.7059543920036958,
+   "increasing": true,
+   "draw": 1030
+  },
+  {
+   "name": "r09",
+   "expr": "exp((x0 + 1.6)**(1.8 - x0))",
+   "drawn": "exp(((x0) + ((1.6))) ** (((1.8)) - (x0)))",
+   "constants": 2,
+   "nodes": 10,
+   "on_menu": [],
+   "sd": 5.297756781657876,
+   "increasing": false,
+   "draw": 1051
+  },
+  {
+   "name": "r10",
+   "expr": "0.5/(0.4 - x0**x0)",
+   "drawn": "((0.5)) / (((0.4)) - ((x0) ** (x0)))",
+   "constants": 2,
+   "nodes": 11,
+   "on_menu": [],
+   "sd": 0.671803061929238,
+   "increasing": false,
+   "draw": 1138
+  },
+  {
+   "name": "r11",
+   "expr": "log(x0)/(0.571428571428572*x0 + 0.857142857142857)",
+   "drawn": "(log(x0)) / ((((1.5)) + (x0)) / (((2.8)) / ((1.6))))",
+   "constants": 2,
+   "nodes": 10,
+   "on_menu": [],
+   "sd": 0.997070258420154,
+   "increasing": false,
+   "draw": 1510
+  },
+  {
+   "name": "r12",
+   "expr": "0.7*x0 - exp(0.5**x0)",
+   "drawn": "(((0.7)) * (x0)) - (exp(((0.5)) ** (x0)))",
+   "constants": 2,
+   "nodes": 10,
+   "on_menu": [],
+   "sd": 5.326005649637852,
+   "increasing": true,
+   "draw": 1715
+  }
+ ]
+}

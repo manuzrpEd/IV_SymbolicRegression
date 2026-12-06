@@ -19,10 +19,18 @@ class Law:
     form: sp.Expr
     params: tuple[sp.Symbol, ...]
     values: tuple[float, ...]
+    # The fewest free constants of an expression tree that equals the law, when that is more than len(params). A
+    # search writes every constant as a free one, so a law written with a structural 1, as a*log(1 + b*x) is, needs
+    # a tree with three constants (a*log(c + b*x)); the recovery criterion counts against this number.
+    tree_constants: int | None = None
 
     @property
     def n_constants(self) -> int:
         return len(self.params)
+
+    @property
+    def recovery_constants(self) -> int:
+        return self.n_constants if self.tree_constants is None else self.tree_constants
 
     @property
     def parametric(self) -> ParametricForm:
@@ -63,9 +71,9 @@ LAWS: dict[str, Law] = {
     # Held-out laws (experiments/phase9.py): fixed before any run and used in no earlier experiment, so that no
     # choice of the method (penalty, structure weight, weight matrix, templates) was made with them in view. None is
     # in the template library; `inverse` is in the term library of the library baseline, the other three are not.
-    "log1p": Law("log1p", 1, _a * sp.log(1 + _b * _x0), (_a, _b), (2.0, 1.5)),
+    "log1p": Law("log1p", 1, _a * sp.log(1 + _b * _x0), (_a, _b), (2.0, 1.5), tree_constants=3),
     "inverse": Law("inverse", 1, _a + _b / _x0, (_a, _b), (3.0, -1.2)),
-    "expsat": Law("expsat", 1, _a * (1 - sp.exp(-_b * _x0)), (_a, _b), (3.0, 0.8)),
+    "expsat": Law("expsat", 1, _a * (1 - sp.exp(-_b * _x0)), (_a, _b), (3.0, 0.8), tree_constants=3),
     "shiftpower": Law("shiftpower", 1, _a + _b * _x0**_theta, (_a, _b, _theta), (1.0, 2.0, 0.4)),
 }
 

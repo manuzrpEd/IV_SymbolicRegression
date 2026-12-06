@@ -29,6 +29,10 @@ DESIGN_DEFAULTS: dict[str, dict[str, float]] = {
     "D7": dict(pi=0.8, rho=0.6, sigma=0.7, het=0.0),
     # D8, non-monotone first stage: X = exp(pi (Z^2 - 1) / sqrt(2) + v), so X is uncorrelated with Z itself.
     "D8": dict(pi=1.0, rho=0.8, sigma=0.5, het=0.0),
+    # D9 (experiments/phase12.py), fixed before any run: as D1, but the confounder enters the error through
+    # (v + (v^2 - 1) / sqrt(2)) / sqrt(2), which has mean zero and unit variance, so E[u | X, Z] is not linear in
+    # log X and the conditional mean of y given X is not the law plus a multiple of log X.
+    "D9": dict(pi=1.0, rho=0.8, sigma=0.5, het=0.0),
 }
 
 
@@ -85,7 +89,10 @@ def simulate(design: str, law: str | Law, n: int, seed: int = 0, **params: float
         scale = np.exp(p["gamma"] * Z) if design == "D2" else 1.0
         signal = (Z**2 - 1.0) / np.sqrt(2.0) if design == "D8" else Z
         X = np.exp(p["pi"] * signal + scale * v)
-        u = p["rho"] * v.sum(axis=1) / np.sqrt(d) + p["sigma"] * eps
+        conf = v.sum(axis=1) / np.sqrt(d)
+        if design == "D9":
+            conf = (conf + (conf**2 - 1.0) / np.sqrt(2.0)) / np.sqrt(2.0)
+        u = p["rho"] * conf + p["sigma"] * eps
         if p["het"]:
             u = u * np.exp(p["het"] * Z.sum(axis=1) / np.sqrt(d) - p["het"] ** 2)
         y = law(X) + u

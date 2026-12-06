@@ -62,10 +62,10 @@ def form_recovered(
         fits = [f for f in (robust_least_squares(residuals, s) for s in starts) if f is not None]
         rel_error = float(np.sqrt(np.mean(min(fits, key=lambda f: f.cost).fun ** 2))) if fits else np.inf
     return Recovery(
-        recovered=rel_error < rtol and p <= law.n_constants,
+        recovered=rel_error < rtol and p <= law.recovery_constants,
         rel_error=rel_error,
         n_constants=p,
-        n_constants_true=law.n_constants,
+        n_constants_true=law.recovery_constants,
         srbench=srbench_solution(expr, law.expr, law.dim),
     )
 
