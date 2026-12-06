@@ -153,6 +153,22 @@ def _curve(expr: str):
     return lambda x: f(np.asarray(x, dtype=float)[:, None])
 
 
+PURPLE = "#8a5cd6"
+
+
+def method_selection(key: str) -> str | None:
+    """The formula selected for an ENIGH run with the candidates of the method (plain front and templates), if
+    `phase12_apps.py` has been run."""
+    path = HERE / "phase12" / "apps_enigh.jsonl"
+    if not path.exists():
+        return None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        rec = json.loads(line)
+        if rec.get("key") == key:
+            return rec["new"]["expr"]
+    return None
+
+
 def part_figure() -> None:
     import matplotlib
 
@@ -194,9 +210,12 @@ def part_figure() -> None:
         ("sieve", f"Sieve 2SLS ({sieve.J} splines), the distillation target", lambda g: sieve(g[:, None]), dict(color=t["ink"], linewidth=1.3, linestyle=(0, (4, 2)))),
         ("wl", "Working–Leser, GMM", wl, dict(color=orange, linewidth=1.8)),
         ("quad", "Quadratic in log expenditure, GMM", _curve(r["tests"]["quad"]["expr"]), dict(color=yellow, linewidth=1.8)),
-        ("selected", "Selected on the full sample", _curve(r["selected"]["s05"]["expr"]), dict(color=blue, linewidth=2.4)),
+        ("selected", "Selected from the four-source pool, full sample", _curve(r["selected"]["s05"]["expr"]), dict(color=blue, linewidth=2.4)),
         ("first_half", "Selected on the first half of the sampling units", _curve(hold["food_home"]["selected"]), dict(color=green, linewidth=1.8, linestyle=(0, (6, 1.5, 1.5, 1.5)))),
     ]
+    method = method_selection("food_home|all")  # the selection with the plain front and the templates (phase12_apps.py)
+    if method:
+        curves.append(("method", "Selected by the method (plain front and templates), full sample", _curve(method), dict(color=PURPLE, linewidth=2.0, linestyle=(0, (1, 1.2)))))
     bx, by = binned(x, y, 40)
     fig, (ax, ax2, ax3) = plt.subplots(3, 1, figsize=(7.5, 7.4), sharex=True, facecolor=t["surface"],
                                        gridspec_kw=dict(height_ratios=[3.2, 2.2, 0.9], hspace=0.09))

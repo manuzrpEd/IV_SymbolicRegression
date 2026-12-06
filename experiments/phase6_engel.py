@@ -84,18 +84,20 @@ def searches(y: np.ndarray, X: np.ndarray, Z: np.ndarray, seed: int = 0, K: int 
 
 
 def run_one(y: np.ndarray, X: np.ndarray, Z: np.ndarray, seed: int = 0, searched: dict | None = None,
-            clusters: np.ndarray | None = None, K: int | None = None) -> dict:
+            clusters: np.ndarray | None = None, K: int | None = None, sources: tuple[str, ...] | None = None) -> dict:
     """`searched`: the output of `searches` from an earlier run, to redo the analysis without the PySR searches.
     `clusters`: one label per observation; the weights and the S tests then allow dependence within a cluster.
-    `K`: the number of spline instruments (default: about n^(1/3))."""
+    `K`: the number of spline instruments (default: about n^(1/3)).
+    `sources`: the candidate sources to pool, among "plain", "distill", "library" and "templates" (default: all four)."""
     t0 = time.time()
     n = len(y)
     crit = gmm_criterion(Z, K)
     if clusters is not None:
         crit = clustered(crit, clusters)
     searched = searched or searches(y, X, Z, seed, K)
-    sources = {"plain": searched["plain"], "distill": searched["distill"],
-               "library": library_path_candidates(X, y, crit), "templates": template_candidates()}
+    generators = {"plain": lambda: searched["plain"], "distill": lambda: searched["distill"],
+                  "library": lambda: library_path_candidates(X, y, crit), "templates": template_candidates}
+    sources = {name: make() for name, make in generators.items() if sources is None or name in sources}
 
     # One scored candidate per distinct form; a candidate remembers every source that proposed it.
     kappa_s = np.log(N_SYMBOLS["default"] + 1)
@@ -117,7 +119,7 @@ def run_one(y: np.ndarray, X: np.ndarray, Z: np.ndarray, seed: int = 0, searched
     cands = list(scored.values())
     pick = lambda rule, pool: min(pool, key=lambda c: (c[rule], c["p"], c["nodes"]))  # noqa: E731
     best = {"bic": pick("bic", cands), "s05": pick("s05", cands),
-            "s05_search": pick("s05", [c for c in cands if c["sources"] != ["templates"]])}
+            "s05_search": pick("s05", [c for c in cands if c["sources"] != ["templates"]] or cands)}
     rep = identification_report(best["s05"]["expr"], [c["expr"] for c in cands], X, y, crit, seed=seed)
     # The same selection restricted to the formula confidence set (the selected formula, if not rejected, and
     # every candidate whose S test passes): what to report when the pick itself fails the moment conditions.
