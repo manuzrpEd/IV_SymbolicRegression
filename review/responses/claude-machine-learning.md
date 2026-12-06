@@ -215,4 +215,4 @@ Must-fix versus nice-to-have:
 - Must fix: M1, M2, M3 (or restrict the claim), M5, M6, M11, M12, and the abstract-level qualifications in M4 and M8.
 - Would be nice: additional SR engines beyond one, the Vuong-type band of M9, subvector AR critical values, an application with an external benchmark, notation clean-up, and pruning uncited references.
 
-Files reviewed (all under C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\paper\): main.tex; sections\introduction.tex, model.tex, theory.tex, implementation.tex, montecarlo.tex, components.tex, applications.tex, limits.tex, appendix-tables.tex; sections\appendix-proofs.tex (Proposition 5 part read, rest skimmed); references.bib (keys and recent entries only).
+Files reviewed (all under paper/): main.tex; sections\introduction.tex, model.tex, theory.tex, implementation.tex, montecarlo.tex, components.tex, applications.tex, limits.tex, appendix-tables.tex; sections\appendix-proofs.tex (Proposition 5 part read, rest skimmed); references.bib (keys and recent entries only).
