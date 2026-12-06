@@ -1,14 +1,15 @@
 @echo off
 rem Reruns every experiment stage behind README section 12, in order (REPLICATION.md, section 5.4). Windows.
-rem Phases 2 to 11 are the experiments on which the method was developed; Phase 12, last, is the confirmatory evaluation.
+rem Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the confirmatory evaluation;
+rem Phase 13, last, analyses the runs of Phase 12 further and repeats the searches of 152 of them.
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
 rem From a terminal:                     replication\run_all.cmd
 rem Detached, so it survives the terminal closing:
 rem   powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
 rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experiments\phase4\logs\<step>.out.log and .err.log.
-rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11
-rem and about 28 more for Phase 12 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
+rem about 28 more for Phase 12 and about 7 more for Phase 13 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -103,4 +104,15 @@ echo %date% %time% phase 11 done >> %LOGS%\run_all.out.log
 %PY% -u experiments\phase12_ak.py > %LOGS%\phase12-ak.out.log 2> %LOGS%\phase12-ak.err.log
 %PY% -u experiments\phase11_checks.py --part figure > %LOGS%\phase12-figure.out.log 2> %LOGS%\phase12-figure.err.log
 %PY% -u experiments\phase12_tables.py > %LOGS%\phase12-tables.out.log 2> %LOGS%\phase12-tables.err.log
-echo %date% %time% phase 12 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 12 done >> %LOGS%\run_all.out.log
+
+%PY% -u experiments\phase13_decomp.py > %LOGS%\phase13-decomp.out.log 2> %LOGS%\phase13-decomp.err.log
+%PY% -u experiments\phase13_band.py --workers 3 >> %LOGS%\phase13-band.out.log 2>> %LOGS%\phase13-band.err.log
+%PY% -u experiments\phase13_band.py --variant Jplus2 --workers 2 >> %LOGS%\phase13-band-Jplus2.out.log 2>> %LOGS%\phase13-band-Jplus2.err.log
+%PY% -u experiments\phase13_band.py --variant J10 --workers 2 >> %LOGS%\phase13-band-J10.out.log 2>> %LOGS%\phase13-band-J10.err.log
+%PY% -u experiments\phase13_band.py --report > %LOGS%\phase13-band-report.out.log 2> %LOGS%\phase13-band-report.err.log
+%PY% -u experiments\phase13_untrimmed.py --workers 2 >> %LOGS%\phase13-untrimmed.out.log 2>> %LOGS%\phase13-untrimmed.err.log
+%PY% -u experiments\phase13_untrimmed.py --report > %LOGS%\phase13-untrimmed-report.out.log 2> %LOGS%\phase13-untrimmed-report.err.log
+%PY% -u experiments\phase13_reruns.py --workers 2 >> %LOGS%\phase13-reruns.out.log 2>> %LOGS%\phase13-reruns.err.log
+%PY% -u experiments\phase13_reruns.py --report > %LOGS%\phase13-reruns-report.out.log 2> %LOGS%\phase13-reruns-report.err.log
+echo %date% %time% phase 13 done; all done >> %LOGS%\run_all.out.log

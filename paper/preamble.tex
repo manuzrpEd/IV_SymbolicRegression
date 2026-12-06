@@ -1,0 +1,64 @@
+% Shared by main.tex and supplement.tex.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+% Cross-references between the paper and its supplement: each reads the other's .aux file.
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\graphicspath{{../experiments/phase4/}{figures/}}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep}
+% Let TeX loosen a line slightly rather than run inline mathematics into the margin.
+\setlength{\emergencystretch}{2em}
+\bibliographystyle{plainnat}
+
+% Results are numbered by LaTeX, one counter per kind, in order of appearance; those of the supplement carry
+% an S. Each statement carries a label res:<key>, where the key is the name of the result in THEORY.md and
+% in the Lean files of the repository (Theorem1, Proposition1.2, Theorem3(a), ...); REPLICATION.md gives the
+% correspondence. \res{Theorem}{1} prints the kind and the number of the result with key Theorem1.
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\DeclareRobustCommand{\resnum}[2]{\ref{res:#1#2}}
+\DeclareRobustCommand{\res}[2]{#1~\ref{res:#1#2}}
+\newenvironment{remarks}{\par\medskip\noindent\emph{Remarks.}}{\par\medskip}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\bignorm}[1]{\bigl\lVert #1\bigr\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sc}{\mathcal{S}}
+\newcommand{\Fc}{\mathcal{F}}
+\newcommand{\Hc}{\mathcal{H}}
+\newcommand{\Cc}{\mathcal{C}}
+\newcommand{\Dc}{\mathcal{D}}
+\newcommand{\Gc}{\mathcal{G}}
+\newcommand{\Xc}{\mathcal{X}}
+\newcommand{\Nc}{\mathcal{N}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\pen}{\mathrm{pen}}
+\newcommand{\dloc}{d^{\mathrm{loc}}}
+\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\AR}{\mathrm{AR}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{#1}}
+% Shrink a table to the text width only when it is wider than that; never enlarge it.
+\newcommand{\fittable}[1]{\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{#1}}

@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Reruns every experiment stage behind README section 12, in order (REPLICATION.md, section 5.4). Linux, macOS, Git Bash.
-# Phases 2 to 11 are the experiments on which the method was developed; Phase 12, last, is the confirmatory evaluation.
+# Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the confirmatory evaluation;
+# Phase 13, last, analyses the runs of Phase 12 further and repeats the searches of 152 of them.
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
-# About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11
-# and about 28 more for Phase 12 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+# About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
+# about 28 more for Phase 12 and about 7 more for Phase 13 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -112,4 +113,15 @@ step phase12-apps-report  experiments/phase12_apps.py --part report
 step phase12-ak           experiments/phase12_ak.py
 step phase12-figure       experiments/phase11_checks.py --part figure
 step phase12-tables       experiments/phase12_tables.py
-log "phase 12 done; all done"
+log "phase 12 done"
+
+step phase13-decomp       experiments/phase13_decomp.py
+step phase13-band         experiments/phase13_band.py --workers 3
+step phase13-band-Jplus2  experiments/phase13_band.py --variant Jplus2 --workers 2
+step phase13-band-J10     experiments/phase13_band.py --variant J10 --workers 2
+step phase13-band-report  experiments/phase13_band.py --report
+step phase13-untrimmed    experiments/phase13_untrimmed.py --workers 2
+step phase13-untrimmed-report experiments/phase13_untrimmed.py --report
+step phase13-reruns       experiments/phase13_reruns.py --workers 2
+step phase13-reruns-report experiments/phase13_reruns.py --report
+log "phase 13 done; all done"

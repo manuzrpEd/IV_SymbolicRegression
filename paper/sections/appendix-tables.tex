@@ -27,7 +27,7 @@ Each cell of Table~\ref{tab:split} has 12 candidate sets, so the split figures (
 
 \begin{table}[ht]
 \centering\small
-\caption{The identification diagnostic at two values of the distance threshold $\tau$ (the 630 runs and the candidates of Section~\ref{sec:mc-grid}, without templates). ``False alarms'' are flagged runs among strong-instrument runs whose selection was right; ``caught'' are statistical failures reported as a different formula.}
+\caption{The identification report at two values of the distance threshold $\tau$ (the 630 runs and the candidates of Section~\ref{sec:mc-grid}, without templates). ``False alarms'' are runs reported as discordant or rejected among strong-instrument runs whose selection was right; ``caught'' are statistical failures reported as a different formula.}
 \label{tab:tau}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -35,7 +35,7 @@ Each cell of Table~\ref{tab:split} has 12 candidate sets, so the split figures (
 \midrule
 False alarms & 7\% & 17\% \\
 Statistical failures caught & 24\% & 48\% \\
-Weak-instrument runs flagged & 97\% & 100\% \\
+Weak-instrument runs not reported as concordant & 97\% & 100\% \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -65,7 +65,7 @@ Development runs under the final rule (Section~\ref{sec:mc}) & 630 saved, 930 ne
 Candidate sets under the final rule (Section~\ref{sec:mc-arms}) & 1{,}560 rescored & 5 h, 3 workers \\
 Figure and checks of the tests on ENIGH and orange juice (Sections~\ref{sec:enigh} and~\ref{sec:oj}) & 24 + 22 saved runs & about 2.6 h \\
 Calibrated simulation, tests only (Section~\ref{sec:enigh-sim}) & 1{,}500 & 28.8 h in three processes \\
-Calibrated simulation, the whole method (Section~\ref{sec:enigh-sim}) & 60 & 25.4 h in two processes \\
+Calibrated simulation, the whole procedure with the pool (Section~\ref{sec:enigh-sim}) & 60 & 25.4 h in two processes \\
 The first two experiments again with saved fronts (Sections~\ref{sec:mc-first} and~\ref{sec:mc-baselines}) & 200 + 300 & 12.9 h and 19.8 h, in two processes \\
 Orange juice again with the searches saved (Section~\ref{sec:oj}) & 22 & 0.7 h \\
 Confirmatory evaluation, searches (Section~\ref{sec:conf}) & 748 & 4.7 h of search \\
@@ -77,3 +77,6 @@ Angrist--Krueger with the candidates of the method (Section~\ref{sec:ak}) & 2 & 
 \bottomrule
 \end{tabular}}
 \end{table}
+
+% COMPUTE-PENDING: the times of the next paragraph are approximate and were not read from job logs; the repeated searches were still running when it was written. Correct them when the jobs end.
+Four analyses made after the evaluation are not in Table~\ref{tab:compute} and not in its sum. The sieve bands of Section~\ref{sec:conf-band} took about a minute for each of the three variants on the 688 runs. The decomposition of Table~\ref{tab:conf-decomp} reads saved records and takes seconds, and a check of the fits that the report compares took about ten minutes. Computing the report again with untrimmed distances (Section~\ref{sec:conf-verdict}) took about one hour with two workers. The repeated searches of Section~\ref{sec:conf-reruns} are 456 searches and took about 6 hours with two workers.

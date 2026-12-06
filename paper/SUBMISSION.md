@@ -1,13 +1,16 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
-What to do, in order, with the text to paste. Read `main.pdf` first: at least the abstract, the theorem
-statements (Section 3) and the tables of Section 5 (the confirmatory evaluation). Then tag the release and post. Everything below is done
+What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 45 pages) and
+a supplement (`supplement.pdf`, 49 pages, numbered with an S), which refer to each other by section, table and
+result number. Read `main.pdf` first: at least the abstract, the statements of the results (Section 3) and the
+tables of Section 5 (the evaluation). Then tag the release and post. Everything below is done
 by you in a browser; nothing is automated. Sections 2 to 4 describe a first posting; the first version was
 posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6.
 
 ## 0. Before posting
 
-1. Build the PDF: `paper\build.cmd` (or `bash paper/build.sh`). The output is `paper/main.pdf`.
+1. Build the two PDFs: `& paper\build.cmd` from PowerShell (or `bash paper/build.sh`). The outputs are
+   `paper/main.pdf` and `paper/supplement.pdf`; check that the modification time of both has changed.
 2. Commit everything and tag the release, for example:
    `git add -A && git commit -m "Working paper v0.1" && git tag -a v0.1 -m "Working paper, preliminary draft"`.
 3. If you register an ORCID iD (free, https://orcid.org), add it to your SSRN, MPRA and Zenodo profiles and
@@ -16,13 +19,20 @@ posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6
 
 ## 1. Metadata to paste (identical on every platform)
 
-**Title.** Symbolic IV: Discovering Structural Equations under Endogeneity
+**Title.** Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity
+
+**Earlier title** (the first version, 11 October 2026). Symbolic IV: Discovering Structural Equations under Endogeneity
+
+**Supplement.** Supplement to "Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity"
+(`supplement.pdf`): further theory with its proofs, the experiments on which the method was developed, the four
+applications in full, and additional tables. The paper cites it by section and table number, so the two files
+belong together; how each platform takes a second file is noted in Section 6.
 
 **Author.** Manuel Sanchez, Independent researcher, manuzrp@gmail.com
 
 **Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Symbolic regression finds the formula that best predicts an outcome, so under endogeneity it describes the conditional mean, not the structural law. We score candidate formulas with instrumental-variable moment conditions instead: candidates from a squared-error search and a list of textbook forms are refitted by GMM on sieve instruments, selected by a GMM model-selection criterion, and reported with an Anderson–Rubin confidence set over formulas. With a fixed number of instruments and independent data, selection is consistent when a true form that those instruments identify is among the candidates, and agreement among the formulas the data do not reject then bounds the error of the selected function with the confidence of the test. In a simulation specified before its data were drawn, the method recovers log, power and two-regressor laws in 97–98% of runs with strong instruments, saturation and kink laws in 53% and 37%, and laws drawn at random in 6%; on textbook laws a menu of forms without search does better. The formula is closer to the law than a sieve IV estimate in 73% of runs. A report of agreement is right about the function in 95% of cases and about the form in 53%, and nominal 95% intervals for the selected formula cover the law in about half of the runs (81–92% when the form is right and the instruments are strong). On a Mexican expenditure survey the method rejects both textbook Engel forms for food at home; the formula it returns varies with the candidates and the instruments, the function little.
+Symbolic regression returns the formula that best predicts an outcome, which under endogeneity describes the conditional mean and not the structural function. We score candidate formulas with instrumental-variable moment conditions instead: candidates from a squared-error search and from a list of textbook forms are refitted by GMM, one is selected by a GMM model-selection criterion, and an Anderson-Rubin confidence set over the candidate forms reports whether the forms that the data do not reject describe the same function. For a fixed number of instruments, selection is consistent when a true form is among the candidates, and the probability that the forms of the set agree on a function farther than a threshold from the law is then at most the level of the test. What the instruments pin down is the function and not the form: in a local model, a wrong form with as many constants as the law whose function is within sampling error of it is selected with a probability that no penalty per constant changes. A simulation whose design and outcomes were fixed before its searches were run agrees. In its runs with one regressor, whose laws are all short formulas, the selected formula is closer to the law than a cross-validated sieve IV estimate in 73%; when the report says that the candidates agree, it is within 0.2 standard deviations of the law in 95% of runs (within 0.1, the threshold fixed in advance, in 79%), and none of the 80 runs under a weak instrument is so reported. Its form is that of the law in 37% of runs: almost always for log and power laws with strong instruments, in 6% for laws drawn at random. Standard errors computed as if the selected form were true cover the law in about half of the runs. On a Mexican expenditure survey two sets of candidates select formulas of opposite curvature for the Engel curve of food at home, each reported as agreeing with its own candidates; the two functions are close over the bulk of the sample, and no formula is a finding.
 
 **Keywords.** symbolic regression; instrumental variables; nonparametric IV; GMM model selection; weak
 identification
@@ -30,7 +40,8 @@ identification
 **JEL codes.** C14 (semiparametric and nonparametric methods), C26 (instrumental variables), C52 (model
 evaluation, validation and selection)
 
-**Date.** This version 6 December 2026; first version 11 October 2026. **Status.** Working paper, preliminary draft.
+**Date.** This version 7 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
+says 6 December 2026); first version 11 October 2026. **Status.** Working paper, preliminary draft.
 
 **Code and data statement.** Code, run records and replication guide at
 https://github.com/manuzrpEd/IV_SymbolicRegression (make the repository public at the same time as the
@@ -89,7 +100,7 @@ Two ways. Both give a DOI and a timestamp; the second needs the repository to be
 
 ## 5. After posting
 
-Record of what is posted: SSRN, submitted and visible 11 October 2026 at https://papers.ssrn.com/abstract=7598359 (DOI 10.2139/ssrn.7598359, registered and resolving by 13 October 2026). Zenodo: published 11 October 2026, DOI 10.5281/zenodo.23304890 (record of the v0.1 archive and the PDF). MPRA: deposited 11 October 2026, awaiting the editor's check.
+Record of what is posted: SSRN, submitted and visible 11 October 2026 at https://papers.ssrn.com/abstract=7598359 (DOI 10.2139/ssrn.7598359, registered and resolving by 13 October 2026). Zenodo: published 11 October 2026, DOI 10.5281/zenodo.23304890 (record of the v0.1 archive and the PDF). MPRA: deposited 11 October 2026, awaiting the editor's check. These records are of the first version, which carries the earlier title, "Symbolic IV: Discovering Structural Equations under Endogeneity"; the revised version changes the title (Section 6).
 
 - Put the SSRN DOI, the MPRA URL and the Zenodo DOI into `CITATION.cff` (`identifiers`), into
   `paper/LICENSE.md` (suggested citation) and into the title-page footnote; rebuild and commit.
@@ -97,23 +108,30 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 - For a double-blind venue later (NeurIPS, ICML), the submitted PDF must carry no names, acknowledgements
   or links to this repository; use an anonymized copy of the repository for that submission.
 
-## 6. Posting the revised version (6 December 2026)
+## 6. Posting the revised version (December 2026)
 
-The title, author, keywords and JEL codes are unchanged. The abstract is new: paste the one in Section 1 on
-every platform. The PDF has 87 pages and its results are numbered differently from the first version
-(`REPLICATION.md` section 6.2 has the correspondence).
+The author, keywords and JEL codes are unchanged. The title is new (Section 1); the title page of the paper gives
+the earlier title next to the date of the first version. The abstract is new: paste the one in Section 1 on every
+platform. The paper is now two files: `paper/main.pdf` has 45 pages and `paper/supplement.pdf` has 49. The results
+are numbered differently from the earlier versions, and those of the supplement carry an S (`REPLICATION.md`
+section 6.2 has the correspondence; section 6.1 has the tables and figures).
 
-1. Build the PDF and check the date on the title page. Tag the release:
-   `git tag -a v0.2 -m "Working paper, revised 6 December 2026"` and `git push origin v0.2`.
+1. Build the two PDFs and check the date on each title page. Tag the release:
+   `git tag -a v0.2 -m "Working paper, revised December 2026"` and `git push origin v0.2`.
 2. **SSRN.** On the paper's page in https://hq.ssrn.com choose the option to revise the submission, upload
-   the new `paper/main.pdf`, replace the abstract and set the revision date. The abstract ID and the DOI
-   stay the same; SSRN screens the revision before it replaces the public file.
+   the new `paper/main.pdf`, replace the title and the abstract and set the revision date. The abstract ID and the
+   DOI stay the same; SSRN screens the revision before it replaces the public file. If the form takes one PDF only,
+   the supplement is either appended to the paper in a single file or left to the repository and the Zenodo record,
+   to which the paper's replication statement points; which of the two is your decision.
 3. **MPRA.** If the first deposit was published, open it under "Manage deposits" and deposit the revision
-   as a new version of that item. If it is still waiting for the editor or was returned, replace the file and
-   the abstract in that deposit instead.
+   as a new version of that item, with the new title. If it is still waiting for the editor or was returned,
+   replace the file, the title and the abstract in that deposit instead. The same choice about the supplement
+   applies.
 4. **Zenodo.** Open the record (DOI 10.5281/zenodo.23304890) and choose "New version". Remove the old files,
-   upload `git archive --format=zip --output=IV_SymbolicRegression-v0.2.zip v0.2` and `paper/main.pdf`, set
-   the version to 0.2 and the publication date, and paste the new abstract in the description. The new
-   version gets its own DOI; the concept DOI that covers all versions does not change.
-5. Afterwards put the new Zenodo DOI, the version number 0.2.0 and the release date into `CITATION.cff`, add
-   the MPRA URL if there is one, and commit.
+   upload `git archive --format=zip --output=IV_SymbolicRegression-v0.2.zip v0.2`, `paper/main.pdf` and
+   `paper/supplement.pdf`, set the version to 0.2 and the publication date, and replace the title and the
+   description with the new title and abstract. The new version gets its own DOI; the concept DOI that covers all
+   versions does not change.
+5. Afterwards put the new title, the new Zenodo DOI, the version number 0.2.0 and the release date into
+   `CITATION.cff` (and the title into `.zenodo.json` and the suggested citation of `paper/LICENSE.md`), add the MPRA
+   URL if there is one, and commit.

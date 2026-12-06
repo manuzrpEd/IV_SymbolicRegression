@@ -1,4 +1,4 @@
-You are a referee for a top econometrics journal. Attached is an anonymous working paper, "Symbolic IV: Discovering Structural Equations under Endogeneity". Read all of it, including the appendix, and write a referee report with these parts:
+You are a referee for a top econometrics journal. Attached are an anonymous working paper, "Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity", and its supplement. Read all of the paper, including its appendix, and consult the supplement where the paper refers to it. Write a referee report with these parts:
 
 1. Summary of the claims (5 lines).
 2. MAJOR concerns: anything wrong, unproved but claimed, overclaimed, internally inconsistent (numbers in the abstract, introduction or conclusion that do not match the tables or sections), flaws in the theory, the Monte Carlo design or the empirical applications, and missing baselines or comparisons that you would insist on. For each: where it is (section, and a short quoted phrase), why it is a problem, and the specific change that would resolve it.
@@ -7,5 +7,4 @@ You are a referee for a top econometrics journal. Attached is an anonymous worki
 5. Recommendation (reject / major revision / minor revision / accept) and the three changes that would most improve it.
 
 Be concrete and adversarial; no praise padding. Separate "flaw that must be fixed" from "would be nice". If a concern is already acknowledged in the paper as a limitation, say so and say whether the acknowledgement is enough.
-
 Write the report as plain Markdown text in your reply (no file, no canvas), so that it can be copied whole. Number the major concerns M1, M2, ... and the minor ones m1, m2, ...

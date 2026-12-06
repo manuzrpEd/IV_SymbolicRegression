@@ -1,11 +1,12 @@
-\section{A confirmatory evaluation}
+\section{Evaluation}
 \label{sec:conf}
 
-The econometrician sees only $(y, X, Z)$. Each run draws $n = 2000$ observations from a known law $f_0$ under a known design, the method is run on them, and what it returns is compared with $f_0$. Tables~\ref{tab:designs} and~\ref{tab:laws} list the designs and laws used in the paper. This section reports an evaluation that was specified before its data were drawn. Sections~\ref{sec:mc} and~\ref{sec:components} then report the experiments on which the method was developed, which are more numerous and are not a test of it.
+The econometrician sees only $(y, X, Z)$. Each run draws $n = 2000$ observations from a known law $f_0$ under a known design, the procedure is run on them, and what it returns is compared with $f_0$. This section reports a simulation that was specified before its data were drawn, and it is the paper's evidence on the procedure as it is run. The experiments on which the settings were chosen are in the supplement (Sections~\ref{sec:mc} and~\ref{sec:components} there); they are more numerous, they explain several of the results below, and they are not a test. Tables~\ref{tab:designs} and~\ref{tab:laws} list the designs and laws.
+
 
 \begin{table}[ht]
 \centering\small
-\caption{Monte Carlo designs. $Z, v, \varepsilon \sim N(0,1)$ independent unless stated; default $\pi = 1$, $\rho = 0.8$, $\sigma = 0.5$; the strong-endogeneity setting has $\pi = 0.7$, $\rho = 1.2$. Design D6, a demand system used only in Section~\ref{sec:apps-sim}, is defined there.}
+\caption{Monte Carlo designs. $Z, v, \varepsilon \sim N(0,1)$ independent unless stated; default $\pi = 1$, $\rho = 0.8$, $\sigma = 0.5$; the strong-endogeneity setting has $\pi = 0.7$, $\rho = 1.2$. The evaluation of this section uses D1, D2, D3, D5 and D9; D4, D7 and D8 are used only in the development experiments of the supplement, as is a demand system D6 defined there.}
 \label{tab:designs}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
 \toprule
@@ -14,7 +15,7 @@ Design & Data-generating process & Purpose \\
 D1 Confounding & $X = \exp(\pi Z + v)$; $u = \rho v + \sigma\varepsilon$ & Baseline; $X > 0$ so log and power laws are defined; $\E[y \mid X]$ has an extra $\frac{\rho}{1 + \pi^2}\log X$ term; control-function assumptions hold \\
 D2 Heteroskedastic first stage & $X = \exp(\pi Z + s(Z)v)$, $s(Z) = e^{\gamma Z}$, $\gamma = 0.3$ & IV condition holds; the control function fails, since $\E[u \mid \hat v, Z] = \rho\hat v/s(Z)$ depends on~$Z$ \\
 D3 Simultaneity & $y = f_0(X) + u$ (supply, increasing) and $y = -\kappa\log X + \delta Z + e$ (demand, shifted by $Z$), $\kappa = \delta = 1$, $u$ and $e$ independent normal with standard deviation 0.5; equilibrium $X$ solved numerically & Endogeneity from equilibrium, not from an omitted variable \\
-D4 Discrete instrument & $Z$ uniform on $J = 4$ equally spaced points of $[-1, 1]$ & Restricted identification with few support points (\res{Proposition}{4}) \\
+D4 Discrete instrument & $Z$ uniform on $J = 4$ equally spaced points of $[-1, 1]$ & Identification with few support points \\
 D5 Weak instrument & D1 with $\pi = 0.1$ & The method should report weak identification rather than a formula \\
 \midrule
 D7 Uniform instrument, heavy tails (held out) & D1 with $Z$ uniform on $(-\sqrt3, \sqrt3)$ and $v$, $\varepsilon$ Student-$t(5)$ scaled to unit variance; $\pi = 0.8$, $\rho = 0.6$, $\sigma = 0.7$ & A design on which no setting of the method was chosen \\
@@ -48,22 +49,120 @@ Exponential saturation (held out) & $3(1 - e^{-0.8x})$ & 3 & No & No \\
 \end{tabular}}
 \end{table}
 
-\subsection{Why a second evaluation, and what was fixed}
+\subsection{What was fixed in advance, and what was not}
 \label{sec:conf-protocol}
 
-Every setting of the method (the weight of the structure term, the threshold of the report, the selection statistic, the templates) was chosen on the designs and laws of Section~\ref{sec:mc}, and the method evaluated there pooled four sources of candidates: the plain search, the search distilled from the sieve curve, the library path and the templates. A comparison of candidate sets made on those same runs (Section~\ref{sec:mc-arms}) found that the plain search with the templates recovered the law more often than the four sources pooled, and that on laws with a template the templates alone did better than either. A comparison found on the runs a method was evaluated on is a hypothesis, not a result. The evaluation of this section was written to test it. The script that defines the runs, the laws, the candidate sets, the outcomes and the comparisons was committed to the public repository before the first search was run (two trial runs made to test it were discarded). Three further files were committed while the searches were running, before any result had been read or analysed: the script that computes the tables below; a rule that says which candidate set the paper would call the method, as a function of the results; and the script of the inference experiment of Section~\ref{sec:conf-inference}.
+Every setting of the procedure (the weight of the structure term, the threshold of the report, the selection statistic, the templates) was chosen on the designs and laws of the development experiments, which were run with the pool of four candidate sources. A comparison of candidate sets made on those same runs suggested that the squared-error search with the templates recovered the law more often than the pool, and that on laws with a template the templates alone did better than either. A comparison found on the runs a procedure was tuned on is a hypothesis, and the evaluation of this section was written to test it and to measure the procedure on data it had not seen.
 
-\emph{Candidate sets.} Six are compared on every run, with the selection rule of Section~\ref{sec:impl} unchanged: (c) the plain front with the templates, declared the primary method, in which the instrument is not used to generate candidates at all; (a) the four sources pooled, the method of Section~\ref{sec:mc}; (b) the templates alone, a menu of eleven forms scored by the criterion, with no search; (f) the library path with the templates, also without search; (e) the distilled front with the templates; and (p) the plain front alone. A seventh procedure replaces the criterion by a specification test: among the templates, the simplest that Hansen's $J$ test does not reject at 5\%.
+Three levels of commitment have to be distinguished, and we mark each result below with its level.
+\begin{itemize}
+\item \emph{Committed before the first search.} The script that defines the runs, the laws, the six candidate sets, the outcomes (recovery of the form; the error of the function against that of the sieve curve; the verdict against the truth) and the paired comparisons was committed to the public repository before any search was run (commit \code{9d98edd} of 6 December 2026; two trial runs made to test it were discarded).
+\item \emph{Committed while the searches were running, before any result was read.} The script that computes the tables; the rule that says which candidate set the paper calls the method (commit \code{4d5e124}); and the script of the interval experiment of Section~\ref{sec:conf-inference}. The rule is not symmetric: it names (c) unless (a) recovers significantly more runs, so that naming (c) is its default and not a finding in favour of (c).
+\item \emph{Added after the results were seen.} The column of Table~\ref{tab:conf-verdict} at the report's own threshold of 0.2; the decomposition of Table~\ref{tab:conf-decomp}; the comparison with the first-stage $F$; the sieve band of Section~\ref{sec:conf-band}; the recomputation of the verdicts without trimming, also in Section~\ref{sec:conf-verdict}; and the repeated searches of Section~\ref{sec:conf-reruns}, which are new searches on the same data. These are descriptive and are not tests.
+\end{itemize}
 
-\emph{Runs.} There are 748, on seeds that no earlier experiment used. \emph{Main grid:} the four laws of Table~\ref{tab:laws} that have a template (log, power, kink, saturation), which the tables call the laws on the menu, in designs D1, D2, D3 and the weak-instrument design D5 of Table~\ref{tab:designs}, and the two-regressor law, which has no template, in D1, D2 and D5; 20 seeds per cell, 380 runs. \emph{Held-out laws:} the four laws of Table~\ref{tab:laws} that have no template, in D1, 20 seeds, 80 runs. \emph{Random laws:} twelve laws drawn at random from the grammar of the search, in D1 and in a new design D9, 12 seeds, 288 runs. The random laws are trees of depth at most three over $+$, $-$, $\times$, $/$, powers, $\log$ and $\exp$ with $x$ and constants as leaves, drawn with a fixed seed. A tree was kept if it has two or three free constants and at most twelve nodes, is finite on a reference sample with a standard deviation between 0.3 and 6, is not affine, has locally identified constants, and does not have the form of a law used in any earlier experiment; the first twelve kept, of 1{,}715 drawn, are the laws, listed in Table~\ref{tab:conf-laws}. None has the form of a template, which was recorded and not selected on. In design D9 the confounder enters the error through a linear and a quadratic term, $u = \rho\,(v + (v^2 - 1)/\sqrt2)/\sqrt2 + \sigma\varepsilon$ with the other settings of D1, so that $\E[y \mid X]$ is not the law plus a multiple of $\log X$, the case in which a search on squared error has the law on its front.
+\emph{Candidate sets.} Six are compared on every run, with the selection rule of Section~\ref{sec:impl} unchanged: (c) the squared-error front with the templates, declared the primary set, in which the instrument is not used to generate candidates at all; (a) the pool of four sources, with which the procedure was developed; (b) the templates alone, a menu of eleven forms scored by the criterion, with no search; (f) the library path with the templates, also without search; (e) the distilled front with the templates; and (p) the squared-error front alone. ``Plain front'' below is the squared-error front. A seventh procedure replaces the criterion by a specification test: among the templates, the simplest that Hansen's $J$ test does not reject at 5\%.
 
-\emph{Outcomes.} The primary outcome is recovery of the form: the selected formula reproduces $f_0$ to $10^{-4}$ of its standard deviation once its constants are refitted to $f_0$, and has no more free constants than a tree of the law needs. The second clause counts constants on the tree: $2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ have two parameters and their trees three constants, and three is the bound used for them.\footnote{An earlier version of the criterion used two for these laws and so counted an exact formula for them as a failure. The experiments of Sections~\ref{sec:mc} and~\ref{sec:components} were analysed again with the corrected count; only the rows of these two laws changed.} The secondary outcomes do not depend on counting constants: the error of the selected function, $\mathrm{RMS}(\hat f - f_0)$ in standard deviations of $f_0$ over the sample, and the same on a grid beyond the sample, from the 99th percentile of $X$ to three times it, each next to the error of the sieve two-stage least-squares curve of the same run, a nonparametric IV estimate; and what the identification report says against what is true.
+\emph{Runs.} There are 748, on seeds that no earlier experiment used. \emph{Main grid:} the four laws of Table~\ref{tab:laws} that have a template (log, power, kink, saturation), which the tables call the laws on the menu, in designs D1, D2, D3 and the weak-instrument design D5 of Table~\ref{tab:designs}, and the two-regressor law, which has no template, in D1, D2 and D5; 20 seeds per cell, 380 runs. \emph{Held-out laws:} the four laws of Table~\ref{tab:laws} that have no template, in D1, 20 seeds, 80 runs. \emph{Random laws:} twelve laws drawn at random from the grammar of the search, in D1 and in a new design D9, 12 seeds, 288 runs. The random laws are trees of depth at most three over $+$, $-$, $\times$, $/$, powers, $\log$ and $\exp$ with $x$ and constants as leaves, drawn with a fixed seed. The filter is there to make the laws usable as tests, and it makes them easier, not harder, than an unfiltered draw: a tree was kept if it has two or three free constants and at most twelve nodes, is finite on a reference sample with a standard deviation between 0.3 and 6, is not affine, has locally identified constants, and does not have the form of a law used in any earlier experiment; the first twelve kept, of 1{,}715 drawn, are the laws, listed in Table~\ref{tab:conf-laws}. None has the form of a template, which was recorded and not selected on. In design D9 the confounder enters the error through a linear and a quadratic term, $u = \rho\,(v + (v^2 - 1)/\sqrt2)/\sqrt2 + \sigma\varepsilon$ with the other settings of D1, so that $\E[y \mid X]$ is not the law plus a multiple of $\log X$, the case in which a search on squared error has the law on its front.
+
+\emph{Outcomes.} The primary outcome is recovery of the form: the selected formula reproduces $f_0$ to $10^{-4}$ of its standard deviation once its constants are refitted to $f_0$, and has no more free constants than a tree of the law needs. The second clause counts constants on the tree: $2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ have two parameters and their trees three constants, and three is the bound used for them.\footnote{An earlier version of the criterion used two for these laws and so counted an exact formula for them as a failure. The correction was made before the evaluation of this section was specified, and the development experiments were analysed again with it; only the rows of these two laws changed.} The secondary outcomes do not depend on counting constants: the error of the selected function, $\mathrm{RMS}(\hat f - f_0)$ in standard deviations of $f_0$ over the sample, and the same on a grid beyond the sample, from the 99th percentile of $X$ to three times it, each next to the error of the sieve two-stage least-squares curve of the same run, a nonparametric IV estimate; and what the identification report says against what is true.
 
 \emph{Expectations written down beforehand.} That (c) recovers at least as often as (a); that on the laws of the menu (b) recovers at least as often as (c); and that off the menu (c) recovers more often than (b) and (f). Comparisons between candidate sets are paired over runs, with exact two-sided tests on the discordant pairs.
 
 \emph{The rule for naming the method.} The method of the paper is (c) unless (a) recovers the form in more of the one-regressor runs and the paired test has $p < 0.05$, in which case it remains (a); the same for the two-regressor law, where (c) reduces to the plain front. If the method changes, the applications are selected again with its candidates and both selections are reported.
 
-\subsection{Recovery of the form}
+\emph{What the design does not cover.} The list is long, and each item limits what the rates below can be taken to mean. Every law is a short formula from the grammar of the search, so the class is correctly specified in every run and the cost of the restriction to short formulas, for a law outside it, is not measured. There is one sample size, so nothing here bears on a rate. There are two levels of instrument strength, a first-stage $F$ of about 2--4 and above 130, with nothing between. The structural error is Gaussian and homoskedastic at one noise level; the regressor is lognormal and log-linear in one Gaussian instrument throughout, and no instrument is discrete. There is one law with two regressors and none with more, no exogenous covariates, and independent observations. The textbook laws are four and the random laws twelve, from a grammar of depth three, all twelve with two constants: the rates for them have the precision of four and of twelve laws, not of 320 and 288 runs, and the intervals and paired tests below, which treat runs as independent, overstate it. The report is computed for the method's candidate set only, and its verdict depends on that set, since fewer candidates leave fewer competitors. The function is compared in level, not in its derivative. And the applications of Section~\ref{sec:apps-main} are in another regime, with sixteen times the sample, twice the instruments, clustered data and a bounded outcome; a simulation calibrated to the main one is in the supplement (Section~\ref{sec:enigh-sim}). Each run has one search; Section~\ref{sec:conf-reruns} repeats it on a subset. The development experiments of the supplement vary the sample size from 1{,}000 to 50{,}000, the instrument strength over a ladder of five values and the error distribution, for the pool.
+
+
+\subsection{The function}
+\label{sec:conf-error}
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Confirmatory evaluation: error of the selected function, $\mathrm{RMS}(\hat f - f_0)/\mathrm{sd}(f_0)$, for the method (c), the four sources pooled (a), the templates alone (b) and the sieve 2SLS curve of the same run. ``Beyond the sample'' is the grid from the 99th percentile of $X$ to three times it. The last column is the share of runs in which the method's error is below the sieve curve's.}
+\label{tab:conf-error}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Median} & \multicolumn{3}{c}{90th percentile} & \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}
+Runs & $N$ & (c) & (a) & (b) & Sieve & (c) & (a) & Sieve & \makecell[r]{(c) below\\sieve} \\
+\midrule
+% BEGIN conf-error (written by experiments/phase12_tables.py)
+\multicolumn{10}{@{}l}{\emph{In the sample}} \\
+Laws on the menu, strong instruments & 240 & 0.03 & 0.04 & 0.02 & 0.10 & 0.18 & 0.19 & 0.28 & 85\% \\
+Laws on the menu, weak instrument & 80 & 0.50 & 0.51 & 0.47 & 0.43 & 0.62 & 0.62 & 1.02 & 72\% \\
+Held-out laws & 80 & 0.07 & 0.07 & 0.13 & 0.11 & 0.13 & 0.13 & 0.19 & 79\% \\
+Random laws, D1 & 144 & 0.12 & 0.10 & 0.32 & 0.18 & 0.48 & 0.34 & 0.46 & 67\% \\
+Random laws, D9 & 144 & 0.14 & 0.10 & 0.33 & 0.15 & 0.44 & 0.34 & 0.45 & 57\% \\
+All runs with one regressor & 688 & 0.09 & 0.08 & 0.14 & 0.15 & 0.49 & 0.38 & 0.45 & 73\% \\
+\multicolumn{10}{@{}l}{\emph{Beyond the sample}} \\
+Laws on the menu, strong instruments & 240 & 0.07 & 0.11 & 0.07 & 0.46 & 0.90 & 1.00 & 1.42 & 80\% \\
+Laws on the menu, weak instrument & 80 & 1.79 & 1.79 & 1.86 & 1.53 & 2.59 & 2.59 & 4.79 & 54\% \\
+Held-out laws & 80 & 0.26 & 0.22 & 0.49 & 0.24 & 0.50 & 0.52 & 0.61 & 68\% \\
+Random laws, D1 & 144 & 0.11 & 0.06 & 0.29 & 0.44 & 0.75 & 0.51 & 1.50 & 81\% \\
+Random laws, D9 & 144 & 0.16 & 0.05 & 0.32 & 0.51 & 0.80 & 0.67 & 1.37 & 78\% \\
+All runs with one regressor & 688 & 0.15 & 0.12 & 0.30 & 0.48 & 1.46 & 1.50 & 1.74 & 75\% \\
+\bottomrule
+% END conf-error
+\end{tabular}}
+\end{table}
+
+The first question is how good the selected formula is as an estimate of the structural function, whatever its form. The evaluation has no run of symbolic regression with its own selection by fit, the problem that motivates the paper; the development experiments have one, where on a power law under confounding a squared-error search with its own pick recovered the form in none of 50 runs and had a median error of 0.28 standard deviations, against 0.013 for searches scored by the moment criterion (supplement, Table~\ref{tab:phase3}). Table~\ref{tab:conf-error} compares it with the sieve two-stage least-squares curve computed on the same sample with the same instruments, which estimates the function without a formula. The sieve curve is the pilot of Section~\ref{sec:impl-criteria}, with its dimension chosen by cross-validation; it was not tuned further, and other nonparametric IV estimators (kernel IV, DeepIV) are compared on two designs in the supplement (Section~\ref{sec:mc-baselines}), where the sieve curve is the most accurate of them. In the sample, the method's median error is 0.03 standard deviations on the menu laws with strong instruments, where the sieve curve's is 0.10; 0.07 against 0.11 on the held-out laws; and 0.12--0.14 against 0.15--0.18 on the random laws, of which it recovers almost none. The formula is closer to the law than the sieve curve in 73\% of the one-regressor runs (505 of 688), and in 62\% of the random-law runs. Under the weak instrument it is the closer in 58 of the 80 runs although its median error is the larger of the two there (0.50 against 0.43): both estimates are then about half a standard deviation from the law, and the count says little. Beyond the sample the difference is larger: a median of 0.15 against 0.48 over all runs. That grid runs from the 99th percentile of a lognormal regressor to three times it, where neither estimate is supported by data; the comparison says that a short formula extrapolates like a parametric model and a spline does not, which is expected, and it is not evidence that the extrapolation is right for a law outside the reach of the search. The upper tail is not better than the sieve's. The 90th percentile of the method's in-sample error on the random laws is 0.44--0.48, the sieve's 0.45--0.46: when the formula is wrong it can be as wrong as a nonparametric estimate, and it carries no warning of its own, which is the reason for the report. Two further readings of the table. The pooled set has smaller errors than the method on the random laws (a median of 0.10, and 0.05--0.06 beyond the sample), which is the gain in recovery of Section~\ref{sec:conf-recovery} in another unit. And a menu without a search is a poor estimate of a function that is not on it: 0.32 on the random laws, twice the sieve's error. Under the weak instrument every estimate is about half a standard deviation from the law.
+
+\subsection{The report}
+\label{sec:conf-verdict}
+
+\begin{table}[ht]
+\centering\small
+\caption{Confirmatory evaluation: the verdict of the identification report for the method, against the truth. Counts of runs, with the share of the row's runs in parentheses. The column ``within 0.2 sd'' was added after the results were seen, because 0.2 is the threshold $\tau$ of the report and of \res{Proposition}{5}(d); the other columns were specified in advance.}
+\label{tab:conf-verdict}
+\fittable{%
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Runs & Verdict & $N$ & \makecell[r]{Form\\recovered} & \makecell[r]{Within\\0.1 sd} & \makecell[r]{Within\\0.2 sd} & \makecell[r]{Median\\error} & \makecell[r]{True form among\\the candidates} \\
+\midrule
+% BEGIN conf-verdict (written by experiments/phase12_tables.py)
+Laws on the menu & concordant & 184 & 146 (79\%) & 157 (85\%) & 179 (97\%) & 0.02 & 184 (100\%) \\
+Laws on the menu & discordant & 115 & 50 (43\%) & 26 (23\%) & 59 (51\%) & 0.20 & 115 (100\%) \\
+Laws on the menu & rejected & 21 & 2 (10\%) & 7 (33\%) & 11 (52\%) & 0.19 & 21 (100\%) \\
+\addlinespace
+Held-out laws & concordant & 50 & 37 (74\%) & 50 (100\%) & 50 (100\%) & 0.03 & 42 (84\%) \\
+Held-out laws & discordant & 28 & 2 (7\%) & 10 (36\%) & 26 (93\%) & 0.12 & 13 (46\%) \\
+Held-out laws & rejected & 2 & 0 (0\%) & 1 (50\%) & 2 (100\%) & 0.09 & 0 (0\%) \\
+\addlinespace
+Random laws & concordant & 137 & 14 (10\%) & 85 (62\%) & 123 (90\%) & 0.08 & 14 (10\%) \\
+Random laws & discordant & 105 & 2 (2\%) & 23 (22\%) & 57 (54\%) & 0.18 & 2 (2\%) \\
+Random laws & rejected & 46 & 0 (0\%) & 11 (24\%) & 16 (35\%) & 0.33 & 0 (0\%) \\
+\addlinespace
+All, one regressor & concordant & 371 & 197 (53\%) & 292 (79\%) & 352 (95\%) & 0.04 & 240 (65\%) \\
+All, one regressor & discordant & 248 & 54 (22\%) & 59 (24\%) & 142 (57\%) & 0.18 & 130 (52\%) \\
+All, one regressor & rejected & 69 & 2 (3\%) & 19 (28\%) & 29 (42\%) & 0.32 & 21 (30\%) \\
+\addlinespace
+Two regressors & concordant & 41 & 39 (95\%) & 39 (95\%) & 40 (98\%) & 0.03 & 39 (95\%) \\
+Two regressors & discordant & 13 & 0 (0\%) & 0 (0\%) & 0 (0\%) & 0.59 & 0 (0\%) \\
+Two regressors & rejected & 6 & 0 (0\%) & 0 (0\%) & 0 (0\%) & 0.60 & 0 (0\%) \\
+\bottomrule
+% END conf-verdict
+\end{tabular}}
+\end{table}
+
+The report gives one of three verdicts (Section~\ref{sec:prop5}): ``concordant'' when every candidate that the data do not reject is within $\tau = 0.2$ standard deviations of the selected formula, as a function, and the intervals of its constants are bounded; ``discordant'' otherwise; ``rejected'' when the selected formula fails its own test. Table~\ref{tab:conf-verdict} sets the verdicts against the truth, and three facts stand out.
+
+\emph{``Concordant'' is a statement about the function, and in these designs it is seldom wrong.} Of the 371 one-regressor runs reported as concordant, the selected function is within 0.1 standard deviations of the law, the threshold of the specification, in 292 (79\%), and within 0.2, the report's own threshold, in 352 (95\%; Wilson interval 92--97\%, with runs treated as independent), with a median error of 0.04. For comparison, the selected function is within 0.2 in 83\% of all strong-instrument runs and in 64\% of the strong-instrument runs that are not reported as concordant. The 95\% is a frequency in this mix of designs. It is not the probability that \res{Proposition}{5}(d) bounds, which is that of the joint event that a true form is among the candidates, the candidates agree, and the function is far: that event occurs in 5 of the 688 runs (0.7\%), against a bound of 5\%. Conditionally, the function is farther than 0.2 from the law in 5 of the 240 concordant runs in which a candidate has the true form (2\%) and in 14 of the 131 in which none has (11\%), a case that no result covers. The premise of the proposition can be checked directly as well: of the 391 runs in which a candidate has the true form, the S test leaves it out of the confidence set in 3 (0.8\%). The errors here are root mean squares over the whole sample in standard deviations of the law, which is neither the trimming nor the scale of the report.
+
+\emph{The verdicts owe something to the trimming.} The report's distance leaves out the 5\% of the sample at which two functions differ most (Section~\ref{sec:prop5}). Computed again with no trimming, after the results were seen, the report gives the verdict ``concordant'' in 282 of the 688 runs and not 371: 89 concordant verdicts, a quarter of them, become ``discordant'', and no other verdict changes, since the trimming can only shorten a distance. In the 282 the selected function is within 0.2 standard deviations of the law in 277 (98\%) and within 0.1 in 250 (89\%), and its form is the law's in 173 (61\%); in the 89 that change it is within 0.2 in 75 (84\%), and 34 of them are in design D3. The trimming therefore buys more positive verdicts at a lower reliability, 95\% against 98\%, and a user who wants the stricter reading can ask the report for the untrimmed distance, which it computes as well. We keep the trimmed distance as the default because it was the one fixed before the evaluation.
+
+\emph{``Concordant'' is not a statement about the form.} The selected formula has the form of the law in 79\% of the concordant runs on the menu laws, in 74\% on the held-out laws and in 10\% on the random laws: 197 of 371 overall. On a law that the search does not reach, the candidates that survive the test are approximations that agree with each other, and the report says ``concordant'' of a formula that is close to the law and is not the law. Nothing in the report distinguishes this case from the other, and nothing could: the data cannot tell a law from a formula that is within their resolution of it. A user should read the selected formula as a parsimonious description of a function on which the candidates that the data do not reject agree to within about a fifth of its standard deviation, and its functional form as a candidate that the data did not reject.
+
+\emph{The report separates good estimates from bad ones.} The median error is 0.04 for concordant runs, 0.18 for discordant ones and 0.32 for rejected ones, and the shares within 0.1 standard deviations are 79\%, 24\% and 28\%. Under the weak instrument none of the 80 runs is reported as concordant (72 discordant, 8 rejected), including the 27 whose form is right. The verdict is conservative on forms: 54 of the 248 discordant runs have the true form, and they are reported as discordant because other candidates that the data accept describe a different function. The gap between the two is largest in design D3, where 77 of the 80 runs are reported as concordant and the form is recovered in 47.
+
+A simpler screen is the first-stage $F$ statistic, which measures the relevance of the instrument and nothing else, and the comparison, which was not in the specification, shows what the report adds to it. The designs have two levels of instrument strength, an $F$ of 1.8--4.2 under the weak instrument and above 130 elsewhere (1.1--3.2 for the weak instrument with two regressors), so any threshold between them, the conventional 10 included, passes the 608 strong-instrument runs and stops the 80 others. Of the 608, the function is within 0.2 standard deviations of the law in 504 (83\%), against 95\% of the concordant runs; and within the 608 the report separates the 371 concordant runs, 95\% within 0.2, from the 237 others, 64\%. The $F$ statistic detects a weak instrument as well as the report does in these designs, where the two agree on all 80 weak-instrument runs. It cannot detect the other reason for which a selected formula is unreliable, competing candidates that the instruments do not separate: with strong instruments, 176 of the 608 runs (29\%) are reported as discordant and 61 as rejected. The designs do not have intermediate strengths, so they do not say how the two compare there; the instrument-strength ladder of the supplement (Sections~\ref{sec:mc-ladder} and~\ref{sec:mc-verdict}) is the evidence on that, for the pool.
+
+With two regressors the verdict and the form mostly go together: 39 of the 41 concordant runs have the true form. Of the two that do not, one is under the weak instrument; it is the only run reported as concordant among the 100 under the weak instrument (80 with one regressor and 20 with two). None of the 19 other runs has the true form; they are all under the weak instrument, where the plain front never contains it.
+
+\subsection{The form}
 \label{sec:conf-recovery}
 
 \begin{table}[ht]
@@ -88,13 +187,33 @@ Two regressors & 60 & 65 (52--76) & 63 (51--74) & -- & -- & 55 (42--67) & 65 (52
 \end{tabular}}
 \end{table}
 
-Table~\ref{tab:conf-recovery} gives the answer to the question the evaluation was designed for, and it is not the one the development runs suggested. Over the 688 runs with one regressor, the plain front with the templates recovers the form in 253 (37\%) and the four sources pooled in 242 (35\%); 59 runs are recovered by the first only and 48 by the second only ($p = 0.33$). By the rule committed before any result was read, the method of this paper is therefore (c), the plain front with the templates, and for two regressors the plain front (39 runs of 60 against 38). The equality of the totals hides two opposite differences, each far outside chance. On the laws of the menu, (c) recovers 62\% of runs and (a) 48\% (47 runs recovered only by (c), one only by (a)). On the laws off the menu, (a) recovers 24\% and (c) 15\% (47 only by (a), 12 only by (c)), and on the random laws 21\% against 6\% (47 against 3). The first expectation, that (c) would recover at least as often as (a), held on the menu and on the held-out laws and failed on the random laws.
+The form is another matter. Table~\ref{tab:conf-decomp} separates the two things that recovery requires, a candidate with the true form and its selection, next to the outcomes of the two preceding sections. Over the 688 runs with one regressor a candidate has the true form in 391 (57\%), and it is selected in 253 of those (65\%), which is the recovery rate of 37\%. On the four textbook laws under strong instruments the form is always among the candidates, since each has a template, and is selected in 71\% of runs; the losses are statistical, to formulas that the moments barely separate from the law. On the random laws the form is among the candidates in 16 runs of 288 and is selected in all 16; the losses are search failures. In both cases the function is usually close: 96\% and 68\% of runs within 0.2 standard deviations.
 
-The other two expectations held. On the laws of the menu the templates alone recover more often than the method, 68\% against 62\% (19 runs recovered only by the menu, none only by the method): when the law is one of eleven forms the researcher wrote down, searching for others can only add competitors. Off the menu the templates and the library path recover nothing or almost nothing (0 and 11 runs of 368, the 11 being the one held-out law that is linear in a library term), and the method 55. The seventh procedure, the menu with a test in place of the criterion, recovers fewer of the menu laws than the criterion on the same menu (60\% against 68\%) and none off the menu, where it rejects every form in 59\% of runs and returns a wrong one in the rest.
+\begin{table}[ht]
+\centering\small
+\caption{Evaluation, one regressor, the method: the three outcomes kept apart. Counts of runs, with shares in parentheses; the share of ``selected'' is of the runs in which a candidate has the true form, and the share in the last column is of the concordant runs. Not in the specification.}
+\label{tab:conf-decomp}
+\fittable{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Runs & $N$ & \makecell[r]{A candidate has\\the true form} & \makecell[r]{and it is\\selected} & \makecell[r]{Function within\\0.2 sd} & \makecell[r]{Reported\\concordant} & \makecell[r]{of which\\within 0.2 sd} \\
+\midrule
+Textbook laws, strong instruments & 240 & 240 (100\%) & 171 (71\%) & 230 (96\%) & 184 & 179 (97\%) \\
+Textbook laws, weak instrument & 80 & 80 (100\%) & 27 (34\%) & 19 (24\%) & 0 & -- \\
+Held-out laws & 80 & 55 (69\%) & 39 (71\%) & 78 (98\%) & 50 & 50 (100\%) \\
+Random laws & 288 & 16 (6\%) & 16 (100\%) & 196 (68\%) & 137 & 123 (90\%) \\
+All & 688 & 391 (57\%) & 253 (65\%) & 523 (76\%) & 371 & 352 (95\%) \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
-What the distilled front adds is specific. Table~\ref{tab:conf-laws} shows that three random laws account for most of the difference, $\log(3.5x + 0.6)$, $\log(3.2/(x + 0.7))$ and $0.164(x + \log x)$: the first two are logarithms of a shifted argument, which the plain search almost never had on its front (0 and 2 runs of 24) and the pooled set had in 23 and 20. In design D9, whose confounding is not a function of $\log X$, the plain front contained the form of a random law in 2 runs of 144 and the pooled set in 39. Its cost is equally specific: it brings near-duplicates of the simple laws. For the kink law under strong instruments the method recovers 22 runs of 60 and the pooled set 5, and for the power law 58 against 50. The pooled set holds a median of 35 candidates per run and the method 19. This is the mechanism of Section~\ref{sec:finite}: a wrong formula that the moments barely separate from the law wins with a probability that the penalty does not control, and more candidates mean more of them.
+Table~\ref{tab:conf-recovery} compares the six candidate sets, the question for which the evaluation was first designed, and the answer is not the one the development runs suggested. Over the 688 runs, the squared-error front with the templates recovers the form in 253 (37\%) and the pool in 242 (35\%); 59 runs are recovered by the first only and 48 by the second only ($p = 0.33$). By the rule committed before any result was read, the method of this paper is therefore (c), and for two regressors the squared-error front (39 runs of 60 against 38). The equality of the totals hides opposite differences, so that neither set dominates the other. On the laws of the menu, (c) recovers 62\% of runs and (a) 48\% (47 runs recovered only by (c), one only by (a)), and on the held-out laws 49\% against 38\% (9 runs only by (c), none only by (a)). On the random laws (a) recovers 21\% and (c) 6\% (47 runs only by (a), 3 only by (c)). The first expectation, that (c) would recover at least as often as (a), held on the menu and on the held-out laws and failed on the random laws. Run by run these differences are far outside chance, but the runs are clustered in laws: the first is the same in sign for each of the four menu laws, which is all that four laws can show, and the last comes from three of the twelve random laws.
 
-We draw two conclusions and keep them apart. The first is the pre-specified one: the method evaluated in the rest of this section, and applied in Section~\ref{sec:apps}, is the plain search with the templates. The second is not pre-specified and should be read as a finding to be tested: a researcher who has reason to think the law is not among the textbook forms should add the distilled front, at the price measured here on the laws that are. Table~\ref{tab:conf-recovery} reports both sets throughout so that either reading can be checked.
+The other two expectations held. On the laws of the menu the templates alone recover more often than the method, 68\% against 62\% (19 runs recovered only by the menu, none only by the method): when the law is one of eleven forms the researcher wrote down, searching for others can only add competitors. Off the menu, of 368 runs, the templates recover none, the library path with the templates 11 (the one held-out law that is linear in a library term) and the method 55. The seventh procedure, the menu with a test in place of the criterion, recovers fewer of the menu laws than the criterion on the same menu (60\% against 68\%) and none off the menu, where it rejects every form in 59\% of runs and returns a wrong one in the rest.
+
+What the distilled front adds is specific. Table~\ref{tab:conf-laws} shows that three random laws account for most of the difference, $\log(3.5x + 0.6)$, $\log(3.2/(x + 0.7))$ and $0.164(x + \log x)$: the first two are logarithms of a shifted argument, which the plain search almost never had on its front (0 and 2 runs of 24) and the pooled set had in 23 and 20. In design D9, whose confounding is not a function of $\log X$, the plain front contained the form of a random law in 2 runs of 144 and the pooled set in 39. Its cost is equally specific: it brings near-duplicates of the simple laws. For the kink law under strong instruments the method recovers 22 runs of 60 and the pooled set 5, and for the power law 58 against 50. The pooled set holds a median of 35 candidates per run and the method 19. This is the mechanism of Section~\ref{sec:finite}, and it is why the search machinery can lower recovery on the laws a researcher would have written down: a wrong formula that the moments barely separate from the law wins with a probability that the penalty per constant does not control, and more candidates mean more of them.
+
+We draw two conclusions and keep them apart. The first follows the pre-specified rule: the method evaluated in this section, and applied in Section~\ref{sec:apps-main}, is the squared-error search with the templates. The second is a reading of the table made after the fact, and a hypothesis that rests on three random laws: the generators that use the instrument reach some forms that a search on squared error does not, at the price measured here on the textbook and held-out laws, and a researcher who is sure that the law is a textbook form does better with the menu alone. The choice between candidate sets is a trade-off between the reach of the search and the near-duplicates it brings, and this evaluation does not settle it; nor was the report computed for the pool in these runs, so its verdicts there are not evaluated.
 
 \begin{table}[ht]
 \centering\footnotesize
@@ -143,95 +262,9 @@ $0.7x - \exp(0.5^x)$ & 24 & 1 & 1 (4\%) & 2 & 2 (8\%) & 0.03 & 0.03 & 0.13 \\
 \end{tabular}}
 \end{table}
 
-By law, the rates of Table~\ref{tab:conf-laws} are close to those of the development runs where the candidate set did not change the answer and differ where it did. With strong instruments the method recovers the log law in 59 runs of 60, the power law in 58, the two-regressor law in 39 of 40, the saturation law in 32 of 60 and the kink law in 22 of 60. Under the weak instrument it recovers the log law in all 20 runs and the power law in 7, with functions that are 0.18 and 0.24 standard deviations from the law: a recovered form is not an estimated function there, and Section~\ref{sec:conf-verdict} shows that the report says so. Of the held-out laws, two are recovered almost always ($3 - 1.2/x$ in 20 runs of 20 and $1 + 2x^{0.4}$ in 18) and two almost never ($2\log(1 + 1.5x)$ in one run and $3(1 - e^{-0.8x})$ in none), although the form of the first of these is among the candidates in half of its runs: the criterion prefers a shorter formula that the moments do not separate from it. Of the twelve random laws the method recovers one in half of its runs and the other eleven in 4 runs of 264. Five of the twelve are recovered by no candidate set in any run. A law drawn at random from the grammar is, as a rule, not recovered.
+Table~\ref{tab:conf-laws} gives the rates by law. With strong instruments the method recovers the log law in 59 runs of 60, the power law in 58, the two-regressor law in 39 of 40, the saturation law in 32 of 60 and the kink law in 22 of 60. Under the weak instrument it recovers the log law in all 20 runs and the power law in 7, with functions that are 0.18 and 0.24 standard deviations from the law: a recovered form is not an estimated function there, and Section~\ref{sec:conf-verdict} shows that the report says so. Of the held-out laws, two are recovered almost always ($3 - 1.2/x$ in 20 runs of 20 and $1 + 2x^{0.4}$ in 18) and two almost never ($2\log(1 + 1.5x)$ in one run and $3(1 - e^{-0.8x})$ in none), although the form of the first of these is among the candidates in half of its runs: the criterion prefers a shorter formula that the moments do not separate from it. Of the twelve random laws the method recovers one in half of its runs and the other eleven in 4 runs of 264. Five of the twelve are recovered by no candidate set in any run. A law drawn at random from the grammar is, as a rule, not recovered, and the procedure should not be described as discovering such laws.
 
-\subsection{The function, against a nonparametric estimate}
-\label{sec:conf-error}
-
-\begin{table}[ht]
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\caption{Confirmatory evaluation: error of the selected function, $\mathrm{RMS}(\hat f - f_0)/\mathrm{sd}(f_0)$, for the method (c), the four sources pooled (a), the templates alone (b) and the sieve 2SLS curve of the same run. ``Beyond the sample'' is the grid from the 99th percentile of $X$ to three times it. The last column is the share of runs in which the method's error is below the sieve curve's.}
-\label{tab:conf-error}
-\fittable{%
-\begin{tabular}{@{}lrrrrrrrrr@{}}
-\toprule
- & & \multicolumn{4}{c}{Median} & \multicolumn{3}{c}{90th percentile} & \\
-\cmidrule(lr){3-6}\cmidrule(lr){7-9}
-Runs & $N$ & (c) & (a) & (b) & Sieve & (c) & (a) & Sieve & \makecell[r]{(c) below\\sieve} \\
-\midrule
-% BEGIN conf-error (written by experiments/phase12_tables.py)
-\multicolumn{10}{@{}l}{\emph{In the sample}} \\
-Laws on the menu, strong instruments & 240 & 0.03 & 0.04 & 0.02 & 0.10 & 0.18 & 0.19 & 0.28 & 85\% \\
-Laws on the menu, weak instrument & 80 & 0.50 & 0.51 & 0.47 & 0.43 & 0.62 & 0.62 & 1.02 & 72\% \\
-Held-out laws & 80 & 0.07 & 0.07 & 0.13 & 0.11 & 0.13 & 0.13 & 0.19 & 79\% \\
-Random laws, D1 & 144 & 0.12 & 0.10 & 0.32 & 0.18 & 0.48 & 0.34 & 0.46 & 67\% \\
-Random laws, D9 & 144 & 0.14 & 0.10 & 0.33 & 0.15 & 0.44 & 0.34 & 0.45 & 57\% \\
-All runs with one regressor & 688 & 0.09 & 0.08 & 0.14 & 0.15 & 0.49 & 0.38 & 0.45 & 73\% \\
-\multicolumn{10}{@{}l}{\emph{Beyond the sample}} \\
-Laws on the menu, strong instruments & 240 & 0.07 & 0.11 & 0.07 & 0.46 & 0.90 & 1.00 & 1.42 & 80\% \\
-Laws on the menu, weak instrument & 80 & 1.79 & 1.79 & 1.86 & 1.53 & 2.59 & 2.59 & 4.79 & 54\% \\
-Held-out laws & 80 & 0.26 & 0.22 & 0.49 & 0.24 & 0.50 & 0.52 & 0.61 & 68\% \\
-Random laws, D1 & 144 & 0.11 & 0.06 & 0.29 & 0.44 & 0.75 & 0.51 & 1.50 & 81\% \\
-Random laws, D9 & 144 & 0.16 & 0.05 & 0.32 & 0.51 & 0.80 & 0.67 & 1.37 & 78\% \\
-All runs with one regressor & 688 & 0.15 & 0.12 & 0.30 & 0.48 & 1.46 & 1.50 & 1.74 & 75\% \\
-\bottomrule
-% END conf-error
-\end{tabular}}
-\end{table}
-
-Recovery of the form is a demanding criterion, and for a law that is not recovered the relevant question is how good the formula is as an estimate of the function. Table~\ref{tab:conf-error} compares it with the sieve two-stage least-squares curve computed on the same sample with the same instruments, which estimates the function without a formula. In the sample, the method's median error is 0.03 standard deviations on the menu laws with strong instruments, where the sieve curve's is 0.10; 0.07 against 0.11 on the held-out laws; and 0.12--0.14 against 0.15--0.18 on the random laws, of which it recovers almost none. The formula is closer to the law than the sieve curve in 73\% of the one-regressor runs, and in 62\% of the random-law runs. Beyond the sample the difference is larger, as one expects of a formula against a spline: a median of 0.15 against 0.48 over all runs. The upper tail is not better than the sieve's. The 90th percentile of the method's in-sample error on the random laws is 0.44--0.48, the sieve's 0.45--0.46: when the formula is wrong it can be as wrong as a nonparametric estimate, and it carries no warning of its own, which is the reason for the report. Two further readings of the table. The pooled set has smaller errors than the method on the random laws (a median of 0.10, and 0.05--0.06 beyond the sample), which is the gain of Section~\ref{sec:conf-recovery} in another unit. And a menu without a search is a poor estimate of a function that is not on it: 0.32 on the random laws, twice the sieve's error. Under the weak instrument every estimate is about half a standard deviation from the law.
-
-\subsection{What the report says and what is true}
-\label{sec:conf-verdict}
-
-\begin{table}[ht]
-\centering\small
-\caption{Confirmatory evaluation: the verdict of the identification report for the method, against the truth. Counts of runs, with the share of the row's runs in parentheses. The column ``within 0.2 sd'' was added after the results were seen, because 0.2 is the threshold $\tau$ of the report and of \res{Proposition}{5}(d); the other columns were specified in advance.}
-\label{tab:conf-verdict}
-\fittable{%
-\begin{tabular}{@{}llrrrrrr@{}}
-\toprule
-Runs & Verdict & $N$ & \makecell[r]{Form\\recovered} & \makecell[r]{Within\\0.1 sd} & \makecell[r]{Within\\0.2 sd} & \makecell[r]{Median\\error} & \makecell[r]{True form among\\the candidates} \\
-\midrule
-% BEGIN conf-verdict (written by experiments/phase12_tables.py)
-Laws on the menu & concordant & 184 & 146 (79\%) & 157 (85\%) & 179 (97\%) & 0.02 & 184 (100\%) \\
-Laws on the menu & discordant & 115 & 50 (43\%) & 26 (23\%) & 59 (51\%) & 0.20 & 115 (100\%) \\
-Laws on the menu & rejected & 21 & 2 (10\%) & 7 (33\%) & 11 (52\%) & 0.19 & 21 (100\%) \\
-\addlinespace
-Held-out laws & concordant & 50 & 37 (74\%) & 50 (100\%) & 50 (100\%) & 0.03 & 42 (84\%) \\
-Held-out laws & discordant & 28 & 2 (7\%) & 10 (36\%) & 26 (93\%) & 0.12 & 13 (46\%) \\
-Held-out laws & rejected & 2 & 0 (0\%) & 1 (50\%) & 2 (100\%) & 0.09 & 0 (0\%) \\
-\addlinespace
-Random laws & concordant & 137 & 14 (10\%) & 85 (62\%) & 123 (90\%) & 0.08 & 14 (10\%) \\
-Random laws & discordant & 105 & 2 (2\%) & 23 (22\%) & 57 (54\%) & 0.18 & 2 (2\%) \\
-Random laws & rejected & 46 & 0 (0\%) & 11 (24\%) & 16 (35\%) & 0.33 & 0 (0\%) \\
-\addlinespace
-All, one regressor & concordant & 371 & 197 (53\%) & 292 (79\%) & 352 (95\%) & 0.04 & 240 (65\%) \\
-All, one regressor & discordant & 248 & 54 (22\%) & 59 (24\%) & 142 (57\%) & 0.18 & 130 (52\%) \\
-All, one regressor & rejected & 69 & 2 (3\%) & 19 (28\%) & 29 (42\%) & 0.32 & 21 (30\%) \\
-\addlinespace
-Two regressors & concordant & 41 & 39 (95\%) & 39 (95\%) & 40 (98\%) & 0.03 & 39 (95\%) \\
-Two regressors & discordant & 13 & 0 (0\%) & 0 (0\%) & 0 (0\%) & 0.59 & 0 (0\%) \\
-Two regressors & rejected & 6 & 0 (0\%) & 0 (0\%) & 0 (0\%) & 0.60 & 0 (0\%) \\
-\bottomrule
-% END conf-verdict
-\end{tabular}}
-\end{table}
-
-The report gives one of three verdicts (Section~\ref{sec:prop5}): ``concordant'' when every candidate that the data do not reject is within $\tau = 0.2$ standard deviations of the selected formula, as a function, and the intervals of its constants are bounded; ``discordant'' otherwise; ``rejected'' when the selected formula fails its own test. Table~\ref{tab:conf-verdict} sets the verdicts against the truth, and three facts stand out.
-
-\emph{``Concordant'' is a statement about the function, and as such it is reliable.} Of the 371 one-regressor runs reported as concordant, the selected function is within 0.2 standard deviations of the law in 352 (95\%) and within 0.1 in 292 (79\%), with a median error of 0.04. In the 240 of them in which a candidate has the true form, the case that \res{Proposition}{5}(d) covers, the function is farther than 0.2 from the law in 5 (2\%), below the 5\% that the proposition allows asymptotically. In the 131 in which no candidate has the true form, which no result covers, it is within 0.2 in 117.
-
-\emph{``Concordant'' is not a statement about the form.} The selected formula has the form of the law in 79\% of the concordant runs on the menu laws, in 74\% on the held-out laws and in 10\% on the random laws: 197 of 371 overall. On a law that the search does not reach, the candidates that survive the test are approximations that agree with each other, and the report says ``concordant'' of a formula that is close to the law and is not the law. Nothing in the report distinguishes this case from the other, and nothing could: the data cannot tell a law from a formula that is within their resolution of it. A user should read the selected formula as a parsimonious description of a function that the instruments pin down to within about a fifth of its standard deviation, and its functional form as a candidate that the data did not reject.
-
-\emph{The report separates good estimates from bad ones.} The median error is 0.04 for concordant runs, 0.18 for discordant ones and 0.32 for rejected ones, and the shares within 0.1 standard deviations are 79\%, 24\% and 28\%. Under the weak instrument none of the 80 runs is reported as concordant (72 discordant, 8 rejected), including the 27 whose form is right. The verdict is conservative on forms: 54 of the 248 discordant runs have the true form, and they are reported as discordant because other candidates that the data accept describe a different function. In design D3 the report is concordant in 77 runs of 80 while the form is recovered in 47, the largest gap of this kind among the designs.
-
-A simpler screen is the first-stage $F$ statistic, and the comparison, which was not in the specification, shows what the report adds to it. The designs have two levels of instrument strength, an $F$ of 2--4 under the weak instrument and above 130 elsewhere, so any threshold between them, the conventional 10 included, passes the 608 strong-instrument runs and stops the 80 others. Of the 608, the function is within 0.2 standard deviations of the law in 504 (83\%), against 95\% of the concordant runs; and within the 608 the report separates the 371 concordant runs, 95\% within 0.2, from the 237 others, 64\%. The $F$ statistic detects a weak instrument as well as the report does in these designs, where the two agree on all 80 weak-instrument runs. It cannot detect the other reason for which a selected formula is unreliable, competing candidates that the instruments do not separate, which is the case of two runs in five here with strong instruments. The designs do not have intermediate strengths, so they do not say how the two compare there; the instrument-strength ladder of Sections~\ref{sec:mc-ladder} and~\ref{sec:mc-verdict} is the evidence on that, for the pooled candidates.
-
-With two regressors the verdict and the form mostly go together: 39 of the 41 concordant runs have the true form. Of the two that do not, one is under the weak instrument, the only one of the 100 weak-instrument runs of the evaluation that is reported as concordant. None of the 19 other runs has the true form; they are all under the weak instrument, where the plain front never contains it.
-
-\subsection{Inference without assuming the selected form}
+\subsection{Intervals for the selected formula}
 \label{sec:conf-inference}
 
 \begin{table}[ht]
@@ -262,15 +295,50 @@ Reported rejected & 67 & 12 & 33 & 7 & 10 & 12 & 30 & 12 & 15 & 66 \\
 \end{tabular}}
 \end{table}
 
-\res{Theorem}{1(iii)} justifies intervals computed on a sample that was not used for selection, under the condition that the selected form is true, and the experiment of Section~\ref{sec:mc-theory} tests it under that condition. A user does not know whether the condition holds. This experiment therefore takes the formula that the method selected in each one-regressor run, right or wrong, estimates it on an independent sample of the same design and size, and asks how often its nominal 95\% intervals contain the value of the law (Table~\ref{tab:conf-inference}; two runs of 688 failed numerically).
+\res{Theorem}{1(iii)} justifies intervals computed on a sample that was not used for selection, under the condition that the selected form is true, and an experiment in the supplement (Section~\ref{sec:mc-theory}) tests it under that condition. A user does not know whether the condition holds. This experiment therefore takes the formula that the method selected in each one-regressor run, right or wrong, estimates it on an independent sample of the same design and size, and asks how often its nominal 95\% intervals contain the value of the law (Table~\ref{tab:conf-inference}; two runs of 688 failed numerically).
 
 They contain it far less often than 95\%. Over all runs the interval for the function covers the law in 46--58\% of cases, depending on the point, and the interval for the elasticity in 44\%. The reason is in the rows below: when the form is recovered under strong instruments the intervals cover in 81--92\% of runs, and when it is not, in 24--43\%, including the runs in which the formula is within 0.1 standard deviations of the law (35--48\%). The interval of a wrong formula is an interval for its own pseudo-true value, which is close to the law and is not the law, and its width, of the order of $n^{-1/2}$, is smaller than the distance between them. Sample splitting removes the effect of the selection on the estimate and does nothing about the approximation error, and the second is the larger: over all runs the two halves of the table differ by a few points, and both are far from 95\%. Among the runs reported as concordant coverage is 63--67\%.
 
 Even for a recovered form the intervals are short of nominal, 81--92\% where the same intervals for the law's own form, on 150 fresh samples per design, cover in 86--96\% of cases (89--96\% for the function and 86--95\% for the elasticity; file \code{experiments/phase12/oracle.md} of the repository). We have not traced the difference; the forms that count as recovered include trees that nest the law at a particular value of a constant, for which the normal approximation may be poorer, and two-step GMM standard errors are known to be too small in samples of this size.
 
-The practical conclusion is a restriction on what the method's standard errors mean. They are valid for the constants of the selected formula if that formula is the law, which the data cannot establish, and they should not be reported as confidence intervals for the structural function. For the function the honest statement is the one the report makes, agreement of the surviving candidates to within $\tau$, or a nonparametric confidence band \citep{chenchristensenkankanala2025}, inside which the formula can be drawn.
+The practical conclusion is a restriction on what the standard errors of a selected formula mean. They are valid for the constants of the selected formula if that formula is the law, which the data cannot establish, and they are not confidence intervals for the structural function. The procedure does not report them as such (Section~\ref{sec:impl-inference}), and corrections for the selection would not help, since the split already removes the selection and leaves the coverage where it is.
+
+\subsection{A nonparametric band as the alternative}
+\label{sec:conf-band}
+
+If the intervals of a selected formula are not confidence intervals for the function, the alternative a referee would name is a uniform confidence band around a nonparametric IV estimate \citep{chenchristensen2018,chenchristensenkankanala2025}. We computed one for every run with one regressor, after the results above were seen: a sup-$t$ band around the sieve 2SLS curve on a grid of 100 points between the 5th and 95th percentiles of $X$, with a heteroskedasticity-robust variance and a critical value simulated from the estimated distribution of the coefficients, the sieve dimension $J$ being treated as fixed. Three choices of $J$ are compared: the cross-validated one of the pilot (a median of 5 terms), two terms more (undersmoothing), and the largest of the grid, 10. The data-driven dimension and the bias-corrected critical values of \citet{chenchristensenkankanala2025} are not implemented, so this is a first step and not that procedure.
+
+\begin{table}[ht]
+\centering\small
+\caption{Evaluation, one regressor (688 runs): a 95\% sup-$t$ band around the sieve 2SLS curve, for three choices of the sieve dimension $J$, on the central 90\% of the regressor. Half-widths and errors are in standard deviations of the law. ``Formula inside'' is the share of runs in which the method's selected formula lies inside the band at every grid point. On the same grid the median error of the selected formula is 0.06. Not in the specification.}
+\label{tab:conf-band}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Sieve dimension & Median $J$ & \makecell[r]{Band contains\\the law} & \makecell[r]{Median\\half-width} & \makecell[r]{Median error\\of the sieve} & \makecell[r]{Formula\\inside} \\
+\midrule
+Cross-validated & 5 & 60\% & 0.22 & 0.12 & 65\% \\
+Cross-validated plus two & 7 & 89\% & 0.56 & 0.18 & 88\% \\
+Ten terms & 10 & 97\% & 2.45 & 0.53 & 97\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:conf-band} shows the trade-off of the nonparametric problem. At the dimension that minimizes the error of the sieve the band is narrow, with a median half-width of 0.22 standard deviations of the law, and contains the law over the whole grid in 60\% of runs, because the bias of a five-term sieve is not small next to its standard error; the coverage is the same under strong and weak instruments and lowest for the random laws (50\%). With two more terms it covers in 89\% of runs with a half-width of 0.56. With ten terms it covers in 97\%, more than its nominal level, with a half-width of 2.4, which excludes almost nothing: 97\% of the selected formulas lie inside it, those far from the law included. Three dimensions were tried and we did not look for the one at which the coverage just reaches 95\%; in the runs whose cross-validated dimension is eight the band covers in 94\%, so that dimension is probably below ten, and its half-width between 0.56 and 2.4. Part of the width at ten terms is a consequence of keeping thirteen instruments, with which a ten-term sieve is close to just-identified.
+
+The band and the report are different objects and we do not rank them. The band is a simultaneous statement over a grid, with a coverage that holds whatever the law is when its dimension is large enough; its half-width is a sup-norm quantity. The report's threshold is a root mean square, the verdict is relative to the candidates, its guarantee requires a true form among them, and it is given in 54\% of runs. What the comparison shows is the order of magnitude of what the instruments say about the function at $n = 2000$ without the restriction to short formulas: a band that covers at its nominal rate is several times wider than 0.2 standard deviations. Whether the selected formula lies inside the narrow band adds little to the verdict: among the runs reported as concordant, the function is within 0.2 standard deviations of the law in 96\% of those inside the cross-validated band and in 93\% of those outside. We therefore do not propose the band as a check on the formula.
+
+
+\subsection{Repetitions of the search}
+\label{sec:conf-reruns}
+
+The squared-error search is stochastic and is not seeded, so the candidates, and with them the selection and the verdict, can differ between two executions of the procedure on the same data. Every run above has one search. % RERUN-CONF
+Two earlier measurements, on other runs, are in the supplement. In the development experiments the searches of 300 runs were made twice: the distilled search, one of the pool's generators, led to recovery of the form in 274 of the first executions and 275 of the second, with 19 runs changing sides, and a search run directly on the moment criterion, which is not among the generators, in 249 and 260, with 39 changing sides (Section~\ref{sec:mc-first} there). In the orange-juice application the 22 runs were made twice; the second execution selected the same form as the first in 18 and gave the same verdict in all 22. A formula reported by the procedure should therefore be accompanied by the result of a second search, which costs minutes.
+
 
 \subsection{Summary}
 \label{sec:conf-summary}
 
-On data it had not seen, with the candidate sets specified before the searches and the rule for choosing among them committed before any result was read, the method recovers the form of the textbook laws it was built around when the instruments are strong (the log, power and two-regressor laws in 97--98\% of runs, the saturation and kink laws in 53\% and 37\%) and seldom recovers a law outside them (15\% of runs, 6\% for laws drawn at random). On the textbook laws a menu of forms without any search does better than the method; off them it recovers nothing, and the method's formula is then a closer estimate of the function than a sieve estimate in about two runs of three. The identification report is reliable about the function, 95\% of concordant runs being within its threshold of the law, and uninformative about the form when the law is outside the reach of the search. Standard errors computed for the selected formula cover the law in about half of the runs, and in 81--92\% when the form is right and the instruments are strong. The sources of candidates matter in opposite directions on and off the menu, and the choice between them was made by a rule committed before any result was read, not by the results.
+On data it had not seen, in designs whose laws are all short formulas, the procedure does one thing well and another seldom. Its formula is a closer estimate of the structural function than the cross-validated sieve curve of the same sample in 73\% of the one-regressor runs. When its report says that the candidates agree, the function is within 0.1 standard deviations of the law, the threshold fixed in advance, in 79\% of runs, and within 0.2, the report's own threshold, in 95\%; under a weak instrument the report says so in none of the 80 runs with one regressor and in one of the 20 with two. The form of the law is selected in 37\% of runs: almost always for log, power and two-regressor laws under strong instruments, in 53\% and 37\% of runs for saturation and kink laws whose form is among the candidates in every run, and in 6\% of runs for laws drawn at random, whose form the search seldom proposes. A menu of textbook forms without any search recovers textbook laws more often than the procedure does; a larger candidate set recovers more of the random laws and fewer of the textbook and held-out ones; neither dominates. Standard errors computed for the selected formula cover the law in about half of the runs and are not confidence intervals for the function, and a sieve band wide enough to cover at its nominal rate is, at this sample size, several times wider than the report's threshold.
+% RERUNSUMMARY
+The statements with a measured reliability are therefore two, both for the designs above: the formula as a point estimate of the function, and the positive verdict of the report as an indication that its error is small, relative to the candidates.
+

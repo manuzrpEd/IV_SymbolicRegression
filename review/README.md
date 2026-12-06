@@ -1,20 +1,30 @@
-# Referee round with other models
+# Referee rounds with other models
 
 This folder holds what is needed to ask other language models for a referee report on the paper, and their answers.
 
-- `paper-anonymous.pdf`: the paper without the author's name, e-mail, ORCID or the repository address. It is built
-  from `paper/main.tex` by removing those four items and nothing else.
-- `referee-prompt.txt`: the instruction to paste, unchanged, with the PDF attached.
-- `responses/`: one file per model with its full reply.
+- `paper-anonymous.pdf`: the paper without the author's name, e-mail, ORCID, the repository address or its earlier
+  title. It is built from `paper/main.tex` by removing those items and nothing else.
+- `supplement-anonymous.pdf`: the supplement, anonymized in the same way.
+- `referee-prompt.txt`: the instruction to paste, unchanged, with the PDFs attached.
+- `responses/`: one file per model and round with its full reply.
 
-## How to run it
+## Rounds
+
+- **Round 1 (6 December 2026).** One PDF of 87 pages, under the title "Symbolic IV: Discovering Structural Equations
+  under Endogeneity". Replies: `responses/grok.md`, `responses/gemini.md`, `responses/chatgpt.md` (major revision,
+  major revision, reject) and three reports by fresh Claude instances (`responses/claude-*.md`).
+  `responses/round1-response.md` lists every major concern of the three external reports and what was done about it.
+- **Round 2.** The paper rewritten after round 1: a main paper and a supplement, a new title, the theory stated
+  for an idealized procedure, and two new analyses. Replies go in `responses/round2/`.
+
+## How to run a round
 
 For each of Grok, Gemini and ChatGPT, in a new conversation with no earlier context:
 
-1. Attach `paper-anonymous.pdf`.
+1. Attach `paper-anonymous.pdf` and `supplement-anonymous.pdf`. If the site takes one file only, attach the paper.
 2. Paste the whole of `referee-prompt.txt` as the message.
-3. Save the complete reply, unedited, as `responses/grok.md`, `responses/gemini.md` or `responses/chatgpt.md`
-   (plain text or Markdown; a PDF export is fine too, under the same name with `.pdf`).
+3. Save the complete reply, unedited, as `responses/round2/grok.md`, `gemini.md` or `chatgpt.md` (plain text or
+   Markdown; a PDF export is fine too, under the same name with `.pdf`).
 4. At the top of the file add two lines: the model and version as the site shows it, and the date.
 
 If a model says it could not read the whole PDF, or its reply stops short, note that at the top of the file instead

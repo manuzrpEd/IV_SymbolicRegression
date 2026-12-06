@@ -1,63 +1,9 @@
-\section{Proofs}
-\label{app:proofs}
-\renewcommand{\thelemma}{B.\arabic{lemma}}\setcounter{lemma}{0}
+\section{Proofs of the results of this supplement}
+\label{app:supp-proofs}
 
 Throughout, $P_n$ denotes the empirical measure and $(P_n - P)[h] = n^{-1}\sum_ih(W_i) - \E h(W)$.
 
-\subsection{\res{Lemma}{1}}
-
-\begin{proof}
-(a) If $\theta_k \to \theta$ in $\Theta_s$, then $f_s(x;\theta_k) \to f_s(x;\theta)$ for every $x$, and $\abs{f_s(x;\theta_k) - f_s(x;\theta)}^2 \le 4F(x)^2$. Dominated convergence gives $L^2$ convergence. A continuous image of a compact set is compact, and a finite union of compact sets is compact.
-
-(b) $\theta \mapsto \norm{T(f_s(\cdot;\theta) - f_0)}^2$ is continuous, by (a) and the continuity of $T$. It is positive on $\Theta_s$ by (A2), because a wrong tree never equals $f_0$. A positive continuous function on a compact set has a positive minimum.
-
-(c) The set $\{f \in \Fc_L : \norm{f - f_0} \ge \varepsilon\}$ is closed in the compact $\Fc_L$, hence compact. The map $f \mapsto \norm{T(f - f_0)}^2$ is continuous, and by (A2) it is positive there.
-\end{proof}
-
-\subsection{\res{Lemma}{2}}
-
-\begin{proof}
-\emph{(a), (C2).} The uniform law of large numbers \citep[Lemma 2.4]{neweymcfadden1994} applies to $\theta \mapsto b(z)(y - f_s(x;\theta))$ on each compact $\Theta_s$: the map is continuous, with integrable envelope $\norm{b(z)}(\abs{y} + F(x))$ (integrable by Cauchy--Schwarz). There are finitely many trees, and $\hat W \to_p W$.
-
-\emph{(a), (C3).} $\sqrt n\,\hat g(f_0) = n^{-1/2}\sum_ib(Z_i)u_i$ has mean zero, because $\E[bu] = \E[b\,\E(u \mid Z)] = 0$. Its second moment is $\E[\norm{b}^2u^2] < \infty$, so it is $O_p(1)$ by Chebyshev's inequality.
-
-\emph{(a), (C1).} $Q(f) = 0$ if and only if $g(f) = 0$, if and only if $\Pi_KT(f_0 - f) = 0$. Continuity follows from $\norm{g(f) - g(f')} \le (\E\norm{b}^2)^{1/2}\norm{f - f'}$.
-
-\emph{(b), (C2).} Write $Q_n(f) = \norm{n^{-1}\sum_ir_i\varphi(Z_i)}_{\Hc}^2$ with $\varphi(z) = k(z, \cdot)$ and $\norm{\varphi(z)}_{\Hc} \le \sqrt{\bar\kappa}$. The same uniform-law argument works in the separable Hilbert space $\Hc$, using Mourier's strong law in separable Banach spaces \citep{mourier1953} at the grid points.
-
-\emph{(b), (C3).} $\E\norm{n^{-1/2}\sum_iu_i\varphi(Z_i)}_{\Hc}^2 = \E[u^2k(Z,Z)] \le \bar\kappa\E[u^2]$; the cross terms vanish because $\E[u\varphi(Z)] = 0$.
-
-\emph{(b), (C1).} $Q(f) = \norm{\E[T(f_0 - f)(Z)\varphi(Z)]}_{\Hc}^2$. Continuity: $\norm{\E[h\varphi]}_{\Hc} \le \sqrt{\bar\kappa}\norm{h}$ and $\norm{T} \le 1$. For an integrally strictly positive definite kernel, $\norm{\E[h(Z)\varphi(Z)]}_{\Hc}^2 = \iint k\,d\mu\,d\mu$ with $\mu := h\,dP_Z$ a finite signed measure ($h \in L^2 \subseteq L^1$), which vanishes only if $\mu = 0$, i.e.\ $h = 0$ almost surely \citep{sriperumbudur2011}.
-\end{proof}
-
-\subsection{\res{Theorem}{1}, \res{Corollary}{1.1}, \res{Proposition}{1.2} and \res{Theorem}{1(iii)}}
-
-\begin{proof}[Proof of \res{Theorem}{1}]
-\emph{Setup.} Let $R_n := \sup_{f \in \Fc_L}\abs{Q_n(f) - Q(f)} = o_p(1)$, by (C2). Let $E_n$ be the coverage event. On $E_n$, pick $s^* \in \hat\Sc \cap \Sc_0$ (for (ii), in $\Sc_0^{\min}$) and $\theta^* \in \Theta_{s^*}^0$. Then $\hat Q_{s^*} \le Q_n(f_0)$, so
-\begin{equation}
-\crit_n(s^*) \le \frac{nQ_n(f_0)}{\hat\sigma^2} + \pen_n(s^*) = O_p(1) + O(\kappa_n).
-\label{eq:crit-star}
-\end{equation}
-
-\emph{(i).} Because $\hat s$ minimizes $\crit_n$ over $\hat\Sc$ and penalties are nonnegative, $n\hat Q_{\hat s}/\hat\sigma^2 \le \crit_n(s^*)$. Then $\hat Q_{\hat s} \le \hat\sigma^2\crit_n(s^*)/n = o_p(1)$ by~\eqref{eq:crit-star} and $\kappa_n/n \to 0$, hence $Q(\hat f) \le \hat Q_{\hat s} + R_n = o_p(1)$. Fix $\varepsilon > 0$. By (C1) and \res{Lemma}{1}(a), $\eta(\varepsilon) := \inf\{Q(f) : f \in \Fc_L,\ \norm{f - f_0} \ge \varepsilon\} > 0$, the infimum of a positive continuous function over a compact set. So $P(\norm{\hat f - f_0} \ge \varepsilon) \le P(Q(\hat f) \ge \eta(\varepsilon)) + P(E_n^c) \to 0$.
-
-\emph{(ii), wrong trees.} For a wrong $s$, $\delta_s^Q := \min_\theta Q(f_s(\cdot;\theta)) > 0$, by (C1) and compactness. On $E_n$, $\crit_n(s) \ge n\hat Q_s/\hat\sigma^2 \ge n(\delta_s^Q - R_n)/\hat\sigma^2$, which exceeds $\crit_n(s^*) = O_p(\kappa_n) = o_p(n)$ with probability tending to one. There are finitely many wrong trees, so $P(\hat s \notin \Sc_0) \to 0$.
-
-\emph{(ii), over-parameterized true trees.} For $s \in \Sc_0$ with $p_s > p_0$, since $\hat Q_s \ge 0$,
-\begin{align*}
-\crit_n(s) - \crit_n(s^*) &\ge (p_s - p_0)\kappa_n + w(\ell_s - \ell_{s^*})\log m - \frac{nQ_n(f_0)}{\hat\sigma^2} \\
-&\ge \kappa_n - wL\log m - O_p(1) \to \infty.
-\end{align*}
-So $P(\hat s \in \Sc_0,\ p_{\hat s} > p_0) \to 0$. Every tree outside $\Sc_0^{\min}$ is wrong or over-parameterized, there are finitely many, and each loses to $s^*$ with probability tending to one; therefore $P(\hat s \in \Sc_0^{\min}) \to 1$.
-\end{proof}
-
-\begin{proof}[Proof of \res{Corollary}{1.1}]
-For a fixed $s \in \Sc_0^{\min}$, $\hat\theta_s$, the refit of Section~\ref{sec:estimator} under the single weight $\hat W$ of \res{Lemma}{2}(a), is a GMM estimator of a correctly specified moment model whose population moment vanishes exactly on the finite set $\Theta_s^0$, by (A2$_K$) and (A4)(a). Consistency to that set, $\dist(\hat\theta_s, \Theta_s^0) \to_p 0$, follows from the uniform law of \res{Lemma}{2}(a) and compactness as in \citet[Theorem 2.1]{neweymcfadden1994}; with probability tending to one $\hat\theta_s$ then lies in a neighbourhood of a single zero $\theta_{0s}$, on which the moment model is identified, and the local argument of their Theorem~3.4, with the regularity (A4)(b)--(d), gives $\sqrt n(\hat\theta_s - \theta_{0s}) = O_p(1)$. Then, for any $M$,
-\[
-P\bigl(\sqrt n\norm{\hat\theta_{\hat s} - \theta_{0\hat s}} > M\bigr) \le \sum_{s \in \Sc_0^{\min}}P\bigl(\sqrt n\norm{\hat\theta_s - \theta_{0s}} > M\bigr) + P(\hat s \notin \Sc_0^{\min}),
-\]
-which is small for $M$ and then $n$ large. The function bound follows from the Lipschitz property.
-\end{proof}
+\subsection{\res{Proposition}{1.2}}
 
 \begin{proof}[Proof of \res{Proposition}{1.2}]
 \emph{Setup.} Write $g(s,\theta) := \E[b(Z)(f_0 - f_s(\cdot;\theta))(X)]$,
@@ -103,40 +49,7 @@ where row $k$ of $\hat G_n$ is $n^{-1}\sum_ib_k(Z_i)\,\partial_\theta f_s(X_i;\b
 by~\eqref{eq:second-step-moment} and because $\hat g(s,\theta_0) = n^{-1}\sum_ib(Z_i)u_i$ at every zero. So $\sqrt n\norm{\tilde\theta_s - \theta_{0s}} = O_p(1)$, and the passage to the selected tree is as in the proof of \res{Corollary}{1.1}.
 \end{proof}
 
-\begin{proof}[Proof of \res{Theorem}{1(iii)}]
-\emph{Fixed tree.} Fix $s \in \Sc_0^{\min}$. On $B$, $\tilde\theta(s)$ is the efficient GMM estimator of a fixed, correctly specified moment model. (A2$_K$) and (A4)(a) with the single zero give identification on $\Theta_s$, so consistency follows as in the proof of \res{Corollary}{1.1}. Normality and the $J$ limit are then \citet{hansen1982} and \citet[Theorems 2.6 and 3.4]{neweymcfadden1994}; the consistency of $\hat\Omega$ and $\hat V$ uses $\E[\norm{b}^2\sup_\theta(y - f_s(X;\theta))^2] < \infty$, which \res{Lemma}{2}(a)'s setting provides.
-
-\emph{Selected tree.} $\hat s$ is a function of $A$ (and of randomization independent of $(A, B)$), and $A$ is independent of $B$ because the split does not depend on the data, so $\hat s$ is independent of $B$. So for any bounded continuous $\phi$ on $\R^{p_0}$, with $S_B(s)$ the studentized statistic for tree $s$ (and any fixed value for $s \notin \Sc_0^{\min}$),
-\[
-\bigl\lvert\E\phi(S_B(\hat s)) - \E\phi(N)\bigr\rvert \le \sum_{s \in \Sc_0^{\min}}P(\hat s = s)\bigl\lvert\E\phi(S_B(s)) - \E\phi(N)\bigr\rvert + 2\norm{\phi}_\infty P(\hat s \notin \Sc_0^{\min}) \to 0,
-\]
-the last term using $\abs{\phi} \le \norm{\phi}_\infty$ and $\abs{\E\phi(N)} \le \norm{\phi}_\infty$.
-
-\emph{Other statistics.} The same argument covers $J_B$ and $\AR_B$. The AR limit uses only the CLT for $\sqrt{n_B}\,\bar u_B$ and $\hat\Omega_B \to_p \Omega$.
-\end{proof}
-
-\subsection{\res{Proposition}{5} and the two guards}
-\label{app:prop5}
-
-\begin{proof}
-(a) At $(s_0, \theta_0)$ the residuals are $u_i$, so $\hat g(s_0,\theta_0) = \bar u := n^{-1}\sum_ib_iu_i$ and $\hat\Omega_{s_0}(\theta_0) = n^{-1}\sum_ib_ib_i'u_i^2 \to_p \Omega$ by the law of large numbers. By (A1), $\E[bu] = 0$, and $\sqrt n\,\bar u \to_d N(0, \Omega)$ by the central limit theorem; Slutsky's lemma gives the $\chi^2_K$ limit. Since $\theta_0 \in \Theta_{s_0}$, $S_{s_0} \le \AR_{s_0}(\theta_0)$, so $\{s_0 \in \hat\Sc,\ s_0 \notin \Cc_\alpha\} \subseteq \{\AR_{s_0}(\theta_0) > \chi^2_{K,1-\alpha}\}$, whatever the (random) candidate set.
-
-(b) The event is contained in $\{s_0 \in \hat\Sc,\ s_0 \notin \Cc_\alpha\}$, so (a) applies.
-
-(c) For $f = f_s(\cdot;\theta) \in \Gc_\alpha$, $\norm{\hat\Omega_s(\theta)} \le \zeta_K^2n^{-1}\sum_i(y_i - f(X_i))^2 \le 2\zeta_K^2n^{-1}\sum_i(y_i^2 + F(X_i)^2) =: B_n$, and $B_n = O_p(1)$ by (A3) and $\E[y^2] < \infty$. Then $\norm{\hat g(s,\theta)}^2 \le \chi^2_{K,1-\alpha}B_n/n$, so $Q(f) \le \norm{\hat g}^2 + R_n \to_p 0$ uniformly over $\Gc_\alpha$, with $R_n$ the uniform deviation of (C2). The argument of \res{Lemma}{1}(c) applied to $Q$, continuous and by (A2$_K$) zero on $\Fc_L$ only at $f_0$ (as, with $h := f - f_0$, $Q(f) = \norm{\E[b\,Th]}^2$ and $\E[b\,Th] = 0$ if and only if $\Pi_KTh = 0$), gives $\inf\{Q(f) : f \in \Fc_L,\ \norm{f - f_0} \ge \varepsilon\} > 0$, hence $\norm{f - f_0} \to_p 0$ uniformly over $\Gc_\alpha$.
-
-(d) Write $s = s_0$, $g(\theta) := \E[b(f_0 - f_s(\cdot;\theta))(X)]$ and $\Omega(\theta) := \E[bb'(y - f_s(X;\theta))^2]$. By (A3), continuity in $\theta$, compactness of $\Theta_s$ and the moment condition, the uniform law of large numbers gives $\sup_\theta\norm{\hat g(s,\theta) - g(\theta)} \to_p 0$ and $\sup_\theta\norm{\hat\Omega_s(\theta) - \Omega(\theta)} \to_p 0$, and $\Omega(\theta)$ is continuous with eigenvalues bounded away from zero, so $\AR_s(\theta)/n \to_p q(\theta) := g(\theta)'\Omega(\theta)^{-1}g(\theta)$ uniformly on $\Theta_s$. The limit $q$ is continuous and, by the identification condition, zero only at $\theta_0$. Since $\AR_s(\tilde\theta_s)/n \le \AR_s(\theta_0)/n + o_p(1/n) = O_p(1/n)$ by (a), $q(\tilde\theta_s) \to_p 0$, hence $\tilde\theta_s \to_p \theta_0$. By (A3) and dominated convergence $\theta \mapsto \E[(f_s(X;\theta) - f_0(X))^2]$ is continuous and vanishes at $\theta_0$, and the uniform law of large numbers applies to its sample version, so $d_n(f_s(\cdot;\tilde\theta_s), f_0) \to_p 0$, the scale being bounded away from zero. On the event that $s_0 \in \Cc_\alpha$ and the candidates agree, the triangle inequality for the empirical norm gives $d_n(f_0, \hat f) \le d_n(f_0, f_{s_0}(\cdot;\tilde\theta_{s_0})) + \tau$. So the event in the statement is contained in $\{s_0 \in \hat\Sc,\ s_0 \notin \Cc_\alpha\} \cup \{d_n(f_0, f_{s_0}(\cdot;\tilde\theta_{s_0})) > \varepsilon\}$; the first has limiting probability at most $\alpha$ by (a) and the second has probability tending to zero.
-\end{proof}
-
-\medskip\noindent\emph{The sample envelope.} The implementation restricts $\Theta_s$ to $\{\theta : \max_i\abs{f_s(X_i;\theta)} \le 3\max_i\abs{y_i}\}$, a sample version of (A3)'s envelope. Without it, $\AR_s(\theta)$ can be small at absurd constants: when a few observations dominate the residuals, $\hat\Omega_s(\theta)$ is dominated by them and the statistic collapses to roughly the number of those observations. The envelope is data-dependent, so for the true tree to stay feasible it needs
-\[
-\textbf{(E)}\qquad P\bigl(\max_i\abs{f_0(X_i)} \le 3\max_i\abs{y_i}\bigr) \to 1,
-\]
-which (A1) alone does not imply: an error that systematically offsets the law where it is largest (for instance $u = -0.9(X - \E[X \mid Z])$, which satisfies (A1)) can violate it. (E) holds when the error at the observation with the largest $\abs{f_0}$ is at most two thirds of that value with probability tending to one, and for a bounded $f_0$ whenever $P(\abs{y} > \norm{f_0}_\infty/3) > 0$, since some observation then exceeds the threshold with probability tending to one. It holds in every Monte Carlo design of this paper. On the event in (E), $\theta_0$ is feasible, so (a) and (b) hold for the enveloped statistic with the same bound; (c) holds for the enveloped set a fortiori, since it is smaller.
-
-\medskip\noindent\emph{The winsorized weight.} Inside $\hat\Omega_s(\theta)$ only, the residuals are winsorized at $c_n$ robust standard deviations of the formula's own residuals at its two-step fit (never below the 99.5\% quantile of their absolute values), with $c_n := \max(5, \sqrt{2\ln n})$; the moments $\hat g$ keep the full residuals. A formula that misfits 2\% of the sample by five or more standard deviations would otherwise inflate its own weight by a factor near two and halve the power of the test against it (observed in the labour-supply environment). Let $\tilde\Omega_{s_0}(\theta_0) := n^{-1}\sum_ib_ib_i'\min(u_i^2, c^2)$ for a cap $c$ and write $\Omega_c := \E[bb'\min(u^2, c^2)] \preceq \Omega$, positive definite because $\Omega$ is and $\min(u^2, c^2) > 0$ wherever $u \ne 0$. For a fixed cap, $\tilde\Omega \to_p \Omega_c$, so the capped statistic converges in distribution to $\xi'\Omega^{1/2}\Omega_c^{-1}\Omega^{1/2}\xi$ with $\xi \sim N(0, I_K)$, which stochastically dominates $\chi^2_K$: the capped set under-covers, with asymptotic size at most $P(\chi^2_K > \lambda_{\min}(\Omega_c\Omega^{-1})\chi^2_{K,1-\alpha})$. The loss is governed by the excess $\Omega - \Omega_c = \E[bb'(u^2 - c^2)_+]$ beyond the cap (at most the share of $\E[bb'u^2]$ beyond it), not by that of $\E[u^2]$. For errors independent of $Z$, where $\Omega_c\Omega^{-1}$ is the scalar $\E[\min(u^2, c^2)]/\E[u^2]$: for Gaussian errors and a cap at five standard deviations the share is below $10^{-4}$ and the size is $\alpha$ to three decimals; for $t_3$ errors the cap sits at the 99.5\% quantile of $\abs{u}$ (7.5, or 4.3 standard deviations), winsorizing removes about 19\% of $\E[u^2]$, the statistic is inflated by a factor near $1.24$, and a nominal 5\% test rejects the truth about 9--16\% of the time for $K$ between 2 and 13. With $c_n \to \infty$, $\tilde\Omega - \hat\Omega \to_p 0$ whenever $\E[\norm{b}^2u^2] < \infty$ (the omitted mass is at most $\E[\norm{b}^2u^2\ind\{\abs{u} > c_ns\}] \to 0$, with $s > 0$ any number below the limit of the robust scale), so (a)--(b) hold exactly in the limit; at the sample sizes used here the cap is five robust standard deviations or the 99.5\% quantile of $\abs{u}$, whichever is larger ($\sqrt{2\ln n} < 5$ for $n < 268{,}000$), and the finite-sample size is the one just stated. The cap is computed from the formula's own two-step fit, so this also presumes that fit converges at the true tree, which (A2$_K$) with (A4)(a) gives (\res{Corollary}{1.1}); under weak identification, where it can fail, the cap is a robust scale of the fitted residuals and may stay random; since $\tilde\Omega$ is nondecreasing in the cap, the size bound above still holds with $\Omega_c$ at any $c$ that the cap exceeds with probability tending to one. The centred weight $\hat\Omega - \hat g\hat g'$ \citep{hall2000} does not address the problem the cap addresses: with $q := \hat g'\hat\Omega^{-1}\hat g$ it changes the statistic to $nq/(1 - q)$, a negligible change when $\AR \ll n$, whereas the inflation comes from a few large residuals inside $\hat\Omega$ itself.
-
-\subsection{\res{Theorem}{2} and its corollaries (Appendix~\ref{sec:thm2})}
+\subsection{\res{Theorem}{2} and its corollaries (Section~\ref{sec:thm2})}
 \label{app:thm2}
 
 \begin{proof}[Proof of \res{Proposition}{2.1}]
@@ -163,7 +76,7 @@ which also holds when $G = 0$. Now let $a := ((\norm{U}^2 - W_s^2)_+)^{1/2} \le 
 \end{proof}
 
 \begin{lemma}[concentration]\label{res:Lemma3}
-Assume (F1)--(F3) and let $t > 0$, with $\varepsilon_n(t)$ and $z_t$ as defined in Appendix~\ref{sec:thm2}; part (c) uses only (F1) and the stated properties of $h$.
+Assume (F1)--(F3) and let $t > 0$, with $\varepsilon_n(t)$ and $z_t$ as defined in Section~\ref{sec:thm2}; part (c) uses only (F1) and the stated properties of $h$.
 (a) $P(\norm{\hat\Sigma - I_K} > \varepsilon_n(t)) \le e^{-t}$, where $\hat\Sigma := n^{-1}\sum_ib(Z_i)b(Z_i)'$.
 (b) On the event in (a), for every $t' > 0$, $P(\norm{U}^2 > \nu(1 + \varepsilon_n(t))(K + 2\sqrt{Kt'} + 2t') \mid Z_{1:n}) \le e^{-t'}$; $z_t^2$ is the case $t' = t$.
 (c) Let $h(x;\theta)$, $\theta \in \Theta' \subseteq [-C, C]^p$, satisfy $\abs{h} \le M'$ for some $M' > 0$ and be $\Lambda$-Lipschitz in $\theta$ in the sup norm. Then
@@ -267,7 +180,7 @@ Q_{K_n}(\hat f) \le Q_n(\hat f) + R_n \le Q_n(f_n^*) + \eta_n + R_n \le Q_{K_n}(
 (b) The Bernstein polynomial $B_kf_0(x) = \sum_{j \in \{0, \dots, k\}^d}f_0(j/k)\prod_{i=1}^d\binom{k}{j_i}x_i^{j_i}(1 - x_i)^{k - j_i}$ satisfies: (i) $\norm{B_kf_0}_\infty \le \norm{f_0}_\infty$, as $B_k$ is positive and reproduces constants; (ii) $B_kf_0$ is $\Lambda_0$-Lipschitz in each coordinate, because the one-dimensional Bernstein operator preserves Lipschitz constants \citep{brownelliottpaget1987}, the $d$ one-dimensional operators commute, and each is a positive operator in its own variable that reproduces constants, so it does not increase the Lipschitz constant in any other variable; (iii) $\norm{B_kf_0 - f_0}_\infty \to 0$ as $k \to \infty$ \citep[Ch.~2]{lorentz1953}; a coordinatewise telescoping of the one-dimensional bound $\Lambda_0\E\abs{S/k - x} \le \Lambda_0/(2\sqrt k)$, $S \sim \mathrm{Bin}(k, x)$, gives at most $d\Lambda_0/(2\sqrt k)$. So $B_kf_0 \in \Hc$. It is a polynomial with $(k + 1)^d$ terms, each a product of $d$ factors of degree at most $k$ times a coefficient $f_0(j/k)\prod_i\binom{k}{j_i}$; writing each binomial coefficient, which is at most $2^k$, as a product of $O(k)$ factors in $[1, C]$ and each value $f_0(j/k) \in [-A, A]$ as a constant, which needs $C \ge \max(A, 1)$ with $C > 1$ (the constant $1$ in $1 - x_i$ must also be admissible), $B_kf_0$ is a tree with $O(dk^{d+1})$ nodes. Hence $\inf_{\Fc_L \cap \Hc}\norm{f - f_0} \to 0$ as $L \to \infty$.
 \end{proof}
 
-In both settings $\Hc$ is a bounded equicontinuous family on a compact set, so it is compact in the sup norm (Arzel\`a--Ascoli), hence in $L^2(P_X)$; (S1) holds, and the bounded-difference part of (S5) holds with $M = 2A$. For an unbounded support one would take $\Hc := \{f : \abs{f(x)} \le A(1 + \norm{x})^{\beta},\ \text{coordinatewise }\Lambda_0\text{-Lipschitz}\}$ with $\E(1 + \norm{X})^{2\beta} < \infty$, which is compact in $L^2(P_X)$ by Arzel\`a--Ascoli on balls with a diagonal argument and a uniform tail bound; the approximants must then respect the growth envelope and \res{Lemma}{3}(c) needs a version with an unbounded envelope. Neither is written out (Section~\ref{sec:limits}).
+In both settings $\Hc$ is a bounded equicontinuous family on a compact set, so it is compact in the sup norm (Arzel\`a--Ascoli), hence in $L^2(P_X)$; (S1) holds, and the bounded-difference part of (S5) holds with $M = 2A$. For an unbounded support one would take $\Hc := \{f : \abs{f(x)} \le A(1 + \norm{x})^{\beta},\ \text{coordinatewise }\Lambda_0\text{-Lipschitz}\}$ with $\E(1 + \norm{X})^{2\beta} < \infty$, which is compact in $L^2(P_X)$ by Arzel\`a--Ascoli on balls with a diagonal argument and a uniform tail bound; the approximants must then respect the growth envelope and \res{Lemma}{3}(c) needs a version with an unbounded envelope. Neither is written out.
 
 \begin{proof}[Proof of \res{Proposition}{3.3}]
 If $\norm{\hat f - f_0} = \varepsilon$, then $\omega_n(\varepsilon) \le Q_{K_n}(\hat f)$ by definition, so $\varepsilon \le \omega_n^{-1}(Q_{K_n}(\hat f))$. The second bound is Step~3 of the proof of \res{Theorem}{3(b)}.
