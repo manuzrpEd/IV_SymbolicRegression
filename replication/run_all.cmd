@@ -6,7 +6,8 @@ rem From a terminal:                     replication\run_all.cmd
 rem Detached, so it survives the terminal closing:
 rem   powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
 rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experiments\phase4\logs\<step>.out.log and .err.log.
-rem About 62 hours on a 4-core laptop, one process per step. Phases 3 and 4 can instead be run as two shards side by side
+rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, and up to about 95 more for Phase 11
+rem (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -71,4 +72,17 @@ echo %date% %time% phase 9 done >> %LOGS%\run_all.out.log
 %PY% -u experiments\phase10_oj.py --part run --specs promo cross >> %LOGS%\phase10-oj.out.log 2>> %LOGS%\phase10-oj.err.log
 %PY% -u experiments\phase10_oj.py --part independence >> %LOGS%\phase10-oj-independence.out.log 2>> %LOGS%\phase10-oj-independence.err.log
 %PY% -u experiments\phase10_oj.py --part report >> %LOGS%\phase10-oj-report.out.log 2>> %LOGS%\phase10-oj-report.err.log
-echo %date% %time% phase 10 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 10 done >> %LOGS%\run_all.out.log
+
+%PY% -u experiments\phase11_checks.py --part figure critical holdout bic bic_verdicts bic_ar optimizer optimizer_set >> %LOGS%\phase11-checks.out.log 2>> %LOGS%\phase11-checks.err.log
+%PY% -u experiments\phase11_checks.py --part optimizer_set --runs 64 >> %LOGS%\phase11-checks.out.log 2>> %LOGS%\phase11-checks.err.log
+%PY% -u experiments\phase11_checks.py --part optimizer_set --runs 16 >> %LOGS%\phase11-checks.out.log 2>> %LOGS%\phase11-checks.err.log
+%PY% -u experiments\phase11_checks.py --part report > %LOGS%\phase11-checks-report.out.log 2> %LOGS%\phase11-checks-report.err.log
+%PY% -u experiments\phase11_arms.py --part compute --workers 3 >> %LOGS%\phase11-arms.out.log 2>> %LOGS%\phase11-arms.err.log
+%PY% -u experiments\phase11_arms.py --part report > %LOGS%\phase11-arms-report.out.log 2> %LOGS%\phase11-arms-report.err.log
+%PY% -u experiments\phase11_calibrated.py --part A >> %LOGS%\phase11-calibrated-A.out.log 2>> %LOGS%\phase11-calibrated-A.err.log
+%PY% -u experiments\phase11_calibrated.py --part B >> %LOGS%\phase11-calibrated-B.out.log 2>> %LOGS%\phase11-calibrated-B.err.log
+%PY% -u experiments\phase11_calibrated.py --report > %LOGS%\phase11-calibrated-report.out.log 2> %LOGS%\phase11-calibrated-report.err.log
+%PY% -u experiments\phase11_rerun.py --part p2 p3 >> %LOGS%\phase11-rerun.out.log 2>> %LOGS%\phase11-rerun.err.log
+%PY% -u experiments\phase11_rerun_report.py > %LOGS%\phase11-rerun-report.out.log 2> %LOGS%\phase11-rerun-report.err.log
+echo %date% %time% phase 11 done; all done >> %LOGS%\run_all.out.log

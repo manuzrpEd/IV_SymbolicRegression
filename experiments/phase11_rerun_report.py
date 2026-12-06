@@ -324,6 +324,37 @@ def main() -> None:
         w("\nMethods without a PySR search, as a check that the data are the same: largest absolute difference in "
           "in-sample error between the original and the rerun, " + "; ".join(checks) + ".\n")
 
+    w("\n## 5. Paired comparisons on the same data\n")
+    w("Runs in which one of two selections recovers the form and the other does not; exact two-sided McNemar (binomial) "
+      "p-value. All cells and both laws.\n")
+    w("| A | B | Runs | Both | Only A | Only B | Neither | p |")
+    w("|---|---|---|---|---|---|---|---|")
+    from scipy.stats import binomtest
+    pairs = [("distill_sieve_iv_mmsc", "symbolic_iv_bic"), ("distill_sieve_iv_mmsc_final", "symbolic_iv_final"),
+             ("plain_mmsc", "symbolic_iv_bic"), ("plain_mmsc_final", "symbolic_iv_final"),
+             ("plain_mmsc_final", "distill_sieve_iv_mmsc_final"),
+             ("symbolic_iv_final", "symbolic_iv_bic"), ("distill_sieve_iv_mmsc_final", "distill_sieve_iv_mmsc"),
+             ("plain_mmsc_final", "plain_mmsc")]
+    names = dict(symbolic_iv_bic="One-step front, old rule", symbolic_iv_final="One-step front, final rule",
+                 plain_mmsc="Plain front, old rule", plain_mmsc_final="Plain front, final rule",
+                 distill_sieve_iv_mmsc="Sieve 2SLS → PySR front, old rule",
+                 distill_sieve_iv_mmsc_final="Sieve 2SLS → PySR front, final rule")
+    for a, b in pairs:
+        both = only_a = only_b = neither = 0
+        for m in runs.values():
+            if a in m and b in m:
+                ra, rb = bool(m[a]["recovered"]), bool(m[b]["recovered"])
+                both += ra and rb
+                only_a += ra and not rb
+                only_b += rb and not ra
+                neither += (not ra) and (not rb)
+        d = only_a + only_b
+        pv = binomtest(only_a, d, 0.5).pvalue if d else 1.0
+        w(f"| {names[a]} | {names[b]} | {both + d + neither} | {both} | {only_a} | {only_b} | {neither} | {pv:.2g} |")
+    times = {k: [m[k]["time"] for m in runs.values() if k in m] for k in ("distill_sieve_iv_pick", "distill_kiv_pick")}
+    w("\nMedian seconds per distilled search (search only): sieve 2SLS → PySR "
+      f"{np.median(times['distill_sieve_iv_pick']):.1f}, KIV → PySR {np.median(times['distill_kiv_pick']):.1f}.\n")
+
     if p2_errors or n_err:
         w("\n## Errors\n")
         for r in p2_errors:

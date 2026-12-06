@@ -15,17 +15,17 @@ summaries are written by the report scripts from the run records, and README §1
 (`WEIGHT = "robust"`, `STRUCTURE = 0.5`): Hansen's J with one heteroskedasticity-robust weight from a pilot
 sieve-2SLS fit, shared by all candidates, plus the BIC penalty and the structure term, with the other rules computed
 for comparison. Phases 2 and 3 were run with the earlier rule, the two-step statistic (a weight per candidate) with
-BIC and no structure term; they did not save their candidate fronts and were not rerun, and their scripts pin that
+BIC and no structure term, and did not save their candidate fronts; their scripts pin that
 rule so that a rerun reproduces their tables: `OLD_RULE = dict(weight=None, structure=0.0)` near the top of
 `experiments/phase2.py` and `experiments/phase3.py`, passed to `select_mmsc(..., **OLD_RULE)` and
 `distill(..., selection=OLD_RULE)`.
 
 The replication is the full rerun; a shorter recomputation checks it:
 
-- **The full rerun** (§5.4; about 62 hours of compute). It runs every search and every analysis from an empty
+- **The full rerun** (§5.4; about 62 hours of compute for Phases 2 to 10 and, as measured on a shared machine, up to about 95 more for Phase 11). It runs every search and every analysis from an empty
   results directory. The searches themselves are stochastic (§3.4), so the rerun reproduces the recovery rates in
   distribution, within the intervals printed in each summary, and the data-only statistics exactly (§5.7).
-- **The check: recompute from the saved searches** (§5.5; about 13 hours). Every symbolic-regression search from
+- **The check: recompute from the saved searches** (§5.5; about 13 hours, and about 8 more for the Phase 11 re-analyses). Every symbolic-regression search from
   Phase 4 on saved its Pareto front. Everything downstream of the fronts (constant refits, selection, metrics, the
   identification diagnostic, the inference simulations, the reports and figures) is pure Python with fixed seeds, and
   recomputing it from the committed fronts should give the committed rows again (§3.4 says what was verified and
@@ -42,14 +42,14 @@ Contents: 1 Package · 2 Data · 3 Requirements (software, hardware, runtime, ra
 |---|---|
 | `src/symiv/` | The method: data-generating processes, instrument bases and the GMM criterion, the PySR wrappers and the Julia loss, GMM refits with the pilot robust weight or the candidate's own two-step weight, selection rules, recovery and error metrics, the identification diagnostic, the template library, the baselines. |
 | `experiments/*.py` | One script per experiment stage (§4). Each writes one JSON line per run and a Markdown summary. |
-| `experiments/phase2/` … `phase10/` | The run records (`*.jsonl`, `*.json`), the summaries (`*.md`) and the two figures (`*.png`) that README §12 quotes (§7 lists them with record counts). |
+| `experiments/phase2/` … `phase11/` | The run records (`*.jsonl`, `*.json`), the summaries (`*.md`) and the figures (`*.png`) that README §12 quotes (§7 lists them with record counts). |
 | `tests/` | 99 pytest tests: 96 pure-Python tests run by default, 2 PySR integration tests (marker `julia`) and 1 DeepIV training test (marker `slow`). |
 | `README.md`, `THEORY.md` | The research plan with results (§12) and the theory with proofs and a referee log. |
 | `replication/requirements-frozen.txt` | The exact Python environment of the reported runs (`pip freeze`). |
 | `replication/julia/Project.toml`, `Manifest.toml` | The exact Julia environment that PySR installed (SymbolicRegression.jl 2.5.1 and its dependency tree). |
 | `replication/checksums.sha256` | SHA-256 of every committed result file, to check a download is intact. |
 | `replication/clear_results.py` | Removes or moves aside the committed results so a rerun starts from scratch (§5.4). |
-| `replication/run_all.cmd`, `run_all.sh` | The chain of §5.4 for Phases 2 to 10 in order, Windows and POSIX. |
+| `replication/run_all.cmd`, `run_all.sh` | The chain of §5.4 for Phases 2 to 11 in order, Windows and POSIX. |
 | `experiments/resume_jobs.cmd` | Resumes the last compute chain after an interruption (Windows). |
 | `data/` | Not in git. The four public application files, downloaded by `experiments/fetch_data.py` (§2). |
 
@@ -165,10 +165,16 @@ logs; wall times are from the log timestamps. "Shards" means two processes run s
 | Phase 10, `phase10_enigh.py --holdout` | 8 | 37 min | one process |
 | Phase 10, `phase10_oj.py --part run` | 22 | 37 min | one process |
 | Phase 10, `phase10_oj.py --part independence` | 22 runs × 3 forms refitted, no searches | 2 min | one process |
+| Phase 11, `phase11_checks.py`, all parts | the 24 ENIGH and 22 orange-juice runs saved by Phase 10, no searches | about 2.6 h over the parts whose logs record a time: `optimizer` 44 min, `optimizer_set` with more starts 34 + 11 min, `bic` 18 min (ENIGH, the second of two passes) + 16 min (orange juice), `bic_verdicts` 20 min, `bic_ar` 9 min; `figure`, `critical`, `holdout` and the first pass of `optimizer_set` were not timed | one process per part |
+| Phase 11, `phase11_arms.py --part compute --workers 3` | 1,560 saved Phase 9 runs, five candidate sets each | 5 h 2 min | 3 workers |
+| Phase 11, `phase11_calibrated.py --part A` | 1,500 replications, three forms fitted and tested in each, no searches | 28.8 h summed over the replications (median 66 s) | three shards, about 9.6 h each |
+| Phase 11, `phase11_calibrated.py --part B` | 60 runs of the whole method | 25.4 h summed over the runs (median 22 min, 11 to 61 min) | two shards with 4 Julia threads each, about 12.7 h each |
+| Phase 11, `phase11_rerun.py --part p2` | 200 | 12.9 h summed over the units (about 236 s per unit) | two shards with 4 Julia threads each, about 6.5 h each |
+| Phase 11, `phase11_rerun.py --part p3` | 300 | 19.8 h summed over the units (about 238 s per unit) | the same two shards, after part p2 |
 | Every report script | | seconds | |
 | `pytest` / `pytest -m julia` / `smoke_pysr.py` | 99 / 2 / 1 | 20 s / about 1 min / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
 
-In total about 62 hours of compute, the sum of the rows above; about 49 hours of wall time with two shards for Phases 3 and 4
+In total about 62 hours of compute for Phases 2 to 10, the sum of their rows above; about 49 hours of wall time with two shards for Phases 3 and 4
 and the Phase 9 searches and analysis side by side. The searches take about 41 hours of it, the analyses about 17, and the
 Phase 10 steps, which do both in one pass, about 3.5. The check of §5.5, which recomputes from the saved fronts,
 needs about 8.5 hours for Phases 4 to 7 about 11 hours with the two Phase 8 analyses and about 13 with the ENIGH reanalysis of Phase 10, almost all in the Phase 4,
@@ -176,6 +182,12 @@ Phase 7 and Phase 8 analyses. The analyses with the pilot robust weight take lon
 (the Phase 4 analysis 3 h 22 min against 2 h 20 min, the Phase 7 analysis 3 h 8 min against 1 h 26 min, the
 diagnostic 41 min against 15): with a given weight `fit_gmm` starts the second step from two points for every
 candidate, and the pilot fit is computed once per sample.
+
+Phase 11 adds about 95 hours as measured, the sum of its rows (about 157 hours with Phases 2 to 10). Its jobs ran side
+by side, seven processes at a time on four cores, while the machine was also running unrelated work, so these times
+are upper bounds: the same replication of part A took 52 to 92 s depending on the load. Most of it is the calibrated
+simulation (54 hours), whose part A fits and tests three forms on 32,000 clustered observations 1,500 times and whose
+part B runs the application 60 times.
 
 ### 3.4 Randomness: what reproduces exactly
 
@@ -264,7 +276,8 @@ Conventions shared by every script: one JSON line per run, keyed by the run's de
 a script **skips runs already in its output file**, so an interrupted job resumes and a finished one does nothing
 (§5.4 says how to start from scratch); `--shard i --of m` splits a grid over processes; `--limit N` stops after N
 runs (for timing); `--workers` sets the analysis processes. Logs of long jobs go to `experiments/phase4/logs/` and
-`experiments/phase8/logs/` (git-ignored). `phase2.py` and `phase3.py` select with `OLD_RULE` (the two-step statistic,
+`experiments/phase8/logs/` (git-ignored); those of Phase 11 went to `logs/` at the repository root and to
+`experiments/phase11/logs/` (git-ignored). `phase2.py` and `phase3.py` select with `OLD_RULE` (the two-step statistic,
 BIC, no structure term); every other script uses the defaults of `symiv.selection`.
 
 | Script | Does | Reads | Writes | Flags |
@@ -272,6 +285,11 @@ BIC, no structure term); every other script uses the defaults of `symiv.selectio
 | `fetch_data.py` | downloads the four data files (§2) | the URLs | `data/ak91.dta`, `data/engel95.csv`, `data/enigh2022.csv`, `data/orangejuice_yx.csv`, `data/orangejuice_storedemo.csv` | `--only ak`, `engel`, `enigh` or `oj`; `--np-version`, `--bayesm-version` |
 | `phase10_enigh.py` | Engel curves on ENIGH 2022, 8 shares × 3 subsamples, weights and tests clustered by primary sampling unit; `--holdout` runs the method on half of the sampling units and tests the selected formula on the other half | `data/enigh2022.csv`, `phase10/enigh.json` (with `--reanalyze`) | `phase10/enigh.json`, `enigh.md`; `enigh_holdout.json`, `enigh_holdout.md` | `--shares`, `--subsamples`, `--reanalyze`, `--holdout` |
 | `phase10_oj.py` | The shape of demand for orange juice, 11 products × 2 sets of controls, clustered by week; `--part independence` repeats the S tests of the textbook and selected forms with the store-weeks treated as independent | `data/orangejuice_yx.csv`, `phase10/runs.jsonl` | `phase10/runs.jsonl`, `independence.jsonl`, `summary.md` | `--part run`, `independence` or `report`; `--brands`, `--specs` |
+| `phase11_checks.py` | The ENIGH figure and four checks of the applications of Phase 10, no searches: `--part figure`, `critical` (χ²(K − p) critical values), `holdout` (the hold-out statistic with the estimation error of the constants), `bic` (ln of the number of clusters in the penalty; `--runs oj` does the orange-juice runs only), `bic_verdicts`, `bic_ar`, `optimizer` (the S statistic against the number of starts), `optimizer_set` (the confidence set; `--runs 64` and `--runs 16` redo the near-critical candidates with more starts), `report` | `data/enigh2022.csv`, `data/orangejuice_yx.csv`, `phase10/enigh.json`, `enigh_holdout.json`, `runs.jsonl` | `phase11/parts/<part>.json`; `phase11/checks.md`, `checks.json`; `paper/figures/enigh_food.pdf`, `enigh_food_subsamples.pdf` and PNG copies in `phase11/` | `--part` (one or more), `--runs` |
+| `phase11_arms.py` | Five candidate sets under the final rule on the saved searches of Phase 9 (the method, templates only, plain + templates, all but templates, distilled + templates), with paired comparisons, the S test of the templates-only pick, and Wilson intervals for the paper's Section 5 tables: `--part compute`, `report` | `phase9/runs-*.jsonl`, `phase4/runs-breadth-*.jsonl` and `runs-headline-0.jsonl` (the saved searches), `phase9/analysis.jsonl` (the check against Phase 9) | `phase11/arms.jsonl`, `arms.md` | `--part --workers --limit` |
+| `phase11_calibrated.py` | A simulation calibrated to the ENIGH food-at-home sample, three planted laws: `--part A` the clustered S tests of the three forms on 500 replications each; `--part B` the whole method (`phase6_engel.run_one`) on 20 replications each; `--report` | `data/enigh2022.csv`, `phase10/enigh.json` (the selected formula), `phase11/population.json` if present | `phase11/population.json` (the planted constants), `calibrated-A.jsonl`, `calibrated-B.jsonl`, `calibrated.md` | `--part A` or `B`, `--shard --of --limit`, `--report` |
+| `phase11_rerun.py` | The units of `phase2.py --part main` (`--part p2`) and of `phase3.py` (`--part p3`) again, same seeds, with every Pareto front saved and every candidate list selected under `OLD_RULE` and under the defaults of `symiv.selection` | | `phase11/rerun-p2-{shard}.jsonl`, `rerun-p3-{shard}.jsonl` | `--part p2 p3`, `--shard --of --deep-threads --limit --out-dir` |
+| `phase11_rerun_report.py` | | `phase11/rerun-*.jsonl`, `phase2/runs.jsonl`, `phase3/runs-*.jsonl` (for the comparison with the original runs) | `phase11/rerun.md` | `--dir --out` |
 | `smoke_pysr.py` | one end-to-end run, plain PySR against symbolic IV | | stdout | `--design --law --n --seed --niterations --maxsize` |
 | `phase2.py` | Phase 2 Monte Carlo on D1 | | `phase2/runs.jsonl` | `--part main` or `--part sensitivity`, `--seeds` |
 | `phase2_report.py` | | `phase2/runs.jsonl` | `phase2/summary.md` | |
@@ -349,14 +367,15 @@ This is the replication: every search and every analysis, from an empty results 
    time):
 
    ```
-   python replication/clear_results.py                       # lists the 45 files
+   python replication/clear_results.py                       # lists the 75 files
    python replication/clear_results.py --move-to replication/reference    # or --yes to delete
    ```
 
 2. Fetch the data (§5.3), unless the chain of step 3 is used, which does it.
 
-3. Run the chain for Phases 2 to 10. `replication\run_all.cmd` (Windows) or `bash replication/run_all.sh` runs the
-   steps below and those of step 4 in order with one process per step, about 62 hours, writing logs to `experiments/phase4/logs/`:
+3. Run the chain for Phases 2 to 11. `replication\run_all.cmd` (Windows) or `bash replication/run_all.sh` runs the
+   steps below and those of the following steps in order with one process per step, about 62 hours for Phases 2 to 10 and
+   up to about 95 more for Phase 11 (§3.3), writing logs to `experiments/phase4/logs/`:
 
    ```
    python experiments/fetch_data.py
@@ -421,6 +440,33 @@ This is the replication: every search and every analysis, from an empty results 
    The split of the hold-out check is `numpy.random.default_rng(0)` applied to the sorted identifiers of the sampling
    units, so it is the same on every machine; the searches are subject to §3.4 like all others.
 
+7. Phase 11 reads the saved searches of Phases 9 and 10 and the two data files of Phase 10, so it comes last:
+
+   ```
+   python experiments/phase11_checks.py --part figure critical holdout bic bic_verdicts bic_ar optimizer optimizer_set
+   python experiments/phase11_checks.py --part optimizer_set --runs 64   # more starts for the near-critical candidates
+   python experiments/phase11_checks.py --part optimizer_set --runs 16
+   python experiments/phase11_checks.py --part report                # writes phase11/checks.md, checks.json
+   python experiments/phase11_arms.py --part compute --workers 3     # 1,560 saved runs; about 5 h
+   python experiments/phase11_arms.py --part report                  # writes phase11/arms.md; prints "all checks passed"
+   python experiments/phase11_calibrated.py --part A                 # 1,500 replications, tests only; about 29 h in one process
+   python experiments/phase11_calibrated.py --part B                 # 60 runs of the whole method; about 25 h in one process
+   python experiments/phase11_calibrated.py --report                 # writes phase11/calibrated.md
+   python experiments/phase11_rerun.py --part p2 p3                  # 200 + 300 units with both selection rules; about 31 h in one process
+   python experiments/phase11_rerun_report.py                        # writes phase11/rerun.md
+   ```
+
+   The committed records were produced in shards, each a process of its own: part A with `--shard 0 --of 3`, `1` and
+   `2` (one planted law per shard, since the laws alternate), part B with `--shard 0 --of 2` and `1`, the rerun with
+   `--part p2 p3 --shard 0 --of 2` and `1` and `PYTHON_JULIACALL_THREADS=4`; hence `rerun-p2-0.jsonl`, `rerun-p2-1.jsonl`
+   and so on, while the two parts of the calibrated simulation append to one file each whatever the sharding. The
+   replications of the calibrated simulation are bootstrap draws with numpy seed 1000 + r, the same on every machine,
+   and part A has no search: its statistics reproduce up to the optimizer's tolerance. Part B and the rerun contain
+   searches and are subject to §3.4. In the committed records of the checks, the ENIGH runs of `bic` were shared
+   between two processes (`--runs`, which is why `parts/bic_enigh_extra.json` exists) and the 64-start pass of
+   `optimizer_set` was completed for one of its two candidates, the other being redone with `--runs 16 near`;
+   `checks.md` says so where it reports them.
+
 
    On Windows a job that must outlive the terminal is started detached:
 
@@ -439,13 +485,13 @@ This is the replication: every search and every analysis, from an empty results 
    then continue with `phase3_report.py`, `phase4.py --grid headline` and the rest of the chain. Any interrupted
    step is resumed by running the same command again.
 
-5. Compare with the committed results: `git diff --stat`, then `git diff experiments/phase4/summary.md` and the
+8. Compare with the committed results: `git diff --stat`, then `git diff experiments/phase4/summary.md` and the
    other summaries. §5.7 says what to expect.
 
 ### 5.5 A check: recompute from the saved searches
 
 This does not replace §5.4; it checks that the committed summaries follow from the committed searches, in about 11
-hours and without Julia. Because the scripts skip finished work, recomputing means either using a `--recompute` flag
+hours (about 21 with the ENIGH reanalysis of Phase 10 and the Phase 11 re-analyses at the end of the list) and without Julia. Because the scripts skip finished work, recomputing means either using a `--recompute` flag
 or removing the output file first (the committed copy stays in git). The data file is needed for the Engel step
 only. Phases 2 and 3 saved no fronts, so for them only the reports are regenerated from the run records.
 
@@ -483,10 +529,22 @@ python experiments/phase10_enigh.py --reanalyze                   # about 2 h: t
 python experiments/fetch_data.py --only oj
 python experiments/phase10_oj.py --part independence              # 2 min
 python experiments/phase10_oj.py --part report
+del experiments\phase11\parts\*.json
+python experiments/phase11_checks.py --part figure critical holdout bic bic_verdicts bic_ar optimizer optimizer_set   # about 2 h
+python experiments/phase11_checks.py --part optimizer_set --runs 64
+python experiments/phase11_checks.py --part optimizer_set --runs 16   # about 35 min
+python experiments/phase11_checks.py --part report
+del experiments\phase11\arms.jsonl
+python experiments/phase11_arms.py --part compute --workers 3     # about 5 h
+python experiments/phase11_arms.py --part report
+python experiments/phase11_calibrated.py --report                 # from calibrated-A.jsonl and calibrated-B.jsonl
+python experiments/phase11_rerun_report.py                        # from rerun-*.jsonl
 ```
 
 The Angrist–Krueger step, the synthetic Engel test, the orange-juice runs and the ENIGH hold-out check are not in
-this list: they save no fronts and rerun their searches, so they belong to §5.4.
+this list: they save no fronts and rerun their searches, so they belong to §5.4. So do the replications of the
+calibrated simulation and the rerun of Phases 2 and 3, of which only the reports are regenerated here; the rerun
+saved its fronts, and its report repeats neither selection, which is stored in the records.
 
 Expected outcome: the rows and the summaries are those committed, with these exceptions: the `seconds` fields of
 `engel.json` and the "N s" at the end of the detail lines in `engel.md`; and the **row order** of the JSONL files
@@ -510,7 +568,8 @@ python -c "import json,subprocess as s;f='experiments/phase5/identification.json
   `experiments/phase8/commonscale.jsonl` aside, then `--report`.
 - A Phase 2 or Phase 3 run under the current rule instead of the one those phases were run with: change `OLD_RULE`
   at the top of `experiments/phase2.py` or `phase3.py` to `dict()`. The committed tables of README §12.1 and §12.2
-  are not of that rule.
+  are not of that rule; `phase11_rerun.py` runs the same units with the fronts saved and selects under both rules
+  (README §12.10, `phase11/rerun.md`).
 - A search grid into a separate directory, leaving the committed records untouched: `phase4.py --grid nomax --out-dir
   some/dir`.
 - The budget experiment on a tiny budget, to test the pipeline: `phase7_budget.py --part search --smoke --out-dir
@@ -546,8 +605,9 @@ README §12 quotes the summaries; the summaries are written from the run records
 search and analysis scripts. Section numbers refer to the Markdown files. The paper's Monte Carlo, application and
 budget sections quote the same summaries as the README sections named in each row; §6.1 lists the paper's tables
 and figures by their numbers there, and §6.2 the numbering of its results. Selection rule: the rows for
-README §12.1 and §12.2 use the two-step statistic with BIC and no structure term (`OLD_RULE`); every other row uses
-the pilot robust weight.
+README §12.1 and §12.2 use the two-step statistic with BIC and no structure term (`OLD_RULE`); the rerun of those
+two experiments (README §12.10; the paper's Tables 9 and 10) reports that rule and the pilot robust weight side by
+side; every other row uses the pilot robust weight.
 
 | Reported in | Produced by | From | Source records |
 |---|---|---|---|
@@ -573,6 +633,10 @@ the pilot robust weight.
 | README §12.8, every table and bullet; the paper's Section 5 ("Monte Carlo evidence on the method") and the figures of its abstract, introduction and conclusion that come from it | `phase9.py --part report` → `phase9/summary.md` §1–4 (the comparison with §12.4 on the 256 common runs also reads `phase5/identification.jsonl`) | `phase9/analysis.jsonl` ← `--part analyze` | `phase9/runs-*.jsonl` ← `--part search`; `phase4/runs-*.jsonl` (breadth grid) |
 | README §12.9, the ENIGH table and bullets; the paper's Table "Engel curves on ENIGH 2022" and its section "Engel curves on a larger survey" | `phase10_enigh.py` → `phase10/enigh.md`, `enigh.json`; the hold-out paragraph ← `--holdout` → `enigh_holdout.md`, `enigh_holdout.json` | | `data/enigh2022.csv` |
 | README §12.9, the orange-juice bullets; the paper's section "The shape of a demand curve when the instrument varies by week" | `phase10_oj.py --part report` → `phase10/summary.md` ← `runs.jsonl`, `independence.jsonl` | | `data/orangejuice_yx.csv` |
+| README §12.10, the checks of the tests and of the selection; the paper's Figure 3 and, in its sections "Engel curves on a larger survey" and "The shape of a demand curve when the instrument varies by week", the corrected hold-out statistics and the paragraphs on the critical value, the optimizer and the penalty | `phase11_checks.py --part report` → `phase11/checks.md` §1–5, `checks.json`; the figure ← `--part figure` → `paper/figures/enigh_food.pdf` | `phase11/parts/*.json` ← the other parts | `phase10/enigh.json`, `enigh_holdout.json`, `runs.jsonl`; `data/enigh2022.csv`, `data/orangejuice_yx.csv` |
+| README §12.10, the table of candidate sets and its four points; the paper's Table "Form recovery by candidate set under the final rule" and section "The sources of candidates under the final rule"; the Wilson intervals in the paper's tables of Section 5 | `phase11_arms.py --part report` → `phase11/arms.md` §1 (arms: §1.2–1.5 rates, §1.6 paired counts, §1.7 the S test of the templates-only pick) and §2 (intervals) | `phase11/arms.jsonl` ← `--part compute` | the saved searches of Phase 9 (`phase9/runs-*.jsonl` and the Phase 4 breadth and headline fronts) |
+| README §12.10, the calibrated simulation; the paper's Table "Rejection rates of the clustered S test … calibrated to the ENIGH food-at-home sample" and section "A simulation calibrated to the survey" | `phase11_calibrated.py --report` → `phase11/calibrated.md` (Part A: the two rejection tables and the distribution of the statistics; Part B: the table by planted law and the list of runs). The counts that place the application's statistics among the replications (2, 128, 229, 1 and 0 of 500) and the statistic of c − log x on the survey (62.0) are not printed there; they are computed from `calibrated-A.jsonl` and from the data with the functions of the script | `phase11/calibrated-A.jsonl`, `calibrated-B.jsonl`, `population.json` ← `--part A`, `--part B` | `data/enigh2022.csv`, `phase10/enigh.json` |
+| README §12.10, the first two experiments run again | `phase11_rerun_report.py` → `phase11/rerun.md` §1 (the two rules on the same candidates), §2 and §3 (the tables of README §12.1 and §12.2 under both rules), §4 (the rerun against the original runs under the old rule) | | `phase11/rerun-p2-*.jsonl`, `rerun-p3-*.jsonl` ← `phase11_rerun.py`; `phase2/runs.jsonl`, `phase3/runs-*.jsonl` |
 | README §11 and §12 headline sentences ("96–100% at n = 5000", "97% of the weak-instrument runs", "630 runs", …) | the same summaries | | |
 
 
@@ -584,28 +648,33 @@ after (its Section 6), which is not the order of the phases. Each table and figu
 | In the paper | Summary file that holds its numbers | README section |
 |---|---|---|
 | Table 1 (designs), Table 2 (laws) | definitions: `src/symiv/dgp/designs.py`, and `experiments/phase9.py` for D7, D8 and the held-out laws | §8.1, §12.8 |
-| Table 3 (recovery on the main grid) and the text of Section 5.2 | `phase9/summary.md` §1, and the bullet "Median error of the method's pick" in §4 | §12.8 |
+| Table 3 (recovery on the main grid) and the text of Section 5.2 | `phase9/summary.md` §1, and the bullet "Median error of the method's pick" in §4; the intervals in Tables 3 to 5: `phase11/arms.md` §2 | §12.8, §12.10 |
 | Table 4 (instrument strength) | `phase9/summary.md` §2 | §12.8 |
 | Table 5 (held-out laws and designs) | `phase9/summary.md` §3 | §12.8 |
 | Table 6 (the report by the outcome of the run) and the five paragraphs after it | `phase9/summary.md` §4: the table "The report by the outcome of the run", the bullets after it and the table "False alarms". The comparison without the templates (7%, 18 of 258, seven weak-instrument runs reported as identified) is `phase5/summary.md` §3 | §12.8, §12.4 |
 | Table 7 (the formula by the verdict) | `phase9/summary.md` §4, first two tables | §12.8 |
 | Table 8 (the experiments of Section 6) | a list; run counts as in §3.3 above | |
-| Table 9 (plain SR against the one-step search) | `phase2/summary.md` | §12.1 |
-| Table 10 (baselines) | `phase3/summary.md` | §12.2 |
+| Table 9 (plain SR against the one-step search, under both rules) and the text of Section 6.1 | `phase11_rerun_report.py` → `phase11/rerun.md` §1 and §2 (per-cell tables, "Symbolic IV outcomes"); the counts of the first run and the seeds that differ: §4; the sensitivity to K and C, from the first run: `phase2/summary.md` | §12.10, §12.1 |
+| Table 10 (baselines, under both rules) and the text of Section 6.2 | `phase11_rerun_report.py` → `phase11/rerun.md` §1 and §3 ("Headline" and per-cell tables); the paired counts between generators and between rules, and the median time of a distilled search, are in §5 of that file; the first run: `phase3/summary.md` | §12.10, §12.2 |
 | Table 11 (the four fronts pooled), Table 12 (rules by candidate sets) | `phase4/summary.md` §1, §2 and §3 | §12.3 |
 | Figure 1 (recovery against sample size), Figure 2 (separation margin) | `phase4/fig_nscale_light.png`, `phase4/fig_separation_light.png`; `phase4/summary.md` §4 and §7 | §12.3 |
 | Table 13 (five selection statistics) and the measured event | `phase8/summary.md`, `phase8/hetero.md`, `phase8/sandwich.md` | §12.7 |
 | Table 14 (demand and labour-supply shapes) | `phase6/summary.md` | §12.5 |
 | Table 15 (search budget and templates) | `phase7/budget.md` | §12.6 |
 | Table 16 (inference after selection) | `phase5/summary.md` §1 | §12.4 |
-| Section 6.8 and Table 19 (selection on a separate sample) | `phase5/summary.md` §2 | §12.4 |
+| Section 6.8 and Table 21 (selection on a separate sample) | `phase5/summary.md` §2 | §12.4 |
 | Section 6.9 (a four-point instrument) | `phase5/discrete.md` | THEORY §5 |
-| Table 17 (Engel curves, FES) | `phase6/engel.md`, `engel_synthetic.md` | §12.5 |
-| Table 18 (Engel curves, ENIGH) and the hold-out paragraph | `phase10/enigh.md`, `phase10/enigh_holdout.md` | §12.9 |
-| Section 7.3 (orange juice) | `phase10/summary.md` | §12.9 |
-| Section 7.4 (Angrist–Krueger) | `phase6/ak.md` | §12.5 |
-| Table 20 (two values of τ) | `phase5/summary.md` §3 | §12.4 |
-| Table 21 (compute) | §3.3 above | |
+| Section 6.10 and Table 17 (candidate sets under the final rule) | `phase11/arms.md` §1 | §12.10 |
+| Table 18 (Engel curves, FES) | `phase6/engel.md`, `engel_synthetic.md` | §12.5 |
+| Table 19 (Engel curves, ENIGH) | `phase10/enigh.md` | §12.9 |
+| Figure 3 (the share of food at home on ENIGH) and the paragraph on it | `paper/figures/enigh_food.pdf`; `phase11/checks.md` §1 | §12.10 |
+| Section 7.2, the hold-out paragraph | `phase10/enigh_holdout.md` (the selections and the uncorrected statistics), `phase11/checks.md` §3 (the corrected ones) | §12.9, §12.10 |
+| Section 7.2, the paragraph on the critical value, the optimizer and the penalty | `phase11/checks.md` §2, §5 and §4 | §12.10 |
+| Section 7.3 and Table 20 (the simulation calibrated to the survey) | `phase11/calibrated.md` | §12.10 |
+| Section 7.4 (orange juice) | `phase10/summary.md`; the sentences on χ²(K − p) and on the logarithm of the number of weeks: `phase11/checks.md` §2 and §4 | §12.9, §12.10 |
+| Section 7.5 (Angrist–Krueger) | `phase6/ak.md` | §12.5 |
+| Table 22 (two values of τ) | `phase5/summary.md` §3 | §12.4 |
+| Table 23 (compute) | §3.3 above | |
 
 ### 6.2 Numbering of the results
 
@@ -639,7 +708,7 @@ from `paper/main.aux` after a build.
 
 ## 7. Inventory of the committed results
 
-Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 60 files
+Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 75 files
 that `replication/clear_results.py` lists; `sha256sum -c replication/checksums.sha256` (or `Get-FileHash` on
 Windows) checks a copy of the repository. The file is regenerated, after any result changes, from the repository
 root by
@@ -690,8 +759,20 @@ them, where the text files have Windows line endings; §8 says what that means f
 | `phase10/runs.jsonl` | 22 | orange juice: one row per product and set of controls (the selection, the report, the tests of the two textbook forms; no fronts) |
 | `phase10/independence.jsonl` | 22 | the S statistics of the two textbook forms and of the selected form with an unclustered weight |
 | `phase10/summary.md` | | written by `phase10_oj.py --part report` |
+| `phase11/checks.md`, `checks.json` | | the checks of the applications, written by `phase11_checks.py --part report` from `phase11/parts/` |
+| `phase11/parts/*.json` | 12 files | one per part of `phase11_checks.py` (`figure`, `critical`, `holdout`, `bic_enigh`, `bic_enigh_extra`, `bic_oj`, `bic_verdicts`, `bic_ar`, `optimizer`, `optimizer_set`, `optimizer_set_16`, `optimizer_set_64`); in a subfolder, so not among the files `clear_results.py` lists nor in the checksums |
+| `phase11/enigh_food.png`, `enigh_food_subsamples.png` | | copies of the paper's figure `paper/figures/enigh_food.pdf` and of the same for the two subsamples |
+| `phase11/arms.jsonl` | 1,560 | one row per Phase 9 run: every distinct candidate with its sources, refit, J and score, and the pick of each of the five candidate sets |
+| `phase11/arms.md` | | written by `phase11_arms.py --part report` |
+| `phase11/population.json` | 3 entries | the calibrated simulation's planted laws: the constants fitted on the ENIGH sample, J, and the moments of the residuals before and after recentring |
+| `phase11/calibrated-A.jsonl` | 1,500 | 500 replications × 3 planted laws: n, K, and for each of the three forms S, J, p and the constants |
+| `phase11/calibrated-B.jsonl` | 60 | 20 replications × 3 planted laws: the whole record of `run_one` (fronts, selection, report, tests) with the recovery flag and the distance to the planted law |
+| `phase11/calibrated.md` | | written by `phase11_calibrated.py --report` |
+| `phase11/rerun-p2-0.jsonl`, `rerun-p2-1.jsonl` | 100 + 100 | the units of Phase 2, part "main": the plain and one-step fronts and the selection from each under both rules |
+| `phase11/rerun-p3-0.jsonl`, `rerun-p3-1.jsonl` | 150 + 150 | the units of Phase 3: every method as rerun, the distilled fronts (and on D2 the plain and one-step fronts) and the selection from each under both rules |
+| `phase11/rerun.md` | | written by `phase11_rerun_report.py` |
 
-Not in the package: `data/` (§2), `experiments/phase4/logs/`, `experiments/phase8/logs/`, `experiments/phase9/logs/` and `experiments/phase10/logs/` (job logs; the timings of §3.3 come from them),
+Not in the package: `data/` (§2), `experiments/phase4/logs/`, `experiments/phase8/logs/`, `experiments/phase9/logs/`, `experiments/phase10/logs/`, `experiments/phase11/logs/` and `logs/` at the repository root (job logs; the timings of §3.3 come from them),
 `outputs/` (PySR's hall-of-fame files, which it writes during a search; safe to delete).
 
 ---

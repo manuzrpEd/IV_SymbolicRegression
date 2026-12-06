@@ -5,7 +5,8 @@
 # From a terminal:                     bash replication/run_all.sh
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
-# About 62 hours on a 4-core laptop, one process per step. Phases 3 and 4 can instead be run as two shards side by side
+# About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, and up to about 95 more for Phase 11
+# (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -80,4 +81,17 @@ step phase10-enigh-holdout experiments/phase10_enigh.py --holdout
 step phase10-oj           experiments/phase10_oj.py --part run --specs promo cross
 step phase10-oj-independence experiments/phase10_oj.py --part independence
 step phase10-oj-report    experiments/phase10_oj.py --part report
-log "phase 10 done; all done"
+log "phase 10 done"
+
+step phase11-checks       experiments/phase11_checks.py --part figure critical holdout bic bic_verdicts bic_ar optimizer optimizer_set
+step phase11-checks       experiments/phase11_checks.py --part optimizer_set --runs 64
+step phase11-checks       experiments/phase11_checks.py --part optimizer_set --runs 16
+step phase11-checks-report experiments/phase11_checks.py --part report
+step phase11-arms         experiments/phase11_arms.py --part compute --workers 3
+step phase11-arms-report  experiments/phase11_arms.py --part report
+step phase11-calibrated-A experiments/phase11_calibrated.py --part A
+step phase11-calibrated-B experiments/phase11_calibrated.py --part B
+step phase11-calibrated-report experiments/phase11_calibrated.py --report
+step phase11-rerun        experiments/phase11_rerun.py --part p2 p3
+step phase11-rerun-report experiments/phase11_rerun_report.py
+log "phase 11 done; all done"

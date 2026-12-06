@@ -36,7 +36,7 @@ Two neighbours come close and must be beaten, not ignored (§3.2):
 - **Sparse IV over a term library** selects terms under endogeneity, but only for laws that are linear in their parameters over a library chosen in advance: $a + b\log x$ yes; $x^{\theta}$ with unknown $\theta$, a kink at an unknown point, or $ax/(b+x)$ no.
 - **Nonparametric IV followed by symbolic distillation** (fit $\hat f$ with KIV or DeepIV, then run SR on $(X, \hat f(X))$) does produce a formula, but inherits the instability of the NPIV fit and has no selection theory. The baseline comparison (§12.2) makes this precise:
   - with SR's own choice of formula, distillation rarely recovers the law;
-  - with the formula chosen by our moment criterion on the original data, it recovers the law more often than the one-step search.
+  - with the formula chosen by our moment criterion on the original data, it recovers the law as often as the one-step search, at a fraction of its cost (§12.10).
 
   The full grid (§12.3) goes further: even plain SR's own list of candidates, scored by the moment criterion, usually contains and selects the law. The missing piece is IV-based *selection* among formulas, and its theory.
 
@@ -111,7 +111,7 @@ Two neighbours come close and must be beaten, not ignored (§3.2):
 
 **Revised after the baseline comparison (§12.2).**
 - **The core of the method is the selection rule.** It is MMSC, on the original data, over free-form candidate formulas, together with its theory (§7) and the failure diagnostics. The candidates can come from any generator: the one-step search, or PySR distilling an NPIV fit.
-- **Distilling a sieve-2SLS fit gave better candidates than the one-step search.** Scored by the same rule, they recovered the true form in 74–100% of runs against 66–92%.
+- **Distilling a sieve-2SLS fit gave candidates at least as good as the one-step search.** Scored by the rule of §12.2, they recovered the true form in 74–100% of runs against 66–92%; under the final rule of the method, on a second run of the same units, in 96% against 97% (§12.10).
 - **The selection rule is what beats the literature.** Distillation with PySR's own choice (the literature's version) recovered the form in 2–52% of runs; library IV and SRIT-style did no better.
 - **The method to present:** pool the candidates from several generators and score all of them by MMSC (tested on the full grid, §12.3).
 - **Unchanged:** the theorems of §7 are about the selection rule, so they apply to any generator whose candidates include the true form.
@@ -255,7 +255,7 @@ Let $T h = E[h(X) \mid Z]$.
 - a simpler wrong formula winning when separation is small ($x + c$ against $2x^{0.7}$ with $\pi = 0.7$, $n = 2000$); part of this failure is a property of the two-step statistic those runs selected with, not of weak separation alone (§12.7);
 - a contrived formula with one extra constant winning because it fits the moments slightly better. The best of many structures beats a per-constant $\ln n$ penalty, which is why the bound carries a $\log\lvert\mathcal S_L\rvert$ term.
 
-**Evidence from the baselines (§12.2).** The theorems are about the selection rule, not the search. The baseline comparison shows that is where the value lies: the same rule applied to candidates from a distilled NPIV fit did better than the one-step search. For the theory, the candidate set can come from any generator; what matters is whether it contains the true form and how many competitors it adds (the $\lvert\mathcal S\rvert$ in Theorem 2).
+**Evidence from the baselines (§12.2).** The theorems are about the selection rule, not the search. The baseline comparison shows that is where the value lies: the same rule applied to candidates from a distilled NPIV fit did better than the one-step search under the rule of that section, and as well as it under the final rule (§12.10). For the theory, the candidate set can come from any generator; what matters is whether it contains the true form and how many competitors it adds (the $\lvert\mathcal S\rvert$ in Theorem 2).
 
 **Evidence from the full grid (§12.3).**
 - **The limit of Theorem 1 is approached only with a structure term, and not fully.**
@@ -393,7 +393,7 @@ The four held-out laws are used only in §12.8. They and designs D7 and D8 were 
 | Selection, not search, is the bottleneck: a penalty too weak for the size of the search space (contrived formulas win) or too strong for weak separation (simpler wrong formulas win) | **Outcome (§12.3):** a structure term repairs most of the first failure (64% vs. 55% recovery; 96–100% at $n = 5000$, 83–100% beyond, where a near-duplicate still wins in one or two runs of twelve). The cross-fitted criterion, larger $K$ and dropping `max` did not help. The second failure is what the separation margin measures (§12.3); a selection statistic whose weight depends on the candidate makes it worse (§12.7) |
 | The search never proposes the law (laws with a threshold or a ratio) | **Realized (§12.3):** no generator produced the kink law in more than 33% of runs, and the saturation law appeared in 25–58% of runs in D1–D4. **Tested (§12.6):** a fixed library of economic-shape templates gives full coverage and recovers the quadratic labour law (20% → 90%) and the saturation law in D1 (33% → 58%) where the moments separate them; an eight-fold search budget raises coverage (25% → 55%) and, without the templates, recovery (11% → 28%), but adds nothing once the templates are in the pool (34% against 35%), because more candidates also bring more wrong formulas that outscore the truth. The kink law is recovered in one run of 24 with its template in the pool and in none without: a limit the paper states |
 | The selection statistic favours badly fitting formulas, or depends on homoskedastic errors | **Tested (§12.7):** the two-step $J$, with a weight per candidate, loses recovery where separation is weak; a scalar common scale collapses under heteroskedastic errors (92% → 43%). The method uses one robust weight from a pilot fit. It is not uniformly better than the two-step statistic (a tie on the heteroskedastic design), and the pilot was not varied |
-| Library IV or NPIV → distillation match the method | Laws outside any finite library; if the one-step method does not win, reposition (§3.2). **Realized for distillation (§12.2):** distillation + MMSC beat the one-step search, so the contribution was repositioned to IV-scored selection over candidates (§4) |
+| Library IV or NPIV → distillation match the method | Laws outside any finite library; if the one-step method does not win, reposition (§3.2). **Realized for distillation (§12.2):** distillation + MMSC beat the one-step search under the rule of that section and matches it under the final rule (§12.10), so the contribution was repositioned to IV-scored selection over candidates (§4) |
 | Misspecification on real data | Stability across instrument bases and weights (§6.5) |
 | Additive-error assumption fails | Out of scope for the paper; IV quantile extension (§5) *(beyond the paper)* |
 | Inference after the search has selected the formula ([Berk et al. 2013](https://doi.org/10.1214/12-aos1077); [Belloni et al. 2012](https://doi.org/10.3982/ecta9626); [Chernozhukov et al. 2018](https://doi.org/10.1111/ectj.12097)) | Sample splitting (§6.4) |
@@ -401,9 +401,9 @@ The four held-out laws are used only in §12.8. They and designs D7 and D8 were 
 
 ## 11. Checkpoints
 
-The work was organized in eleven phases, from the literature check (Phase 0) to the paper and the package (Phase 7), a comparison of selection statistics (Phase 8), an evaluation of the resulting method on the main grid, across instrument strengths and on held-out laws and designs (Phase 9), and two further applications to real data (Phase 10). Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
+The work was organized in twelve phases, from the literature check (Phase 0) to the paper and the package (Phase 7), a comparison of selection statistics (Phase 8), an evaluation of the resulting method on the main grid, across instrument strengths and on held-out laws and designs (Phase 9), two further applications to real data (Phase 10), and a set of checks of the evaluation and of the applications made after an independent read of the paper (Phase 11). Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
 
-The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so their numbers are those of that rule. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics. Phases 9 and 10 use the rule of Phases 4 to 7 with the templates among the candidates; Phase 10 clusters the weights and the tests.
+The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so the numbers of §12.1 and §12.2 are those of that rule, and Phase 11 gives both rules on a second run of the same units. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics. Phases 9 and 10 use the rule of Phases 4 to 7 with the templates among the candidates; Phase 10 clusters the weights and the tests. Phase 11 changes nothing in the method: it re-analyses the saved searches of Phases 9 and 10 under their rule, simulates from the ENIGH sample with the application's own code, and runs the units of Phases 2 and 3 again with every front saved, so that each candidate list is selected under the rule of those two phases and under the rule of Phases 4 to 10.
 
 ### Phase 0: literature and novelty
 - [x] OpenAlex, arXiv, GitHub and web searches (2026-09-26)
@@ -506,7 +506,7 @@ See §9.1: listed there so they do not read as blockers, and marked *(beyond the
 ### Phase 7: package and paper
 - [x] Replication guide (2026-10-02): [REPLICATION.md](REPLICATION.md), with the frozen Python and Julia environments, data checksums, measured runtimes, the table-to-script map and the rerun scripts in `replication/`
 - [ ] Package API and documentation; release the benchmark suite
-- [x] Paper revised (2026-12-05): the Monte Carlo is organized by claim, with the evaluation of the method (§12.8) first and the comparisons behind its components (§12.1–§12.7) after; results are numbered by LaTeX, with the correspondence to the names of [THEORY.md](THEORY.md) and the Lean files in [REPLICATION.md](REPLICATION.md) §6.2; 63 pages
+- [x] Paper revised (2026-12-05): the Monte Carlo is organized by claim, with the evaluation of the method (§12.8) first and the comparisons behind its components (§12.1–§12.7) after; results are numbered by LaTeX, with the correspondence to the names of [THEORY.md](THEORY.md) and the Lean files in [REPLICATION.md](REPLICATION.md) §6.2; 63 pages at that date, 69 with the additions of Phase 11
 - [x] Paper draft (2026-10-11): [paper/main.tex](paper/main.tex), compiled to [paper/main.pdf](paper/main.pdf) (40 pages in that first version), proofread twice against the sources (one independent fresh-context read, one by the author's assistant); to be posted as a preprint (SSRN, MPRA, Zenodo; [paper/SUBMISSION.md](paper/SUBMISSION.md)). Venue per §9 after the author's own reading
 
 ### Phase 8: the selection statistic (done 2026-12-04; results in §12.7)
@@ -537,11 +537,23 @@ See §9.1: listed there so they do not read as blockers, and marked *(beyond the
 - [ ] Survey weights; other instruments for expenditure; a model for the shares with many zeros (participation and amount); a comparison across instrument bases *(beyond the paper)*
 - [ ] An application with a strong instrument for a price: the orange-juice data have 121 weeks of cost variation, too few for the shape of demand *(beyond the paper)*
 
+### Phase 11: checks after an independent read (done 2026-12-06; results in §12.10)
+An independent read of the revised paper listed analyses that would test its claims; the method is not changed by any of them.
+- [x] A figure of the food-at-home share on ENIGH: binned means, the sieve 2SLS curve, the Working–Leser and quadratic fits, the formula selected on the full sample and the one selected on half of the sampling units (`paper/figures/enigh_food.pdf`)
+- [x] Four checks of the tests and of the selection on the saved searches of Phase 10: the critical value $\chi^2_{K-p}$ in place of $\chi^2_K$; the hold-out statistic with the estimation error of the constants; the BIC term with the logarithm of the number of clusters; the S statistic against the number of optimizer starts
+- [x] Candidate sets under the final rule on the 1,560 saved searches of Phase 9: the four sources pooled (the method), the templates alone, the plain search with the templates, everything but the templates, the distilled search with the templates
+- [x] 95% Wilson intervals for every rate of the paper's tables of the evaluation
+- [x] A simulation calibrated to the ENIGH food-at-home sample: size and power of the clustered S test (500 replications for each of three planted laws) and the whole method, searches included, on 20 replications of each
+- [x] Phases 2 and 3 run again with every front saved (200 and 300 units, the same seeds and data), each candidate list selected under both rules: the tables are in [`experiments/phase11/rerun.md`](experiments/phase11/rerun.md)
+- [ ] A baseline of nonparametric IV followed by a specification test of each parametric form; a finite-sample bound for the pilot-weight statistic itself; the plain search with the templates as a method of its own, on runs not used to find it; the orange-juice selection redone on full fronts (they were not saved) *(beyond the paper)*
+
 ## 12. Results
 
 Every number in this section is produced by the scripts of §13 from the committed run records in `experiments/phase*/`. [REPLICATION.md](REPLICATION.md) §6 maps each table and figure to its script and output file, and its §5 says how to regenerate them.
 
 ### 12.1 First Monte Carlo (Phase 2)
+
+The tables of this section are those of the first run, under the rule it was run with; §12.10 gives a second run of the same units under that rule and under the final rule.
 
 Design D1, $n = 2000$, 50 seeds per cell; the same PySR budget and operators for both methods; formulas selected by BIC-type rules after refitting constants, with the two-step $J$ statistic and no structure term (§6.3; these runs did not save their fronts, so they keep the rule they were run with, and §12.7 measures what the statistic costs). Full tables, including HQIC and AIC, oracle fits and outcome counts: [`experiments/phase2/summary.md`](experiments/phase2/summary.md). Errors are RMS$(\hat f - f_0)$ in units of the in-sample sd of $f_0$; extrapolation is on $[q_{99}, 3q_{99}]$ of $X$.
 
@@ -573,6 +585,8 @@ Design D1, $n = 2000$, 50 seeds per cell; the same PySR budget and operators for
 
 ### 12.2 Baselines (Phase 3)
 
+The tables of this section are those of the first run, under the rule it was run with; §12.10 gives a second run of the same units under that rule and under the final rule.
+
 The Phase 2 D1 cells (same data) plus design D2, where the control-function assumption fails but the IV condition holds. There are 50 seeds per cell ($n = 2000$), except DeepIV (20). "MMSC" in this section is the rule of §12.1: the two-step $J$ statistic with the BIC penalty and no structure term. Full tables, including oracle and wrong-form IV, elasticities, extrapolation, runtimes, and each method's paired win rate against symbolic IV: [`experiments/phase3/summary.md`](experiments/phase3/summary.md).
 
 Each formula entry is: true form recovered, then median in-sample error (units of sd of $f_0$). Curves give no formula, so only their error is shown.
@@ -589,7 +603,7 @@ Each formula entry is: true form recovered, then median in-sample error (units o
 **Findings**
 
 1. **Selection is what works.**
-   - Distilling a sieve-2SLS fit and scoring the resulting formulas by MMSC on the original data recovered the true form in 74–100% of runs. That is more often than the one-step search in every cell: on the same data, 37 runs were recovered only by distillation + MMSC and 12 only by the one-step search (exact McNemar $p = 0.0005$).
+   - Distilling a sieve-2SLS fit and scoring the resulting formulas by MMSC on the original data recovered the true form in 74–100% of runs. That is more often than the one-step search in every cell: on the same data, 37 runs were recovered only by distillation + MMSC and 12 only by the one-step search (exact McNemar $p = 0.0005$). This is under the rule of this section; under the final rule the two recover equally often (§12.10).
    - The same distilled candidates with PySR's own pick, the version in the literature, recovered the form in 2–52%.
    - Even the poor KIV curve gives 42–78% once its candidates are scored by MMSC.
    - Hypothesis for Phase 4: fronts fitted to a smooth curve contain fewer contrived formulas that fit moment noise. This led to the repositioning in §4.
@@ -871,7 +885,7 @@ Paired, BIC + structure: pilot weight against two-step, +26 / −26 over the 360
    | 1 | 0.78 / 1.85 / 2.4 | 0.73 / 3.42 / 5.5 | **0.12 / 13.90 / 161.0** |
 
    In no run do both constants of the pilot weight lie between 2/3 and 3/2. The common cause is that spline instruments have boundary columns that few observations populate, so a $K \times K$ weighted second-moment matrix has poorly determined directions at $n = 1000$ and 2000; the pilot's residuals add to it, and for the power law the limit $\Omega_*$ is itself not the efficient weight. At these sample sizes the bound therefore certifies nothing for the pilot weight, the two channels of Theorem 2 (§7) are a qualitative reading of the failures, and the result that applies to the experiments is consistency, which needs only that the eigenvalues of $\hat\Omega$ stay bounded and bounded away from zero.
-6. **Limits.** The pilot is one choice, a sieve-2SLS curve whose number of terms is chosen by cross-validation on the moment criterion; other pilots were not tried. The heteroskedastic design is one design with two laws and two sample sizes. The experiments of §12.1 and §12.2 were not rerun and use the two-step statistic with BIC and no structure term. For what the theory covers, see §7 and THEORY.md (Remark 5 to Theorem 1; the remark after Corollary 2.5): consistency holds for the pilot weight when the eigenvalues of the weight stay bounded and bounded away from zero, which follows from a fixed-dimension convergence of the sieve fit that is not verified, and the finite-sample bound holds for it only on an event whose probability is not bounded and which, by the measurement of point 5, is far from holding with constants near one at $n = 1000$ and 2000.
+6. **Limits.** The pilot is one choice, a sieve-2SLS curve whose number of terms is chosen by cross-validation on the moment criterion; other pilots were not tried. The heteroskedastic design is one design with two laws and two sample sizes. The experiments of §12.1 and §12.2 use the two-step statistic with BIC and no structure term; §12.10 runs them again under both rules. For what the theory covers, see §7 and THEORY.md (Remark 5 to Theorem 1; the remark after Corollary 2.5): consistency holds for the pilot weight when the eigenvalues of the weight stay bounded and bounded away from zero, which follows from a fixed-dimension convergence of the sieve fit that is not verified, and the finite-sample bound holds for it only on an event whose probability is not bounded and which, by the measurement of point 5, is far from holding with constants near one at $n = 1000$ and 2000.
 
 ### 12.8 The method as presented: main grid, instrument strength, held-out laws and designs (Phase 9)
 
@@ -990,6 +1004,65 @@ Bold: not rejected at 5%.
 
 **Not done.** Survey weights; other instruments for expenditure; a model of the shares with zeros; a comparison across instrument bases and numbers of instruments; a hold-out check with several splits. The orange-juice application delivers no formula; an application with a strong instrument for a price is still missing.
 
+### 12.10 Checks after an independent read (Phase 11)
+
+None of these analyses changes the method or its settings. Full tables: [`experiments/phase11/checks.md`](experiments/phase11/checks.md), [`arms.md`](experiments/phase11/arms.md), [`calibrated.md`](experiments/phase11/calibrated.md), [`rerun.md`](experiments/phase11/rerun.md).
+
+**Checks of the tests and of the selection in the applications (§12.9), on the saved searches.**
+
+- **Critical value.** The S test compares an infimum over the $p$ constants of a form with the $\chi^2_K$ critical value, which is conservative when the constants are identified. With $\chi^2_{K-p}$ no decision changes in the 72 ENIGH tests (24 runs × the selected formula and the two textbook forms); 5 of the 66 orange-juice tests change, all to rejection.
+- **Hold-out statistic.** With the estimation error of the first-half constants in its variance ($\Omega_B + G_B V_A G_B'$), the selected formula passes on the second half for 5 of the 8 shares (food at home 31.0, energy 30.9, communications 32.9, public transport 32.6, leisure 30.6; critical value 37.7) and is rejected for clothing (64.1), vehicle fuel (56.4) and food away from home (42.5). Without the correction it passes for 3: public transport (38.5) and leisure (38.6) are then rejected at the margin. For food at home the Working–Leser form (50.4) and the quadratic (45.2) are rejected on the second half with or without it.
+- **Penalty.** With the logarithm of the number of sampling units in the BIC term in place of $\ln n$, the selection is unchanged in 23 of the 24 ENIGH runs. The one that changes is food at home in the full sample: the criterion then prefers the same formula with a floor, `max(0.081, −0.80 + 6.72/max(5.02, x))`, whose floor has an Anderson–Rubin interval unbounded below, so its verdict is "weakly identified" and the full-sample count of §12.9 becomes five identified, seven weakly identified and twelve rejected. The function, the rejection of the two textbook forms and the confidence set are unchanged. For orange juice, with the logarithm of the number of weeks, the selection changes in at least 2 of the 22 runs (a lower bound: the fronts of that application were not saved) and no verdict changes.
+- **Optimizer.** For food at home in the full sample the S statistics of the selected formula (30.121), the Working–Leser form (70.504) and the quadratic (54.193) are the same to three decimals with 1, 3, 16 and 64 starts; of the 12 candidates rejected with S up to 1.25 times the critical value, none enters the confidence set with 16 or 64 starts.
+
+**Candidate sets under the final rule.** The 1,560 saved searches of §12.8, each candidate refitted once and scored with the run's pilot weight, the selection made among subsets of the candidates. The set of the method reproduces §12.8 in 1,560 of 1,560 runs.
+
+| Runs | The method (four sources) | Templates only | Plain search + templates | All but the templates | Distilled search + templates |
+|---|---|---|---|---|---|
+| Main grid, D1–D4, all laws (650) | 419 (64%) | – | 479 (74%) | 380 (58%) | 420 (65%) |
+| Main grid, D1–D4, one-regressor laws (560) | 342 (61%) | 417 (74%) | 396 (71%) | 303 (54%) | 353 (63%) |
+| Main grid, D5, one-regressor laws (200) | 50 (25%) | 91 (46%) | 78 (39%) | 52 (26%) | 53 (26%) |
+| Instrument strengths π = 0.2–0.5 (180) | 121 (67%) | 164 (91%) | 151 (84%) | 123 (68%) | 125 (69%) |
+| Held-out cells, all (480) | 238 (50%) | 121 (25%) | 242 (50%) | 238 (50%) | 230 (48%) |
+| Held-out laws only (360) | 123 (34%) | 1 (0%) | 125 (35%) | 123 (34%) | 114 (32%) |
+| All runs (1,560; templates only: 1,420) | 828 (53%) | 793 (56%) | 950 (61%) | 793 (51%) | 828 (53%) |
+
+1. *On the laws that are on the menu, the menu alone does better than the method*: 417 against 342 of 560 on the main grid with strong instruments (76 runs gained, 1 lost), 91 against 50 of 200 under the weak instrument, 164 against 121 of 180 across instrument strengths. The searched candidates cost recovery there.
+2. *Off the menu the menu alone fails*: 1 of 360 runs on the held-out laws against 123 for the method, and its pick is rejected by the run's own S test in 90% of the runs of the law $3 - 1.2/x$ and 51% of those of $1 + 2x^{0.4}$, but only 7% and 4% for the other two held-out laws.
+3. *The plain search with the templates does better than the four sources pooled*: 950 against 828 of 1,560 runs (137 gained, 15 lost; exact McNemar $p < 10^{-25}$). The instrument is then not used to generate candidates, only to refit, select and test them.
+4. The method of §12.8 is not replaced by the better set: the comparison was made on the runs of the evaluation, so the rates of a method chosen by it would be optimistic, and it needs runs of its own.
+
+**A simulation calibrated to the ENIGH food-at-home sample.** Three laws are planted in turn, each with its constants fitted to the data: the Working–Leser line (WL), the quadratic (Q), and the formula selected in §12.9 with its kink (K). The residuals of the planted law are recentred so that its moment conditions hold exactly in the sample; a replication draws the 9,003 sampling units with replacement, keeps the regressor, the instrument and the recentred residual of each household, and sets the outcome to the planted law plus the residual. Rejection rates of the clustered S test at the 5% level, 500 replications per planted law ($\chi^2_K$ critical value; with $\chi^2_{K-p}$ in parentheses):
+
+| Planted law | Rejects WL | Rejects Q | Rejects K |
+|---|---|---|---|
+| WL | 3.4% (7.6%) | 2.8% (7.2%) | 98.8% (99.4%) |
+| Q | 90.0% (93.8%) | 2.8% (6.4%) | 20.6% (32.4%) |
+| K | 91.0% (94.4%) | 49.0% (61.8%) | 3.2% (6.2%) |
+
+- **Size and power.** A true form is rejected in 2.8–3.4% of replications. The line is rejected in 90–91% when another law is true; between the quadratic and the kink formula the power is 49% one way and 21% the other.
+- **The application's statistics.** The pattern of §12.9 (both textbook forms rejected, the kink formula not) occurs in 229 of 500 replications when the kink formula is true, in 1 of 500 when the quadratic is and in none when the line is.
+- **The whole method, 20 replications per planted law.** With the line planted, all 20 runs are reported as identified and 17 select the line. With the quadratic planted, all 20 are reported as identified and all 20 select the one-constant formula $c - \log x$ ($c \approx 2.11$), which is 0.03 sd from the quadratic; on the survey itself that formula is rejected. With the kink formula planted, 1 run selects the planted form and 4 more a formula with a kink; 13 select $c - \log x$, 0.24 sd from the truth, which the S test rejects in 7 of them; 12 of the 20 runs are reported as identified, and in 8 of those 12 the selected formula has no kink.
+- **Reading.** The rejection of the two textbook forms in §12.9 is reliable at this sample. The verdict "identified" is not a statement about the form: in a population built from the survey with the kink formula as the truth it was attached to a formula without a kink in 8 runs of 20.
+
+**The first two experiments run again with saved fronts.** The units of §12.1 and §12.2 (same seeds and data; the searches are not seeded, so the fronts are new) with every front saved and every candidate list selected under the rule those experiments were run with (two-step $J$, BIC; the old rule) and under the rule of §12.3–§12.9 (pilot-weight $J$, BIC and the structure term; the final rule). Full tables: [`rerun.md`](experiments/phase11/rerun.md).
+
+| Candidates (form recovered, all cells and both laws) | Runs | Old rule | Final rule |
+|---|---|---|---|
+| Front of the search on the moment criterion (one-step) | 300 | 260 (87%) | 291 (97%) |
+| Front of the plain search, scored by the moments | 300 | 292 (97%) | 293 (98%) |
+| Distilled from sieve 2SLS | 300 | 275 (92%) | 288 (96%) |
+| Distilled from kernel IV | 300 | 179 (60%) | 187 (62%) |
+| Distilled from DeepIV | 120 | 110 (92%) | 109 (91%) |
+
+- **Distillation against the search on the moments.** Under the old rule the distilled sieve candidates recover the form more often than the one-step search, as in §12.2: 26 runs recovered only by distillation and 11 only by the one-step search (exact McNemar $p = 0.02$). Under the final rule the difference is gone: 4 and 7 ($p = 0.55$).
+- **What changed is the selection.** On the same one-step fronts the final rule gains 34 runs and loses 3. The one-step front contains the true form in 298 of 300 runs and the plain front in all 300.
+- **The penalty matters less under the final rule.** On the D1 cells of §12.1 the one-step search recovers 68–94% with BIC, 56–72% with HQIC and 32–42% with AIC under the old rule, and 92–98%, 92–94% and 84–88% under the final rule.
+- **The searches alone move the counts.** Under the old rule the first run (§12.1, §12.2) recovered the form with the one-step search in 249 of 300 units and the second in 260, with 39 seeds differing; with the distilled sieve candidates 274 and 275, with 19 differing.
+- **Reading.** Under the final rule the cheap generators recover the law as often as the search on the moment criterion, not more often, at a fraction of its cost: a median of 21 s per plain search and 24 s per distilled search against 183 s per one-step search in the second run, on a machine shared with other jobs. The statement of §12.2 that distillation does better holds under the rule of that section only.
+
+**Not done.** A baseline of nonparametric IV followed by a specification test; a finite-sample bound for the pilot-weight statistic; the plain search with the templates evaluated on runs of its own; survey stratification in the calibrated simulation, which also has only 20 full runs per law.
+
 ## 13. Code
 
 For referees and replicators, [REPLICATION.md](REPLICATION.md) has the exact software versions (`replication/requirements-frozen.txt`, the Julia manifest), the data provenance with checksums, the measured runtime of every step, the seeds and what reproduces exactly, a table-to-script map for every result in §12, and the scripts that rerun the whole chain.
@@ -1032,8 +1105,12 @@ experiments/
   phase9.py           Phase 9: the method as presented on the main grid, across instrument strengths and on held-out laws and designs: search, analysis, report (§12.8)
   phase10_enigh.py    Phase 10: Engel curves on ENIGH 2022, 8 shares x 3 subsamples, clustered by primary sampling unit; --holdout runs the half-sample check (§12.9)
   phase10_oj.py       Phase 10: the shape of demand for orange juice at Dominick's, 11 products x 2 sets of controls, clustered by week (§12.9)
+  phase11_checks.py   Phase 11: the ENIGH figure and the checks of the tests and of the selection on the saved searches of Phase 10 (§12.10)
+  phase11_arms.py     Phase 11: five candidate sets under the final rule on the saved searches of Phase 9; Wilson intervals (§12.10)
+  phase11_calibrated.py  Phase 11: a simulation calibrated to the ENIGH food-at-home sample: the S tests (part A) and the whole method (part B) (§12.10)
+  phase11_rerun.py    Phase 11: Phases 2 and 3 again with every front saved and both selection rules; phase11_rerun_report.py writes phase11/rerun.md (§12.10)
   fetch_data.py       downloads the four public application files into data/ (§8.3)
-  phase2/ ... phase10/  one JSON record per run, and summary.md
+  phase2/ ... phase11/  one JSON record per run, and summary.md
 tests/            pytest; `pytest -m julia` runs the PySR tests, `pytest -m slow` the DeepIV test
 THEORY.md         Phase 5: assumptions, theorems and proofs (§7)
 lean/             Lean 4 + Mathlib formalization of the deterministic content of the theory: one file per result (except Lemma 2, Corollary 1.1 and Lemma 4(b)) under SymbolicIV/, FORMALIZATION_PLAN.md, REPORT.md (the 7 GB build cache under lean/.lake is git-ignored)
