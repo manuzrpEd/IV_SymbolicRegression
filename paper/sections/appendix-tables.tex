@@ -42,7 +42,7 @@ Weak-instrument runs flagged & 97\% & 100\% \\
 
 \begin{table}[ht]
 \centering\footnotesize
-\caption{Measured compute on a four-core laptop (Intel i7-1165G7, 32 GB), from the run records and job logs. Searches are stochastic; everything after the saved fronts is deterministic. The last five rows were run while the machine was shared with other jobs, so their times are upper bounds.}
+\caption{Measured compute on a four-core laptop (Intel i7-1165G7, 32 GB), from the run records and job logs. Searches are stochastic; everything after the saved fronts is deterministic. The last eleven rows were run while the machine was shared with other jobs, so their times are upper bounds. The rows sum to about 185 hours.}
 \label{tab:compute}
 \fittable{%
 \begin{tabular}{@{}lcl@{}}
@@ -61,13 +61,19 @@ Engel curves on ENIGH, with the hold-out check (Section~\ref{sec:enigh}) & 24 + 
 Orange juice (Section~\ref{sec:oj}) & 22 & 37 min + 2 min for the unclustered tests \\
 Search budget and templates (Section~\ref{sec:budget}) & 88 $\times$ 2 restarts & 3 h 20 min of search + 3 h 8 min of analysis \\
 Comparison of statistics (Section~\ref{sec:mc-statistic}) & 1{,}050 rescored, 360 new & 1 h 46 min; 3 h of search + 37 min of analysis \\
-Evaluation of the method (Section~\ref{sec:mc}) & 630 saved, 930 new & 4.1 h of search + about 5.3 h of analysis \\
+Development runs under the final rule (Section~\ref{sec:mc}) & 630 saved, 930 new & 4.1 h of search + about 5.3 h of analysis \\
 Candidate sets under the final rule (Section~\ref{sec:mc-arms}) & 1{,}560 rescored & 5 h, 3 workers \\
 Figure and checks of the tests on ENIGH and orange juice (Sections~\ref{sec:enigh} and~\ref{sec:oj}) & 24 + 22 saved runs & about 2.6 h \\
 Calibrated simulation, tests only (Section~\ref{sec:enigh-sim}) & 1{,}500 & 28.8 h in three processes \\
 Calibrated simulation, the whole method (Section~\ref{sec:enigh-sim}) & 60 & 25.4 h in two processes \\
 The first two experiments again with saved fronts (Sections~\ref{sec:mc-first} and~\ref{sec:mc-baselines}) & 200 + 300 & 12.9 h and 19.8 h, in two processes \\
 Orange juice again with the searches saved (Section~\ref{sec:oj}) & 22 & 0.7 h \\
+Confirmatory evaluation, searches (Section~\ref{sec:conf}) & 748 & 4.7 h of search \\
+Confirmatory evaluation, six candidate sets and reports (Section~\ref{sec:conf}) & 748 rescored & 13.9 h, summed over runs \\
+Inference on an independent sample and its benchmark (Section~\ref{sec:conf-inference}) & 686 + 900 samples & about 3 min \\
+Food at home across instrument sets and household sizes (Section~\ref{sec:enigh}) & 7 variants & 1.3 h \\
+Applications selected again with the candidates of the method (Section~\ref{sec:apps}) & 137 saved runs & 8.3 h, summed over runs \\
+Angrist--Krueger with the candidates of the method (Section~\ref{sec:ak}) & 2 & 12 min \\
 \bottomrule
 \end{tabular}}
 \end{table}

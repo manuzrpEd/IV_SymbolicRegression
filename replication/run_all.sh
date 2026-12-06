@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Reruns every experiment stage behind README section 12, in order (REPLICATION.md, section 5.4). Linux, macOS, Git Bash.
+# Phases 2 to 11 are the experiments on which the method was developed; Phase 12, last, is the confirmatory evaluation.
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
-# About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, and up to about 95 more for Phase 11
-# (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+# About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11
+# and about 28 more for Phase 12 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -96,4 +97,19 @@ step phase11-rerun        experiments/phase11_rerun.py --part p2 p3
 step phase11-rerun-report experiments/phase11_rerun_report.py
 step phase11-oj           experiments/phase11_oj.py --part run
 step phase11-oj-report    experiments/phase11_oj.py --part report
-log "phase 11 done; all done"
+log "phase 11 done"
+
+step phase12-laws         experiments/phase12.py --part laws
+step phase12-search       experiments/phase12.py --part search
+step phase12-compute      experiments/phase12.py --part compute --workers 3
+step phase12-report       experiments/phase12.py --part report
+step phase12-inference    experiments/phase12_inference.py --workers 3
+step phase12-inference-report experiments/phase12_inference.py --report
+step phase12-oracle       experiments/phase12_oracle.py
+step phase12-enigh        experiments/phase12_enigh.py
+step phase12-apps         experiments/phase12_apps.py --part run --workers 5
+step phase12-apps-report  experiments/phase12_apps.py --part report
+step phase12-ak           experiments/phase12_ak.py
+step phase12-figure       experiments/phase11_checks.py --part figure
+step phase12-tables       experiments/phase12_tables.py
+log "phase 12 done; all done"

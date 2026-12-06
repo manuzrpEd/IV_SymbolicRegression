@@ -1,13 +1,14 @@
 @echo off
 rem Reruns every experiment stage behind README section 12, in order (REPLICATION.md, section 5.4). Windows.
+rem Phases 2 to 11 are the experiments on which the method was developed; Phase 12, last, is the confirmatory evaluation.
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
 rem From a terminal:                     replication\run_all.cmd
 rem Detached, so it survives the terminal closing:
 rem   powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
 rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experiments\phase4\logs\<step>.out.log and .err.log.
-rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, and up to about 95 more for Phase 11
-rem (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11
+rem and about 28 more for Phase 12 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -87,4 +88,19 @@ echo %date% %time% phase 10 done >> %LOGS%\run_all.out.log
 %PY% -u experiments\phase11_rerun_report.py > %LOGS%\phase11-rerun-report.out.log 2> %LOGS%\phase11-rerun-report.err.log
 %PY% -u experiments\phase11_oj.py --part run >> %LOGS%\phase11-oj.out.log 2>> %LOGS%\phase11-oj.err.log
 %PY% -u experiments\phase11_oj.py --part report > %LOGS%\phase11-oj-report.out.log 2> %LOGS%\phase11-oj-report.err.log
-echo %date% %time% phase 11 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 11 done >> %LOGS%\run_all.out.log
+
+%PY% -u experiments\phase12.py --part laws > %LOGS%\phase12-laws.out.log 2> %LOGS%\phase12-laws.err.log
+%PY% -u experiments\phase12.py --part search >> %LOGS%\phase12-search.out.log 2>> %LOGS%\phase12-search.err.log
+%PY% -u experiments\phase12.py --part compute --workers 3 >> %LOGS%\phase12-compute.out.log 2>> %LOGS%\phase12-compute.err.log
+%PY% -u experiments\phase12.py --part report > %LOGS%\phase12-report.out.log 2> %LOGS%\phase12-report.err.log
+%PY% -u experiments\phase12_inference.py --workers 3 >> %LOGS%\phase12-inference.out.log 2>> %LOGS%\phase12-inference.err.log
+%PY% -u experiments\phase12_inference.py --report > %LOGS%\phase12-inference-report.out.log 2> %LOGS%\phase12-inference-report.err.log
+%PY% -u experiments\phase12_oracle.py > %LOGS%\phase12-oracle.out.log 2> %LOGS%\phase12-oracle.err.log
+%PY% -u experiments\phase12_enigh.py >> %LOGS%\phase12-enigh.out.log 2>> %LOGS%\phase12-enigh.err.log
+%PY% -u experiments\phase12_apps.py --part run --workers 5 >> %LOGS%\phase12-apps.out.log 2>> %LOGS%\phase12-apps.err.log
+%PY% -u experiments\phase12_apps.py --part report > %LOGS%\phase12-apps-report.out.log 2> %LOGS%\phase12-apps-report.err.log
+%PY% -u experiments\phase12_ak.py > %LOGS%\phase12-ak.out.log 2> %LOGS%\phase12-ak.err.log
+%PY% -u experiments\phase11_checks.py --part figure > %LOGS%\phase12-figure.out.log 2> %LOGS%\phase12-figure.err.log
+%PY% -u experiments\phase12_tables.py > %LOGS%\phase12-tables.out.log 2> %LOGS%\phase12-tables.err.log
+echo %date% %time% phase 12 done; all done >> %LOGS%\run_all.out.log

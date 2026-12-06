@@ -4,6 +4,8 @@
 
 Symbolic regression that recovers the **structural** relation $f(X)$ rather than the conditional mean $E[y \mid X]$, by scoring the formula search with instrumental-variable moment conditions.
 
+**The method in one paragraph.** A symbolic-regression search on squared error proposes formulas, and a list of eleven textbook forms (the templates) is added to them; every candidate is refitted by GMM on sieve instruments, one is selected by a GMM model-selection criterion (§6.3), and the selection is reported with an Anderson–Rubin confidence set over the candidate formulas (§6.4). Which candidates the method uses was decided by a rule written down before the data of a confirmatory evaluation were drawn (§12.11): the Pareto front of the plain search with the templates, and the plain front alone with two or more regressors, for which there are no templates. A larger pool of four sources (the plain front, a front distilled from a nonparametric IV fit, a sparse-IV library path and the templates) is the set the method was developed with; it is reported next to the method as an extension, and it does better on laws that are not textbook forms and worse on those that are. The experiments of §12.1–§12.10 are the development experiments; §12.11 is the test.
+
 Results: §12. Theory, with proofs and a referee log: [THEORY.md](THEORY.md). Working paper (LaTeX source and compiled PDF): [paper/](paper/); posted on SSRN on 11 October 2026: https://papers.ssrn.com/abstract=7598359. Repository archived on Zenodo at v0.1: https://doi.org/10.5281/zenodo.23304890. Code layout and setup: §13. Replication guide (exact versions, data provenance, measured runtimes, what reproduces exactly, where every table comes from): [REPLICATION.md](REPLICATION.md). Licences: MIT for the code ([LICENSE](LICENSE)), CC BY 4.0 for the paper ([paper/LICENSE.md](paper/LICENSE.md)); citation in [CITATION.cff](CITATION.cff).
 
 ---
@@ -133,6 +135,14 @@ Two neighbours come close and must be beaten, not ignored (§3.2):
 - **The pilot weight is not uniformly better than the two-step statistic.** On the heteroskedastic design the two tie (26 runs won, 26 lost), and three results are less favourable to the method under the pilot weight than under the two-step statistic; §12.7 lists them.
 - **The first Monte Carlo and the baseline comparison (§12.1, §12.2) use the two-step statistic and no structure term.** They did not save their candidate fronts, so they could not be rescored.
 
+**Revised after the confirmatory evaluation (§12.11).**
+- **The candidates of the method are the plain front and the templates.** The comparison of candidate sets on the development runs (§12.10) suggested that the plain search with the templates recovers the law more often than the four sources pooled. An evaluation specified before its data were drawn (748 runs on new seeds, with twelve laws drawn at random and a new design) tested it, with a rule fixed in advance for which set the paper would call the method. Over the 688 one-regressor runs the plain front with the templates recovers the form in 253 and the pool in 242 (59 runs recovered only by the first, 48 only by the second; exact $p = 0.33$), so by the rule the method is the plain front with the templates; with two regressors it is the plain front (39 runs of 60 against 38).
+- **The equality hides two opposite differences.** On the laws that have a template the method recovers 198 of 320 runs and the pool 152; on the laws that have none the pool recovers 90 of 368 and the method 55 (on the laws drawn at random, 60 and 16 of 288). The distilled front brings near-duplicates of the simple laws and reaches forms the plain search does not. The pool is therefore reported as an extension, for a researcher who has reason to think the law is not a textbook form; this second reading was not pre-specified.
+- **On textbook laws a menu without a search does better than either** (217 of 320), and off the menu it recovers nothing (0 of 368).
+- **A report of agreement is about the function, not the form.** Of the 371 one-regressor runs reported as concordant, the selected function is within 0.2 sd of the law in 352 and has the form of the law in 197.
+- **Standard errors of the selected formula are not confidence intervals for the law.** Estimated on an independent sample, nominal 95% intervals cover the law in 46–58% of runs; 76–87% when the form is recovered and 24–43% when it is not.
+- **The applications were selected again with the candidates of the method** from the saved searches, and both selections are reported (§12.11). The tests of the fixed forms do not depend on the candidates; the selected formula does.
+
 ## 5. Model and identification
 
 - **Model:** $y = f_0(X) + u$ with $E[u \mid Z] = 0$; the target is $f_0$. The error is **additive**. Non-separable models (random coefficients, e.g. $y = w \cdot h$ with heterogeneous $w$) violate this and are out of scope for the paper; IV quantile regression ([Chernozhukov & Hansen 2005](https://doi.org/10.1111/j.1468-0262.2005.00570.x)) is the route to an extension *(beyond the paper)*.
@@ -168,6 +178,8 @@ Residual $r_i = y_i - f(X_i)$. Each criterion is minimized over formulas and the
 
 PySR returns a Pareto front (the best criterion at each complexity). Select from it with a consistent GMM model-selection criterion rather than an ad hoc $\lambda \cdot C(f)$:
 
+- **Candidates.** The method selects among the Pareto front of a plain (squared-error) PySR search and the eleven templates of `symiv.templates`; with two or more regressors, for which there are no templates, among the plain front alone. The instrument is not used to generate candidates, only to refit, select and test them. This set was fixed by a rule written before the data of the confirmatory evaluation (§12.11). The development experiments (§12.6–§12.10) pooled four sources: the plain front, the front of a PySR search distilled from the sieve-2SLS curve, the path of a sparse-IV library and the templates; that pool is kept as an extension and reported next to the method.
+
 - Refit the constants of each candidate by GMM and compute $\mathrm{MMSC}_n(s) = J_n(s) - (K - p_s)\ln n$ ([Andrews & Lu 2001](https://doi.org/10.1016/S0304-4076(00)00077-4)), where $p_s$ is the **number of free constants**, not the node count. With $K$ fixed across candidates this is $J_n(s) + p_s \ln n$ up to a constant. The rule used from the full grid on (§12.3–§12.7) adds a structure term:
 
   $$\mathrm{crit}_n(s) = J_n(s) + p_s\ln n + w \cdot \text{nodes}_s \cdot \ln m, \qquad w = 0.5,$$
@@ -197,7 +209,7 @@ Selection and inference use different data:
 1. Split the sample: part A for search and selection, part B for everything reported.
 2. On B: refit the selected formula's constants by efficient GMM; standard errors; Hansen $J$ test; weak-identification-robust (Anderson–Rubin type, [Stock & Wright 2000](https://doi.org/10.1111/1468-0262.00151)) confidence sets for the constants. The specification-test role that a [Horowitz (2006)](https://doi.org/10.1111/j.1468-0262.2006.00670.x) test would play is taken by $J$ and by the $S$ tests of item 4; Horowitz is cited, not run.
 3. This is valid conditional on the selected formula. Uniformly valid inference after selection without splitting is not claimed ([Leeb & Pötscher 2005](https://doi.org/10.1017/S0266466605050036); [Berk et al. 2013](https://doi.org/10.1214/12-aos1077)) *(beyond the paper)*.
-4. **Identification diagnostic** (`symiv.identification`; simulations in §12.4; [THEORY.md](THEORY.md) Proposition 5). After selection, report the first-stage $F$ of $X$ on the instruments, Anderson–Rubin intervals for the constants, and the **formula confidence set**: the candidate formulas whose Stock–Wright $S$ statistic the data do not reject. It contains the true form with probability at least $1 - \alpha$ whatever the instrument strength, so when a wrong formula is selected while the true form was a candidate, the set shows a second formula with probability at least $1 - \alpha$. The verdict is "identified", "weakly identified" (listing the formulas the data also allow) or "rejected" (no candidate of the selected form fits the moments). Under the weak instrument (D5) the report flags 97% of the runs as weakly identified or rejected; where the instrument is strong and the selection right it flags 7% (§12.4).
+4. **Identification diagnostic** (`symiv.identification`; simulations in §12.4; [THEORY.md](THEORY.md) Proposition 5). After selection, report the first-stage $F$ of $X$ on the instruments, Anderson–Rubin intervals for the constants, and the **formula confidence set**: the candidate formulas whose Stock–Wright $S$ statistic the data do not reject. It contains the true form with probability at least $1 - \alpha$ whatever the instrument strength, so when a wrong formula is selected while the true form was a candidate, the set shows a second formula with probability at least $1 - \alpha$. The verdict is "identified", "weakly identified" (listing the formulas the data also allow) or "rejected" (no candidate of the selected form fits the moments). The paper calls the same three verdicts "concordant", "discordant" and "rejected": the code and the earlier result files print the first set of names, the paper and the files of §12.11 the second, and "concordant" says what the verdict establishes, agreement among the formulas the data do not reject to within $\tau = 0.2$ sd, which is a statement about the function and not about the form (§12.11). Under the weak instrument (D5) the report flags 97% of the runs as weakly identified or rejected; where the instrument is strong and the selection right it flags 7% (§12.4).
 
 ### 6.5 Interpretation on real data
 
@@ -288,6 +300,7 @@ The econometrician sees only $(y, X, Z)$.
 | D5 Weak instrument | D1 with $\pi \to 0$ | Degradation ([Staiger & Stock 1997](https://doi.org/10.2307/2171753)); the method should report weak identification rather than a confident formula |
 | D7 Held out: other distributions | D1 with $Z$ uniform on $(-\sqrt3, \sqrt3)$ and $v, \varepsilon$ Student-$t(5)$ scaled to unit variance; $\pi = 0.8$, $\rho = 0.6$, $\sigma = 0.7$ | Not used to choose any setting of the method (§12.8): bounded instrument, heavy-tailed shocks |
 | D8 Held out: non-monotone first stage | $X = \exp(\pi (Z^2 - 1)/\sqrt2 + v)$; $\pi = 1$, $\rho = 0.8$, $\sigma = 0.5$ | Not used to choose any setting of the method (§12.8): $X$ is uncorrelated with $Z$, and the instrument works only through the nonlinear terms of the sieve |
+| D9 Nonlinear confounding (confirmatory) | D1 with $u = \rho\,(v + (v^2 - 1)/\sqrt2)/\sqrt2 + \sigma\varepsilon$ | Used only in the confirmatory evaluation (§12.11) and fixed before any run on it: $E[u \mid X]$ is not linear in $\log X$, so $E[y \mid X]$ is not the law plus a multiple of $\log X$, the case in which a search on squared error has the law on its front |
 
 **Laws**
 
@@ -303,13 +316,15 @@ The econometrician sees only $(y, X, Z)$.
 | Held out: exponential saturation | $3(1 - e^{-0.8x})$ | No |
 | Held out: shifted power | $1 + 2x^{0.4}$ | No |
 
-The four held-out laws are used only in §12.8. They and designs D7 and D8 were fixed, and committed, before any run on them; no template of §6.6 has the form of any of them.
+The four held-out laws are used in §12.8 and, on new seeds, in §12.11. They and designs D7 and D8 were fixed, and committed, before any run on them; no template (`symiv.templates`, §12.6) has the form of any of them. The log, power, kink and saturation laws each have a template ("laws on the menu"); the two-regressor law has none, because the templates are functions of one regressor.
+
+**Laws drawn at random (§12.11 only).** Twelve laws drawn from the grammar of the search itself: trees of depth at most three over $+$, $-$, $\times$, $/$, powers, $\log$ and $\exp$ with $x$ and constants as leaves, from a generator with a fixed seed. A tree is kept if it has two or three free constants and at most twelve nodes, is finite on a reference sample of the D1 regressor with a standard deviation between 0.3 and 6, is not affine, has locally identified constants, and has the form neither of a law used in any earlier experiment nor of one already drawn; the first twelve kept, of 1,715 drawn, are the laws ([`experiments/phase12/laws.json`](experiments/phase12/laws.json); listed in §12.11). None has the form of a template, which was recorded and not selected on.
 
 **Vary** (as planned): instrument strength $\pi$; $n \in \{10^3, 10^4, 10^5\}$; endogeneity $\rho$; noise; $J$ (D4); constant bound $C$; operator set; $K$ for (b) and bandwidth for (c). **Varied (§12.1–§12.3):** $\pi$ and $\rho$ jointly (default, strong and weak settings); $n$ from 1,000 to 50,000; the operator set (without `max`); $K$ (in the first Monte Carlo, and $2K$ at selection); $C$ (first Monte Carlo); spline against kernel instruments; the weight of the selection statistic, on the saved candidates and on a variant of D1 with conditionally heteroskedastic errors (§12.7). **Not varied:** the noise level, $J$ in D4, $\rho$ on its own and $C$ beyond the first Monte Carlo: a robustness appendix if cheap (§9.1).
 
 **Metrics**
 
-- **Form recovery** (primary): the found formula reproduces $f_0$ exactly once its constants are refit to the noise-free $f_0$, and has no more constants than $f_0$. This is robust to rearrangement ($\log(c\,x^k)$ vs. $a + b\log x$) and to noise in the estimated constants. SRBench's SymPy check (difference or ratio simplifies to a constant) is reported alongside, but estimated constants rarely match exactly.
+- **Form recovery** (primary): the found formula reproduces $f_0$ exactly once its constants are refit to the noise-free $f_0$, and has no more constants than $f_0$. This is robust to rearrangement ($\log(c\,x^k)$ vs. $a + b\log x$) and to noise in the estimated constants. The constants of $f_0$ are counted on its expression tree: $2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ have two parameters and three constants on their trees, and three is the bound for them. An earlier version of the check used two for these two laws and so counted an exact formula for them as a failure; §12.8 and §12.10 are computed with the corrected count, and only the rows of these two laws changed. SRBench's SymPy check (difference or ratio simplifies to a constant) is reported alongside, but estimated constants rarely match exactly.
 - $\lVert \hat f - f_0\rVert_{L^2}$ in sample and **outside the training support** (extrapolation), and the bias of the constants when the form is right. Form recovery alone misses the case where plain SR finds the right form with biased constants.
 - Implied elasticities $x f'(x)/f(x)$ at quantiles of $X$.
 - Search failures vs. statistical failures (§7).
@@ -369,7 +384,7 @@ The four held-out laws are used only in §12.8. They and designs D7 and D8 were 
 
 ### 9.1 Scope of the paper
 
-**In the paper:** the selection rule with the structure term, the template library and the identification diagnostic (§6.3–§6.4, §12.6); Theorems 1 and 2 with their corollaries, Proposition 5, Theorem 3 (a) and (b) on a compact support, and Proposition 4 (a)–(b) ([THEORY.md](THEORY.md)); the Monte Carlo, the budget experiment, the comparison of selection statistics and the evaluation of the method as presented (§12.1–§12.4, §12.6–§12.8); the simulated economic environments, the Engel curves on two surveys, the orange-juice demand and the Angrist–Krueger stress test (§12.9, §12.5).
+**In the paper:** the selection rule with the structure term, the template library and the identification diagnostic (§6.3–§6.4, §12.6); Theorems 1 and 2 with their corollaries, Proposition 5, Theorem 3 (a) and (b) on a compact support, and Proposition 4 (a)–(b) ([THEORY.md](THEORY.md)); the confirmatory evaluation, which the paper reports first and from which its headline figures come (§12.11); the development experiments: the Monte Carlo, the budget experiment, the comparison of selection statistics, the evaluation of the four-source pool and the comparison of candidate sets (§12.1–§12.4, §12.6–§12.8, §12.10); the simulated economic environments, the Engel curves on two surveys, the orange-juice demand and the Angrist–Krueger stress test, each with the selection of the pool and that of the method (§12.9, §12.5, §12.11).
 
 **Beyond the paper**, stated there as open problems or future work and marked *(beyond the paper)* wherever they appear in this file and in THEORY.md:
 - rates of convergence for growing formula size (THEORY.md Proposition 3.3 reduces them to a sieve modulus; bounding it is open);
@@ -401,9 +416,9 @@ The four held-out laws are used only in §12.8. They and designs D7 and D8 were 
 
 ## 11. Checkpoints
 
-The work was organized in twelve phases, from the literature check (Phase 0) to the paper and the package (Phase 7), a comparison of selection statistics (Phase 8), an evaluation of the resulting method on the main grid, across instrument strengths and on held-out laws and designs (Phase 9), two further applications to real data (Phase 10), and a set of checks of the evaluation and of the applications made after an independent read of the paper (Phase 11). Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
+The work was organized in thirteen phases, from the literature check (Phase 0) to the paper and the package (Phase 7), a comparison of selection statistics (Phase 8), an evaluation of the resulting method on the main grid, across instrument strengths and on held-out laws and designs (Phase 9), two further applications to real data (Phase 10), a set of checks of the evaluation and of the applications made after an independent read of the paper (Phase 11), and a confirmatory evaluation specified before its data were drawn, which decided the candidate set of the method (Phase 12). Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the test of it. Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
 
-The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so the numbers of §12.1 and §12.2 are those of that rule, and Phase 11 gives both rules on a second run of the same units. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics. Phases 9 and 10 use the rule of Phases 4 to 7 with the templates among the candidates; Phase 10 clusters the weights and the tests. Phase 11 changes nothing in the method: it re-analyses the saved searches of Phases 9 and 10 under their rule, simulates from the ENIGH sample with the application's own code, and runs the units of Phases 2 and 3 again with every front saved, so that each candidate list is selected under the rule of those two phases and under the rule of Phases 4 to 10.
+The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so the numbers of §12.1 and §12.2 are those of that rule, and Phase 11 gives both rules on a second run of the same units. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics. Phases 9 and 10 use the rule of Phases 4 to 7 with the templates among the candidates; Phase 10 clusters the weights and the tests. Phase 11 changes nothing in the method: it re-analyses the saved searches of Phases 9 and 10 under their rule, simulates from the ENIGH sample with the application's own code, and runs the units of Phases 2 and 3 again with every front saved, so that each candidate list is selected under the rule of those two phases and under the rule of Phases 4 to 10. Phase 12 keeps that rule and compares candidate sets under it; from Phase 12 on, "the method" is the plain front with the templates (the plain front alone with two or more regressors), and the four sources pooled, the method of Phases 9 to 11, is called "the pool". The recovery check counts the constants of a law on its tree from Phase 12 on (§8.1), and Phases 9 and 11 were analysed again with that count.
 
 ### Phase 0: literature and novelty
 - [x] OpenAlex, arXiv, GitHub and web searches (2026-09-26)
@@ -507,6 +522,7 @@ See §9.1: listed there so they do not read as blockers, and marked *(beyond the
 - [x] Replication guide (2026-10-02): [REPLICATION.md](REPLICATION.md), with the frozen Python and Julia environments, data checksums, measured runtimes, the table-to-script map and the rerun scripts in `replication/`
 - [ ] Package API and documentation; release the benchmark suite
 - [x] Paper revised (2026-12-05): the Monte Carlo is organized by claim, with the evaluation of the method (§12.8) first and the comparisons behind its components (§12.1–§12.7) after; results are numbered by LaTeX, with the correspondence to the names of [THEORY.md](THEORY.md) and the Lean files in [REPLICATION.md](REPLICATION.md) §6.2; 63 pages at that date, 70 with the additions of Phase 11
+- [x] Paper revised for Phase 12 (2026-12-06): a section "A confirmatory evaluation" before the Monte Carlo, whose sections are now presented as the experiments on which the method was developed; abstract, introduction and conclusion rewritten around the confirmatory results; the applications report the selection of the pool and that of the method; 86 pages
 - [x] Paper draft (2026-10-11): [paper/main.tex](paper/main.tex), compiled to [paper/main.pdf](paper/main.pdf) (40 pages in that first version), proofread twice against the sources (one independent fresh-context read, one by the author's assistant); to be posted as a preprint (SSRN, MPRA, Zenodo; [paper/SUBMISSION.md](paper/SUBMISSION.md)). Venue per §9 after the author's own reading
 
 ### Phase 8: the selection statistic (done 2026-12-04; results in §12.7)
@@ -547,11 +563,25 @@ An independent read of the revised paper listed analyses that would test its cla
 - [x] Phases 2 and 3 run again with every front saved (200 and 300 units, the same seeds and data), each candidate list selected under both rules: the tables are in [`experiments/phase11/rerun.md`](experiments/phase11/rerun.md)
 - [x] A menu of parametric forms with a specification test in place of the criterion, on the same 1,560 saved searches: the 11 templates, each tested by the $J$ test on the sieve instruments, the simplest form not rejected kept (2026-12-06). A kernel-based specification test of the kind of Horowitz (2006) was not run
 - [x] The orange-juice application run again with every front and every scored candidate saved (22 runs, 2026-12-06), which makes the check of the BIC term exact for that application: [`experiments/phase11/oj.md`](experiments/phase11/oj.md)
-- [ ] A finite-sample bound for the pilot-weight statistic itself; the plain search with the templates as a method of its own, on runs not used to find it; a kernel-based specification test as a baseline *(beyond the paper)*
+- [x] The plain search with the templates as a method of its own, on runs not used to find it: Phase 12
+- [x] Phases 9 and 11 analysed again with the corrected recovery check (2026-12-06; §8.1): the 180 runs of $2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ recomputed in `phase9/analysis.jsonl` and `phase11/arms.jsonl`, the two summaries rewritten; no other row changed
+- [ ] A finite-sample bound for the pilot-weight statistic itself; a kernel-based specification test as a baseline *(beyond the paper)*
+
+### Phase 12: a confirmatory evaluation, and the candidate set of the method (done 2026-12-06; results in §12.11)
+The comparison of candidate sets in Phase 11 was made on the runs the method had been evaluated on, so it was a hypothesis. Phase 12 tests it on new data and decides, by a rule fixed beforehand, which candidate set the paper calls the method.
+- [x] Specification committed before the first search (`experiments/phase12.py`, commit `9d98edd`): six candidate sets under the unchanged selection rule; the primary outcome (form recovery) and the secondary ones (the exact form with any number of constants; the error of the selected function in the sample and beyond it, next to the sieve-2SLS curve; the report against the truth); the paired comparisons and the expectations; the grids (748 runs, $n = 2000$, seeds from 100, which no earlier experiment used); twelve laws drawn at random from the grammar of the search; a new design D9. Two trial runs made to test the script were discarded
+- [x] Committed while the searches were running, before any result had been read: the report script (`phase12_report.py`, commit `12ce131`), the rule that names the method ([`experiments/phase12/DECISION.md`](experiments/phase12/DECISION.md), commit `4d5e124`) and the script of the inference experiment (`phase12_inference.py`, commit `2e71568`)
+- [x] The 748 searches (plain and distilled, every front saved), the scoring of the six candidate sets on each, and the report: no errors
+- [x] The decision: over the 688 one-regressor runs the plain front with the templates recovers the form in 253 and the four sources pooled in 242 (exact $p = 0.33$), so the method is the plain front with the templates; with two regressors, the plain front (39 of 60 against 38). The pool is reported as an extension
+- [x] Inference without assuming the selected form: the formula selected in each one-regressor run estimated on an independent sample of the same design and size, with nominal 95% intervals for the function and the elasticity compared with the law (686 runs; 2 failed numerically)
+- [x] Added after the results were read, and marked as such: the coverage of the same intervals for the law's own form (`phase12_oracle.py`, 150 samples per cell); the share of runs within 0.2 sd of the law by verdict; the comparison of the report with the first-stage $F$
+- [x] The food-at-home Engel curve of ENIGH across instrument sets ($K$ = 8, 16, 24, 48) and three groups of household size, on the saved candidates (`phase12_enigh.py`)
+- [x] By point 4 of the rule, the applications selected again with the candidates of the method from the saved searches (`phase12_apps.py`: FES, ENIGH and its hold-out check, orange juice, Angrist–Krueger, the calibrated simulation), and the Angrist–Krueger run made again with one new plain search, since its fronts had not been saved (`phase12_ak.py`); the ENIGH figure redrawn with the method's selection
+- [ ] The second reading of the result (add the distilled front when the law is thought not to be a textbook form) was not pre-specified and needs runs of its own; coverage short of nominal for recovered forms (81–92% under strong instruments) is not traced to a cause; designs with intermediate instrument strength, other sample sizes and laws with several regressors are not in the confirmatory grid *(beyond the paper)*
 
 ## 12. Results
 
-Every number in this section is produced by the scripts of §13 from the committed run records in `experiments/phase*/`. [REPLICATION.md](REPLICATION.md) §6 maps each table and figure to its script and output file, and its §5 says how to regenerate them.
+Every number in this section is produced by the scripts of §13 from the committed run records in `experiments/phase*/`. [REPLICATION.md](REPLICATION.md) §6 maps each table and figure to its script and output file, and its §5 says how to regenerate them. §12.1–§12.10 are the experiments on which the method was developed, in the order in which they were made; §12.11 is the confirmatory evaluation, specified before its data were drawn, which the paper reports first and from which the figures of its abstract come.
 
 ### 12.1 First Monte Carlo (Phase 2)
 
@@ -769,6 +799,8 @@ Three experiments on the saved Phase 4 fronts, no new searches. Full tables: [`e
 - **The control shows what identification needs.** With $\pi = 1$ and the quadratic's peak near the median wage, recovery rises only to 20%, and now every miss is a search failure: the 3-constant form was a candidate in just 20% of runs, and whenever it was, it was selected. The hump is recovered in 75% of runs, again equal to its coverage. So for these shapes the binding constraint is the search's coverage of 3-constant forms, not selection; supplying the quadratic as a template raises recovery to 90%, and an eight-fold search budget to 75% (§12.6).
 - **What the identification diagnostic says.** Every demand run is "identified". The hump runs are "weakly identified" in every case at $\pi = 0.5$ and in 95% at $\pi = 1$, even where the form was recovered: candidates 0.3–0.9 sd away at $\pi = 0.5$ (0.3 sd at the median at $\pi = 1$) are not rejected, because a bump is a feature that the smoothing of $E[\cdot \mid Z]$ nearly erases. So the recovered hump is correct but not pinned down by the data, and the method says so. For the quadratic at $\pi = 0.5$, of the 18 wrong selections 11 are flagged as weakly identified and 7 pass as identified; none fails its own S test. At $\pi = 1$, 75% of the quadratic's runs are reported "identified" although the form is recovered in 20%: the diagnostic does not see a search failure. Building this environment also exposed a weakness of the S test, a formula that misfits 2% of the sample badly inflates its own robust weight and escapes rejection, which is now handled by winsorizing the residuals inside the weight (THEORY.md §3.2).
 
+*The Engel and Angrist–Krueger runs below were made with the pooled candidates of the development experiments; §12.11 gives the selections with the candidates of the method (the plain front and the templates). The tests of the fixed forms are the same under both.*
+
 **Engel curves (§8.3): the method reports shapes and tests, not a confident formula.** Blundell, Chen & Kristensen's FES 1995 sample (1,655 married couples; 628 without children, 1,027 with; `experiments/phase6_engel.py`; full output in [experiments/phase6/engel.md](experiments/phase6/engel.md)): budget share on log total expenditure, instrumented by the head's log earnings ($K = 9$–$12$ spline instruments; first-stage $F$ = 31–59). Candidates from plain PySR, distillation, the library path and the template library, pooled; selection by BIC + structure; then the identification report, and the S tests of the Working–Leser (linear in log expenditure) and quadratic forms with an AR interval for the quadratic term. The selection uses the pilot robust weight of §6.3. On synthetic FES-like data with a planted Working–Leser share `0.45 − 0.06 log x` the same pipeline does not return the planted line: it selects the near-duplicate `0.9934^((log x)^2) − 0.696`, which lies within 0.10 sd of the line, reports "identified", and does not reject the Working–Leser form (S = 13.1 against 19.7). Selected with the two-step statistic, the same candidates return the planted line (§12.7).
 
 | Share | Selected, all couples | Shape | Verdict: all / no children / with children | Working–Leser rejected | Quadratic term's AR interval excludes 0 |
@@ -891,6 +923,8 @@ Paired, BIC + structure: pilot weight against two-step, +26 / −26 over the 360
 
 ### 12.8 The method as presented: main grid, instrument strength, held-out laws and designs (Phase 9)
 
+In this section and in §12.9 and §12.10, "the method" is the four-source pool, the candidate set with which the method was developed; §12.11 fixes the method as the plain front with the templates and calls this set "the pool". The recovery rates below use the corrected count of constants of §8.1, which changes the rows of $2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ only.
+
 The method of §12.6 (plain and distilled PySR, the library path and the eleven templates; pilot-weight $J$, BIC and the structure term with $w = 0.5$; the diagnostic with $\tau = 0.2$) on 1,560 runs at $n = 2000$ (`experiments/phase9.py`; every table, with Wilson intervals, in [experiments/phase9/summary.md](experiments/phase9/summary.md)). Three parts: the 24 cells of the breadth grid with at least 30 seeds each (the 630 saved runs of §12.3 and 270 new searches); D1 with $\pi \in \{0.2, 0.3, 0.5\}$ for the log and power laws (180 runs); and the four held-out laws and two held-out designs of §8.1 (480 runs), which were committed before any run on them. Each run is scored with the same fitted candidates under three candidate sets: without the templates, with them (the method), and with only the templates that cannot represent the run's law. The one-step IV front is not used, so rates differ slightly from §12.3.
 
 **Main grid** (form recovery of the method; in parentheses, without the templates, where it differs; 30 runs per cell, 50 in the D1 and D3 cells of the log and power laws and in D5):
@@ -927,11 +961,11 @@ Recovery rises steadily with the strength of the instrument, with no threshold. 
 | $2x^{0.7}$ | 100% → 98%; 0.013 | 100% → 100%; 0.014 | 100% → 83%; 0.003 |
 | $3 - 1.2/x$ (held out) | 100% → 97%; 0.006 | 100% → 100%; 0.005 | 100% → 100%; 0.018 |
 | $1 + 2x^{0.4}$ (held out) | 100% → 27%; 0.11 | 97% → 7%; 0.19 | 90% → 80%; 0.02 |
-| $2\log(1 + 1.5x)$ (held out) | 0% → 0%; 0.07 | 0% → 0%; 0.09 | 0% → 0%; 0.08 |
-| $3(1 - e^{-0.8x})$ (held out) | 0% → 0%; 0.12 | 0% → 0%; 0.34 | 0% → 0%; 0.16 |
+| $2\log(1 + 1.5x)$ (held out) | 63% → 3%; 0.07 | 17% → 0%; 0.09 | 77% → 40%; 0.08 |
+| $3(1 - e^{-0.8x})$ (held out) | 27% → 0%; 0.12 | 3% → 0%; 0.34 | 17% → 0%; 0.16 |
 
 - **The settings were not fitted to the designs.** The log and power laws are recovered in 115 of 120 runs (96%) on the held-out designs, against 98 of 100 on D1.
-- **The recovery rates do not describe laws in general.** Of the four held-out laws one is recovered in 89 of 90 runs, one in 34 of 90 and two in none of 180 (123 of 360 overall, 34%). For $2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ no generator proposed the form in any run, and the selected formula approximates the law (for example $\log((x + 1.07)^{2.42})$, $2.85 - 2.96e^{-x}$). For $1 + 2x^{0.4}$ the form is a candidate in 96% of runs and loses in D1 and D7 to a power law without the intercept, which has one constant fewer: weak separation, as for the kink law.
+- **The recovery rates do not describe laws in general.** Of the four held-out laws one is recovered in 89 of 90 runs, one in 34 of 90, one in 13 of 90 (12 of them in D8) and one in none (136 of 360 overall, 38%). For $2\log(1 + 1.5x)$ and $3(1 - e^{-0.8x})$ some candidate has the form in 47 and 14 of their 90 runs, it is selected in 13 and in none, and the selected formula otherwise approximates the law (for example $\log((x + 1.07)^{2.42})$, $2.85 - 2.96e^{-x}$). For $1 + 2x^{0.4}$ the form is a candidate in 96% of runs and loses in D1 and D7 to a power law without the intercept, which has one constant fewer: weak separation, as for the kink law.
 - One of the 30 recoveries of $3 - 1.2/x$ in D7 is $-1.2/x$ without the intercept: a draw of $x$ near zero dominates the variance of $f_0$ in that sample, and the recovery check, whose tolerance is relative to that variance, passes it.
 
 **What the verdict says about the formula** ("close" is a wrong form within 0.1 sd of $f_0$):
@@ -943,23 +977,23 @@ Recovery rises steadily with the strength of the instrument, with no threshold. 
 | | rejected | 25 | 16% | 32% | 52% | 0.10 | 0.30 |
 | Main grid, D5 (250) | weakly identified | 212 | 24% | 0% | 76% | 0.50 | 0.63 |
 | | rejected | 38 | 0% | 0% | 100% | 0.61 | 0.64 |
-| Held out (480) | identified | 287 | 77% | 10% | 13% | 0.02 | 0.12 |
-| | weakly identified | 173 | 7% | 32% | 61% | 0.13 | 0.35 |
+| Held out (480) | identified | 287 | 79% | 7% | 13% | 0.02 | 0.12 |
+| | weakly identified | 173 | 10% | 29% | 61% | 0.13 | 0.35 |
 | | rejected | 20 | 30% | 40% | 30% | 0.07 | 0.15 |
-| All (1,560) | identified | 768 | 77% | 13% | 11% | 0.02 | 0.11 |
-| | weakly identified | 706 | 32% | 9% | 59% | 0.17 | 0.58 |
+| All (1,560) | identified | 768 | 78% | 12% | 11% | 0.02 | 0.11 |
+| | weakly identified | 706 | 33% | 8% | 59% | 0.17 | 0.58 |
 | | rejected | 86 | 14% | 19% | 67% | 0.29 | 0.63 |
 
-- **"Identified" is a statement about the function more than about the form.** The formula has the true form in 589 of 768 such runs (77%; 95% interval 74–80%), and 90% of them are within 0.11 sd of $f_0$. By law the share with the true form is 96–99% for the log law and $3 - 1.2/x$, 86–89% for the power and two-regressor laws, 49% for $1 + 2x^{0.4}$, 26% for the saturation law, 6% for the kink law (3 of 52) and 0% for $2\log(1 + 1.5x)$ (0 of 34). Of the 234 runs in which no candidate had the true form, 41 (18%) were reported as identified.
-- No weak-instrument run is reported as identified (0 of 250), and the confidence set contains the true form in 1,310 of the 1,326 runs in which it is a candidate (98.8%).
-- **The report by the outcome of the run.** Under strong instruments (main grid D1–D4 and held-out cells), when the true form is a candidate and another formula is selected (288 runs), the true form is in the confidence set in 284 and the run is flagged in 54%; of the 106 such main-grid runs that are not flagged, 98 have a selected formula within 0.2 sd of the law. When no candidate has the true form (184 held-out runs), 78% are flagged. Along the ladder of instrument strengths ($\pi$ = 0.2–0.5), 79% of the runs whose form is right are flagged. Under the discrete instrument, 82 of 150 runs are weakly identified at a first-stage $F$ of about 640.
+- **"Identified" is a statement about the function more than about the form.** The formula has the true form in 597 of 768 such runs (78%; 95% interval 75–81%), and 90% of them are within 0.11 sd of $f_0$. By law the share with the true form is 96–99% for the log law and $3 - 1.2/x$, 86–89% for the power and two-regressor laws, 49% for $1 + 2x^{0.4}$, 26% for the saturation law, 6% for the kink law (3 of 52) and 24% for $2\log(1 + 1.5x)$ (8 of 34). Of the 173 runs in which no candidate had the true form, 15 (9%) were reported as identified.
+- No weak-instrument run is reported as identified (0 of 250), and the confidence set contains the true form in 1,370 of the 1,387 runs in which it is a candidate (98.8%).
+- **The report by the outcome of the run.** Under strong instruments (main grid D1–D4 and held-out cells), when the true form is a candidate and another formula is selected (336 runs), the true form is in the confidence set in 331 and the run is flagged in 55%; of the 106 such main-grid runs that are not flagged, 98 have a selected formula within 0.2 sd of the law. When no candidate has the true form (123 held-out runs), 89% are flagged. Along the ladder of instrument strengths ($\pi$ = 0.2–0.5), 79% of the runs whose form is right are flagged. Under the discrete instrument, 82 of 150 runs are weakly identified at a first-stage $F$ of about 640.
 - **False alarms are more frequent with the templates.** Among the strong-instrument runs whose selection is right, 18% are flagged (75 of 419), against 7% in §12.4. On the 256 runs common to both analyses the rate rises from 7% to 10%; the rest is composition: 39 of the 46 recoveries of the saturation law are reported as weakly identified, and 22 of the 29 recoveries of the power law under the discrete instrument. For the log, power and two-regressor laws in D1–D3 the rate is 10 of 288 (3%).
 
 **Not done.** One sample size; three intermediate instrument strengths on one design and two laws; four held-out laws and two held-out designs. A real application with a strong instrument is in §12.9.
 
 ### 12.9 Two applications with clustered tests (Phase 10)
 
-Both applications use the method of §12.8 (plain and distilled PySR, the library path and the templates; pilot-weight $J$, BIC and the structure term; the identification report). Their observations are not independent, so the moment variance is the cluster-robust one in the pilot weight, the two-step weight, the S statistic and the Wald standard errors (`symiv.criteria.clustered`). Full tables: [`experiments/phase10/enigh.md`](experiments/phase10/enigh.md), [`enigh_holdout.md`](experiments/phase10/enigh_holdout.md), [`summary.md`](experiments/phase10/summary.md).
+Both applications use the method of §12.8 (plain and distilled PySR, the library path and the templates; pilot-weight $J$, BIC and the structure term; the identification report); §12.11 gives the selections with the plain front and the templates alone. Their observations are not independent, so the moment variance is the cluster-robust one in the pilot weight, the two-step weight, the S statistic and the Wald standard errors (`symiv.criteria.clustered`). Full tables: [`experiments/phase10/enigh.md`](experiments/phase10/enigh.md), [`enigh_holdout.md`](experiments/phase10/enigh_holdout.md), [`summary.md`](experiments/phase10/summary.md).
 
 **Engel curves on ENIGH 2022 (§8.3).** 32,007 nuclear households with a head aged 25–55 and wage income (14,439 without members under 18, 17,568 with), a sample fixed before any run; share of a category in quarterly monetary expenditure on log expenditure $x$ (hundreds of pesos), instrumented by log household wages; $K = 24$–$32$ spline instruments, first-stage $F$ 342–579; clustered by primary sampling unit (9,003). Survey weights are not used.
 
@@ -1004,7 +1038,7 @@ Bold: not rejected at 5%.
 - **With clustering nothing is identified.** All 22 runs are weakly identified. The constant-elasticity form is rejected for 1 product in one specification, the semi-log form for none; 9 to 42 other candidates pass each test; in 6 runs the selection is a constant, a demand that does not depend on the price, which the moments do not reject.
 - The 2SLS elasticities of the log-log specification are −0.8 to −2.4 (feature and deal controls). The level of the elasticity is estimated; its variation with the price, in 121 weeks of cost variation, is not.
 
-**Not done.** Survey weights; other instruments for expenditure; a model of the shares with zeros; a comparison across instrument bases and numbers of instruments; a hold-out check with several splits. The orange-juice application delivers no formula; an application with a strong instrument for a price is still missing.
+**Not done.** Survey weights; other instruments for expenditure; a model of the shares with zeros; a hold-out check with several splits. The comparison across numbers of instruments and household sizes for food at home, and the selections with the candidates of the method, are in §12.11. The orange-juice application delivers no formula; an application with a strong instrument for a price is still missing.
 
 ### 12.10 Checks after an independent read (Phase 11)
 
@@ -1025,14 +1059,14 @@ None of these analyses changes the method or its settings. Full tables: [`experi
 | Main grid, D1–D4, one-regressor laws (560) | 342 (61%) | 417 (74%) | 396 (71%) | 303 (54%) | 353 (63%) |
 | Main grid, D5, one-regressor laws (200) | 50 (25%) | 91 (46%) | 78 (39%) | 52 (26%) | 53 (26%) |
 | Instrument strengths π = 0.2–0.5 (180) | 121 (67%) | 164 (91%) | 151 (84%) | 123 (68%) | 125 (69%) |
-| Held-out cells, all (480) | 238 (50%) | 121 (25%) | 242 (50%) | 238 (50%) | 230 (48%) |
-| Held-out laws only (360) | 123 (34%) | 1 (0%) | 125 (35%) | 123 (34%) | 114 (32%) |
-| All runs (1,560; templates only: 1,420) | 828 (53%) | 793 (56%) | 950 (61%) | 793 (51%) | 828 (53%) |
+| Held-out cells, all (480) | 251 (52%) | 121 (25%) | 258 (54%) | 254 (53%) | 245 (51%) |
+| Held-out laws only (360) | 136 (38%) | 1 (0%) | 141 (39%) | 139 (39%) | 129 (36%) |
+| All runs (1,560; templates only: 1,420) | 841 (54%) | 793 (56%) | 966 (62%) | 809 (52%) | 843 (54%) |
 
 1. *On the laws that are on the menu, the menu alone does better than the method*: 417 against 342 of 560 on the main grid with strong instruments (76 runs gained, 1 lost), 91 against 50 of 200 under the weak instrument, 164 against 121 of 180 across instrument strengths. The searched candidates cost recovery there.
-2. *Off the menu the menu alone fails*: 1 of 360 runs on the held-out laws against 123 for the method, and its pick is rejected by the run's own S test in 90% of the runs of the law $3 - 1.2/x$ and 51% of those of $1 + 2x^{0.4}$, but only 7% and 4% for the other two held-out laws.
-3. *The plain search with the templates does better than the four sources pooled*: 950 against 828 of 1,560 runs (137 gained, 15 lost; exact McNemar $p < 10^{-25}$). The instrument is then not used to generate candidates, only to refit, select and test them.
-4. The method of §12.8 is not replaced by the better set: the comparison was made on the runs of the evaluation, so the rates of a method chosen by it would be optimistic, and it needs runs of its own.
+2. *Off the menu the menu alone fails*: 1 of 360 runs on the held-out laws against 136 for the method, and its pick is rejected by the run's own S test in 90% of the runs of the law $3 - 1.2/x$ and 51% of those of $1 + 2x^{0.4}$, but only 7% and 4% for the other two held-out laws.
+3. *The plain search with the templates does better than the four sources pooled*: 966 against 841 of 1,560 runs (143 gained, 18 lost; exact McNemar $p < 10^{-24}$). The instrument is then not used to generate candidates, only to refit, select and test them.
+4. The method of §12.8 is not replaced by the better set: the comparison was made on the runs of the evaluation, so the rates of a method chosen by it would be optimistic, and it needs runs of its own. Those runs are the confirmatory evaluation of §12.11, where the difference between the two sets over all runs is not confirmed and the differences on and off the menu are.
 5. *A menu with a specification test in place of the criterion does no better.* The route without a formula search: the 11 templates, each fitted and tested by the $J$ test on the sieve instruments (pilot-weight $J$ against $\chi^2_{K-p}$ at 5%), the simplest form not rejected kept. On the one-regressor runs:
 
 | Runs | The method | Templates, criterion | Templates, test: simplest not rejected | Every template rejected |
@@ -1040,10 +1074,10 @@ None of these analyses changes the method or its settings. Full tables: [`experi
 | Main grid, D1–D4 (560) | 342 (61%) | 417 (74%) | 353 (63%) | 26 (5%) |
 | Main grid, D5 (200) | 50 (25%) | 91 (46%) | 76 (38%) | 24 (12%) |
 | Instrument strengths π = 0.2–0.5 (180) | 121 (67%) | 164 (91%) | 153 (85%) | 4 (2%) |
-| Held-out laws (360) | 123 (34%) | 1 (0%) | 1 (0%) | 162 (45%) |
-| All one-regressor runs (1,420) | 751 (53%) | 793 (56%) | 700 (49%) | 218 (15%) |
+| Held-out laws (360) | 136 (38%) | 1 (0%) | 1 (0%) | 162 (45%) |
+| All one-regressor runs (1,420) | 764 (54%) | 793 (56%) | 700 (49%) | 218 (15%) |
 
-   Against the method over the 1,420 runs it gains 132 and loses 183 (exact McNemar $p = 0.005$). It keeps the simplest form that passes, so it loses the saturation law (30 of 120 against 73 with the criterion), and the test rejects the true form in 8% of the strong-instrument runs and 24% of the weak-instrument ones. On the held-out laws it reports that the menu has failed, by rejecting every form, in 45% of runs, and returns a wrong form that passed in the rest. Keeping the form with the highest p-value does worse (543 of 1,420), and the same test rule on the method's own candidates does worse than the criterion (707 against 751; 40 gained, 84 lost). The test is the one of the method's own framework; a kernel-based specification test was not run.
+   Against the method over the 1,420 runs it gains 132 and loses 196 (exact McNemar $p < 0.001$). It keeps the simplest form that passes, so it loses the saturation law (30 of 120 against 73 with the criterion), and the test rejects the true form in 8% of the strong-instrument runs and 24% of the weak-instrument ones. On the held-out laws it reports that the menu has failed, by rejecting every form, in 45% of runs, and returns a wrong form that passed in the rest. Keeping the form with the highest p-value does worse (543 of 1,420), and the same test rule on the method's own candidates does worse than the criterion (718 against 764; 42 gained, 88 lost). The test is the one of the method's own framework; a kernel-based specification test was not run.
 
 **A simulation calibrated to the ENIGH food-at-home sample.** Three laws are planted in turn, each with its constants fitted to the data: the Working–Leser line (WL), the quadratic (Q), and the formula selected in §12.9 with its kink (K). The residuals of the planted law are recentred so that its moment conditions hold exactly in the sample; a replication draws the 9,003 sampling units with replacement, keeps the regressor, the instrument and the recentred residual of each household, and sets the outcome to the planted law plus the residual. Rejection rates of the clustered S test at the 5% level, 500 replications per planted law ($\chi^2_K$ critical value; with $\chi^2_{K-p}$ in parentheses):
 
@@ -1074,7 +1108,181 @@ None of these analyses changes the method or its settings. Full tables: [`experi
 - **The searches alone move the counts.** Under the old rule the first run (§12.1, §12.2) recovered the form with the one-step search in 249 of 300 units and the second in 260, with 39 seeds differing; with the distilled sieve candidates 274 and 275, with 19 differing.
 - **Reading.** Under the final rule the cheap generators recover the law as often as the search on the moment criterion, not more often, at a fraction of its cost: a median of 21 s per plain search and 24 s per distilled search against 183 s per one-step search in the second run, on a machine shared with other jobs. The statement of §12.2 that distillation does better holds under the rule of that section only.
 
-**Not done.** A baseline of nonparametric IV followed by a specification test; a finite-sample bound for the pilot-weight statistic; the plain search with the templates evaluated on runs of its own; survey stratification in the calibrated simulation, which also has only 20 full runs per law.
+**Not done.** A baseline of nonparametric IV followed by a specification test; a finite-sample bound for the pilot-weight statistic; survey stratification in the calibrated simulation, which also has only 20 full runs per law.
+
+### 12.11 A confirmatory evaluation, and the candidate set of the method (Phase 12)
+
+Every setting of the method was chosen on the designs and laws of §12.1–§12.10, and the comparison of candidate sets in §12.10 was made on the runs the method had been evaluated on. This section is the test: an evaluation whose script, with the runs, the laws, the candidate sets, the outcomes and the comparisons, was committed before its first search (`experiments/phase12.py`); the script of its tables (`phase12_report.py`), the rule that names the method ([`experiments/phase12/DECISION.md`](experiments/phase12/DECISION.md)) and the script of the inference experiment (`phase12_inference.py`) were committed while the searches ran, before any result had been read. Full tables: [`summary.md`](experiments/phase12/summary.md), [`inference.md`](experiments/phase12/inference.md), [`oracle.md`](experiments/phase12/oracle.md), [`enigh_bases.md`](experiments/phase12/enigh_bases.md), [`apps.md`](experiments/phase12/apps.md), [`ak_method.md`](experiments/phase12/ak_method.md). The files of this section print the verdicts of the report as "concordant", "discordant" and "rejected", the names the paper uses for "identified", "weakly identified" and "rejected" (§6.4).
+
+**What was fixed.**
+
+- *The selection rule* is unchanged: refit by GMM with the pilot robust weight, $J$ + BIC + the structure term with $w = 0.5$, ties broken by constants and then nodes (§6.3).
+- *Six candidate sets*, compared on every run: (c) the plain front with the templates, declared the primary method; (a) the four sources pooled, the method of §12.8; (b) the templates alone, a menu of eleven forms scored by the criterion, with no search; (f) the library path with the templates, also without a search; (e) the distilled front with the templates; (p) the plain front alone. A seventh procedure replaces the criterion by a specification test: among the templates, the simplest that the $J$ test does not reject at 5%.
+- *The runs:* 748 at $n = 2000$, on seeds from 100 (no earlier experiment used a seed above 49). **Laws on the menu:** the five laws of the main grid (§8.1) in D1, D2, D3 and the weak-instrument design D5, 20 seeds per cell (the two-regressor law, which has no template, not in D3): 380 runs. **Held-out laws:** the four held-out laws of §8.1 in D1, 20 seeds: 80 runs. **Random laws:** twelve laws drawn at random from the grammar of the search (§8.1), in D1 and in the new design D9, 12 seeds: 288 runs.
+- *The outcomes.* Primary: recovery of the form (§8.1, with the constants of the law counted on its tree). Secondary, which do not depend on counting constants: the exact form with any number of constants; the error of the selected function, RMS$(\hat f - f_0)$ in sd of $f_0$, in the sample and on a grid from the 99th percentile of $X$ to three times it, next to the error of the sieve-2SLS curve of the same run; what the report says against what is true.
+- *The expectations:* that (c) recovers at least as often as (a); that on the laws of the menu (b) recovers at least as often as (c); that off the menu (c) recovers more often than (b) and (f). Comparisons are paired over runs, with exact two-sided tests on the discordant pairs.
+- *The rule that names the method:* it is (c) unless (a) recovers the form in more of the one-regressor runs and the paired test has $p < 0.05$, in which case it remains (a); the same, separately, for the two-regressor law, where (c) is the plain front and (a) the plain front with the distilled front. If the method changes, the applications are selected again with its candidates and both selections are reported.
+
+**Recovery of the form** (748 runs analysed, no errors; 95% Wilson intervals in `summary.md`):
+
+| Runs | $N$ | (c) plain + templates | (a) four sources | (b) templates only | (f) library + templates | (e) distilled + templates | (p) plain only |
+|---|---|---|---|---|---|---|---|
+| Laws on the menu | 320 | 198 (62%) | 152 (48%) | 217 (68%) | 204 (64%) | 161 (50%) | 130 (41%) |
+| Laws off the menu | 368 | 55 (15%) | 90 (24%) | 0 (0%) | 11 (3%) | 83 (23%) | 58 (16%) |
+| – held-out laws | 80 | 39 (49%) | 30 (38%) | 0 (0%) | 11 (14%) | 26 (32%) | 42 (52%) |
+| – random laws | 288 | 16 (6%) | 60 (21%) | 0 (0%) | 0 (0%) | 57 (20%) | 16 (6%) |
+| All one-regressor runs | 688 | 253 (37%) | 242 (35%) | 217 (32%) | 215 (31%) | 244 (35%) | 188 (27%) |
+| Two regressors | 60 | 39 (65%) | 38 (63%) | – | – | 33 (55%) | 39 (65%) |
+
+1. **The decision.** Over the 688 one-regressor runs, (c) recovers the form in 253 and (a) in 242; 59 runs are recovered by (c) only and 48 by (a) only (exact $p = 0.33$). By the rule the method is (c), the plain front with the templates. With two regressors the plain front recovers 39 runs of 60 and the plain front with the distilled front 38 (one run gained, none lost), so the method is the plain front. The four sources pooled are reported as an extension.
+2. **The equality of the totals is the sum of two opposite differences.** On the laws of the menu (c) recovers 62% of runs and (a) 48% (47 runs recovered only by (c), 1 only by (a); $p < 0.001$). Off the menu (a) recovers 24% and (c) 15% (47 only by (a), 12 only by (c); $p < 0.001$), and on the random laws 21% against 6% (47 against 3). The first expectation held on the menu and on the held-out laws (9 against 0) and failed on the random laws.
+3. **The other two expectations held.** On the laws of the menu the templates alone recover more often than the method, 68% against 62% (19 runs recovered only by the menu, none only by the method). Off the menu the templates recover nothing and the library path 11 runs of 368, all of them the one held-out law that is linear in a library term; the method recovers 55.
+4. **A menu with a specification test does no better than the menu with the criterion:** 193 of 320 on the menu (60%, against 68%) and none off it, where it rejects every form in 216 of 368 runs (59%) and returns a wrong one in the rest.
+5. **What the distilled front adds and what it costs.** Three random laws account for most of the gain off the menu, $\log(3.5x + 0.6)$, $\log(3.2/(x + 0.7))$ and $0.164(x + \log x)$ (19, 16 and 17 runs of 24 with the pool; 0, 2 and 12 with the method), and in D9 the pool recovers a random law in 31 runs of 144 and the method in 2. Its cost is on the simple laws: for the kink law under strong instruments the method recovers 22 runs of 60 and the pool 5, for the power law 58 and 50. The pool holds a median of 35 candidates per run and the method 19: more candidates bring more wrong formulas that the moments barely separate from the law (the complexity channel of §7).
+6. **Two conclusions, kept apart.** The pre-specified one: the method evaluated in the rest of this section and applied to the data is the plain search with the templates. The one that is not pre-specified, a finding to be tested: a researcher who has reason to think the law is not among the textbook forms should add the distilled front, at the price measured here on the laws that are.
+
+**By law** (the method; the pool in parentheses; strong instruments are D1–D3 pooled, 60 runs per law and 40 for the two-regressor law; weak is D5, 20 runs; held-out laws in D1, 20 runs; random laws in D1 and D9 pooled, 24 runs each):
+
+| Law | Strong instruments | Weak instrument |
+|---|---|---|
+| $1 + 2\log x$ | 59 (57) | 20 (15) |
+| $2x^{0.7}$ | 58 (50) | 7 (4) |
+| $x - 0.8\max(x - 1.5, 0)$ | 22 (5) | 0 (0) |
+| $3x/(1 + x)$ | 32 (21) | 0 (0) |
+| $1.5\,x_1^{0.3}x_2^{0.5}$ | 39 (38) | 0 (0) |
+
+| Held-out law (D1) | Recovered, of 20 | | Random law | Recovered, of 24 | | Random law | Recovered, of 24 |
+|---|---|---|---|---|---|---|---|
+| $3 - 1.2/x$ | 20 (19) | | $(\log x - 2.7)/(e^x + 0.833)$ | 0 (0) | | $(e^x - 0.385x)/x^{0.8x}$ | 0 (0) |
+| $1 + 2x^{0.4}$ | 18 (11) | | $0.164(x + \log x)$ | 12 (17) | | $\log x - 1.4 + 2.46e^{-x}$ | 1 (3) |
+| $2\log(1 + 1.5x)$ | 1 (0) | | $\exp(-0.357x(x - 2.4))$ | 0 (1) | | $\exp((x + 1.6)^{1.8 - x})$ | 0 (0) |
+| $3(1 - e^{-0.8x})$ | 0 (0) | | $\log(3.2/(x + 0.7))$ | 2 (16) | | $0.5/(0.4 - x^x)$ | 0 (0) |
+| | | | $\log(3.5x + 0.6)$ | 0 (19) | | $\log x/(0.571x + 0.857)$ | 0 (2) |
+| | | | $0.8^{e^x} + 0.8x - \log x$ | 0 (0) | | $0.7x - \exp(0.5^x)$ | 1 (2) |
+
+- With strong instruments the method recovers the log, power and two-regressor laws in 97–98% of runs (59 and 58 of 60, 39 of 40), the saturation law in 53% and the kink law in 37%.
+- Under the weak instrument it recovers the log law in all 20 runs and the power law in 7, with functions that are 0.18 and 0.24 sd from the law: a recovered form is not an estimated function there.
+- Of the held-out laws two are recovered almost always and two almost never; of the twelve random laws the method recovers one in half of its runs and the other eleven in 4 runs of 264, and five are recovered by no candidate set in any run. A law drawn at random from the grammar is, as a rule, not recovered.
+
+**The function, against a nonparametric estimate** (error of the selected function in sd of $f_0$; the sieve column is the sieve-2SLS curve of the same run, with the same instruments):
+
+| Runs | $N$ | Median: (c) | (a) | (b) | Sieve | 90th percentile: (c) | (a) | Sieve | (c) below the sieve |
+|---|---|---|---|---|---|---|---|---|---|
+| *In the sample* | | | | | | | | | |
+| Laws on the menu, strong instruments | 240 | 0.03 | 0.04 | 0.02 | 0.10 | 0.18 | 0.19 | 0.28 | 85% |
+| Laws on the menu, weak instrument | 80 | 0.50 | 0.51 | 0.47 | 0.43 | 0.62 | 0.62 | 1.02 | 72% |
+| Held-out laws | 80 | 0.07 | 0.07 | 0.13 | 0.11 | 0.13 | 0.13 | 0.19 | 79% |
+| Random laws, D1 | 144 | 0.12 | 0.10 | 0.32 | 0.18 | 0.48 | 0.34 | 0.46 | 67% |
+| Random laws, D9 | 144 | 0.14 | 0.10 | 0.33 | 0.15 | 0.44 | 0.34 | 0.45 | 57% |
+| All one-regressor runs | 688 | 0.09 | 0.08 | 0.14 | 0.15 | 0.49 | 0.38 | 0.45 | 73% |
+| *Beyond the sample* | | | | | | | | | |
+| Laws on the menu, strong instruments | 240 | 0.07 | 0.11 | 0.07 | 0.46 | 0.90 | 1.00 | 1.42 | 80% |
+| Laws on the menu, weak instrument | 80 | 1.79 | 1.79 | 1.86 | 1.53 | 2.59 | 2.59 | 4.79 | 54% |
+| Held-out laws | 80 | 0.26 | 0.22 | 0.49 | 0.24 | 0.50 | 0.52 | 0.61 | 68% |
+| Random laws, D1 | 144 | 0.11 | 0.06 | 0.29 | 0.44 | 0.75 | 0.51 | 1.50 | 81% |
+| Random laws, D9 | 144 | 0.16 | 0.05 | 0.32 | 0.51 | 0.80 | 0.67 | 1.37 | 78% |
+| All one-regressor runs | 688 | 0.15 | 0.12 | 0.30 | 0.48 | 1.46 | 1.50 | 1.74 | 75% |
+
+- The formula is closer to the law than the sieve curve in 505 of the 688 one-regressor runs (73%), and in 179 of the 288 random-law runs (62%), of which the method recovers almost none. Beyond the sample the median error is 0.15 against 0.48.
+- The upper tail is not better than the sieve's: on the random laws the 90th percentile of the method's error is 0.44–0.48 and the sieve's 0.45–0.46. A wrong formula can be as wrong as a nonparametric estimate.
+- The pool has smaller errors than the method on the random laws (a median of 0.10; 0.05–0.06 beyond the sample), the gain of point 5 in another unit. A menu without a search is a poor estimate of a function that is not on it: 0.32–0.33 on the random laws, about twice the sieve's error.
+
+**What the report says and what is true** (the report of the method; counts of runs; "within 0.2 sd" was added after the results were seen, because 0.2 is the threshold $\tau$ of the report; the other columns were specified in advance):
+
+| Runs | Verdict | $N$ | Form recovered | Within 0.1 sd | Within 0.2 sd | Median error | True form among the candidates |
+|---|---|---|---|---|---|---|---|
+| Laws on the menu (320) | concordant | 184 | 146 (79%) | 157 (85%) | 179 (97%) | 0.02 | 184 |
+| | discordant | 115 | 50 (43%) | 26 (23%) | 59 (51%) | 0.20 | 115 |
+| | rejected | 21 | 2 (10%) | 7 (33%) | 11 (52%) | 0.19 | 21 |
+| Held-out laws (80) | concordant | 50 | 37 (74%) | 50 (100%) | 50 (100%) | 0.03 | 42 |
+| | discordant | 28 | 2 (7%) | 10 (36%) | 26 (93%) | 0.12 | 13 |
+| | rejected | 2 | 0 | 1 | 2 | 0.09 | 0 |
+| Random laws (288) | concordant | 137 | 14 (10%) | 85 (62%) | 123 (90%) | 0.08 | 14 |
+| | discordant | 105 | 2 (2%) | 23 (22%) | 57 (54%) | 0.18 | 2 |
+| | rejected | 46 | 0 | 11 (24%) | 16 (35%) | 0.33 | 0 |
+| All, one regressor (688) | concordant | 371 | 197 (53%) | 292 (79%) | 352 (95%) | 0.04 | 240 |
+| | discordant | 248 | 54 (22%) | 59 (24%) | 142 (57%) | 0.18 | 130 |
+| | rejected | 69 | 2 (3%) | 19 (28%) | 29 (42%) | 0.32 | 21 |
+| Two regressors (60) | concordant | 41 | 39 (95%) | 39 (95%) | 40 (98%) | 0.03 | 39 |
+| | discordant | 13 | 0 | 0 | 0 | 0.59 | 0 |
+| | rejected | 6 | 0 | 0 | 0 | 0.60 | 0 |
+
+- **"Concordant" is a statement about the function, and as such it is reliable.** Of the 371 one-regressor runs reported as concordant, the selected function is within 0.2 sd of the law in 352 (95%) and within 0.1 in 292 (79%). In the 240 of them in which a candidate has the true form, the case that Proposition 5 covers, it is farther than 0.2 in 5 (2%). In the 131 in which no candidate has the true form, which no result covers, 79 are within 0.1 sd.
+- **"Concordant" is not a statement about the form.** The selected formula has the form of the law in 79% of the concordant runs on the laws of the menu, 74% on the held-out laws and 10% on the random laws: 197 of 371 overall. On a law the search does not reach, the candidates that survive the test are approximations that agree with each other.
+- **The report separates good estimates from bad ones.** The median error is 0.04 for concordant runs, 0.18 for discordant ones and 0.32 for rejected ones. Under the weak instrument none of the 80 one-regressor runs is reported as concordant (72 discordant, 8 rejected). The verdict is conservative on forms: 54 of the 248 discordant runs have the true form. In D3 the report is concordant in 77 runs of 80.
+- When a candidate of the method has the form (391 runs), the confidence set contains a formula with the true form in 388 (99%).
+- With two regressors the verdict and the form go together: 39 of the 41 concordant runs have the true form and none of the 19 others.
+
+**Inference without assuming the selected form** (`phase12_inference.py`; share of nominal 95% intervals that contain the value of the law, in percent). Theorem 1 (iii) justifies intervals on a sample not used for selection when the selected form is true, and §12.4 tests it under that condition. Here the formula the method selected in each one-regressor run, right or wrong, is estimated by two-step GMM on an independent sample of the same design and size (seed + 100,000), with delta-method intervals for the function at the quartiles of $X$ and for the elasticity at the median; 686 runs, two of the 688 having failed numerically.
+
+| Runs | $N$ | Independent sample: $f(q_{25})$ | $f(q_{50})$ | $f(q_{75})$ | Elasticity | Selection sample: $f(q_{25})$ | $f(q_{50})$ | $f(q_{75})$ | Elasticity | $J$ rejects |
+|---|---|---|---|---|---|---|---|---|---|---|
+| All runs | 686 | 46 | 58 | 47 | 44 | 51 | 60 | 49 | 46 | 22 |
+| Laws on the menu, strong instruments | 239 | 62 | 74 | 76 | 63 | 75 | 81 | 78 | 70 | 13 |
+| Laws on the menu, weak instrument | 80 | 16 | 48 | 16 | 16 | 10 | 42 | 11 | 8 | 18 |
+| Laws off the menu | 367 | 42 | 49 | 35 | 38 | 44 | 50 | 38 | 39 | 28 |
+| Form recovered | 253 | 76 | 83 | 87 | 79 | 85 | 87 | 87 | 84 | 7 |
+| Form recovered, strong instruments | 226 | 81 | 85 | 92 | 84 | 93 | 89 | 94 | 92 | 5 |
+| Form not recovered | 433 | 28 | 43 | 24 | 24 | 31 | 45 | 27 | 24 | 31 |
+| – of which within 0.1 sd of the law | 142 | 48 | 44 | 35 | 46 | 54 | 43 | 42 | 50 | 24 |
+| Reported concordant | 371 | 63 | 64 | 67 | 63 | 70 | 66 | 69 | 64 | 14 |
+| Reported discordant | 248 | 30 | 55 | 28 | 25 | 32 | 60 | 29 | 28 | 21 |
+| Reported rejected | 67 | 12 | 33 | 7 | 10 | 12 | 30 | 12 | 15 | 66 |
+
+- **The intervals contain the law far less often than 95%:** 46–58% for the function and 44% for the elasticity over all runs. When the form is recovered under strong instruments they cover in 81–92% of runs; when it is not, in 24–43%, including the runs whose formula is within 0.1 sd of the law (35–48%). The interval of a wrong formula is an interval for its own pseudo-true value, and its width is smaller than the distance from that value to the law.
+- **Sample splitting removes the effect of the selection and does nothing about the approximation error**, which is the larger: the two halves of the table differ by a few points and both are far from 95%.
+- **Even for a recovered form the intervals are short of nominal.** For the law's own form, on 150 fresh samples per cell (log and power laws in D1–D3; `phase12_oracle.py`, written after the results were read), the same intervals cover in 89–96% of cases for the function and 86–95% for the elasticity. The difference is not traced.
+- **Reading.** The standard errors are valid for the constants of the selected formula if that formula is the law, which the data cannot establish; they should not be reported as confidence intervals for the structural function. For the function the statement the method can make is the report's: agreement of the surviving candidates to within $\tau$.
+
+**Food at home on ENIGH across instrument sets and household sizes** (`phase12_enigh.py`; the candidates are those of the full-sample run of §12.9 with the pool, nothing is searched again; distance is the RMS difference from the function of the application over the households of the row, in sd of that function; S statistics of the fixed forms with their constants refitted in the row; bold: rejected):
+
+| Variant | Households | $K$ | Selected formula | Verdict | Distance | Critical value | Form of the application | Working–Leser | Quadratic |
+|---|---|---|---|---|---|---|---|---|---|
+| The application | 32,007 | 32 | $-0.765 + 6.49/\max(4.95, x)$ | concordant | 0 | 46.2 | 30.1 | **70.5** | **54.2** |
+| Fewer instruments | 32,007 | 8 | $\max(0.123,\ 0.673 + \log x - 0.357x)$ | concordant | 0.16 | 15.5 | 11.1 | **50.5** | **36.0** |
+| | 32,007 | 16 | $\max(0.083,\ -0.805 + 6.72/\max(5.02, x))$ | discordant | 0.05 | 26.3 | 13.8 | **55.0** | **38.4** |
+| | 32,007 | 24 | $-0.769 + 6.51/\max(4.96, x)$ | concordant | 0.01 | 36.4 | 19.5 | **59.7** | **43.9** |
+| More instruments | 32,007 | 48 | $\max(0.082,\ -0.804 + 6.72/\max(5.02, x))$ | discordant | 0.05 | 65.2 | 42.2 | **83.5** | **66.9** |
+| Three members or fewer | 13,462 | 24 | $-0.758 + 6.27/\max(4.67, x)$ | concordant | 0.27 | 36.4 | 21.3 | **52.8** | 32.4 |
+| Four members | 10,708 | 22 | $\max(0.105,\ 0.684 + \log x - 0.357x)$ | concordant | 0.19 | 33.9 | 19.2 | **42.3** | 31.4 |
+| Five members or more | 7,837 | 20 | $\max(0.133,\ 0.608 + \log x - 0.340x)$ | discordant | 0.33 | 31.4 | 10.2 | 16.7 | 16.4 |
+
+- In every row with all households the Working–Leser line and the quadratic are rejected, the form of the application is not, and the selected function is within 0.16 sd of the application's. The formula is not the same: the application's with 24 instruments, the application's with a floor with 16 and 48 (the variant the choice of penalty produced in §12.10; verdict discordant), and another form with 8.
+- By household size the functions differ more (0.19–0.33 sd), so the pooled formula averages curves that depend on the composition of the household. The form of the application passes in every group; the line is not rejected among the households of five or more, and the quadratic in none of the three groups.
+- This is the comparison across instrument bases listed as not done in §12.9. What the data support is a set of formulas that describe one function, not one formula.
+
+**The applications selected again with the candidates of the method** (`phase12_apps.py`; point 4 of the rule). Every run reads the fronts its original script saved and is scored as that script does (same data, instruments, $K$, clustering, weight, seeds and tests), with the candidates restricted to the plain front and the templates; nothing is searched. "The pool" is the saved run with the four sources, "the method" the same run with the two. The tests of the fixed forms do not involve the candidates: recomputed, their rejections agree with the saved ones in every run of the four applications of the table.
+
+| Application | Runs | Same selected formula | Verdicts, concordant / discordant / rejected: pool → method |
+|---|---|---|---|
+| Engel curves, FES (§12.5) | 21 | 14 | 1 / 17 / 3 → 1 / 15 / 5 |
+| Engel curves, ENIGH (§12.9) | 24 | 11 | 6 / 6 / 12 → 8 / 3 / 13 |
+| Orange juice (the second run, §12.10) | 22 | 17 | 0 / 22 / 0 → 0 / 21 / 1 |
+| Simulation calibrated to ENIGH, the whole method (§12.10) | 60 | 48 | 52 / 0 / 8 → 49 / 0 / 11 |
+
+- **Where the selection changes, the pool's selection had come from the distilled front or the library path.** In every application, each run whose pool selection had been proposed by the plain front or a template keeps it (14 of 14, 11 of 11, 14 of 14 and 48 of 48 runs).
+- **FES.** The one concordant run is the same, fuel for couples without children, with another formula: the hyperbola template $0.115/(x - 3.37)$ in place of $(\log x)^{-5.5}$. The known answers of §12.5 rest on the tests of the two fixed forms and do not change (Working–Leser rejected in 3 runs, the quadratic in none).
+- **ENIGH, food at home in the full sample.** The method selects $\max(0.115,\ 0.663 + \log x - 0.355x)$ from the plain front: concordant; S = 38.9 against 46.2; none of its 17 other candidates passes; Anderson–Rubin intervals of the constants [0.09, 0.14], [0.62, 0.72] and [−0.364, −0.347]. The pool's selection is the formula of §12.9, $-0.765 + 6.49/\max(4.95, x)$, from the distilled front. The two are 0.16 sd apart over the sample, and describe the departure from the Working–Leser line in opposite ways: one has a flat segment at low expenditure and is convex above it, the other is concave with a floor at high expenditure. What the two analyses share is the function between the tails and the rejection of the two textbook forms (70.5 and 54.2 under both); the curvature and the place of the kink are not determined by these data. Working–Leser is rejected in 19 of the 24 runs and the quadratic in 17, whatever the candidates. The figure of §12.10 (`paper/figures/enigh_food.pdf`) draws both selections.
+
+  | Share | Selected by the method, all households | Source | Verdict: all / no minors / with minors | Distance from the pool's selection |
+  |---|---|---|---|---|
+  | food at home | $\max(0.115,\ 0.663 + \log x - 0.355x)$ | plain | concordant / concordant / concordant | 0.16 / 0.20 / 0.13 |
+  | food away | $-0.166 + 0.0376x$ | plain, template | concordant / concordant / rejected | 0 / 0 / 0 |
+  | clothing | $0.0069x$ | plain | rejected / concordant / rejected | 0.92 / 0 / 0 |
+  | energy | $0.133 - 0.0138\max(5.97, x)$ | plain | rejected / discordant / discordant | 0.85 / 0.11 / 0.81 |
+  | public transport | $0.0024/\max(0.045, x - 6.25)$ | plain | rejected / rejected / concordant | 0 / 0.58 / 0.39 |
+  | vehicle fuel | $5.9\times10^{-9}/(4.6\times10^{-8} + e^{-2.97x})$ | template | rejected / rejected / rejected | 0.14 / 0 / 0.25 |
+  | communications | $-1.66 + 1.88\log x - 0.515(\log x)^2$ | template | rejected / discordant / concordant | 0 / 0 / 0.19 |
+  | leisure | $1.4\times10^{-5}/(3.0\times10^{-4} + e^{-1.25x})$ | template | rejected / rejected / rejected | 0.19 / 0 / 0 |
+
+- **ENIGH, the hold-out check.** The fronts of the first-half searches were not saved. In 6 of the 8 shares the first-half selection had been proposed by the plain front or a template, so it is the method's selection too and its test on the second half is that of §12.10; for public transport and vehicle fuel it had come from the distilled front alone and the method's selection is not known.
+- **Orange juice.** 21 runs discordant and one rejected: a line in the price replaces a constant that only the distilled front had proposed, and fails its S test.
+- **The calibrated simulation.** With the line planted, 19 of 20 runs select the line (17 with the pool); with the quadratic planted, all 20 select the one-constant $c - \log x$ under both; with the kink formula planted, no run selects the planted form (1 with the pool) and one selects a formula with a kink (5 with the pool), 10 runs are concordant and 10 rejected.
+- **Angrist–Krueger** (`phase12_ak.py`). The run of §12.5 saved its selection and not its fronts, and had no templates, so it was made again with the candidates of the method: one new plain search, whose front has six members, and the eleven templates. The selections and the verdicts are those of §12.5. With the 30 contrasts the selection is $\log(0.075(s + 1))$, discordant, with 7 of the 14 other candidates not rejected, the farthest 1.15 sd away; with the 3 contrasts it is the constant, which fails its S test at the margin (9.6 against 9.5), with 8 of the 14 others not rejected, the farthest 4.5 sd away.
+
+**Search time and candidates.** Median seconds per run: 10.7 for the plain search and 11.2 for the distilled one; 39.7 for scoring the candidates and 8.9 for the report.
+
+**Not done.** One sample size; two levels of instrument strength (the ladder of §12.8 is the evidence in between, for the pool); one regressor in all but one law; twelve random laws from one grammar and one generator seed. The reading that the distilled front should be added off the menu was not pre-specified. The checks of the applications in §12.10 (critical value, optimizer, penalty, the calibrated tests) were made with the pool's selections and were not repeated for the method's.
 
 ## 13. Code
 
@@ -1082,13 +1290,13 @@ For referees and replicators, [REPLICATION.md](REPLICATION.md) has the exact sof
 
 ```
 src/symiv/
-  dgp/            laws and designs D1-D6 (§8.1, §8.2)
+  dgp/            laws and designs D1-D6 and D9 (§8.1, §8.2)
   criteria/       instrument bases, Nystrom features, the criterion ||A'r||^2 / n (§6.2)
   gmm.py          GMM refit with bounded constants; Hansen's J with the pilot robust weight (pilot_weight) or the
                   candidate's own two-step weight (§6.3)
   selection.py    MMSC selection over the Pareto front (defaults: pilot robust weight, structure term 0.5);
                   least-squares selection for plain SR (§6.3)
-  recovery.py     form recovery and SRBench's SymPy check (§8.1)
+  recovery.py     form recovery, with the constants of a law counted on its tree, and SRBench's SymPy check (§8.1)
   metrics.py      function, extrapolation and elasticity errors; implied constants (§8.1)
   diagnostics.py  success / search failure / statistical failure (§7)
   identification.py  after selection: first-stage F, AR intervals, the formula confidence set and a verdict (§6.4)
@@ -1123,12 +1331,20 @@ experiments/
   phase11_calibrated.py  Phase 11: a simulation calibrated to the ENIGH food-at-home sample: the S tests (part A) and the whole method (part B) (§12.10)
   phase11_rerun.py    Phase 11: Phases 2 and 3 again with every front saved and both selection rules; phase11_rerun_report.py writes phase11/rerun.md (§12.10)
   phase11_oj.py       Phase 11: the orange-juice application again with every front and scored candidate saved; both BIC terms (§12.10)
+  phase12.py          Phase 12: the confirmatory evaluation, specified before its data: --part laws (the random laws), search, compute (six candidate sets on each saved search), report (§12.11)
+  phase12_report.py   Phase 12: the tables of phase12/summary.md (called by phase12.py --part report)
+  phase12_inference.py  Phase 12: the selected formula estimated on an independent sample, right or wrong; --report writes phase12/inference.md (§12.11)
+  phase12_oracle.py   Phase 12: coverage of the same intervals for the law's own form; writes phase12/oracle.md (§12.11)
+  phase12_tables.py   Phase 12: writes the rows of the paper's confirmatory tables into paper/sections/confirmatory.tex, and phase12/facts.json
+  phase12_enigh.py    Phase 12: ENIGH food at home across numbers of instruments and household sizes, on the saved candidates (§12.11)
+  phase12_apps.py     Phase 12: the applications selected again with the plain front and the templates from the saved searches: --part run, report (§12.11)
+  phase12_ak.py       Phase 12: the Angrist–Krueger stress test again with one new plain search and the templates (§12.11)
   fetch_data.py       downloads the four public application files into data/ (§8.3)
-  phase2/ ... phase11/  one JSON record per run, and summary.md
+  phase2/ ... phase12/  one JSON record per run, and summary.md; phase12/DECISION.md is the rule that names the method
 tests/            pytest; `pytest -m julia` runs the PySR tests, `pytest -m slow` the DeepIV test
 THEORY.md         Phase 5: assumptions, theorems and proofs (§7)
 lean/             Lean 4 + Mathlib formalization of the deterministic content of the theory: one file per result (except Lemma 2, Corollary 1.1 and Lemma 4(b)) under SymbolicIV/, FORMALIZATION_PLAN.md, REPORT.md (the 7 GB build cache under lean/.lake is git-ignored)
-data/             third-party application data, downloaded by fetch_data.py and git-ignored: ak91.dta, engel95.csv (§8.3)
+data/             third-party application data, downloaded by fetch_data.py and git-ignored: ak91.dta, engel95.csv, enigh2022.csv, orangejuice_yx.csv (§8.3)
 paper/            the working paper: main.tex, sections/*.tex, references.bib, build.cmd / build.sh, main.pdf; SUBMISSION.md
                   has the SSRN, MPRA and Zenodo steps; LICENSE.md (CC BY 4.0)
 replication/      frozen Python and Julia environments, checksums of every result file, clear_results.py, run_all.cmd / .sh
@@ -1167,9 +1383,16 @@ python experiments/phase8_commonscale.py --workers 8; then --report             
 python experiments/phase8_hetero.py --part search; then --part analyze --workers 8; --part report      # about 3 h 40 min
 python experiments/phase8_sandwich.py             # about 1 minute; no searches, regenerates the data of the 360 runs from their seeds
 python experiments/phase9.py --part search; then --part analyze --workers 8; --part report             # about 9 hours
+python experiments/phase12.py --part laws; then --part search                                          # 748 searches, about 4 h 40 min
+python experiments/phase12.py --part compute --workers 6; then --part report                           # about 14 hours summed over the runs
+python experiments/phase12_inference.py --workers 6; then --report; python experiments/phase12_oracle.py   # minutes
+python experiments/phase12_enigh.py                                                                    # about 1 h 20 min; no searches
+python experiments/phase12_apps.py --part run --workers 5; then --part report                          # about 1 h 40 min; no searches
+python experiments/phase12_ak.py                                                                       # about 12 minutes; one search
+python experiments/phase12_tables.py                                                                   # seconds; rewrites the table rows of the paper
 ```
 
-The times are measured with 8 workers on the machine described in REPLICATION.md §3, which has every step's time. The scripts of §12.1 and §12.2 (`phase2.py`, `phase3.py`) pin the selection rule those experiments were run with, the two-step statistic with BIC and no structure term, so that rerunning them reproduces their tables; every later script uses the defaults of `symiv.selection`.
+The times are measured with 8 workers on the machine described in REPLICATION.md §3 (those of `phase12*.py` with the workers shown), which has every step's time, including the applications and checks of §12.9 and §12.10, which are not listed here. The scripts of §12.1 and §12.2 (`phase2.py`, `phase3.py`) pin the selection rule those experiments were run with, the two-step statistic with BIC and no structure term, so that rerunning them reproduces their tables; every later script uses the defaults of `symiv.selection`.
 
 Phase 4 runs for longer than a terminal session should be trusted with. On Windows, start each search as a detached process with logs, e.g. `Start-Process .venv\Scripts\python.exe -ArgumentList "-u","experiments\phase4.py",... -WindowStyle Hidden -RedirectStandardOutput experiments\phase4\logs\search-0.out.log -RedirectStandardError experiments\phase4\logs\search-0.err.log`; elsewhere use `nohup ... &`. Every script skips finished runs, so an interrupted job resumes where it stopped. `logs/` is git-ignored.
 

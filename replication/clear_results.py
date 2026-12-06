@@ -16,11 +16,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PATTERNS = ("*.jsonl", "*.json", "*.md", "*.png")
+# Not results: the rule that names the method was written before the results of Phase 12 and no script regenerates it.
+KEEP = {"experiments/phase12/DECISION.md"}
 
 
 def result_files() -> list[Path]:
     dirs = sorted(d for d in ROOT.glob("experiments/phase*") if d.is_dir())
-    return sorted(p for d in dirs for pat in PATTERNS for p in d.glob(pat))
+    files = sorted(p for d in dirs for pat in PATTERNS for p in d.glob(pat))
+    return [p for p in files if p.relative_to(ROOT).as_posix() not in KEEP]
 
 
 def main() -> None:
