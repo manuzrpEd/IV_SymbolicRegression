@@ -1,0 +1,54 @@
+{
+ "n_runs": 748,
+ "concordant_within02_with_form": [
+  5,
+  240
+ ],
+ "verdict_by_design": {
+  "D1": {
+   "identified": 175,
+   "weakly identified": 108,
+   "rejected": 21
+  },
+  "D2": {
+   "identified": 50,
+   "weakly identified": 20,
+   "rejected": 10
+  },
+  "D3": {
+   "identified": 77,
+   "weakly identified": 2,
+   "rejected": 1
+  },
+  "D5": {
+   "identified": 0,
+   "weakly identified": 72,
+   "rejected": 8
+  },
+  "D9": {
+   "identified": 69,
+   "weakly identified": 46,
+   "rejected": 29
+  }
+ },
+ "median_candidates": {
+  "c": 19.0,
+  "a": 35.0,
+  "b": 11.0,
+  "f": 19.0,
+  "e": 20.0,
+  "p": 8.0
+ },
+ "strong_menu_c": [
+  171,
+  240
+ ],
+ "strong_menu_a": [
+  133,
+  240
+ ],
+ "strong_menu_b": [
+  187,
+  240
+ ]
+}

@@ -18,3 +18,15 @@ The paper reports one method. Which candidate set that method uses is decided by
 
 Whatever the outcome, every arm's recovery and function error is reported for every group of runs, as listed in
 `phase12.py` and computed by `phase12_report.py`.
+
+## Outcome (added after the results)
+
+One regressor (688 runs): arm (c) recovers the form in 253 runs and arm (a) in 242; 59 runs are recovered by (c)
+only and 48 by (a) only (exact two-sided p = 0.33). By rule 1 the method is arm (c), the plain front with the
+templates. Two regressors (60 runs): the plain front recovers 39 and the plain front with the distilled front 38;
+by rule 2 the method is the plain front. By rule 4 the applications are selected again with the candidates of (c)
+(`phase12_apps.py`) and both selections are reported.
+
+The equality over all runs is the sum of two opposite differences, each significant: on the laws of the menu (c)
+recovers 198 of 320 runs and (a) 152; off the menu (a) recovers 90 of 368 and (c) 55 (random laws: 60 and 16 of
+288). The paper reports both sets in every table of the confirmatory section.
