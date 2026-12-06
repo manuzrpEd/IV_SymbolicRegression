@@ -65,21 +65,21 @@ Laws and designs fixed before these runs and used in no earlier experiment. D7: 
 
 | Cell | Runs | Coverage: base / method | Recovery: base | **Recovery: method** | Recovery: truth left out | Median error of the method's pick | Extrapolation error |
 |---|---|---|---|---|---|---|---|
-| D1 · 2 log(1 + 1.5x) | 30 | 0% / 0% | 0/30 (0%, 0–11) | **0/30 (0%, 0–11)** | – | 0.073 | 0.388 |
+| D1 · 2 log(1 + 1.5x) | 30 | 63% / 63% | 3/30 (10%, 3–26) | **1/30 (3%, 1–17)** | – | 0.073 | 0.388 |
 | D1 · 3 − 1.2 / x | 30 | 100% / 100% | 29/30 (97%, 83–99) | **29/30 (97%, 83–99)** | – | 0.006 | 0.003 |
-| D1 · 3 (1 − exp(−0.8x)) | 30 | 0% / 0% | 0/30 (0%, 0–11) | **0/30 (0%, 0–11)** | – | 0.123 | 0.208 |
+| D1 · 3 (1 − exp(−0.8x)) | 30 | 27% / 27% | 0/30 (0%, 0–11) | **0/30 (0%, 0–11)** | – | 0.123 | 0.208 |
 | D1 · 1 + 2 x^0.4 | 30 | 100% / 100% | 8/30 (27%, 14–44) | **8/30 (27%, 14–44)** | – | 0.105 | 0.378 |
 | D7 · 1 + 2 log x | 30 | 100% / 100% | 30/30 (100%, 89–100) | **30/30 (100%, 89–100)** | 30/30 (100%, 89–100) | 0.014 | 0.032 |
 | D7 · 2 x^0.7 | 30 | 100% / 100% | 30/30 (100%, 89–100) | **30/30 (100%, 89–100)** | 30/30 (100%, 89–100) | 0.014 | 0.028 |
-| D7 · 2 log(1 + 1.5x) | 30 | 0% / 0% | 0/30 (0%, 0–11) | **0/30 (0%, 0–11)** | – | 0.089 | 0.443 |
+| D7 · 2 log(1 + 1.5x) | 30 | 17% / 17% | 0/30 (0%, 0–11) | **0/30 (0%, 0–11)** | – | 0.089 | 0.443 |
 | D7 · 3 − 1.2 / x | 30 | 100% / 100% | 30/30 (100%, 89–100) | **30/30 (100%, 89–100)** | 1/1 (100%, 21–100) | 0.005 | 0.001 |
-| D7 · 3 (1 − exp(−0.8x)) | 30 | 0% / 0% | 0/30 (0%, 0–11) | **0/30 (0%, 0–11)** | – | 0.337 | 1.604 |
+| D7 · 3 (1 − exp(−0.8x)) | 30 | 3% / 3% | 1/30 (3%, 1–17) | **0/30 (0%, 0–11)** | – | 0.337 | 1.604 |
 | D7 · 1 + 2 x^0.4 | 30 | 97% / 97% | 2/30 (7%, 2–21) | **2/30 (7%, 2–21)** | – | 0.192 | 0.593 |
 | D8 · 1 + 2 log x | 30 | 100% / 100% | 30/30 (100%, 89–100) | **30/30 (100%, 89–100)** | 30/30 (100%, 89–100) | 0.017 | 0.034 |
 | D8 · 2 x^0.7 | 30 | 100% / 100% | 25/30 (83%, 66–93) | **25/30 (83%, 66–93)** | 25/30 (83%, 66–93) | 0.003 | 0.005 |
-| D8 · 2 log(1 + 1.5x) | 30 | 0% / 0% | 0/30 (0%, 0–11) | **0/30 (0%, 0–11)** | – | 0.079 | 0.088 |
+| D8 · 2 log(1 + 1.5x) | 30 | 77% / 77% | 12/30 (40%, 25–58) | **12/30 (40%, 25–58)** | – | 0.079 | 0.088 |
 | D8 · 3 − 1.2 / x | 30 | 100% / 100% | 30/30 (100%, 89–100) | **30/30 (100%, 89–100)** | – | 0.018 | 0.012 |
-| D8 · 3 (1 − exp(−0.8x)) | 30 | 0% / 0% | 0/30 (0%, 0–11) | **0/30 (0%, 0–11)** | – | 0.162 | 0.129 |
+| D8 · 3 (1 − exp(−0.8x)) | 30 | 17% / 17% | 0/30 (0%, 0–11) | **0/30 (0%, 0–11)** | – | 0.162 | 0.129 |
 | D8 · 1 + 2 x^0.4 | 30 | 90% / 90% | 24/30 (80%, 63–90) | **24/30 (80%, 63–90)** | – | 0.021 | 0.051 |
 
 By block (the first row is the main grid's D1 cells, for comparison):
@@ -87,13 +87,13 @@ By block (the first row is the main grid's D1 cells, for comparison):
 | Cell | Runs | Coverage: base / method | Recovery: base | **Recovery: method** | Recovery: truth left out | Median error of the method's pick | Extrapolation error |
 |---|---|---|---|---|---|---|---|
 | Tuning laws, tuning design (D1; log and power laws) | 100 | 100% / 100% | 98/100 (98%, 93–99) | **98/100 (98%, 93–99)** | 98/100 (98%, 93–99) | 0.013 | 0.055 |
-| Held-out laws, tuning design (D1) | 120 | 50% / 50% | 37/120 (31%, 23–40) | **37/120 (31%, 23–40)** | – | 0.078 | 0.240 |
+| Held-out laws, tuning design (D1) | 120 | 72% / 72% | 40/120 (33%, 26–42) | **38/120 (32%, 24–40)** | – | 0.078 | 0.240 |
 | Tuning laws, held-out designs (D7, D8) | 120 | 100% / 100% | 115/120 (96%, 91–98) | **115/120 (96%, 91–98)** | 115/120 (96%, 91–98) | 0.013 | 0.022 |
-| Held-out laws, held-out designs | 240 | 48% / 48% | 86/240 (36%, 30–42) | **86/240 (36%, 30–42)** | 1/1 (100%, 21–100) | 0.083 | 0.109 |
+| Held-out laws, held-out designs | 240 | 62% / 62% | 99/240 (41%, 35–48) | **98/240 (41%, 35–47)** | 1/1 (100%, 21–100) | 0.083 | 0.109 |
 
 Most frequent picks of the method in the held-out cells (form with constants as fitted in one run):
 
-- D1 · 2 log(1 + 1.5x): 30/30 wrong forms (median error 0.073; sources: plain 14, templates 9, distill 7); e.g. `log((x0**0.714942488504915 + 0.882003135291599)**3.00743195663147)`.
+- D1 · 2 log(1 + 1.5x): 29/30 wrong forms (median error 0.074; sources: plain 13, templates 9, distill 7); e.g. `log((x0**0.714942488504915 + 0.882003135291599)**3.00743195663147)`.
 - D1 · 3 − 1.2 / x: 1/30 wrong forms (median error 0.019; sources: library 1); e.g. `0.000242219974601071*x0**2 - 0.00308904799960225*log(x0) + 2.91489510028867 - 1.18261810037697/x0`.
 - D1 · 3 (1 − exp(−0.8x)): 30/30 wrong forms (median error 0.123; sources: templates 12, plain 10, distill 7, library 1); e.g. `2.84654739205636 - 2.96212481461366*exp(-x0)`.
 - D1 · 1 + 2 x^0.4: 22/30 wrong forms (median error 0.115; sources: distill 16, plain 4, templates 1, library 1); e.g. `3.1010943591991*x0**0.275969792135706`.
@@ -101,7 +101,7 @@ Most frequent picks of the method in the held-out cells (form with constants as 
 - D7 · 3 (1 − exp(−0.8x)): 30/30 wrong forms (median error 0.337; sources: templates 13, plain 10, library 4, distill 3); e.g. `0.768940317588701*log(x0) + 1.67332921375755`.
 - D7 · 1 + 2 x^0.4: 28/30 wrong forms (median error 0.201; sources: distill 14, plain 10, templates 4); e.g. `2.66899807830884*(x0 + 0.301251668184463)**0.364701854078178`.
 - D8 · 2 x^0.7: 5/30 wrong forms (median error 0.051; sources: plain 3, distill 2); e.g. `x0**0.764886946749939`.
-- D8 · 2 log(1 + 1.5x): 30/30 wrong forms (median error 0.079; sources: plain 16, distill 14); e.g. `1.95595229232023*log(x0 + 0.654056767012799) + 0.865542942846679`.
+- D8 · 2 log(1 + 1.5x): 18/30 wrong forms (median error 0.123; sources: distill 11, plain 7); e.g. `log(3.0546190109492*x0*(Max(2.67173205221726, x0) - 0.1835233802406))`.
 - D8 · 3 (1 − exp(−0.8x)): 30/30 wrong forms (median error 0.162; sources: distill 12, plain 9, library 7, templates 2); e.g. `3.0077005734747*exp(-0.4884520733538/x0)`.
 - D8 · 1 + 2 x^0.4: 6/30 wrong forms (median error 0.064; sources: plain 3, distill 3); e.g. `2.42599145098331*(x0 + 0.663101597534217)**0.375717830181075`.
 
@@ -119,12 +119,12 @@ Rows: the diagnostic's verdict for the method's pick. "Close" is a wrong form wh
 | Ladder, π = 0.2–0.5 (180) | identified | 17% | **25/30 (83%, 66–93)** | 0% | 17% | 0.032 | 0.178 | 30/30 (100%, 89–100) |
 | Ladder, π = 0.2–0.5 (180) | weakly identified | 82% | **94/147 (64%, 56–71)** | 1% | 35% | 0.079 | 0.280 | 145/147 (99%, 95–100) |
 | Ladder, π = 0.2–0.5 (180) | rejected | 2% | **2/3 (67%, 21–94)** | 0% | 33% | 0.073 | 0.300 | 0/3 (0%, 0–56) |
-| Held-out laws and designs (480) | identified | 60% | **220/287 (77%, 71–81)** | 10% | 13% | 0.015 | 0.122 | 247/247 (100%, 98–100) |
-| Held-out laws and designs (480) | weakly identified | 36% | **12/173 (7%, 4–12)** | 32% | 61% | 0.126 | 0.345 | 36/36 (100%, 90–100) |
-| Held-out laws and designs (480) | rejected | 4% | **6/20 (30%, 15–52)** | 40% | 30% | 0.067 | 0.150 | 8/13 (62%, 36–82) |
-| All runs (1560) | identified | 49% | **589/768 (77%, 74–80)** | 13% | 11% | 0.020 | 0.111 | 725/727 (100%, 99–100) |
-| All runs (1560) | weakly identified | 45% | **227/706 (32%, 29–36)** | 9% | 59% | 0.171 | 0.584 | 523/527 (99%, 98–100) |
-| All runs (1560) | rejected | 6% | **12/86 (14%, 8–23)** | 19% | 67% | 0.292 | 0.633 | 62/72 (86%, 76–92) |
+| Held-out laws and designs (480) | identified | 60% | **228/287 (79%, 74–84)** | 7% | 13% | 0.015 | 0.122 | 273/273 (100%, 99–100) |
+| Held-out laws and designs (480) | weakly identified | 36% | **17/173 (10%, 6–15)** | 29% | 61% | 0.126 | 0.345 | 69/70 (99%, 92–100) |
+| Held-out laws and designs (480) | rejected | 4% | **6/20 (30%, 15–52)** | 40% | 30% | 0.067 | 0.150 | 9/14 (64%, 39–84) |
+| All runs (1560) | identified | 49% | **597/768 (78%, 75–81)** | 12% | 11% | 0.020 | 0.111 | 751/753 (100%, 99–100) |
+| All runs (1560) | weakly identified | 45% | **232/706 (33%, 29–36)** | 8% | 59% | 0.171 | 0.584 | 556/561 (99%, 98–100) |
+| All runs (1560) | rejected | 6% | **12/86 (14%, 8–23)** | 19% | 67% | 0.292 | 0.633 | 63/73 (86%, 77–92) |
 
 By law, among the runs with verdict "identified" (all grids):
 
@@ -135,13 +135,13 @@ By law, among the runs with verdict "identified" (all grids):
 | x − 0.8 max(x − 1.5, 0) | 52 | 3/52 (6%, 2–16) | 0.104 | 0.201 |
 | 3x / (1 + x) | 27 | 7/27 (26%, 13–45) | 0.063 | 0.093 |
 | 1.5 x1^0.3 x2^0.5 | 90 | 77/90 (86%, 77–91) | 0.027 | 0.070 |
-| 2 log(1 + 1.5x) | 34 | 0/34 (0%, 0–10) | 0.081 | 0.156 |
+| 2 log(1 + 1.5x) | 34 | 8/34 (24%, 12–40) | 0.081 | 0.156 |
 | 3 − 1.2 / x | 82 | 81/82 (99%, 93–100) | 0.007 | 0.024 |
 | 3 (1 − exp(−0.8x)) | 4 | 0/4 (0%, 0–49) | 0.108 | 0.253 |
 | 1 + 2 x^0.4 | 55 | 27/55 (49%, 36–62) | 0.061 | 0.270 |
 
-- Runs in which no candidate has the true form: 234; reported "identified": 41/234 (18%, 13–23).
-- True form in the confidence set, over the runs in which it is a candidate: 1310/1326 (99%, 98–99).
+- Runs in which no candidate has the true form: 173; reported "identified": 15/173 (9%, 5–14).
+- True form in the confidence set, over the runs in which it is a candidate: 1370/1387 (99%, 98–99).
 - Weak-instrument runs (D5) flagged as weakly identified or rejected: 250/250 (100%, 98–100).
 
 The report by the outcome of the run. "Flagged" is a verdict of weakly identified or rejected; the last column is over the runs in which the true form is a candidate.
@@ -154,15 +154,15 @@ The report by the outcome of the run. "Flagged" is a verdict of weakly identifie
 | Main grid, D1–D4 | form recovered | 419 | 75 (18%) | 4 (1%) | 418 of 419 |
 | Main grid, D1–D4 | true form a candidate, not selected | 230 | 124 (54%) | 21 (9%) | 226 of 230 |
 | Main grid, D1–D4 | true form not a candidate | 1 | 0 (0%) | 0 (0%) | – |
-| Held-out laws and designs | form recovered | 238 | 18 (8%) | 6 (3%) | 233 of 238 |
-| Held-out laws and designs | true form a candidate, not selected | 58 | 31 (53%) | 7 (12%) | 58 of 58 |
-| Held-out laws and designs | true form not a candidate | 184 | 144 (78%) | 7 (4%) | – |
+| Held-out laws and designs | form recovered | 251 | 23 (9%) | 6 (2%) | 246 of 251 |
+| Held-out laws and designs | true form a candidate, not selected | 106 | 61 (58%) | 8 (8%) | 105 of 106 |
+| Held-out laws and designs | true form not a candidate | 123 | 109 (89%) | 6 (5%) | – |
 
-- Runs in which the true form is a candidate and another formula is selected: 498; true form in the confidence set: 490. Among them, under strong instruments (main grid D1–D4 and held-out cells): 288, in the set 284, flagged 54%.
+- Runs in which the true form is a candidate and another formula is selected: 546; true form in the confidence set: 537. Among them, under strong instruments (main grid D1–D4 and held-out cells): 336, in the set 331, flagged 55%.
 - Main grid, D1–D4, true form a candidate and not selected, reported "identified": 106; selected formula within 0.2 sd of the law: 98.
 - D5: median first-stage F 2.6; median share of the candidates in the confidence set 83%; median distance of the farthest member of the set from the selected formula 0.893 sd; flagged among the runs whose form is right: 50/50 (100%, 93–100).
 - D4: 82 of 150 runs weakly identified; median first-stage F 645; median distance of the farthest member of the set among them 0.276 sd.
-- Held-out cells whose selected formula has the true form: flagged 18/238 (8%, 5–12).
+- Held-out cells whose selected formula has the true form: flagged 23/251 (9%, 6–13).
 - Median error of the method's pick over the main grid, D1–D4: 0.032 in sample; beyond the data, 0.075 when the form is recovered and 0.753 when it is not.
 
 False alarms: runs of the main grid, D1–D4, whose selected formula has the true form and which are reported as weakly identified or rejected.
