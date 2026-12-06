@@ -85,4 +85,6 @@ echo %date% %time% phase 10 done >> %LOGS%\run_all.out.log
 %PY% -u experiments\phase11_calibrated.py --report > %LOGS%\phase11-calibrated-report.out.log 2> %LOGS%\phase11-calibrated-report.err.log
 %PY% -u experiments\phase11_rerun.py --part p2 p3 >> %LOGS%\phase11-rerun.out.log 2>> %LOGS%\phase11-rerun.err.log
 %PY% -u experiments\phase11_rerun_report.py > %LOGS%\phase11-rerun-report.out.log 2> %LOGS%\phase11-rerun-report.err.log
+%PY% -u experiments\phase11_oj.py --part run >> %LOGS%\phase11-oj.out.log 2>> %LOGS%\phase11-oj.err.log
+%PY% -u experiments\phase11_oj.py --part report > %LOGS%\phase11-oj-report.out.log 2> %LOGS%\phase11-oj-report.err.log
 echo %date% %time% phase 11 done; all done >> %LOGS%\run_all.out.log

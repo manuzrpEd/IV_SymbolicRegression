@@ -100,7 +100,7 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 ## 6. Posting the revised version (5 December 2026)
 
 The title, author, keywords and JEL codes are unchanged. The abstract is new: paste the one in Section 1 on
-every platform. The PDF has 69 pages and its results are numbered differently from the first version
+every platform. The PDF has 70 pages and its results are numbered differently from the first version
 (`REPLICATION.md` section 6.2 has the correspondence).
 
 1. Build the PDF and check the date on the title page. Tag the release:

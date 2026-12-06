@@ -446,6 +446,78 @@ def report() -> None:
     for label, ok in checks:
         if not ok:
             w(f"- MISMATCH: {label}")
+    # ---- a menu of forms and a specification test in place of the criterion
+    from scipy.stats import chi2
+
+    def test_pick(r: dict, members: set, rule: str) -> dict | None:
+        """Among the candidates of `members` that Hansen's J test does not reject at 5% (pilot-weight J against
+        chi-square with K - p degrees of freedom), the simplest (fewest constants, then nodes, then J) or the one
+        with the highest p-value. None when every candidate is rejected."""
+        K = r["K"]
+        pool = [c for c in r["candidates"] if members & set(c["sets"]) and np.isfinite(c["J"]) and K - c["p"] > 0]
+        keep = [c for c in pool if c["J"] <= chi2.ppf(0.95, K - c["p"])]
+        if not keep:
+            return None
+        if rule == "simplest":
+            return min(keep, key=lambda c: (c["p"], c["nodes"], c["J"]))
+        return max(keep, key=lambda c: chi2.sf(c["J"], K - c["p"]))
+
+    TESTS = [("Menu + test, simplest not rejected", ARM_SETS["b"], "simplest"),
+             ("Menu + test, highest p-value", ARM_SETS["b"], "pvalue"),
+             ("All four sources + test, simplest not rejected", ARM_SETS["a"], "simplest")]
+
+    def test_rec(rs: list[dict], members: set, rule: str) -> list[bool]:
+        out = []
+        for r in rs:
+            c = test_pick(r, members, rule)
+            out.append(bool(c and c["recovered"]))
+        return out
+
+    def test_table(cells: list[tuple[str, list[dict]]]) -> None:
+        w("| Runs | n | (a) the method | (b) templates, criterion | " + " | ".join(t[0] for t in TESTS) + " | Menu: every form rejected | Menu: true form rejected |")
+        w("|---|---|---|---|" + "---|" * len(TESTS) + "---|---|")
+        for label, rs in cells:
+            rs = one(rs)
+            if not rs:
+                continue
+            none = [test_pick(r, ARM_SETS["b"], "simplest") is None for r in rs]
+            true_rej = []
+            for r in rs:
+                tr = [c for c in r["candidates"] if "templates" in c["sets"] and c["recovered"] and np.isfinite(c["J"])]
+                if tr:
+                    true_rej.append(all(c["J"] > chi2.ppf(0.95, r["K"] - c["p"]) for c in tr))
+            w(f"| {label} | {len(rs)} | {rate(rec_of(rs, 'a'))} | {rate(rec_of(rs, 'b'))} | "
+              + " | ".join(rate(test_rec(rs, m, rule)) for _, m, rule in TESTS)
+              + f" | {rate(none)} | {rate(true_rej) if true_rej else '–'} |")
+        w("")
+
+    w("\n## 3. A menu of forms and a specification test in place of the criterion\n")
+    w("The route of applied work without a formula search: a list of parametric forms, each fitted by GMM and tested by the test of "
+      "overidentifying restrictions against the nonparametric alternative spanned by the sieve instruments, and the simplest form "
+      "that is not rejected is kept. Here the list is the 11 templates, the statistic is the pilot-weight J of each candidate as "
+      "scored above (the weight comes from a sieve-2SLS fit and is the same for all candidates), the critical value is chi-square "
+      "with K − p degrees of freedom at 5%, and \"simplest\" is fewest constants, then fewest nodes, then lowest J. A second version "
+      "keeps the form with the highest p-value. A run in which every form is rejected returns no formula and counts as not "
+      "recovered. The third column applies the same test rule to the method's own candidates. One-regressor runs only (the "
+      "templates have one regressor). \"Menu: true form rejected\" is over the runs in which a template has the true form.\n")
+    test_table([("Main grid, D1–D4", strong), ("Main grid, D5 (weak instrument)", d5), ("Ladder, π = 0.2–0.5", ladder),
+                ("Held-out laws (D1 + D7 + D8)", [r for r in held if r["law"] in HELD_LAWS]),
+                ("Main laws on held-out designs", [r for r in held if r["law"] not in HELD_LAWS]), ("All runs", rows)])
+    w("By law, strong-instrument designs of the main grid (D1–D4):\n")
+    test_table([(LAW_LABEL[law], [r for r in strong if r["law"] == law]) for law in MAIN_LAWS])
+    w("By law, weak instrument (D5):\n")
+    test_table([(LAW_LABEL[law], [r for r in d5 if r["law"] == law]) for law in MAIN_LAWS])
+    w("Held-out laws:\n")
+    test_table([(LAW_LABEL[law], [r for r in held if r["law"] == law]) for law in HELD_LAWS])
+    for label, members, rule in TESTS[:1] + TESTS[2:]:
+        rs = one(rows)
+        x, a = test_rec(rs, members, rule), rec_of(rs, "a")
+        gained = sum(u and not v for u, v in zip(x, a))
+        lost = sum(v and not u for u, v in zip(x, a))
+        pv = binomtest(gained, gained + lost).pvalue if gained + lost else 1.0
+        w(f"- {label} against the method, all one-regressor runs: {sum(x)}/{len(x)} vs. {sum(a)}/{len(a)}: +{gained} / −{lost} (p = {pv:.2g}).")
+    w("")
+
     if errors:
         w("\n## Errors\n")
         for r in errors:

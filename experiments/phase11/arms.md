@@ -315,3 +315,47 @@ Blocks quoted with the table:
 ### 2.4 Check against `phase9/summary.md`
 
 Rows of `summary.md` compared with the counts above (number of runs, coverage percentages, recovery of the base and of the method as printed, and for the ladder the verdict shares and the right-form rate among "identified"): 54 of 54 rows match exactly.
+
+## 3. A menu of forms and a specification test in place of the criterion
+
+The route of applied work without a formula search: a list of parametric forms, each fitted by GMM and tested by the test of overidentifying restrictions against the nonparametric alternative spanned by the sieve instruments, and the simplest form that is not rejected is kept. Here the list is the 11 templates, the statistic is the pilot-weight J of each candidate as scored above (the weight comes from a sieve-2SLS fit and is the same for all candidates), the critical value is chi-square with K − p degrees of freedom at 5%, and "simplest" is fewest constants, then fewest nodes, then lowest J. A second version keeps the form with the highest p-value. A run in which every form is rejected returns no formula and counts as not recovered. The third column applies the same test rule to the method's own candidates. One-regressor runs only (the templates have one regressor). "Menu: true form rejected" is over the runs in which a template has the true form.
+
+| Runs | n | (a) the method | (b) templates, criterion | Menu + test, simplest not rejected | Menu + test, highest p-value | All four sources + test, simplest not rejected | Menu: every form rejected | Menu: true form rejected |
+|---|---|---|---|---|---|---|---|---|
+| Main grid, D1–D4 | 560 | 342/560 (61%, 57–65) | 417/560 (74%, 71–78) | 353/560 (63%, 59–67) | 325/560 (58%, 54–62) | 311/560 (56%, 51–60) | 26/560 (5%, 3–7) | 47/560 (8%, 6–11) |
+| Main grid, D5 (weak instrument) | 200 | 50/200 (25%, 20–31) | 91/200 (46%, 39–52) | 76/200 (38%, 32–45) | 40/200 (20%, 15–26) | 51/200 (26%, 20–32) | 24/200 (12%, 8–17) | 48/200 (24%, 19–30) |
+| Ladder, π = 0.2–0.5 | 180 | 121/180 (67%, 60–74) | 164/180 (91%, 86–94) | 153/180 (85%, 79–89) | 86/180 (48%, 41–55) | 116/180 (64%, 57–71) | 4/180 (2%, 1–6) | 17/180 (9%, 6–15) |
+| Held-out laws (D1 + D7 + D8) | 360 | 123/360 (34%, 29–39) | 1/360 (0%, 0–2) | 1/360 (0%, 0–2) | 1/360 (0%, 0–2) | 119/360 (33%, 28–38) | 162/360 (45%, 40–50) | 0/1 (0%, 0–79) |
+| Main laws on held-out designs | 120 | 115/120 (96%, 91–98) | 120/120 (100%, 97–100) | 117/120 (98%, 93–99) | 91/120 (76%, 67–83) | 110/120 (92%, 85–95) | 2/120 (2%, 0–6) | 3/120 (2%, 1–7) |
+| All runs | 1420 | 751/1420 (53%, 50–55) | 793/1420 (56%, 53–58) | 700/1420 (49%, 47–52) | 543/1420 (38%, 36–41) | 707/1420 (50%, 47–52) | 218/1420 (15%, 14–17) | 115/1061 (11%, 9–13) |
+
+By law, strong-instrument designs of the main grid (D1–D4):
+
+| Runs | n | (a) the method | (b) templates, criterion | Menu + test, simplest not rejected | Menu + test, highest p-value | All four sources + test, simplest not rejected | Menu: every form rejected | Menu: true form rejected |
+|---|---|---|---|---|---|---|---|---|
+| 1 + 2 log x | 160 | 152/160 (95%, 90–97) | 158/160 (99%, 96–100) | 144/160 (90%, 84–94) | 83/160 (52%, 44–59) | 149/160 (93%, 88–96) | 11/160 (7%, 4–12) | 16/160 (10%, 6–16) |
+| 2 x^0.7 | 160 | 139/160 (87%, 81–91) | 156/160 (98%, 94–99) | 148/160 (92%, 87–96) | 110/160 (69%, 61–75) | 140/160 (88%, 81–92) | 6/160 (4%, 2–8) | 11/160 (7%, 4–12) |
+| x − 0.8 max(x − 1.5, 0) | 120 | 5/120 (4%, 2–9) | 30/120 (25%, 18–33) | 31/120 (26%, 19–34) | 75/120 (62%, 54–71) | 3/120 (2%, 1–7) | 3/120 (2%, 1–7) | 7/120 (6%, 3–12) |
+| 3x / (1 + x) | 120 | 46/120 (38%, 30–47) | 73/120 (61%, 52–69) | 30/120 (25%, 18–33) | 57/120 (48%, 39–56) | 19/120 (16%, 10–23) | 6/120 (5%, 2–10) | 13/120 (11%, 6–18) |
+
+By law, weak instrument (D5):
+
+| Runs | n | (a) the method | (b) templates, criterion | Menu + test, simplest not rejected | Menu + test, highest p-value | All four sources + test, simplest not rejected | Menu: every form rejected | Menu: true form rejected |
+|---|---|---|---|---|---|---|---|---|
+| 1 + 2 log x | 50 | 34/50 (68%, 54–79) | 49/50 (98%, 90–100) | 39/50 (78%, 65–87) | 27/50 (54%, 40–67) | 29/50 (58%, 44–71) | 7/50 (14%, 7–26) | 9/50 (18%, 10–31) |
+| 2 x^0.7 | 50 | 16/50 (32%, 21–46) | 42/50 (84%, 71–92) | 37/50 (74%, 60–84) | 8/50 (16%, 8–29) | 22/50 (44%, 31–58) | 7/50 (14%, 7–26) | 11/50 (22%, 13–35) |
+| x − 0.8 max(x − 1.5, 0) | 50 | 0/50 (0%, 0–7) | 0/50 (0%, 0–7) | 0/50 (0%, 0–7) | 1/50 (2%, 0–10) | 0/50 (0%, 0–7) | 6/50 (12%, 6–24) | 16/50 (32%, 21–46) |
+| 3x / (1 + x) | 50 | 0/50 (0%, 0–7) | 0/50 (0%, 0–7) | 0/50 (0%, 0–7) | 4/50 (8%, 3–19) | 0/50 (0%, 0–7) | 4/50 (8%, 3–19) | 12/50 (24%, 14–37) |
+
+Held-out laws:
+
+| Runs | n | (a) the method | (b) templates, criterion | Menu + test, simplest not rejected | Menu + test, highest p-value | All four sources + test, simplest not rejected | Menu: every form rejected | Menu: true form rejected |
+|---|---|---|---|---|---|---|---|---|
+| 2 log(1 + 1.5x) | 90 | 0/90 (0%, 0–4) | 0/90 (0%, 0–4) | 0/90 (0%, 0–4) | 0/90 (0%, 0–4) | 0/90 (0%, 0–4) | 25/90 (28%, 20–38) | – |
+| 3 − 1.2 / x | 90 | 89/90 (99%, 94–100) | 1/90 (1%, 0–6) | 1/90 (1%, 0–6) | 1/90 (1%, 0–6) | 85/90 (94%, 88–98) | 88/90 (98%, 92–99) | 0/1 (0%, 0–79) |
+| 3 (1 − exp(−0.8x)) | 90 | 0/90 (0%, 0–4) | 0/90 (0%, 0–4) | 0/90 (0%, 0–4) | 0/90 (0%, 0–4) | 0/90 (0%, 0–4) | 2/90 (2%, 1–8) | – |
+| 1 + 2 x^0.4 | 90 | 34/90 (38%, 28–48) | 0/90 (0%, 0–4) | 0/90 (0%, 0–4) | 0/90 (0%, 0–4) | 34/90 (38%, 28–48) | 47/90 (52%, 42–62) | – |
+
+- Menu + test, simplest not rejected against the method, all one-regressor runs: 700/1420 vs. 751/1420: +132 / −183 (p = 0.0048).
+- All four sources + test, simplest not rejected against the method, all one-regressor runs: 707/1420 vs. 751/1420: +40 / −84 (p = 9.6e-05).
+

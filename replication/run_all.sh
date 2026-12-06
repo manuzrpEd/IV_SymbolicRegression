@@ -94,4 +94,6 @@ step phase11-calibrated-B experiments/phase11_calibrated.py --part B
 step phase11-calibrated-report experiments/phase11_calibrated.py --report
 step phase11-rerun        experiments/phase11_rerun.py --part p2 p3
 step phase11-rerun-report experiments/phase11_rerun_report.py
+step phase11-oj           experiments/phase11_oj.py --part run
+step phase11-oj-report    experiments/phase11_oj.py --part report
 log "phase 11 done; all done"
