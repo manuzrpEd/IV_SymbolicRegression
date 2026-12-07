@@ -1,0 +1,450 @@
+{
+ "out_seed": 20261207,
+ "new_seed": 20261208,
+ "tried": 31404,
+ "reasons": {
+  "scale": 490,
+  "constants or not parsed": 25569,
+  "not finite": 238,
+  "no regressor": 207,
+  "affine": 22,
+  "constants not identified": 26,
+  "size": 217,
+  "kept": 30,
+  "form of expsat": 5,
+  "form of demand_hyper": 3,
+  "form of q01": 2,
+  "form of hump": 2,
+  "form of inverse": 2,
+  "form of log": 7,
+  "form of power": 11,
+  "form of r05": 3,
+  "form of r02": 1,
+  "form of r03": 1,
+  "form of r04": 1,
+  "quota of 2 constants full": 4559,
+  "form of demand_iso": 1,
+  "form of saturation": 6,
+  "form of q03": 1
+ },
+ "laws": [
+  {
+   "name": "arctan",
+   "expr": "2*atan(x0 - 1) + 1",
+   "lam": null,
+   "group": "out",
+   "sd": 1.5899074737899443,
+   "finite": true
+  },
+  {
+   "name": "wave",
+   "expr": "log(x0) + 0.5*sin(2*log(x0))",
+   "lam": null,
+   "group": "out",
+   "sd": 1.482045758856891,
+   "finite": true
+  },
+  {
+   "name": "cosroot",
+   "expr": "sqrt(x0) + 0.4*cos(3*sqrt(x0))",
+   "lam": null,
+   "group": "out",
+   "sd": 1.0796587625667093,
+   "finite": true
+  },
+  {
+   "name": "localwave",
+   "expr": "log(x0) + 0.6*sin(3*log(x0))/(1 + log(x0)**2)",
+   "lam": null,
+   "group": "out",
+   "sd": 1.4607903379823945,
+   "finite": true
+  },
+  {
+   "name": "threeknots",
+   "expr": "0.5*log(x0) + 0.5*Max(x0 - 0.5, 0) - 0.4*Max(x0 - 2, 0) - 0.3*Max(x0 - 4, 0)",
+   "lam": null,
+   "group": "out",
+   "sd": 1.1424684913164997,
+   "finite": true
+  },
+  {
+   "name": "smooth_025a",
+   "expr": "1.376*log(x0) + 0.152*sin(0.8*log(x0) + 2.902) + -0.136*sin(1.6*log(x0) + 2.470) + 0.018*sin(2.4*log(x0) + 2.634)",
+   "lam": 0.25,
+   "group": "out",
+   "sd": 1.875758626794324,
+   "finite": true
+  },
+  {
+   "name": "smooth_025b",
+   "expr": "1.009*log(x0) + -0.229*sin(0.8*log(x0) + 2.002) + -0.034*sin(1.6*log(x0) + 3.382) + -0.097*sin(2.4*log(x0) + 4.167)",
+   "lam": 0.25,
+   "group": "out",
+   "sd": 1.497887287122122,
+   "finite": true
+  },
+  {
+   "name": "smooth_050a",
+   "expr": "1.334*log(x0) + 0.377*sin(0.8*log(x0) + 0.044) + -0.247*sin(1.6*log(x0) + 1.067) + 0.043*sin(2.4*log(x0) + 0.945)",
+   "lam": 0.5,
+   "group": "out",
+   "sd": 2.0974733368712335,
+   "finite": true
+  },
+  {
+   "name": "smooth_050b",
+   "expr": "1.057*log(x0) + 0.466*sin(0.8*log(x0) + 5.707) + -0.291*sin(1.6*log(x0) + 5.196) + 0.108*sin(2.4*log(x0) + 3.751)",
+   "lam": 0.5,
+   "group": "out",
+   "sd": 1.7125555567707662,
+   "finite": true
+  },
+  {
+   "name": "smooth_100a",
+   "expr": "0.798*log(x0) + 0.540*sin(0.8*log(x0) + 6.098) + -1.203*sin(1.6*log(x0) + 3.246) + -0.341*sin(2.4*log(x0) + 2.661)",
+   "lam": 1.0,
+   "group": "out",
+   "sd": 1.9792895728734872,
+   "finite": true
+  },
+  {
+   "name": "smooth_100b",
+   "expr": "1.258*log(x0) + -1.627*sin(0.8*log(x0) + 4.575) + 0.558*sin(1.6*log(x0) + 2.413) + -0.205*sin(2.4*log(x0) + 6.168)",
+   "lam": 1.0,
+   "group": "out",
+   "sd": 2.1101860136826747,
+   "finite": true
+  },
+  {
+   "name": "q01",
+   "expr": "-1.06471073699243*x0 + log(2*x0) + 2.12942147398486",
+   "drawn": "((((2.0)) - (x0)) * (log((2.9)))) + (log((x0) + (x0)))",
+   "constants": 2,
+   "nodes": 9,
+   "sd": 5.530710414569306,
+   "draw": 177,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q02",
+   "expr": "(x0 + 0.6)*(log(x0) + 2.22222222222222)*exp(-x0)",
+   "drawn": "((((2.0)) / ((0.9))) + (log(x0))) / ((exp(x0)) / ((x0) + ((0.6))))",
+   "constants": 2,
+   "nodes": 12,
+   "sd": 0.5185633483208443,
+   "draw": 184,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q03",
+   "expr": "(x0 - 2.0)/(x0 + 3.9)",
+   "drawn": "((((1.5)) + (x0)) + (((-2.7)) - ((0.8)))) / (((x0) - ((1.7))) + (((2.8)) * ((2.0))))",
+   "constants": 2,
+   "nodes": 9,
+   "sd": 0.3351608732015119,
+   "draw": 295,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q04",
+   "expr": "log((x0 + 2.5)/(x0 + 0.3))",
+   "drawn": "log((((2.5)) + (x0)) / (((0.3)) + (x0)))",
+   "constants": 2,
+   "nodes": 10,
+   "sd": 0.5297585961053417,
+   "draw": 347,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q05",
+   "expr": "(2*x0 + 3.75)/exp(x0)**2.77777777777778",
+   "drawn": "((exp(x0)) ** (((-2.5)) / ((0.9)))) * ((((1.5)) * ((2.5))) + ((x0) + (x0)))",
+   "constants": 2,
+   "nodes": 10,
+   "sd": 1.0261671335301523,
+   "draw": 582,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q06",
+   "expr": "log((x0 + 1.8)*(x0 + 2.9))",
+   "drawn": "log(((x0) + ((2.9))) * ((x0) + ((1.8))))",
+   "constants": 2,
+   "nodes": 8,
+   "sd": 1.113000524773415,
+   "draw": 1140,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q07",
+   "expr": "log(-x0**0.3 + x0 + 2.1)",
+   "drawn": "log(((x0) + ((2.1))) - ((x0) ** ((0.3))))",
+   "constants": 2,
+   "nodes": 9,
+   "sd": 0.6263227624907312,
+   "draw": 1210,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q08",
+   "expr": "(1.6*x0 + 4.48)*exp(-x0**0.4)",
+   "drawn": "(((x0) + ((2.8))) * ((1.6))) / (exp((x0) ** ((0.4))))",
+   "constants": 3,
+   "nodes": 12,
+   "sd": 0.45976304427816805,
+   "draw": 1315,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q09",
+   "expr": "exp(1.2**(1.3 - x0))",
+   "drawn": "exp(((1.2)) ** (((1.3)) - (x0)))",
+   "constants": 2,
+   "nodes": 8,
+   "sd": 0.7108416668109917,
+   "draw": 1347,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q10",
+   "expr": "(2*x0 - 0.7)/(x0 + 0.4)",
+   "drawn": "((x0) - (((0.7)) - (x0))) / ((x0) + (((-1.7)) - ((-2.1))))",
+   "constants": 2,
+   "nodes": 11,
+   "sd": 0.9056869578448686,
+   "draw": 1439,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q11",
+   "expr": "(2.3 - 0.7*x0)*exp(-0.9/x0)",
+   "drawn": "((((2.3)) + (x0)) - ((x0) * ((1.7)))) * (exp(((-0.9)) / (x0)))",
+   "constants": 3,
+   "nodes": 12,
+   "sd": 3.744811994621205,
+   "draw": 1512,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q12",
+   "expr": "-1.3035618639181/exp(x0)**(2.7*x0)",
+   "drawn": "((exp(x0)) ** (((-2.7)) * (x0))) / ((exp((-1.1))) - ((1.1)))",
+   "constants": 2,
+   "nodes": 8,
+   "sd": 0.48384131546292997,
+   "draw": 1627,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q13",
+   "expr": "-1.56033292434196*x0**0.641853886172395 + x0",
+   "drawn": "(x0) - (((x0) + (x0)) ** (log((1.9))))",
+   "constants": 2,
+   "nodes": 7,
+   "sd": 3.5918525717605716,
+   "draw": 1712,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q14",
+   "expr": "18.1741453694431*x0*(x0 + 1.2)*exp(-x0)",
+   "drawn": "((x0) * (exp((2.9)))) / ((exp(x0)) / ((x0) - ((-1.2))))",
+   "constants": 2,
+   "nodes": 10,
+   "sd": 5.4750691809715,
+   "draw": 1836,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q15",
+   "expr": "0.00551656442076077*x0**2 + 0.00551656442076077*x0",
+   "drawn": "((x0) + ((x0) * (x0))) / (exp(((2.7)) + ((2.5))))",
+   "constants": 2,
+   "nodes": 9,
+   "sd": 2.495265529190626,
+   "draw": 1884,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q16",
+   "expr": "1.5/(-exp(x0) - 0.105360515657826)",
+   "drawn": "((1.5)) / ((log((0.9))) - (exp(x0)))",
+   "constants": 2,
+   "nodes": 10,
+   "sd": 0.434884896016804,
+   "draw": 1896,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q17",
+   "expr": "-0.357142857142857*x0 - log(x0) - 0.7",
+   "drawn": "((-0.7)) - ((log(x0)) - ((x0) / ((-2.8))))",
+   "constants": 2,
+   "nodes": 9,
+   "sd": 3.193710284408559,
+   "draw": 1985,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q18",
+   "expr": "(2.6*x0)**(1.6/x0) + 2.2",
+   "drawn": "((2.2)) + (((x0) * ((2.6))) ** (((1.6)) / (x0)))",
+   "constants": 3,
+   "nodes": 11,
+   "sd": 1.6237942687491989,
+   "draw": 5426,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q19",
+   "expr": "0.301194211912202**x0*(2.7**x0 + 0.769230769230769*x0)",
+   "drawn": "(((x0) / ((1.3))) + (((2.7)) ** (x0))) * ((exp((-1.2))) ** (x0))",
+   "constants": 3,
+   "nodes": 11,
+   "sd": 0.32790567279213595,
+   "draw": 5970,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q20",
+   "expr": "(x0 + 1.1)**0.3 + 2.3",
+   "drawn": "((2.3)) + (((x0) + ((1.1))) ** ((0.3)))",
+   "constants": 3,
+   "nodes": 7,
+   "sd": 0.3551888791250447,
+   "draw": 13519,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q21",
+   "expr": "2.7 + (x0 - 2.5)/2.9**x0",
+   "drawn": "(((x0) - ((2.5))) / (((2.9)) ** (x0))) - ((-2.7))",
+   "constants": 3,
+   "nodes": 11,
+   "sd": 0.7674696654147607,
+   "draw": 18206,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q22",
+   "expr": "(0.149568619222635*x0 + 0.194439204989426)**(0.4 - 2*x0)",
+   "drawn": "(((x0) + ((1.3))) / (exp((1.9)))) ** (((0.4)) - ((x0) + (x0)))",
+   "constants": 3,
+   "nodes": 11,
+   "sd": 4.357969834755929,
+   "draw": 21253,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q23",
+   "expr": "1.8**(0.8 - x0**1.6)",
+   "drawn": "(log(exp((1.8)))) ** (((0.8)) - ((x0) ** ((1.6))))",
+   "constants": 3,
+   "nodes": 9,
+   "sd": 0.6065632515346616,
+   "draw": 23217,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q24",
+   "expr": "0.0627031538113171 + (1.4*x0)**(-0.526315789473684*x0)",
+   "drawn": "((((1.4)) * (x0)) ** ((x0) / ((-1.9)))) + (log(log((2.9))))",
+   "constants": 3,
+   "nodes": 9,
+   "sd": 0.4518200470877867,
+   "draw": 23507,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q25",
+   "expr": "x0 + 1.6 + 12.1824939607035/(x0 + 1.3)",
+   "drawn": "(((x0) + ((1.6))) - ((x0) - (x0))) + ((exp((2.5))) / (((1.3)) + (x0)))",
+   "constants": 3,
+   "nodes": 10,
+   "sd": 4.942336554698381,
+   "draw": 23665,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q26",
+   "expr": "(x0 + 0.4)**(2.0 - 2.4**x0)",
+   "drawn": "((((0.4)) + (x0)) + ((x0) - (x0))) ** (((2.0)) - (((2.4)) ** (x0)))",
+   "constants": 3,
+   "nodes": 11,
+   "sd": 0.3951360113095684,
+   "draw": 27262,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q27",
+   "expr": "1.4 - 1/(2.3*x0)**(2.3*x0)",
+   "drawn": "((1.4)) - (((x0) * ((2.3))) ** (((-2.3)) * (x0)))",
+   "constants": 3,
+   "nodes": 11,
+   "sd": 0.56620719679804,
+   "draw": 29951,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q28",
+   "expr": "0.510825623765991/x0**1.1 + log(x0) - 2.2",
+   "drawn": "((log(x0)) - ((2.2))) - (((x0) ** ((-1.1))) * (log((0.6))))",
+   "constants": 3,
+   "nodes": 9,
+   "sd": 4.432389409944716,
+   "draw": 30720,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q29",
+   "expr": "-2.5 + (x0 + 1.5)**(-1.6*x0)",
+   "drawn": "(((x0) + ((1.5))) ** (((-1.6)) * (x0))) - ((2.5))",
+   "constants": 3,
+   "nodes": 9,
+   "sd": 0.3451032522121529,
+   "draw": 30762,
+   "group": "new",
+   "lam": null
+  },
+  {
+   "name": "q30",
+   "expr": "0.3*x0**1.1/(log(x0) + 1.9)",
+   "drawn": "(((0.3)) * ((x0) ** ((1.1)))) / ((log(x0)) - (((-0.6)) + ((-1.3))))",
+   "constants": 3,
+   "nodes": 11,
+   "sd": 2.942325397072796,
+   "draw": 31404,
+   "group": "new",
+   "lam": null
+  }
+ ]
+}

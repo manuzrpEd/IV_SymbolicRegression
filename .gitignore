@@ -37,3 +37,4 @@ lean/.lake/
 # Anonymous review copy of the paper (built for referee checks)
 paper/review-anon*
 paper/review/
+experiments/phase14/trial/
