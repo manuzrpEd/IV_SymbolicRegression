@@ -600,7 +600,7 @@ Made for the rewrite of the paper, after the results of Phase 12 had been read; 
 - [x] The squared-error search with its own pick (`experiments/phase13_plainsr.py`, about two minutes, no searches): the formula that PySR picks from its front by its default rule, saved by Phase 12 for every run, scored against the law next to the method and the sieve curve: [`experiments/phase13/plainsr.md`](experiments/phase13/plainsr.md)
 - [x] A band for the function from the formula confidence set (`experiments/phase13_formulaband.py`; 1 h 1 min with 2 workers, no searches): the pointwise envelope of the candidates and constants that the guarded Anderson–Rubin test does not reject, on the grid of the sieve band, compared with the law. The constants are explored by seeded sampling, so the computed band is an inner approximation: [`experiments/phase13/formulaband.md`](experiments/phase13/formulaband.md)
 - [x] Recovery of the form under other weights of the structure term (`experiments/phase13_weight.py`, a recount from the scores stored in `phase12/arms.jsonl`, no refit): weights 0, 0.25, 0.5, 1 and 2, for the method and for the pool: [`experiments/phase13/weight.md`](experiments/phase13/weight.md)
-- [ ] The search repeated (`experiments/phase13_reruns.py`): a subset of 152 runs, fixed by rule before any result was read (the lowest seeds of each cell: four per cell for the laws of the main grid and the held-out laws, three for the random laws), searched three more times on the same data and scored as the method scores, to measure how much the selected formula and the verdict vary between executions; `experiments/phase13/reruns.md` when the job has finished (456 searches, about 5 to 6 hours with 2 workers)
+- [x] The search repeated (`experiments/phase13_reruns.py`): a subset of 152 runs, fixed by rule before any result was read (the lowest seeds of each cell: four per cell for the laws of the main grid and the held-out laws, three for the random laws), searched three more times on the same data and scored as the method scores, to measure how much the selected formula and the verdict vary between executions; [`experiments/phase13/reruns.md`](experiments/phase13/reruns.md) (456 searches, 3.2 hours with 2 workers): the selected formula has the same form in all four searches in 78 of 152 runs (51%), the verdict is the same in 121 (80%), and the four selected functions are within 0.1 sd of the outcome of one another in 124 (82%)
 - [ ] Not done: a band with a data-driven sieve dimension; the exact envelope of the formula band, of which the sampled one is an inner approximation; the error of the selected function under other weights of the structure term (only the form can be recounted from the stored candidates); repetitions of the search on all 688 runs and for the pool *(beyond the paper)*
 
 ## 12. Results
@@ -1421,6 +1421,16 @@ Nine analyses of the 688 one-regressor runs of §12.11, made after its results h
 
 **The search repeated on the same data** (`phase13_reruns.py`). The plain search is stochastic and §12.11 ran it once per run. A subset of 152 runs, fixed by rule before any result was read, is searched three more times: the lowest seeds of each cell, four (seeds 100–103) per cell for the laws of the main grid and the held-out laws and three (100–102) for the random laws. Each repetition is the plain search of §12.11 on the run's data, without the distilled search, and its front is scored as the method scores, by the code of §12.11 with the other sources empty: the same refit, criterion and report. `--check` verifies on three runs that, given the front of §12.11, this reproduces the saved selection and report exactly. Each worker process uses 2 Julia threads, where §12.11 ran one process with PySR's default; the number of threads is not a setting of the search. The summary is `experiments/phase13/reruns.md`, in which repetition 0 is the search of §12.11.
 
+| Over the four searches of a run | All 152 | Laws of the main grid (64) | Held-out laws (16) | Random laws (72) |
+|---|---|---|---|---|
+| Selected formula of the same form in all four | 78 (51%) | 44 (69%) | 11 (69%) | 23 (32%) |
+| Recovery of the form the same in all four | 143 (94%) | 59 (92%) | 15 (94%) | 69 (96%) |
+| Verdict the same in all four | 121 (80%) | 59 (92%) | 15 (94%) | 47 (65%) |
+| The four selected functions within 0.1 sd(y) of one another | 124 (82%) | 60 (94%) | 14 (88%) | 50 (69%) |
+| within 0.2 sd(y) | 136 (89%) | 63 (98%) | 16 (100%) | 57 (79%) |
+
+The form is recovered in 51, 53, 52 and 49 of the 152 runs in the four searches. Of the 82 runs whose first search is reported as concordant, 70 are concordant in all four, and 234 of the 246 further searches on them (95%) are concordant; a rejected verdict is repeated in 22 of 39 further searches. In all 16 runs under the weak instrument the verdict is the same in the four searches. Two algebraically equivalent ways of writing a function count as two forms, so the first row understates the agreement.
+
 ## 13. Code
 
 For referees and replicators, [REPLICATION.md](REPLICATION.md) has the exact software versions (`replication/requirements-frozen.txt`, the Julia manifest), the data provenance with checksums, the measured runtime of every step, the seeds and what reproduces exactly, a table-to-script map for every result in §12, and the scripts that rerun the whole chain.
@@ -1545,7 +1555,7 @@ python experiments/phase13_poolreport.py --workers 2; then --report             
 python experiments/phase13_plainsr.py                                                                  # about 2 minutes; no searches
 python experiments/phase13_formulaband.py --workers 2; then --report                                   # about 1 hour; no searches
 python experiments/phase13_weight.py                                                                   # seconds; a recount from phase12/arms.jsonl
-python experiments/phase13_reruns.py --workers 2; then --report                                        # 456 searches, about 5 to 6 hours
+python experiments/phase13_reruns.py --workers 2; then --report                                        # 456 searches, 3.2 hours
 ```
 
 The times are measured with 8 workers on the machine described in REPLICATION.md §3 (those of `phase12*.py` and `phase13*.py` with the workers shown), which has every step's time, including the applications and checks of §12.9 and §12.10, which are not listed here. The scripts of §12.1 and §12.2 (`phase2.py`, `phase3.py`) pin the selection rule those experiments were run with, the two-step statistic with BIC and no structure term, so that rerunning them reproduces their tables; every later script uses the defaults of `symiv.selection`.

@@ -22,10 +22,14 @@ Section and table numbers are those of the rewritten paper (`paper/main.pdf`) an
    a bound on a joint probability. The 95% is given with the pre-specified 79% (threshold 0.1) beside it, with its
    base rates, and with the result of recomputing the verdicts without trimming. No interval is reported for a
    structural function; the coverage experiment (46-58%) is presented as the reason.
-4. **New analyses on the 688 evaluation runs** (`experiments/phase13_*`): the three outcomes kept apart (Table 7); a
-   sup-t sieve band at three dimensions as the nonparametric alternative (Table 10); the verdicts recomputed with
-   the untrimmed distance; the selected form compared with its own S-minimizing fit; and the searches of 152 runs
-   repeated three times (Section 5.7).
+4. **New analyses on the 688 evaluation runs** (`experiments/phase13_*`): the three outcomes kept apart (Table 8);
+   the formula that symbolic regression picks by fit, scored on the same runs (Table 5: median error 0.43 against
+   0.09, the selected formula closer in 97% of runs); a sup-t sieve band at three dimensions (Table 11) and the band
+   of the candidates and constants that the data do not reject (Table 12: 93% coverage when a candidate has the true
+   form, 46% otherwise); the verdicts recomputed with the untrimmed distance; the report computed for the larger
+   candidate set (341 concordant verdicts, 95% within 0.2); form recovery recounted at other weights of the
+   structure term; the selected form compared with its own S-minimizing fit; and the searches of 152 runs repeated
+   three times (Section 5.7: same form in all four searches in 51% of runs, same verdict in 80%).
 5. **Applications as illustrations.** The exclusion restriction is discussed and stated as untested. The main
    application's conclusion is reduced to what survives the checks: the rejection of two textbook forms on the pooled
    sample (not among households without children, and not for the quadratic within household-size groups), and no
@@ -45,9 +49,9 @@ Status: **done**, **partly** (what remains is said), **acknowledged** (stated as
 | M1 | Fixed-K theory against K of order n^(1/3) | done | Abstract; Section 3 opening; Table 1; Section 3.6. Nothing is claimed for growing K. |
 | M2 | "Concordant" and intervals oversold | done | Sections 3.4, 4.4, 5.3, 5.5; "Reading the output" in Section 7. |
 | M3 | Recovery driven by templates; "discovery" framing | done | Title; Introduction; Section 5.4 (68% against 62%). |
-| M4 | Fragile formulas presented as findings | done | Section 6.2: no formula is a finding; Table 11 marks formulas that fail their own test. |
+| M4 | Fragile formulas presented as findings | done | Section 6.2: no formula is a finding; Table 13 marks formulas that fail their own test. |
 | M5 | Vacuous bound used to justify the structure weight | done | Bound moved to supplement S2; the reason for the weight is stated as empirical (Section 3.5). |
-| M6 | Missing baselines | partly | A sup-t band at three dimensions (Section 5.6). The data-driven band of Chen, Christensen and Kankanala is not implemented, and the paper says so. |
+| M6 | Missing baselines | partly | Symbolic regression's own pick (Table 5); a sup-t band at three dimensions and the band of the formula confidence set (Section 5.6). The data-driven band of Chen, Christensen and Kankanala is not implemented, and the paper says so. |
 | m2 | Eigenvalue bounds of the pilot weight | partly | Proposition 1 states the condition; it is not verified for sample-quantile knots (said after the proposition and in Table 1). |
 | m3 | S statistic with guards | partly | Appendix A.4: covered in the limit under conditions (E) and (R); at the cap used, the size exceeds the level for heavy tails (stated in Section 3.4 and Table 1); numerical infimum not covered. |
 | m5 | Variation across repetitions of the search | done | Section 5.7. |
@@ -71,13 +75,13 @@ Status: **done**, **partly** (what remains is said), **acknowledged** (stated as
 | M1 | Theory does not cover the implemented procedure | done | By narrowing the claims (Section 3 title, Table 1) and by Proposition 1 for the statistic as computed. |
 | M2 | Report not justified for the trimmed, winsorized statistic | done | Lemma 3 and guarantee (9); Appendix A.4 with conditions (E) and (R); the 95% is called a measured frequency, with the joint frequency (5 of 688) that the proposition bounds. |
 | M3 | Exclusion restrictions not defended | acknowledged | Section 6.1 names the failure channel; all results are stated as conditional. |
-| M4 | Weight ill-conditioned; no sensitivity | partly | Proposition 1 under an eigenvalue condition; supplement S5.4 compares five statistics. No regularization sensitivity. |
+| M4 | Weight ill-conditioned; no sensitivity | partly | Proposition 1 under an eigenvalue condition; supplement S5.4 compares five statistics; Section 4.1 recounts recovery at five weights of the structure term. No regularization sensitivity. |
 | M5 | Constants against instrument rank | acknowledged | Section 6.3: the cap of K - 1 constants is not imposed in those runs. |
 | M6 | BIC under clustering | acknowledged | Section 4.5: no result covers it; the penalty with the number of clusters is reported for the main application and changes its formula. |
 | M7 | Narrow simulation; one search per run | partly | Limits listed in Section 5.1; repeated searches in Section 5.7. No new designs. |
 | M8 | No modern conditional-moment benchmarks | not done | Stated in Section 7. Kernel IV and DeepIV appear in the supplement on two designs, untuned. |
 | M9 | ENIGH is not a demand system | acknowledged | Section 6.1 says so; zeros, weights and household size are discussed. |
-| M10 | Coverage, form and function conflated | done | Section 2.3; Table 7. |
+| M10 | Coverage, form and function conflated | done | Section 2.3; Table 8. |
 
 ## What a second round should still find
 

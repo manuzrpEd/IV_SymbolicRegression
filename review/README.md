@@ -15,7 +15,7 @@ This folder holds what is needed to ask other language models for a referee repo
   major revision, reject) and three reports by fresh Claude instances (`responses/claude-*.md`).
   `responses/round1-response.md` lists every major concern of the three external reports and what was done about it.
 - **Round 2.** The paper rewritten after round 1: a main paper and a supplement, a new title, the theory stated
-  for an idealized procedure, and two new analyses. Replies go in `responses/round2/`.
+  for an idealized procedure, and nine further analyses of the evaluation runs. Replies go in `responses/round2/`.
 
 ## How to run a round
 

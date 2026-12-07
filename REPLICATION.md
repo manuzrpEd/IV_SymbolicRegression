@@ -39,7 +39,7 @@ only its last step (`phase13_reruns.py`) runs new searches.
 
 The replication is the full rerun; a shorter recomputation checks it:
 
-- **The full rerun** (§5.4; about 62 hours of compute for Phases 2 to 10 and, as measured on a shared machine, up to about 95 more for Phase 11, about 28 more for Phase 12 and about 10 more for Phase 13). It runs every search and every analysis from an empty
+- **The full rerun** (§5.4; about 62 hours of compute for Phases 2 to 10 and, as measured on a shared machine, up to about 95 more for Phase 11, about 28 more for Phase 12 and about 7 more for Phase 13). It runs every search and every analysis from an empty
   results directory. The searches themselves are stochastic (§3.4), so the rerun reproduces the recovery rates in
   distribution, within the intervals printed in each summary, and the data-only statistics exactly (§5.7).
 - **The check: recompute from the saved searches** (§5.5; about 13 hours, about 8 more for the Phase 11 re-analyses, about 24 more for Phase 12, summed over its runs, and about 4 more for Phase 13). Every symbolic-regression search from
@@ -211,7 +211,7 @@ logs; wall times are from the log timestamps. "Shards" means two processes run s
 | Phase 13, `phase13_plainsr.py` | 748 formulas scored, no searches | about 2 min | one process |
 | Phase 13, `phase13_formulaband.py --workers 2` | 688 bands (a median of 10 s per run), no searches | 1 h 1 min of wall time (3,675 s) | 2 workers, while two other jobs ran on the same machine |
 | Phase 13, `phase13_weight.py` | the candidates of the 688 one-regressor rows of `phase12/arms.jsonl`, selected again at five weights | seconds | one process |
-| Phase 13, `phase13_reruns.py --workers 2` | 152 runs × 3 repetitions = 456 plain searches, each scored as the method | about 5 to 6 hours | 2 workers with 2 Julia threads each |
+| Phase 13, `phase13_reruns.py --workers 2` | 152 runs × 3 repetitions = 456 plain searches, each scored as the method | 3.2 hours (11,640 s) | 2 workers with 2 Julia threads each |
 | Phases 9 and 11 again with the corrected recovery check: `phase9.py --part analyze`, `phase11_arms.py --part compute` | the 180 runs of the two held-out laws whose count of constants changed, in each | about 4 h of wall time for the two steps together, from the log timestamps | 2 workers each, one after the other, while the Phase 12 searches ran |
 | Every report script, `phase12_tables.py` | | seconds | |
 | `pytest` / `pytest -m julia` / `smoke_pysr.py` | 99 / 2 / 1 | 20 s / about 1 min / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
@@ -239,10 +239,10 @@ machine in use, so the sums over runs are upper bounds on what one job at a
 time would need; in wall time the whole of Phase 12 took about eight hours. Table S23 of the supplement (compute)
 and the figure of about 185 hours in the paper's replication statement include it.
 
-Phase 13 adds about 10 hours: seconds for the count and for the recount at other weights, about three minutes for
+Phase 13 adds about 7 hours: seconds for the count and for the recount at other weights, about three minutes for
 the three bands, 0.85 hours for the reports with the untrimmed distance, minutes for the fits of the selected form
 and for the score of the search's own pick, 1.8 hours for the reports of the pool, 1.0 hour for the band from the
-formula confidence set, and 5 to 6 hours for the repeated searches. The steps without a search sum to about 4
+formula confidence set, and 3.2 hours for the repeated searches. The steps without a search sum to about 4
 hours. These figures are the durations of the jobs as launched, with the numbers of workers shown, and not sums
 over run records (except where the table says so); the reports of the pool and the formula band shared the machine
 with two other jobs, so their times are upper bounds. Table S23 and the figure of about 185 hours do not include
@@ -469,7 +469,7 @@ This is the replication: every search and every analysis, from an empty results 
    time):
 
    ```
-   python replication/clear_results.py                       # lists the 97 files
+   python replication/clear_results.py                       # lists the 116 files
    python replication/clear_results.py --move-to replication/reference    # or --yes to delete
    ```
 
@@ -477,7 +477,7 @@ This is the replication: every search and every analysis, from an empty results 
 
 3. Run the chain for Phases 2 to 13. `replication\run_all.cmd` (Windows) or `bash replication/run_all.sh` runs the
    steps below and those of the following steps in order with one process per step, about 62 hours for Phases 2 to 10,
-   up to about 95 more for Phase 11, about 28 more for Phase 12 and about 10 more for Phase 13 (§3.3), writing logs to `experiments/phase4/logs/`:
+   up to about 95 more for Phase 11, about 28 more for Phase 12 and about 7 more for Phase 13 (§3.3), writing logs to `experiments/phase4/logs/`:
 
    ```
    python experiments/fetch_data.py
@@ -640,7 +640,7 @@ This is the replication: every search and every analysis, from an empty results 
    python experiments/phase13_formulaband.py --workers 2             # 688 bands from the formula confidence set; about 1 h
    python experiments/phase13_formulaband.py --report                # writes phase13/formulaband.md (the paper's Table 12)
    python experiments/phase13_weight.py                              # seconds; writes phase13/weight.md
-   python experiments/phase13_reruns.py --workers 2                  # SEARCH: 152 runs x 3 repetitions, each scored as the method; about 5 to 6 h
+   python experiments/phase13_reruns.py --workers 2                  # SEARCH: 152 runs x 3 repetitions, each scored as the method; 3.2 h
    python experiments/phase13_reruns.py --report                     # writes phase13/reruns.md
    ```
 
@@ -840,7 +840,7 @@ in turn.
 bash paper/build.sh        # POSIX shells and Git Bash
 ```
 
-Both write `paper/main.pdf` (53 pages) and `paper/supplement.pdf` (50 pages) and the log `paper/build.log`. The
+Both write `paper/main.pdf` (54 pages) and `paper/supplement.pdf` (50 pages) and the log `paper/build.log`. The
 scripts were written for MiKTeX on Windows and add a per-user MiKTeX installation to the path if `pdflatex` is not
 already on it; any TeX distribution with `pdflatex`, `bibtex` and the packages of `paper/preamble.tex` should do,
 which was not tried. On failure the scripts stop at the first error and name the logs. After a build, check that
@@ -975,7 +975,7 @@ full (Section S6). Each table and figure of both documents, by its printed numbe
 | Table S22 (two values of τ, `tab:tau`) | `phase5/summary.md` §3 | §12.4 |
 | Table S23 (compute, `tab:compute`) | §3.3 above; the table has rows up to Phase 12 and none for Phase 13, which §3.3 has | |
 
-The numbers are those of `paper/main.aux` and `paper/supplement.aux` after the build of 53 and 50 pages (the
+The numbers are those of `paper/main.aux` and `paper/supplement.aux` after the build of 54 and 50 pages (the
 `\newlabel` lines of the two files give the printed number of every label). `phase11/arms.md` calls the
 supplement's Section S4 "Section 5" in a heading, as it was numbered when the file was written, and
 `phase12_tables.py` and the files of Phase 12 say "confirmatory evaluation" for what the paper's Section 5 titles
@@ -1023,7 +1023,7 @@ the supplement. The proofs of the paper's results are in its Appendix A, those o
 
 ## 7. Inventory of the committed results
 
-Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 97 files
+Record counts are lines of the JSONL files. `replication/checksums.sha256` has the SHA-256 of each of the 116 files
 that `replication/clear_results.py` lists; `sha256sum -c replication/checksums.sha256` (or `Get-FileHash` on
 Windows) checks a copy of the repository. The file is regenerated, after any result changes, from the repository
 root by
@@ -1034,8 +1034,7 @@ python replication/clear_results.py | grep '^experiments' | tr '\\' '/' | tr -d 
 
 (Git Bash on Windows, or any POSIX shell). `clear_results.py` lists every `*.jsonl`, `*.json`, `*.md` and `*.png`
 file directly under a folder `experiments/phase*`, so the command covers the files of a new phase without change;
-the count of 97 is that of Phases 2 to 12, and the files of Phase 13 are added to it when the command is run with
-them in place. The hashes are of the files as they are on the machine that produced
+the count of 116 is that of Phases 2 to 13. The hashes are of the files as they are on the machine that produced
 them, where the text files have Windows line endings; §8 says what that means for a checkout elsewhere.
 
 | File | Records | Notes |
@@ -1112,7 +1111,7 @@ them, where the text files have Windows line endings; §8 says what that means f
 | `phase13/plainsr.jsonl`, `plainsr.md` | 748 | one row per run of Phase 12 (688 with one regressor, 60 with two): the formula PySR picks from its squared-error front, whether it has the form of the law and its error, next to the method's recovery and error and the error of the sieve curve; both written by `phase13_plainsr.py` |
 | `phase13/formulaband.jsonl`, `formulaband.md` | 688 | one row per one-regressor run of Phase 12: the numbers of candidates and of forms in the formula confidence set, the number of accepted proposals, whether the set is empty, whether the band contains the law on the whole grid and on what share of it, the half-widths and the largest miss in sd of the law, with the recovery, error and verdict of Phase 12; the summary is written by `phase13_formulaband.py --report` |
 | `phase13/weight.md` | | recovery of the form at five weights of the structure term, for the method and for the pool; written by `phase13_weight.py`, which keeps no records |
-| `phase13/reruns.jsonl`, `reruns_arms.jsonl` | 456 each when complete | the repeated plain searches (152 runs × 3 repetitions, with the fronts and the search times) and their scoring as candidate set c (the selection, recovery, error, verdict and the full report) |
+| `phase13/reruns.jsonl`, `reruns_arms.jsonl` | 456 each | the repeated plain searches (152 runs × 3 repetitions, with the fronts and the search times) and their scoring as candidate set c (the selection, recovery, error, verdict and the full report) |
 | `phase13/reruns.md` | | written by `phase13_reruns.py --report` |
 
 **The names of the verdicts in the records.** The run records of Phases 12 and 13 (`diagnostic.verdict` in
