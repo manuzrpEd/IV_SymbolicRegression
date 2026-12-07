@@ -8,7 +8,7 @@
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
 # About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-# about 28 more for Phase 12 and about 7 more for Phase 13 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+# about 28 more for Phase 12 and about 10 more for Phase 13 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -122,6 +122,14 @@ step phase13-band-J10     experiments/phase13_band.py --variant J10 --workers 2
 step phase13-band-report  experiments/phase13_band.py --report
 step phase13-untrimmed    experiments/phase13_untrimmed.py --workers 2
 step phase13-untrimmed-report experiments/phase13_untrimmed.py --report
+step phase13-selfcheck    experiments/phase13_selfcheck.py --workers 2
+step phase13-selfcheck-report experiments/phase13_selfcheck.py --report
+step phase13-poolreport   experiments/phase13_poolreport.py --workers 2
+step phase13-poolreport-report experiments/phase13_poolreport.py --report
+step phase13-plainsr      experiments/phase13_plainsr.py
+step phase13-formulaband  experiments/phase13_formulaband.py --workers 2
+step phase13-formulaband-report experiments/phase13_formulaband.py --report
+step phase13-weight       experiments/phase13_weight.py
 step phase13-reruns       experiments/phase13_reruns.py --workers 2
 step phase13-reruns-report experiments/phase13_reruns.py --report
 log "phase 13 done; all done"

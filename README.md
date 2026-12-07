@@ -590,13 +590,18 @@ The comparison of candidate sets in Phase 11 was made on the runs the method had
 - [x] By point 4 of the rule, the applications selected again with the candidates of the method from the saved searches (`phase12_apps.py`: FES, ENIGH and its hold-out check, orange juice, Angrist–Krueger, the calibrated simulation), and the Angrist–Krueger run made again with one new plain search, since its fronts had not been saved (`phase12_ak.py`); the ENIGH figure redrawn with the method's selection
 - [ ] The second reading of the result (add the distilled front when the law is thought not to be a textbook form) was not pre-specified and needs runs of its own; coverage short of nominal for recovered forms (81–92% under strong instruments) is not traced to a cause; designs with intermediate instrument strength, other sample sizes and laws with several regressors are not in the confirmatory grid *(beyond the paper)*
 
-### Phase 13: further analyses of the confirmatory runs (2026-12-06; results in §12.12)
-Made for the rewrite of the paper, after the results of Phase 12 had been read; none is in the specification of Phase 12, and the paper marks them as descriptive. All are on the 688 one-regressor runs of Phase 12, with the data of each run drawn again from its seed. The method is not changed.
+### Phase 13: further analyses of the confirmatory runs (2026-12-06 and 2026-12-07; results in §12.12)
+Made for the rewrite of the paper, after the results of Phase 12 had been read; none is in the specification of Phase 12, and the paper marks them as descriptive. All are on the 688 one-regressor runs of Phase 12 (the score of the search's own pick also covers the 60 runs with two regressors), with the data of each run drawn again from its seed where data are needed. The method is not changed.
 - [x] The three outcomes kept apart (`experiments/phase13_decomp.py`, a count over `phase12/arms.jsonl`, no new computation): by group of runs, how often a candidate of the method has the true form and how often that form is selected, how often the selected function is within 0.2 sd of the law, and how often the report is concordant and right about the function: [`experiments/phase13/decomp.md`](experiments/phase13/decomp.md)
 - [x] A uniform confidence band as a nonparametric baseline (`experiments/phase13_band.py`): a 95% sup-t band around the sieve-2SLS curve of each run, in the manner of Chen and Christensen (2018), with the sieve dimension treated as fixed. First at the cross-validated dimension, then, after that result was read (the band covers the law in 60% of runs), in two variants: two terms more, and ten terms in every run. The band is compared with the law and with the selected formulas: [`experiments/phase13/band.md`](experiments/phase13/band.md). The data-driven dimension and bias-corrected critical values of the later literature are not implemented
-- [ ] The verdict of the report with the untrimmed distance (`experiments/phase13_untrimmed.py`): the report of the method computed again for every run and its verdict formed a second time with the distance between formulas taken over the whole sample; `experiments/phase13/untrimmed.md` when the job has finished (about one hour with 2 workers)
+- [x] The verdict of the report with the untrimmed distance (`experiments/phase13_untrimmed.py`; 51 minutes with 2 workers): the report of the method computed again for every run, reproducing the saved one in 688 of 688, and its verdict formed a second time with the distance between formulas taken over the whole sample. 89 of the 371 concordant verdicts become discordant and no other verdict changes: [`experiments/phase13/untrimmed.md`](experiments/phase13/untrimmed.md)
+- [x] The selected form against its own fits (`experiments/phase13_selfcheck.py`): the report compares its reference function, the two-step refit of the selected form, with the S-minimizing fits of the other forms only; here the S-minimizing fit of the selected form itself and the fit that the selection scored are compared with it too: [`experiments/phase13/selfcheck.md`](experiments/phase13/selfcheck.md)
+- [x] The report for the pool (`experiments/phase13_poolreport.py`; 1 h 49 min with 2 workers, no searches): Phase 12 computed the identification report for the method's candidates only; here it is computed for the four sources pooled, from the candidates stored in `phase12/arms.jsonl`, to see whether the reliability of the concordant verdict is owed to the smaller candidate set: [`experiments/phase13/poolreport.md`](experiments/phase13/poolreport.md)
+- [x] The squared-error search with its own pick (`experiments/phase13_plainsr.py`, about two minutes, no searches): the formula that PySR picks from its front by its default rule, saved by Phase 12 for every run, scored against the law next to the method and the sieve curve: [`experiments/phase13/plainsr.md`](experiments/phase13/plainsr.md)
+- [x] A band for the function from the formula confidence set (`experiments/phase13_formulaband.py`; 1 h 1 min with 2 workers, no searches): the pointwise envelope of the candidates and constants that the guarded Anderson–Rubin test does not reject, on the grid of the sieve band, compared with the law. The constants are explored by seeded sampling, so the computed band is an inner approximation: [`experiments/phase13/formulaband.md`](experiments/phase13/formulaband.md)
+- [x] Recovery of the form under other weights of the structure term (`experiments/phase13_weight.py`, a recount from the scores stored in `phase12/arms.jsonl`, no refit): weights 0, 0.25, 0.5, 1 and 2, for the method and for the pool: [`experiments/phase13/weight.md`](experiments/phase13/weight.md)
 - [ ] The search repeated (`experiments/phase13_reruns.py`): a subset of 152 runs, fixed by rule before any result was read (the lowest seeds of each cell: four per cell for the laws of the main grid and the held-out laws, three for the random laws), searched three more times on the same data and scored as the method scores, to measure how much the selected formula and the verdict vary between executions; `experiments/phase13/reruns.md` when the job has finished (456 searches, about 5 to 6 hours with 2 workers)
-- [ ] Not done: a band with a data-driven sieve dimension; repetitions of the search on all 688 runs and for the pool *(beyond the paper)*
+- [ ] Not done: a band with a data-driven sieve dimension; the exact envelope of the formula band, of which the sampled one is an inner approximation; the error of the selected function under other weights of the structure term (only the form can be recounted from the stored candidates); repetitions of the search on all 688 runs and for the pool *(beyond the paper)*
 
 ## 12. Results
 
@@ -1305,7 +1310,7 @@ Every setting of the method was chosen on the designs and laws of §12.1–§12.
 
 ### 12.12 Further analyses of the confirmatory runs (Phase 13)
 
-Four analyses of the 688 one-regressor runs of §12.11, made after its results had been read and not in its specification. They are descriptive and are not tests. The data of each run are drawn again from its seed; the method, its rule and its candidates are those of §12.11. Only the last analysis runs new searches. Files: [`decomp.md`](experiments/phase13/decomp.md), [`band.md`](experiments/phase13/band.md), and `untrimmed.md` and `reruns.md` in the same folder, each written by the `--report` of its script.
+Nine analyses of the 688 one-regressor runs of §12.11, made after its results had been read and not in its specification. They are descriptive and are not tests. Where data are needed, those of each run are drawn again from its seed; the method, its rule and its candidates are those of §12.11. Only the last analysis runs new searches. Files, in `experiments/phase13/`: [`decomp.md`](experiments/phase13/decomp.md), [`band.md`](experiments/phase13/band.md), [`untrimmed.md`](experiments/phase13/untrimmed.md), [`selfcheck.md`](experiments/phase13/selfcheck.md), [`poolreport.md`](experiments/phase13/poolreport.md), [`plainsr.md`](experiments/phase13/plainsr.md), [`formulaband.md`](experiments/phase13/formulaband.md), [`weight.md`](experiments/phase13/weight.md) and `reruns.md`, each written by its script (by its `--report` where the script has one).
 
 **The three outcomes kept apart** (`phase13_decomp.py`; counts over `phase12/arms.jsonl` for the method; "within 0.2 sd" is an error of the selected function of at most 0.2 sd of the law):
 
@@ -1332,7 +1337,87 @@ Four analyses of the 688 one-regressor runs of §12.11, made after its results h
 - The report's positive verdict locates the function to within 0.2 sd in 95% of the runs in which it is given (§12.11), and it is given in 54% of runs; its guarantee is relative to the candidates and requires a true form among them.
 - The data-driven dimension and the bias-corrected critical values of the later literature on sieve bands are not implemented.
 
-**The verdict with the untrimmed distance** (`phase13_untrimmed.py`). The identification report measures how far each formula of the confidence set is from the selected one twice: with the 5% largest squared differences dropped, which is the distance the verdict uses, and over the whole sample. §12.11 saved the verdict only. Here the report of the method is computed again for every run, by the call that §12.11 made and with the candidates read from `phase12/arms.jsonl` in their stored order, and the verdict is formed a second time with the distance over the whole sample ($\tau = 0.2$, everything else unchanged). `--check N` compares the recomputed report of N runs with the saved one. The summary is `experiments/phase13/untrimmed.md`.
+**The verdict with the untrimmed distance** (`phase13_untrimmed.py`). The identification report measures how far each formula of the confidence set is from the selected one twice: with the 5% largest squared differences dropped, which is the distance the verdict uses, and over the whole sample. §12.11 saved the verdict only. Here the report of the method is computed again for every run, by the call that §12.11 made and with the candidates read from `phase12/arms.jsonl` in their stored order, and the verdict is formed a second time with the distance over the whole sample ($\tau = 0.2$, everything else unchanged). `--check N` compares the recomputed report of N runs with the saved one. The recomputed report equals the saved one in 688 of 688 runs (verdict, size of the confidence set, S statistic and largest distance).
+
+| Distance | Concordant | Discordant | Rejected | Concordant: form recovered | Concordant: within 0.1 sd | Concordant: within 0.2 sd |
+|---|---|---|---|---|---|---|
+| Trimmed (§12.11) | 371 | 248 | 69 | 197 (53%) | 292 (79%) | 352 (95%) |
+| Untrimmed | 282 | 337 | 69 | 173 (61%) | 250 (89%) | 277 (98%) |
+
+- 89 of the 371 concordant verdicts become discordant and no other verdict changes: only the distance differs, and dropping the trimming can only lengthen it. In the 89 runs the selected function is within 0.2 sd of the law in 75 (84%) and has its form in 24 (27%); 34 of them are in design D3, 18 and 16 in the two designs of the random laws, 12 in D1, 7 on the held-out laws and 2 in D2.
+- On the textbook laws the untrimmed verdict is concordant in 136 runs, of which 131 (96%) recover the form and all are within 0.2 sd; with the trimmed distance, 184, 146 (79%) and 179 (97%).
+- Among the 619 runs not rejected, a formula of the confidence set is more than 0.2 away in 227 (37%) by the trimmed distance and in 323 (52%) by the untrimmed one; the median of the largest distance is 0.129 and 0.216.
+
+**The selected form against its own fits** (`phase13_selfcheck.py`). The report takes as its reference function the two-step refit of the selected form and compares with it the S-minimizing fit of every candidate of another form that the S test does not reject. Two comparisons that it does not make are made here, with the report's distances (root mean square over the sample, trimmed and untrimmed, in sd of the reference function floored at a tenth of the sd of $y$): the S-minimizing fit of the selected form itself, and the fit that the selection scored, which is the function whose error §12.11 reports, each against the reference function. The S statistic computed here equals the one stored by §12.11 in every run.
+
+| Trimmed distance to the reference function | Runs | $N$ | Median | 95% quantile | Largest | Above 0.2 |
+|---|---|---|---|---|---|---|
+| S-minimizing fit of the selected form | all | 688 | 0.004 | 0.042 | 0.304 | 3 |
+| S-minimizing fit of the selected form | concordant | 371 | 0.003 | 0.015 | 0.066 | 0 |
+| Fit that the selection scored | all | 688 | 0.004 | 0.034 | 0.171 | 0 |
+| Fit that the selection scored | concordant | 371 | 0.003 | 0.017 | 0.074 | 0 |
+
+- In the 371 concordant runs both fits are within 0.08 of the reference function by the trimmed distance, so no concordant verdict would change if the selected form's own S-minimizing fit were compared as well.
+- Untrimmed, the largest distances in the concordant runs are 0.259 and 0.113, with one run above 0.2 for the S-minimizing fit and none for the scored fit.
+
+**The report for the pool** (`phase13_poolreport.py`). §12.11 computed the report for the method's candidates only (a median of 19 per run), and a concordant verdict is easier to reach when fewer candidates can disagree. Here the report is computed for the pool of four sources (a median of 35 candidates) on the same runs, from the candidates stored in `phase12/arms.jsonl`, with the pool's own selection as the reference; no search is run.
+
+| Report of the pool | Concordant | Discordant | Rejected | Concordant: form recovered | Concordant: within 0.1 sd | Concordant: within 0.2 sd |
+|---|---|---|---|---|---|---|
+| Trimmed distance | 341 | 308 | 39 | 178 (52%) | 275 (81%) | 324 (95%) |
+| Untrimmed distance | 209 | 440 | 39 | 136 (65%) | 201 (96%) | 209 (100%) |
+
+- The pool's report is concordant in 341 runs and the method's in 371; both are in 309. The pool selects the same formula as the method in 297 runs (43%).
+- The share of concordant runs within 0.2 sd is the method's, 95%. On the random laws 116 runs are concordant, 108 (93%) of them within 0.2 sd, and a candidate has the true form in 44 of them. Under the weak instrument none of the 80 runs is concordant.
+- No concordant verdict of the pool rests on a confidence set that holds the selected formula alone: the median number of other candidates in the set is 14.
+
+**The squared-error search with its own pick** (`phase13_plainsr.py`). §12.11 saved, for every run, the formula that PySR picks from its squared-error front by its default rule, with the constants it fitted by least squares. That formula is scored here as §12.11 scores the method, on all 748 runs, next to the method (for two regressors, the front alone under the moment criterion) and the sieve-2SLS curve of the same run. Errors in sd of the law:
+
+| Runs | $N$ | Form recovered, own pick | Form recovered, method | Median error, own pick | Median error, method | Median error, sieve | Method closer than own pick | Own pick within 0.2 sd | Method within 0.2 sd |
+|---|---|---|---|---|---|---|---|---|---|
+| All runs with one regressor | 688 | 122 (18%) | 253 (37%) | 0.432 | 0.085 | 0.147 | 667 (97%) | 179 (26%) | 523 (76%) |
+| Textbook laws, D1 | 80 | 40 (50%) | 62 (78%) | 0.211 | 0.021 | 0.099 | 79 (99%) | 32 (40%) | 77 (96%) |
+| Textbook laws, D2 | 80 | 40 (50%) | 62 (78%) | 0.182 | 0.017 | 0.137 | 70 (88%) | 60 (75%) | 74 (92%) |
+| Textbook laws, D3 | 80 | 0 (0%) | 47 (59%) | 0.462 | 0.040 | 0.086 | 80 (100%) | 0 (0%) | 79 (99%) |
+| Textbook laws, D5 (weak instrument) | 80 | 20 (25%) | 27 (34%) | 0.734 | 0.502 | 0.429 | 76 (95%) | 0 (0%) | 19 (24%) |
+| Held-out laws, D1 | 80 | 20 (25%) | 39 (49%) | 0.327 | 0.067 | 0.106 | 80 (100%) | 20 (25%) | 78 (98%) |
+| Random laws, D1 | 144 | 2 (1%) | 14 (10%) | 0.651 | 0.116 | 0.183 | 141 (98%) | 31 (22%) | 100 (69%) |
+| Random laws, D9 | 144 | 0 (0%) | 2 (1%) | 0.660 | 0.136 | 0.155 | 141 (98%) | 36 (25%) | 96 (67%) |
+| Two regressors | 60 | 32 (53%) | 39 (65%) | 0.203 | 0.040 | 0.159 | 58 (97%) | 28 (47%) | 40 (67%) |
+
+- The pick of the squared-error search has a median error of 0.43 sd over the one-regressor runs, against 0.09 for the method and 0.15 for the sieve curve; the method is the closer of the two in 667 runs of 688.
+- The pick has the form of the law in half of the textbook runs of D1 and D2 and is still about 0.2 sd from the law at the median; under D3 it has the form in none of 80 runs.
+
+**A band from the formula confidence set** (`phase13_formulaband.py`). The functions that the data do not reject among the candidates, every candidate of the method with every value of its constants at which the guarded Anderson–Rubin statistic of the report is below its 95% critical value, contain the law with limiting probability at least 0.95 when a candidate has the true form, with no identification condition. Their pointwise envelope is computed on the grid of the sieve band (100 points between the 5th and 95th percentiles of $X$) and compared with the law. The constants are explored by sampling and not solved exactly: 1,200 normal proposals around the S-minimizing constants, then two rounds around the accepted points that are extreme on the grid, with a generator seeded by the run's identity. The computed band is therefore an inner approximation, and its coverage and width are lower bounds for those of the exact envelope. Half-widths in sd of the law:
+
+| Runs | $N$ | Set empty | Band contains the law on the whole grid | Mean share of grid points covered | Median mean half-width | Median largest half-width | Median number of forms in the set |
+|---|---|---|---|---|---|---|---|
+| All | 688 | 17 | 502 (73%) | 0.92 | 0.214 | 0.351 | 6 |
+| A candidate has the true form | 391 | 0 | 364 (93%) | 0.98 | 0.176 | 0.279 | 7 |
+| No candidate has the true form | 297 | 17 | 138 (46%) | 0.84 | 0.229 | 0.401 | 4 |
+| Textbook laws, strong instruments | 240 | 0 | 221 (92%) | 0.98 | 0.120 | 0.193 | 6 |
+| Textbook laws, weak instrument | 80 | 0 | 76 (95%) | 0.99 | 1.671 | 3.388 | 15 |
+| Held-out laws | 80 | 0 | 72 (90%) | 0.98 | 0.135 | 0.213 | 6 |
+| Random laws | 288 | 17 | 133 (46%) | 0.84 | 0.221 | 0.372 | 4 |
+| Reported concordant | 371 | 0 | 302 (81%) | 0.95 | 0.112 | 0.176 | 5 |
+| Reported discordant | 248 | 0 | 184 (74%) | 0.93 | 0.438 | 0.631 | 7 |
+| Reported rejected | 69 | 17 | 16 (23%) | 0.70 | 0.196 | 0.349 | 3 |
+
+- When a candidate has the true form the band contains the law over the whole grid in 93% of runs with a median half-width of 0.18 sd; the sieve band above needs a half-width of 0.56 for a coverage of 89%. Under the weak instrument it covers in 95% of runs and its median half-width is 1.7 sd.
+- When no candidate has the true form it contains the law in 46% of runs with about the same width, and in 17 runs, all on the random laws and all reported as rejected, every candidate is rejected and the set is empty. Where the band misses the law, the largest miss on the grid has a median of 0.064 sd.
+
+**Other weights of the structure term** (`phase13_weight.py`). The criterion adds $w \cdot \text{nodes} \cdot \ln m$ to the statistic and the BIC term, with $w = 0.5$ and $m$ the number of operators and symbols (§6.3). `phase12/arms.jsonl` stores the score at $w = 0.5$ and the number of nodes of every candidate, so the selection is made again at other weights without a refit, with the ties broken as in §12.11. At $w = 0.5$ the recount gives the stored selection in 688 of 688 runs, for the method and for the pool. Only the form can be recounted: the error of the selected function was stored for $w = 0.5$ only. Runs in which the selected formula has the form of the law:
+
+| Candidates | Runs | $N$ | $w = 0$ | $w = 0.25$ | $w = 0.5$ | $w = 1$ | $w = 2$ |
+|---|---|---|---|---|---|---|---|
+| Method | Textbook laws, strong instruments | 240 | 189 (79%) | 176 (73%) | 171 (71%) | 157 (65%) | 139 (58%) |
+| Method | Textbook laws, weak instrument | 80 | 26 (32%) | 26 (32%) | 27 (34%) | 32 (40%) | 31 (39%) |
+| Method | Held-out laws | 80 | 37 (46%) | 40 (50%) | 39 (49%) | 37 (46%) | 36 (45%) |
+| Method | Random laws | 288 | 15 (5%) | 15 (5%) | 16 (6%) | 15 (5%) | 11 (4%) |
+| Method | All | 688 | 267 (39%) | 257 (37%) | 253 (37%) | 241 (35%) | 217 (32%) |
+| Pool | All | 688 | 216 (31%) | 241 (35%) | 242 (35%) | 247 (36%) | 231 (34%) |
+
+- For the method's candidates the structure term does not raise recovery: without it the textbook laws under strong instruments are recovered in 79% of runs and not 71%. For the pool, recovery is 31% without the term and 34% to 36% with any of the other weights.
 
 **The search repeated on the same data** (`phase13_reruns.py`). The plain search is stochastic and §12.11 ran it once per run. A subset of 152 runs, fixed by rule before any result was read, is searched three more times: the lowest seeds of each cell, four (seeds 100–103) per cell for the laws of the main grid and the held-out laws and three (100–102) for the random laws. Each repetition is the plain search of §12.11 on the run's data, without the distilled search, and its front is scored as the method scores, by the code of §12.11 with the other sources empty: the same refit, criterion and report. `--check` verifies on three runs that, given the front of §12.11, this reproduces the saved selection and report exactly. Each worker process uses 2 Julia threads, where §12.11 ran one process with PySR's default; the number of threads is not a setting of the search. The summary is `experiments/phase13/reruns.md`, in which repetition 0 is the search of §12.11.
 
@@ -1394,6 +1479,11 @@ experiments/
   phase13_decomp.py   Phase 13: the three outcomes of the confirmatory evaluation kept apart, counted from phase12/arms.jsonl; writes phase13/decomp.md (§12.12)
   phase13_band.py     Phase 13: a uniform band around the sieve-2SLS curve of every one-regressor run of Phase 12: --variant cv, Jplus2 or J10; --report writes phase13/band.md (§12.12)
   phase13_untrimmed.py  Phase 13: the report of Phase 12 with the distance between formulas computed without trimming; --report writes phase13/untrimmed.md (§12.12)
+  phase13_selfcheck.py  Phase 13: the S-minimizing fit of the selected form and the fit the selection scored, against the report's reference function; --report writes phase13/selfcheck.md (§12.12)
+  phase13_poolreport.py  Phase 13: the identification report computed for the pool on the one-regressor runs of Phase 12; --report writes phase13/poolreport.md (§12.12)
+  phase13_plainsr.py  Phase 13: the formula PySR itself picks from its squared-error front, scored against the law on the 748 runs of Phase 12; writes phase13/plainsr.md (§12.12)
+  phase13_formulaband.py  Phase 13: the envelope of the formula confidence set as a band for the function; --report writes phase13/formulaband.md (§12.12)
+  phase13_weight.py   Phase 13: recovery of the form at other weights of the structure term, recounted from phase12/arms.jsonl; writes phase13/weight.md (§12.12)
   phase13_reruns.py   Phase 13: the plain search of 152 runs of Phase 12 repeated three times and scored as the method; --report writes phase13/reruns.md (§12.12)
   fetch_data.py       downloads the four public application files into data/ (§8.3)
   phase2/ ... phase13/  one JSON record per run, and summary.md; phase12/DECISION.md is the rule that names the method
@@ -1449,7 +1539,12 @@ python experiments/phase12_ak.py                                                
 python experiments/phase12_tables.py                                                                   # seconds; rewrites the table rows of the paper
 python experiments/phase13_decomp.py                                                                   # seconds; a count over phase12/arms.jsonl
 python experiments/phase13_band.py --workers 3; then --variant Jplus2 --workers 2; --variant J10 --workers 2; --report   # about a minute each; no searches
-python experiments/phase13_untrimmed.py --workers 2; then --report                                     # about 1 hour; no searches
+python experiments/phase13_untrimmed.py --workers 2; then --report                                     # 51 minutes; no searches
+python experiments/phase13_selfcheck.py --workers 2; then --report                                     # minutes; no searches
+python experiments/phase13_poolreport.py --workers 2; then --report                                    # about 1 h 50 min; no searches
+python experiments/phase13_plainsr.py                                                                  # about 2 minutes; no searches
+python experiments/phase13_formulaband.py --workers 2; then --report                                   # about 1 hour; no searches
+python experiments/phase13_weight.py                                                                   # seconds; a recount from phase12/arms.jsonl
 python experiments/phase13_reruns.py --workers 2; then --report                                        # 456 searches, about 5 to 6 hours
 ```
 

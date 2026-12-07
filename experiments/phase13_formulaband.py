@@ -216,6 +216,24 @@ def report() -> None:
           f"{(sum(r['f0_share'] for r in ne) / len(ne)) if ne else float('nan'):.2f} | {med([r['half_mean_sdf0'] for r in ne])} | "
           f"{med([r['half_max_sdf0'] for r in ne])} | {med([r['n_in_set'] for r in ne]).split('.')[0]} |")
     w("")
+    w("The sieve bands of `phase13_band.py` on the same groups of runs (coverage of the law on the whole grid; median mean half-width), "
+      "and the joint event that a candidate has the true form and the formula band misses the law:\n")
+    sieve = {v: {key(r): r for r in read(OUT_DIR / f) if "error" not in r} for v, f in (("cv", "band.jsonl"), ("J+2", "band_Jplus2.jsonl"))}
+    w("| Runs | N | Formula band | Sieve band, cross-validated J | Sieve band, J + 2 |")
+    w("|---|---|---|---|---|")
+    for name, rs in groups:
+        if not rs:
+            continue
+        cells = []
+        for v in ("cv", "J+2"):
+            ss = [sieve[v][key(r)] for r in rs if key(r) in sieve[v]]
+            cells.append(f"{cnt(s['f0_in_uniform'] for s in ss)}; {med([s['half_mean_sdf0'] for s in ss])}")
+        fb = [r for r in rs if not r["empty"]]
+        w(f"| {name} | {len(rs)} | {cnt([(not r['empty']) and r['f0_in_band'] for r in rs])}; {med([r['half_mean_sdf0'] for r in fb])} | {cells[0]} | {cells[1]} |")
+    w("")
+    joint = sum(r["coverage"] and not ((not r["empty"]) and r["f0_in_band"]) for r in rows)
+    w(f"A candidate has the true form and the formula band does not contain the law on the whole grid: {joint} of {len(rows)} runs "
+      f"({100 * joint / len(rows):.1f}%).\n")
     ne = [r for r in rows if not r["empty"]]
     miss = [r for r in ne if not r["f0_in_band"]]
     w(f"Where the band misses the law, the largest miss on the grid has a median of {med([r['miss_max_sdf0'] for r in miss])} standard deviations. "

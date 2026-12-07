@@ -9,7 +9,7 @@ rem Detached, so it survives the terminal closing:
 rem   powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
 rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experiments\phase4\logs\<step>.out.log and .err.log.
 rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-rem about 28 more for Phase 12 and about 7 more for Phase 13 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+rem about 28 more for Phase 12 and about 10 more for Phase 13 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -113,6 +113,14 @@ echo %date% %time% phase 12 done >> %LOGS%\run_all.out.log
 %PY% -u experiments\phase13_band.py --report > %LOGS%\phase13-band-report.out.log 2> %LOGS%\phase13-band-report.err.log
 %PY% -u experiments\phase13_untrimmed.py --workers 2 >> %LOGS%\phase13-untrimmed.out.log 2>> %LOGS%\phase13-untrimmed.err.log
 %PY% -u experiments\phase13_untrimmed.py --report > %LOGS%\phase13-untrimmed-report.out.log 2> %LOGS%\phase13-untrimmed-report.err.log
+%PY% -u experiments\phase13_selfcheck.py --workers 2 >> %LOGS%\phase13-selfcheck.out.log 2>> %LOGS%\phase13-selfcheck.err.log
+%PY% -u experiments\phase13_selfcheck.py --report > %LOGS%\phase13-selfcheck-report.out.log 2> %LOGS%\phase13-selfcheck-report.err.log
+%PY% -u experiments\phase13_poolreport.py --workers 2 >> %LOGS%\phase13-poolreport.out.log 2>> %LOGS%\phase13-poolreport.err.log
+%PY% -u experiments\phase13_poolreport.py --report > %LOGS%\phase13-poolreport-report.out.log 2> %LOGS%\phase13-poolreport-report.err.log
+%PY% -u experiments\phase13_plainsr.py > %LOGS%\phase13-plainsr.out.log 2> %LOGS%\phase13-plainsr.err.log
+%PY% -u experiments\phase13_formulaband.py --workers 2 >> %LOGS%\phase13-formulaband.out.log 2>> %LOGS%\phase13-formulaband.err.log
+%PY% -u experiments\phase13_formulaband.py --report > %LOGS%\phase13-formulaband-report.out.log 2> %LOGS%\phase13-formulaband-report.err.log
+%PY% -u experiments\phase13_weight.py > %LOGS%\phase13-weight.out.log 2> %LOGS%\phase13-weight.err.log
 %PY% -u experiments\phase13_reruns.py --workers 2 >> %LOGS%\phase13-reruns.out.log 2>> %LOGS%\phase13-reruns.err.log
 %PY% -u experiments\phase13_reruns.py --report > %LOGS%\phase13-reruns-report.out.log 2> %LOGS%\phase13-reruns-report.err.log
 echo %date% %time% phase 13 done; all done >> %LOGS%\run_all.out.log

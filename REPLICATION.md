@@ -10,8 +10,8 @@ to 7 between 2026-09-30 and 2026-10-02, and the searches of Phase 8 and every an
 and 7 searches on 2026-12-03 and 2026-12-04, when the selection statistic was changed to the pilot robust weight
 (README §6.3, §12.7); Phases 9 to 11 between 2026-12-04 and 2026-12-06; and Phase 12, the confirmatory evaluation
 (README §12.11), on 2026-12-06, when the recovery check was also corrected (§3.3, the row on Phases 9 and 11) and the
-two analyses that use it for the held-out laws were recomputed; and Phase 13, four further analyses of the runs of
-Phase 12 (README §12.12), on 2026-12-06. Every result file is committed under `experiments/phase*/`, and none was edited by hand: the
+two analyses that use it for the held-out laws were recomputed; and Phase 13, nine further analyses of the runs of
+Phase 12 (README §12.12), on 2026-12-06 and 2026-12-07. Every result file is committed under `experiments/phase*/`, and none was edited by hand: the
 summaries are written by the report scripts from the run records, and README §12 quotes those summaries.
 
 The working paper is two documents, `paper/main.tex` (the paper) and `paper/supplement.tex` (the supplement, whose
@@ -31,16 +31,18 @@ candidate set, not the rule: by the rule of `experiments/phase12/DECISION.md`, w
 method is the Pareto front of the plain search with the eleven templates (the plain front alone with two or more
 regressors), and the four sources pooled in Phases 9 to 11 (plain front, distilled front, library path, templates)
 are reported next to it. The identification report of the code prints the verdicts `identified`, `weakly
-identified` and `rejected`; the paper and the files of Phase 12 call them concordant, discordant and rejected.
+identified` and `rejected`; the paper and the summaries (`*.md`) of Phases 12 and 13 call them concordant, discordant
+and rejected, and the run records keep the names of the code (§7).
 Phase 13 changes neither the rule nor the candidates: it analyses the 688 one-regressor runs of Phase 12 with the
-method as Phase 12 fixed it, and only its last step (`phase13_reruns.py`) runs new searches.
+method as Phase 12 fixed it (two steps also compute for the pool what Phase 12 computed for the method only), and
+only its last step (`phase13_reruns.py`) runs new searches.
 
 The replication is the full rerun; a shorter recomputation checks it:
 
-- **The full rerun** (§5.4; about 62 hours of compute for Phases 2 to 10 and, as measured on a shared machine, up to about 95 more for Phase 11, about 28 more for Phase 12 and about 7 more for Phase 13). It runs every search and every analysis from an empty
+- **The full rerun** (§5.4; about 62 hours of compute for Phases 2 to 10 and, as measured on a shared machine, up to about 95 more for Phase 11, about 28 more for Phase 12 and about 10 more for Phase 13). It runs every search and every analysis from an empty
   results directory. The searches themselves are stochastic (§3.4), so the rerun reproduces the recovery rates in
   distribution, within the intervals printed in each summary, and the data-only statistics exactly (§5.7).
-- **The check: recompute from the saved searches** (§5.5; about 13 hours, about 8 more for the Phase 11 re-analyses, about 24 more for Phase 12, summed over its runs, and about 1 more for Phase 13). Every symbolic-regression search from
+- **The check: recompute from the saved searches** (§5.5; about 13 hours, about 8 more for the Phase 11 re-analyses, about 24 more for Phase 12, summed over its runs, and about 4 more for Phase 13). Every symbolic-regression search from
   Phase 4 on saved its Pareto front. Everything downstream of the fronts (constant refits, selection, metrics, the
   identification diagnostic, the inference simulations, the reports and figures) is pure Python with fixed seeds, and
   recomputing it from the committed fronts should give the committed rows again (§3.4 says what was verified and
@@ -203,7 +205,12 @@ logs; wall times are from the log timestamps. "Shards" means two processes run s
 | Phase 12, `phase11_checks.py --part figure` (the figure again, with the method's selection) | 1 | not recorded | one process |
 | Phase 13, `phase13_decomp.py` | the 688 one-regressor rows of `phase12/arms.jsonl`, counted | seconds | one process |
 | Phase 13, `phase13_band.py`, then `--variant Jplus2` and `--variant J10` | 688 runs each, no searches | about a minute each | 3 workers for the first, 2 for the variants |
-| Phase 13, `phase13_untrimmed.py --workers 2` | 688 reports computed again, no searches | about one hour | 2 workers |
+| Phase 13, `phase13_untrimmed.py --workers 2` | 688 reports computed again, no searches | 51 min of wall time (3,048 s) | 2 workers |
+| Phase 13, `phase13_selfcheck.py --workers 2` | 688 runs, three fits of the selected form each, no searches | 5.5 min summed over the runs (the `secs` fields of the records); the wall time was not logged, and the script's note says about 10 minutes | 2 workers |
+| Phase 13, `phase13_poolreport.py --workers 2` | 688 reports for the pool (a median of 35 candidates), no searches | 1 h 49 min of wall time (6,518 s) | 2 workers, while two other jobs ran on the same machine |
+| Phase 13, `phase13_plainsr.py` | 748 formulas scored, no searches | about 2 min | one process |
+| Phase 13, `phase13_formulaband.py --workers 2` | 688 bands (a median of 10 s per run), no searches | 1 h 1 min of wall time (3,675 s) | 2 workers, while two other jobs ran on the same machine |
+| Phase 13, `phase13_weight.py` | the candidates of the 688 one-regressor rows of `phase12/arms.jsonl`, selected again at five weights | seconds | one process |
 | Phase 13, `phase13_reruns.py --workers 2` | 152 runs × 3 repetitions = 456 plain searches, each scored as the method | about 5 to 6 hours | 2 workers with 2 Julia threads each |
 | Phases 9 and 11 again with the corrected recovery check: `phase9.py --part analyze`, `phase11_arms.py --part compute` | the 180 runs of the two held-out laws whose count of constants changed, in each | about 4 h of wall time for the two steps together, from the log timestamps | 2 workers each, one after the other, while the Phase 12 searches ran |
 | Every report script, `phase12_tables.py` | | seconds | |
@@ -232,10 +239,14 @@ machine in use, so the sums over runs are upper bounds on what one job at a
 time would need; in wall time the whole of Phase 12 took about eight hours. Table S23 of the supplement (compute)
 and the figure of about 185 hours in the paper's replication statement include it.
 
-Phase 13 adds about 7 hours: seconds for the count, about three minutes for the three bands, about one hour for
-the reports with the untrimmed distance and 5 to 6 hours for the repeated searches. These four figures are the
-durations of the jobs as launched, with the numbers of workers shown, and not sums over run records; Table S23 and
-the figure of about 185 hours do not include them.
+Phase 13 adds about 10 hours: seconds for the count and for the recount at other weights, about three minutes for
+the three bands, 0.85 hours for the reports with the untrimmed distance, minutes for the fits of the selected form
+and for the score of the search's own pick, 1.8 hours for the reports of the pool, 1.0 hour for the band from the
+formula confidence set, and 5 to 6 hours for the repeated searches. The steps without a search sum to about 4
+hours. These figures are the durations of the jobs as launched, with the numbers of workers shown, and not sums
+over run records (except where the table says so); the reports of the pool and the formula band shared the machine
+with two other jobs, so their times are upper bounds. Table S23 and the figure of about 185 hours do not include
+Phase 13.
 
 ### 3.4 Randomness: what reproduces exactly
 
@@ -265,6 +276,10 @@ release they are expected to agree but that is not guaranteed.
 | Phase 12, Angrist–Krueger | the 30,000-observation search subsample and the 50,000-observation report subsample are drawn with seeds 0 and 1, as in `phase6_ak.py` |
 | Phase 13, band | the data of each run from its Phase 12 seed; the Gaussian draws of the critical value from `numpy.random.default_rng([20261213, crc32('grid|design|law'), seed])` (`BAND_SEED` in `phase13_band.py`), so they depend only on the run's identity |
 | Phase 13, untrimmed distance | the data of each run from its Phase 12 seed; no other draws |
+| Phase 13, fits of the selected form; report of the pool | the data of each run from its Phase 12 seed; the random starts of the refits and of the S statistic use the run's seed, as in Phase 12; no other draws |
+| Phase 13, the search's own pick | the data of each run from its Phase 12 seed; no other draws |
+| Phase 13, band from the formula confidence set | the data of each run from its Phase 12 seed; the proposals for the constants from `numpy.random.default_rng([20261207, crc32('grid|design|law'), seed])` (in `phase13_formulaband.py`), so they depend only on the run's identity |
+| Phase 13, other weights of the structure term | none: a recount from stored scores |
 | Phase 13, repeated searches | the data of each run from its Phase 12 seed (100–103 in the cells of the main grid and of the held-out laws, 100–102 in those of the random laws); the three searches of a run pass no `random_state` and differ for that reason; the refits use the run's seed, as in Phase 12 |
 | Pilot weight | the folds that choose the pilot's sieve dimension use seed 0 (`symiv.gmm.pilot_weight`) |
 
@@ -360,13 +375,18 @@ BIC, no structure term); every other script uses the defaults of `symiv.selectio
 | `phase12_report.py` | The tables of `phase12/summary.md`; written before any result was read; called by `phase12.py --part report` | `phase12/arms.jsonl`, `laws.json` | `phase12/summary.md` | |
 | `phase12_inference.py` | For every one-regressor run, the formula the primary set selected on the run's sample is estimated by two-step GMM on that sample and on an independent one, with delta-method intervals for the function at the quartiles of X and the elasticity at the median, compared with the law; `--report` writes the summary | `phase12/arms.jsonl` | `phase12/inference.jsonl`; `phase12/inference.md` | `--workers` (default 3), `--report` |
 | `phase12_oracle.py` | The same intervals when the form is the law's own: log and power laws in D1, D2, D3, 150 fresh samples each. Written after the results of the inference experiment were read | none (simulates) | `phase12/oracle.md` | none |
-| `phase12_tables.py` | Formats the rows of the paper's Tables 4, 5, 6, 8 and 9 from the records and writes them into `paper/sections/confirmatory.tex` between the markers `% BEGIN conf-X` and `% END conf-X` (X = `recovery`, `laws`, `error`, `verdict`, `inference`); also writes the counts quoted in the text | `phase12/arms.jsonl`, `inference.jsonl`, `laws.json` | `paper/sections/confirmatory.tex` (the marked blocks only), `phase12/facts.json` | none |
+| `phase12_tables.py` | Formats the rows of the paper's Tables 4, 6, 7, 9 and 10 from the records and writes them into `paper/sections/confirmatory.tex` between the markers `% BEGIN conf-X` and `% END conf-X` (X = `recovery`, `laws`, `error`, `verdict`, `inference`); also writes the counts quoted in the text | `phase12/arms.jsonl`, `inference.jsonl`, `laws.json` | `paper/sections/confirmatory.tex` (the marked blocks only), `phase12/facts.json` | none |
 | `phase12_enigh.py` | The ENIGH food-at-home run across instrument sets (K = 8, 16, 24, 48) and three groups of household size: the saved candidates of the full-sample run scored again, no search | `data/enigh2022.csv`, `phase10/enigh.json` | `phase12/enigh_bases.json`, `enigh_bases.md` | none |
 | `phase12_apps.py` | The applications selected again with the plain front and the templates, from the saved searches: `--part run` (parts `fes`, `oj`, `ak`, `holdout`, `enigh`, `calibrated`), `--part report`. No search; what cannot be determined without one (two hold-out shares, one Angrist–Krueger instrument set) is reported as not determined | the four data files; `phase6/engel.json`, `phase6/ak.json`, `phase10/enigh.json`, `enigh_holdout.json`, `phase11/checks.json` (the corrected hold-out statistics), `phase11/oj.jsonl`, `calibrated-B.jsonl` | `phase12/apps_{fes,oj,ak,holdout,enigh,calibrated}.jsonl`; `phase12/apps.md` | `--part run` or `report`; `--only`; `--workers` (default 5) |
 | `phase12_ak.py` | The Angrist–Krueger stress test with the candidates of the method: one plain search on the 30,000-observation subsample (skipped if `ak_method_front.json` exists), pooled with the eleven templates; selection and report as in `phase6_ak.py` | `data/ak91.dta`; `phase12/ak_method_front.json` if present | `phase12/ak_method_front.json`, `ak_method.json`, `ak_method.md` | none |
-| `phase13_decomp.py` | The three outcomes of the confirmatory evaluation kept apart, for the method (candidate set c) on the one-regressor runs: by group of runs, the runs in which a candidate has the true form and those in which it is selected; the runs whose selected function is within 0.2 sd of the law; the runs reported as concordant and how many of those are within 0.2; the concordant runs with and without the true form among the candidates. A count, no new computation. The paper's Table 7 is this file | `phase12/arms.jsonl` | `phase13/decomp.md` (also printed) | none |
+| `phase13_decomp.py` | The three outcomes of the confirmatory evaluation kept apart, for the method (candidate set c) on the one-regressor runs: by group of runs, the runs in which a candidate has the true form and those in which it is selected; the runs whose selected function is within 0.2 sd of the law; the runs reported as concordant and how many of those are within 0.2; the concordant runs with and without the true form among the candidates. A count, no new computation. The paper's Table 8 is this file | `phase12/arms.jsonl` | `phase13/decomp.md` (also printed) | none |
 | `phase13_band.py` | A 95% uniform (sup-t) band for the sieve-2SLS curve of every one-regressor run of Phase 12, in the manner of Chen and Christensen (2018): the data drawn again from the run's seed, the curve of Phase 12 computed again (`symiv.baselines.fit_sieve_iv` with the run's criterion), a heteroskedasticity-robust sandwich variance of the sieve coefficients, pointwise standard errors on a grid of 100 points between the 5th and 95th percentiles of x, and the critical value from 2,000 Gaussian draws of the coefficients. J is treated as fixed, with no correction for its choice. `--variant cv` (the default) takes the cross-validated J of Phase 12 and the HC0 variance; `Jplus2` takes min(J_cv + 2, 10) and `J10` takes 10 in every run, both with the variance multiplied by n/(n − J). The two variants were added after the first results were read. The band is compared with the law and with the formulas selected by candidate sets c and a. `--check N` reproduces the stored error of the sieve curve for N runs; `--report` writes the summary | `phase12/arms.jsonl`; simulated samples | `phase13/band.jsonl` (`cv`), `band_Jplus2.jsonl`, `band_J10.jsonl`; `phase13/band.md` | `--variant cv`, `Jplus2` or `J10`; `--workers` (default 3); `--limit`; `--check N`; `--report` |
 | `phase13_untrimmed.py` | The identification report of Phase 12 with the distance between formulas computed without trimming. `symiv.identification.identification_report` measures the distance of each formula of the confidence set from the selected one with the 5% largest squared differences dropped (`distance`, which the verdict uses) and over the whole sample (`distance_full`); Phase 12 saved the verdict only. The report of candidate set c is computed again for every one-regressor run by the call of `phase12.compute`, with the candidates read from `phase12/arms.jsonl` in their stored order and not scored again, and the verdict is formed a second time with `distance_full` (τ = 0.2). `--check N` compares the report of N runs with `diagnostic` of `arms.jsonl`; `--report` writes the summary | `phase12/arms.jsonl`; simulated samples | `phase13/untrimmed.jsonl`; `phase13/untrimmed.md` | `--workers` (default 2); `--limit`; `--check N`; `--report` |
+| `phase13_selfcheck.py` | Three fits of the selected form. The identification report takes as its reference function the two-step GMM refit of the selected form and compares with it the S-minimizing fit of every candidate of another form that the S test does not reject. Two comparisons that the report does not make are made here for the selected formula of candidate set c in every one-regressor run: the S-minimizing fit of the selected form itself against the reference function, and the fit that the selection scored (pilot weight; the function whose error the tables report) against the reference function. The data are drawn again from the run's seed and the first lines of `identification_report` are repeated with its defaults (bound 10, envelope factor 3, cap factor 5, sd floor 0.1). Distances as in the report: root mean square over the sample, trimmed (the 5% largest squared differences dropped) and untrimmed, divided by the sd of the reference function floored at a tenth of that of y. The S statistic is stored next to that of Phase 12 (they are equal in every run); `--report` writes the summary | `phase12/arms.jsonl`; simulated samples | `phase13/selfcheck.jsonl`; `phase13/selfcheck.md` | `--workers` (default 2); `--limit`; `--report` |
+| `phase13_poolreport.py` | The identification report for the pool. Phase 12 computed the report for candidate set c only. Here `identification_report` is called for candidate set a (the four sources) on every one-regressor run: the pool's selected formula as the reference, the pool's candidates read from `phase12/arms.jsonl` and not scored again, the data drawn again from the run's seed. Each row has the verdict with the trimmed distance (the report's) and with the untrimmed one, the size of the confidence set, the largest distances, the pool's recovery, error and coverage from `arms.jsonl`, the method's verdict and whether the two selections are the same formula. No search. `--report` writes the summary: the verdicts against the truth under both distances, by group of runs, and the cross-table with the method's verdicts | `phase12/arms.jsonl`; simulated samples | `phase13/poolreport.jsonl`; `phase13/poolreport.md` | `--workers` (default 2); `--limit`; `--report` |
+| `phase13_plainsr.py` | The squared-error search with its own pick. Phase 12 saved, for every run, the formula that PySR picks from its squared-error front by its default rule (the one PySR calls "best"), with the constants PySR fitted by least squares (`fronts.plain.pick` in `phase12/runs.jsonl`). The script draws the data of each of the 748 runs again and scores that formula as Phase 12 scores a selection (`symiv.recovery.form_recovered`; `symiv.metrics.relative_error`, the RMS error over the sample in sd of the law), next to the method's recovery and error and the error of the sieve curve read from `phase12/arms.jsonl` (set c; set p, the plain front alone, for the 60 runs with two regressors). One process; it writes the records and the summary in one pass and overwrites both. No search | `phase12/runs.jsonl`, `phase12/arms.jsonl`; simulated samples | `phase13/plainsr.jsonl`; `phase13/plainsr.md` | none |
+| `phase13_formulaband.py` | A band for the function from the formula confidence set. For every one-regressor run, the set of functions f_s(·; θ) with s a candidate of set c and θ such that the guarded AR statistic of the report (sample envelope, winsorized weight, as in `identification_report`) is at most the χ²(K) critical value at 0.95; its pointwise envelope on the grid of `phase13_band.py` (100 points between the 5th and 95th percentiles of x) is the band, and the script records whether it contains the law on the whole grid, the share of grid points covered, the half-widths and the largest miss in sd of the law, the number of forms in the set and whether the set is empty. The constants are explored by sampling and not solved exactly: 1,200 normal proposals around the S-minimizing constants at several scales of the Wald standard errors, then two rounds of proposals around the accepted points that are extreme on the grid, from a generator seeded by the run's identity (§3.4). The computed band is therefore an inner approximation: its coverage and its width can only understate those of the exact envelope. No search. `--report` writes the summary | `phase12/arms.jsonl`; simulated samples | `phase13/formulaband.jsonl`; `phase13/formulaband.md` | `--workers` (default 2); `--limit`; `--report` |
+| `phase13_weight.py` | Recovery of the form under other weights of the structure term. The criterion is J + p ln n + w · nodes · ln(m) with w = 0.5; `phase12/arms.jsonl` stores for every candidate its score at w = 0.5, its numbers of nodes and constants and whether it has the form of the law, so the selection is made again at w = 0, 0.25, 0.5, 1 and 2 as score(0.5) + (w − 0.5) · nodes · ln(m), with ties broken by constants and then nodes as in Phase 12, for candidate sets c and a. No refit, no data. The summary states that at w = 0.5 the recount gives the stored selection in 688 of 688 runs for each set. Only the form can be recounted: the error of the selected function was stored for w = 0.5 only | `phase12/arms.jsonl` | `phase13/weight.md` | none |
 | `phase13_reruns.py` | The search repeated on the same data. A subset of the one-regressor runs of Phase 12, fixed by rule before any result was read (the lowest seeds of each cell: 4 per cell in the grids `fresh` and `held`, 3 in the grid `random`; 152 runs), is searched three more times: `phase4.run` with the plain generator only, the call Phase 12 made without the distilled search, no `random_state`. Each front is scored as candidate set c by `phase12.compute` itself, called with an empty distilled front and an empty library path, with the same refit, criterion and identification report. Repetition 0 in the report is the search of Phase 12. `--check` verifies on three runs that, given the front of Phase 12, the scoring reproduces the record of set c and its report in `phase12/arms.jsonl` exactly; `--count` prints the number of runs in the subset; `--report` writes the summary | `phase12/runs.jsonl`, `phase12/arms.jsonl`; simulated samples | `phase13/reruns.jsonl` (the searches), `reruns_arms.jsonl` (the scoring); `phase13/reruns.md` | `--workers` (default 2); `--limit` (at most this many run-repetition pairs); `--check`; `--count`; `--report` |
 | `smoke_pysr.py` | one end-to-end run, plain PySR against symbolic IV | | stdout | `--design --law --n --seed --niterations --maxsize` |
 | `phase2.py` | Phase 2 Monte Carlo on D1 | | `phase2/runs.jsonl` | `--part main` or `--part sensitivity`, `--seeds` |
@@ -457,7 +477,7 @@ This is the replication: every search and every analysis, from an empty results 
 
 3. Run the chain for Phases 2 to 13. `replication\run_all.cmd` (Windows) or `bash replication/run_all.sh` runs the
    steps below and those of the following steps in order with one process per step, about 62 hours for Phases 2 to 10,
-   up to about 95 more for Phase 11, about 28 more for Phase 12 and about 7 more for Phase 13 (§3.3), writing logs to `experiments/phase4/logs/`:
+   up to about 95 more for Phase 11, about 28 more for Phase 12 and about 10 more for Phase 13 (§3.3), writing logs to `experiments/phase4/logs/`:
 
    ```
    python experiments/fetch_data.py
@@ -605,13 +625,21 @@ This is the replication: every search and every analysis, from an empty results 
    again from the seeds. Only `phase13_reruns.py` runs searches.
 
    ```
-   python experiments/phase13_decomp.py                              # seconds; writes phase13/decomp.md (the paper's Table 7)
+   python experiments/phase13_decomp.py                              # seconds; writes phase13/decomp.md (the paper's Table 8)
    python experiments/phase13_band.py --workers 3                    # the band at the cross-validated J; about a minute
    python experiments/phase13_band.py --variant Jplus2 --workers 2   # J = min(J_cv + 2, 10); about a minute
    python experiments/phase13_band.py --variant J10 --workers 2      # J = 10; about a minute
-   python experiments/phase13_band.py --report                       # writes phase13/band.md (the paper's Table 10)
-   python experiments/phase13_untrimmed.py --workers 2               # 688 reports again; about 1 h
+   python experiments/phase13_band.py --report                       # writes phase13/band.md (the paper's Table 11)
+   python experiments/phase13_untrimmed.py --workers 2               # 688 reports again; 51 min
    python experiments/phase13_untrimmed.py --report                  # writes phase13/untrimmed.md
+   python experiments/phase13_selfcheck.py --workers 2               # three fits of the selected form in 688 runs; minutes
+   python experiments/phase13_selfcheck.py --report                  # writes phase13/selfcheck.md
+   python experiments/phase13_poolreport.py --workers 2              # 688 reports for the pool; about 1 h 50 min
+   python experiments/phase13_poolreport.py --report                 # writes phase13/poolreport.md
+   python experiments/phase13_plainsr.py                             # about 2 min; writes phase13/plainsr.jsonl and plainsr.md (the paper's Table 5)
+   python experiments/phase13_formulaband.py --workers 2             # 688 bands from the formula confidence set; about 1 h
+   python experiments/phase13_formulaband.py --report                # writes phase13/formulaband.md (the paper's Table 12)
+   python experiments/phase13_weight.py                              # seconds; writes phase13/weight.md
    python experiments/phase13_reruns.py --workers 2                  # SEARCH: 152 runs x 3 repetitions, each scored as the method; about 5 to 6 h
    python experiments/phase13_reruns.py --report                     # writes phase13/reruns.md
    ```
@@ -619,9 +647,14 @@ This is the replication: every search and every analysis, from an empty results 
    Three checks can be run first and write nothing: `phase13_band.py --check 6` (the error of the sieve curve of 6
    runs against the stored one), `phase13_untrimmed.py --check 5` (the report of 5 runs against the saved one) and
    `phase13_reruns.py --check` (given the front of Phase 12, the scoring reproduces the saved selection and report on
-   three runs); `phase13_reruns.py --count` prints the size of the subset, 152. The rows of the paper's Tables 7 and
-   10 are copied from `decomp.md` and `band.md` into `paper/sections/confirmatory.tex` by hand; no script writes
-   them there.
+   three runs); `phase13_reruns.py --count` prints the size of the subset, 152. The five scripts `phase13_selfcheck.py`,
+   `phase13_poolreport.py`, `phase13_plainsr.py`, `phase13_formulaband.py` and `phase13_weight.py` have no `--check`:
+   the first stores the S statistic of Phase 12 next to its own and reports their largest difference (zero), the
+   last reports that its recount at w = 0.5 gives the stored selection in every run, and `--limit N` on the three
+   with workers computes N runs for timing (remove the output file afterwards, or let the full run resume from it).
+   The rows of the paper's Tables 5, 8, 11 and 12 are copied from `plainsr.md`, `decomp.md`, `band.md` and
+   `formulaband.md` into `paper/sections/confirmatory.tex` by hand, and so are the numbers of the other Phase 13
+   files that the text quotes; no script writes them there.
 
 10. Compare with the committed results: `git diff --stat`, then `git diff experiments/phase4/summary.md` and the
    other summaries. §5.7 says what to expect.
@@ -629,7 +662,7 @@ This is the replication: every search and every analysis, from an empty results 
 ### 5.5 A check: recompute from the saved searches
 
 This does not replace §5.4; it checks that the committed summaries follow from the committed searches, in about 11
-hours (about 21 with the ENIGH reanalysis of Phase 10 and the Phase 11 re-analyses, about 24 more, summed over the runs, for the Phase 12 steps, and about 1 more for the Phase 13 steps at the end of the list) and without Julia. Because the scripts skip finished work, recomputing means either using a `--recompute` flag
+hours (about 21 with the ENIGH reanalysis of Phase 10 and the Phase 11 re-analyses, about 24 more, summed over the runs, for the Phase 12 steps, and about 4 more for the Phase 13 steps at the end of the list) and without Julia. Because the scripts skip finished work, recomputing means either using a `--recompute` flag
 or removing the output file first (the committed copy stays in git). The data file is needed for the Engel step
 only. Phases 2 and 3 saved no fronts, so for them only the reports are regenerated from the run records.
 
@@ -695,12 +728,21 @@ python experiments/phase11_checks.py --part figure                # after phase1
 python experiments/phase12_tables.py                              # leaves paper/sections/confirmatory.tex unchanged if the rows are the committed ones
 python experiments/phase13_decomp.py                              # seconds; overwrites phase13/decomp.md
 del experiments\phase13\band.jsonl experiments\phase13\band_Jplus2.jsonl experiments\phase13\band_J10.jsonl experiments\phase13\untrimmed.jsonl
+del experiments\phase13\selfcheck.jsonl experiments\phase13\poolreport.jsonl experiments\phase13\formulaband.jsonl
 python experiments/phase13_band.py --workers 3                    # about a minute; no search
 python experiments/phase13_band.py --variant Jplus2 --workers 2
 python experiments/phase13_band.py --variant J10 --workers 2
 python experiments/phase13_band.py --report
-python experiments/phase13_untrimmed.py --workers 2               # about 1 h; no search
+python experiments/phase13_untrimmed.py --workers 2               # 51 min; no search
 python experiments/phase13_untrimmed.py --report
+python experiments/phase13_selfcheck.py --workers 2               # minutes; no search
+python experiments/phase13_selfcheck.py --report
+python experiments/phase13_poolreport.py --workers 2              # about 1 h 50 min; no search
+python experiments/phase13_poolreport.py --report
+python experiments/phase13_plainsr.py                             # about 2 min; overwrites plainsr.jsonl and plainsr.md
+python experiments/phase13_formulaband.py --workers 2             # about 1 h; no search
+python experiments/phase13_formulaband.py --report
+python experiments/phase13_weight.py                              # seconds; overwrites phase13/weight.md
 python experiments/phase13_reruns.py --report                     # from reruns.jsonl and reruns_arms.jsonl
 ```
 
@@ -710,15 +752,17 @@ calibrated simulation and the rerun of Phases 2 and 3, of which only the reports
 saved its fronts, and its report repeats neither selection, which is stored in the records. Of Phase 12, the 748
 searches belong to §5.4; everything else is in the list, the Angrist–Krueger run included, because it saved its
 front. `phase12/laws.json` and `phase12/runs.jsonl` must stay in place: the first is an input of every Phase 12
-step and the second holds the searches. Of Phase 13, the count, the bands and the reports with the untrimmed
-distance involve no search and are in the list; the 456 repeated searches belong to §5.4, and here only their
-report is regenerated from the saved records. That the Phase 13 steps rewrite their committed files exactly is
+step and the second holds the searches. Of Phase 13, every step but the last involves no search and is in the list (the count, the bands, the reports
+with the untrimmed distance, the fits of the selected form, the reports of the pool, the score of the search's own
+pick, the band from the formula confidence set and the recount at other weights); the 456 repeated searches belong
+to §5.4, and here only their report is regenerated from the saved records. `phase13_plainsr.py` reads the pick of
+each search from `phase12/runs.jsonl`, which must stay in place. That the Phase 13 steps rewrite their committed files exactly is
 expected from their construction (seeded draws, no search) and was not checked by a second run.
 
 Expected outcome: the rows and the summaries are those committed, with these exceptions: the `seconds` fields of
 `engel.json` and the "N s" at the end of the detail lines in `engel.md`; and the **row order** of the JSONL files
 written by several workers (`identification.jsonl`, `inference.jsonl`, `split.jsonl`, `commonscale.jsonl`,
-`hetero.jsonl`, the `analysis.jsonl` files, `arms.jsonl`, `inference.jsonl` and the `apps_*.jsonl` files of Phase 12, and the `band*.jsonl`, `untrimmed.jsonl`, `reruns.jsonl` and `reruns_arms.jsonl` files of Phase 13), which differs from run to run while the rows are the same; and the `secs`, `seconds` and `task_seconds` fields of the Phase 12 records, which are wall times. §3.4
+`hetero.jsonl`, the `analysis.jsonl` files, `arms.jsonl`, `inference.jsonl` and the `apps_*.jsonl` files of Phase 12, and the `band*.jsonl`, `untrimmed.jsonl`, `selfcheck.jsonl`, `poolreport.jsonl`, `formulaband.jsonl`, `reruns.jsonl` and `reruns_arms.jsonl` files of Phase 13), which differs from run to run while the rows are the same; and the `secs`, `seconds` and `task_seconds` fields of the Phase 12 and Phase 13 records, which are wall times, with the line "Median seconds per run" at the end of `phase13/formulaband.md`. §3.4
 says which part of this expectation was verified. To compare ignoring order:
 
 ```
@@ -773,9 +817,11 @@ whatever a rerun gives. The steps on the applications other than Angrist–Krueg
 the committed files from the committed searches.
 
 **The further analyses of the confirmatory runs (README §12.12).** With the committed records of Phase 12 in place,
-`phase13/decomp.md`, the three band files and `untrimmed.jsonl` involve no search and are expected to be the
-committed ones. After a rerun of the Phase 12 searches they change with the new fronts and selections, except the
-band itself and its coverage of the law, which depend on the data only. The repeated searches are stochastic by
+`phase13/decomp.md`, the three band files, `untrimmed.jsonl`, `selfcheck.jsonl`, `poolreport.jsonl`, `plainsr.jsonl`,
+`formulaband.jsonl` and `weight.md` involve no search and are expected to be the committed ones, wall times aside:
+the draws of the band from the formula confidence set are seeded by the run's identity (§3.4). After a rerun of the
+Phase 12 searches they change with the new fronts, picks and selections, except the sieve band itself and its
+coverage of the law, which depend on the data only. The repeated searches are stochastic by
 design: a rerun gives other fronts, and the shares of `phase13/reruns.md` reproduce in distribution.
 
 **Known to be fragile**: cells reported at 0% or 100% with 12 seeds can show one success or failure; the selected
@@ -794,7 +840,7 @@ in turn.
 bash paper/build.sh        # POSIX shells and Git Bash
 ```
 
-Both write `paper/main.pdf` (45 pages) and `paper/supplement.pdf` (49 pages) and the log `paper/build.log`. The
+Both write `paper/main.pdf` (53 pages) and `paper/supplement.pdf` (50 pages) and the log `paper/build.log`. The
 scripts were written for MiKTeX on Windows and add a per-user MiKTeX installation to the path if `pdflatex` is not
 already on it; any TeX distribution with `pdflatex`, `bibtex` and the packages of `paper/preamble.tex` should do,
 which was not tried. On failure the scripts stop at the first error and name the logs. After a build, check that
@@ -837,21 +883,26 @@ side; every other row uses the pilot robust weight.
 | README §12.7, point 5 (table of λ₋ / λ₊ / ratio by h); the supplement's paragraph on the measured event of the finite-sample bound for the pilot weight, in its Section S5.4; THEORY §7.1 (the bullet on the measured event), the remark after Corollary 2.5 and §8 | `phase8_sandwich.py` → `phase8/sandwich.md`: the "all" rows of the sections on the pilot weight against its limit, the true errors and the second moment of the instruments; "in no run" is the column "Runs inside [0.67, 1.50]"; the range 0.13–0.88 is in the last section (h = 0, power law) | `phase8/sandwich.jsonl` ← the same command | simulated: seeds 0–29 of the 12 cells of the heteroskedastic design, and a population sample of 10⁶ draws per cell |
 | README §12.4, §12.5 and §12.7, comparisons with the two-step selection ("4%" and "every weak-instrument run" for the diagnostic; the planted line on synthetic Engel data) | the summaries of the earlier analysis, which are in git history only: `git show 868b48b:experiments/phase5/summary.md` and `git show 868b48b:experiments/phase6/engel_synthetic.md` (the last commit with the two-step results) | | |
 | README §12.8, every table and bullet; the supplement's Section S4 ("Development experiments") | `phase9.py --part report` → `phase9/summary.md` §1–4 (the comparison with §12.4 on the 256 common runs also reads `phase5/identification.jsonl`) | `phase9/analysis.jsonl` ← `--part analyze` | `phase9/runs-*.jsonl` ← `--part search`; `phase4/runs-*.jsonl` (breadth grid) |
-| README §12.9, the ENIGH table and bullets; the supplement's Table S17 and Section S6.2 ("Engel curves on a larger survey"); the columns of the paper's Table 11 on the pool and on the two textbook forms | `phase10_enigh.py` → `phase10/enigh.md`, `enigh.json`; the hold-out paragraph ← `--holdout` → `enigh_holdout.md`, `enigh_holdout.json` | | `data/enigh2022.csv` |
+| README §12.9, the ENIGH table and bullets; the supplement's Table S17 and Section S6.2 ("Engel curves on a larger survey"); the columns of the paper's Table 13 on the pool and on the two textbook forms | `phase10_enigh.py` → `phase10/enigh.md`, `enigh.json`; the hold-out paragraph ← `--holdout` → `enigh_holdout.md`, `enigh_holdout.json` | | `data/enigh2022.csv` |
 | README §12.9, the orange-juice bullets; the supplement's Section S6.4 ("The shape of a demand curve when the instrument varies by week") | `phase10_oj.py --part report` → `phase10/summary.md` ← `runs.jsonl`, `independence.jsonl` | | `data/orangejuice_yx.csv` |
 | README §12.10, the checks of the tests and of the selection; the paper's Figure 1 and the supplement's Figure S3 (one file, drawn again after `phase12_apps.py`, with the method's selection) and, in the supplement's Sections S6.2 and S6.4, the corrected hold-out statistics and the paragraphs on the critical value, the optimizer and the penalty | `phase11_checks.py --part report` → `phase11/checks.md` §1–5, `checks.json`; the figure ← `--part figure` → `paper/figures/enigh_food.pdf` | `phase11/parts/*.json` ← the other parts | `phase10/enigh.json`, `enigh_holdout.json`, `runs.jsonl`; `data/enigh2022.csv`, `data/orangejuice_yx.csv` |
 | README §12.10, the table of candidate sets and its four points; the supplement's Table S15 and Section S5.10 ("The sources of candidates under the final rule"); the Wilson intervals in the supplement's Tables S1 to S3 | `phase11_arms.py --part report` → `phase11/arms.md` §1 (arms: §1.2–1.5 rates, §1.6 paired counts, §1.7 the S test of the templates-only pick), §2 (intervals) and §3 (the templates with a specification test in place of the criterion: README's point 5 and the fourth comparison of Section S5.10) | `phase11/arms.jsonl` ← `--part compute` | the saved searches of Phase 9 (`phase9/runs-*.jsonl` and the Phase 4 breadth and headline fronts) |
 | README §12.10, the calibrated simulation; the supplement's Table S20 and Section S6.3 ("A simulation calibrated to the survey") | `phase11_calibrated.py --report` → `phase11/calibrated.md` (Part A: the two rejection tables and the distribution of the statistics; Part B: the table by planted law and the list of runs). The counts that place the application's statistics among the replications (2, 128, 229, 1 and 0 of 500) and the statistic of c − log x on the survey (62.0) are not printed there; they are computed from `calibrated-A.jsonl` and from the data with the functions of the script | `phase11/calibrated-A.jsonl`, `calibrated-B.jsonl`, `population.json` ← `--part A`, `--part B` | `data/enigh2022.csv`, `phase10/enigh.json` |
 | README §12.10, the first two experiments run again | `phase11_rerun_report.py` → `phase11/rerun.md` §1 (the two rules on the same candidates), §2 and §3 (the tables of README §12.1 and §12.2 under both rules), §4 (the rerun against the original runs under the old rule) | | `phase11/rerun-p2-*.jsonl`, `rerun-p3-*.jsonl` ← `phase11_rerun.py`; `phase2/runs.jsonl`, `phase3/runs-*.jsonl` |
 | README §12.10, the second run of the orange-juice application and the exact count for the BIC term with the logarithm of the number of weeks | `phase11_oj.py --part report` → `phase11/oj.md` §1 (against the first run), §2 (the two BIC terms), §3 (the S tests with K and K − p) | `phase11/oj.jsonl` ← `--part run`; `phase10/runs.jsonl` | `data/orangejuice_yx.csv` |
-| README §12.11, "Recovery of the form", "By law", the error table, the verdict table and their bullets; the paper's Section 5 ("Evaluation"), Tables 4, 5, 6 and 8, and the figures of its abstract, introduction and conclusion | `phase12.py --part report` (`phase12_report.py`) → `phase12/summary.md` §1 (the random laws), §2 (recovery by group, design and law, with the paired tests), §3 (two regressors), §4 (exact form; coverage), §5 (errors), §6 (the menu with a test), §7 (the report), §8 (times and candidates). The rows that split the laws of the menu by instrument strength, the column "within 0.2 sd" and the counts of the first-stage-F comparison are not in `summary.md`: `phase12_tables.py` computes them from the same records and writes them into the paper (`phase12/facts.json` has the counts quoted in the text) | `phase12/arms.jsonl` ← `phase12.py --part compute` | `phase12/runs.jsonl` ← `--part search`; `phase12/laws.json` ← `--part laws` |
+| README §12.11, "Recovery of the form", "By law", the error table, the verdict table and their bullets; the paper's Section 5 ("Evaluation"), Tables 4, 6, 7 and 9, and the figures of its abstract, introduction and conclusion | `phase12.py --part report` (`phase12_report.py`) → `phase12/summary.md` §1 (the random laws), §2 (recovery by group, design and law, with the paired tests), §3 (two regressors), §4 (exact form; coverage), §5 (errors), §6 (the menu with a test), §7 (the report), §8 (times and candidates). The rows that split the laws of the menu by instrument strength, the column "within 0.2 sd" and the counts of the first-stage-F comparison are not in `summary.md`: `phase12_tables.py` computes them from the same records and writes them into the paper (`phase12/facts.json` has the counts quoted in the text) | `phase12/arms.jsonl` ← `phase12.py --part compute` | `phase12/runs.jsonl` ← `--part search`; `phase12/laws.json` ← `--part laws` |
 | README §12.11, the decision; the paper's Section 5.1 (what was fixed in advance, with the rule) and Section 5.4 (the form, with the outcome of the rule) | `phase12/DECISION.md`: the rule, committed before the results (`4d5e124`), and the section "Outcome", added after them | `phase12/summary.md` §2 and §3 | same |
-| README §12.11, inference without assuming the selected form; the paper's Section 5.5 and Table 9 | `phase12_inference.py --report` → `phase12/inference.md`; the rows by instrument strength are added by `phase12_tables.py`; the coverage for the law's own form ← `phase12_oracle.py` → `phase12/oracle.md` | `phase12/inference.jsonl` ← `phase12_inference.py` | `phase12/arms.jsonl` (the selected formula of each run); simulated samples, seed + 100,000 |
+| README §12.11, inference without assuming the selected form; the paper's Section 5.5 and Table 10 | `phase12_inference.py --report` → `phase12/inference.md`; the rows by instrument strength are added by `phase12_tables.py`; the coverage for the law's own form ← `phase12_oracle.py` → `phase12/oracle.md` | `phase12/inference.jsonl` ← `phase12_inference.py` | `phase12/arms.jsonl` (the selected formula of each run); simulated samples, seed + 100,000 |
 | README §12.11, food at home across instrument sets and household sizes; the supplement's Table S19 | `phase12_enigh.py` → `phase12/enigh_bases.md`, `enigh_bases.json` | | `phase10/enigh.json` (the saved candidates), `data/enigh2022.csv` |
-| README §12.11, the applications selected again; the paper's Section 6 with Table 11 (the method's selections and verdicts); in the supplement, Table S18 and the sentences on "the candidates of the method" in Sections S6.1 to S6.5 | `phase12_apps.py --part report` → `phase12/apps.md` §1 (FES), §2 (ENIGH, with the full-sample food-at-home selection in full and the hold-out check), §3 (orange juice), §4 (Angrist–Krueger from the saved selection), §5 (the calibrated simulation); the second Angrist–Krueger run ← `phase12_ak.py` → `phase12/ak_method.md` | `phase12/apps_*.jsonl` ← `--part run`; `phase12/ak_method.json`, `ak_method_front.json` | `phase6/engel.json`, `phase6/ak.json`, `phase10/enigh.json`, `enigh_holdout.json`, `phase11/checks.json`, `phase11/oj.jsonl`, `calibrated-B.jsonl`; the four data files |
-| README §12.12, the three outcomes kept apart; the paper's Table 7 (`tab:conf-decomp`) and the first paragraph of its Section 5.4 | `phase13_decomp.py` → `phase13/decomp.md` (the table and the four counts below it). The rows of the paper's table are copied from this file by hand | | `phase12/arms.jsonl` |
-| README §12.12, the band; the paper's Section 5.6 and Table 10 (`tab:conf-band`) | `phase13_band.py --report` → `phase13/band.md` §1 (coverage of the law), §2 (widths and errors), §3 and §4 (the selected formulas and the band), §5 (the band at a larger J: the two variants). The rows of the paper's table are copied from this file by hand | `phase13/band.jsonl`, `band_Jplus2.jsonl`, `band_J10.jsonl` ← `phase13_band.py`, `--variant Jplus2`, `--variant J10` | `phase12/arms.jsonl` (the selected formulas and verdicts); simulated samples |
-| README §12.12, the verdict with the untrimmed distance; the paper's Section 3.4, where it says that the simulations report the untrimmed error next to the trimmed one | `phase13_untrimmed.py --report` → `phase13/untrimmed.md` | `phase13/untrimmed.jsonl` ← `phase13_untrimmed.py --workers 2` | `phase12/arms.jsonl`; simulated samples |
+| README §12.11, the applications selected again; the paper's Section 6 with Table 13 (the method's selections and verdicts); in the supplement, Table S18 and the sentences on "the candidates of the method" in Sections S6.1 to S6.5 | `phase12_apps.py --part report` → `phase12/apps.md` §1 (FES), §2 (ENIGH, with the full-sample food-at-home selection in full and the hold-out check), §3 (orange juice), §4 (Angrist–Krueger from the saved selection), §5 (the calibrated simulation); the second Angrist–Krueger run ← `phase12_ak.py` → `phase12/ak_method.md` | `phase12/apps_*.jsonl` ← `--part run`; `phase12/ak_method.json`, `ak_method_front.json` | `phase6/engel.json`, `phase6/ak.json`, `phase10/enigh.json`, `enigh_holdout.json`, `phase11/checks.json`, `phase11/oj.jsonl`, `calibrated-B.jsonl`; the four data files |
+| README §12.12, the three outcomes kept apart; the paper's Table 8 (`tab:conf-decomp`) and the first paragraph of its Section 5.4 | `phase13_decomp.py` → `phase13/decomp.md` (the table and the four counts below it). The rows of the paper's table are copied from this file by hand | | `phase12/arms.jsonl` |
+| README §12.12, the band; the paper's Section 5.6 ("Two bands for the function") and Table 11 (`tab:conf-band`) | `phase13_band.py --report` → `phase13/band.md` §1 (coverage of the law), §2 (widths and errors), §3 and §4 (the selected formulas and the band), §5 (the band at a larger J: the two variants). The rows of the paper's table are copied from this file by hand | `phase13/band.jsonl`, `band_Jplus2.jsonl`, `band_J10.jsonl` ← `phase13_band.py`, `--variant Jplus2`, `--variant J10` | `phase12/arms.jsonl` (the selected formulas and verdicts); simulated samples |
+| README §12.12, the verdict with the untrimmed distance; the paragraph "The verdicts owe something to the trimming" of the paper's Section 5.3, and its Section 3.4, where it says that the simulations report the untrimmed error next to the trimmed one | `phase13_untrimmed.py --report` → `phase13/untrimmed.md` §1 (the two verdicts), §2 and §3 (each against the truth), §4 (the 89 runs that change, by design), §5 (by group), §6 (the parts of the verdict) | `phase13/untrimmed.jsonl` ← `phase13_untrimmed.py --workers 2` | `phase12/arms.jsonl`; simulated samples |
+| README §12.12, the selected form against its own fits; the sentence of the paper's Section 3.4 (paragraph "The report as it is computed") that the scored fit and the S-minimizing fit are each within 0.08 of the reference function in the 371 concordant runs | `phase13_selfcheck.py --report` → `phase13/selfcheck.md` (the rows "Concordant, trimmed" of its two tables: largest distances 0.066 and 0.074) | `phase13/selfcheck.jsonl` ← `phase13_selfcheck.py --workers 2` | `phase12/arms.jsonl`; simulated samples |
+| README §12.12, the report for the pool; the paragraph "The report with the larger candidate set" of the paper's Section 5.4 | `phase13_poolreport.py --report` → `phase13/poolreport.md` §1 (trimmed distance), §2 (untrimmed), §3 (against the method's verdict; the numbers of candidates). The method's median of 19 candidates is in `phase12/summary.md` §8 | `phase13/poolreport.jsonl` ← `phase13_poolreport.py --workers 2` | `phase12/arms.jsonl`; simulated samples |
+| README §12.12, the squared-error search with its own pick; the paper's Table 5 (`tab:conf-plainsr`) and the paragraph "Symbolic regression without instruments" of its Section 5.2 | `phase13_plainsr.py` → `phase13/plainsr.md`. The rows of the paper's table are copied from this file by hand | `phase13/plainsr.jsonl` ← the same run of the script | `phase12/runs.jsonl` (`fronts.plain.pick`), `phase12/arms.jsonl`; simulated samples |
+| README §12.12, the band from the formula confidence set; the paper's Table 12 (`tab:conf-formulaband`) and the text on it in Section 5.6 | `phase13_formulaband.py --report` → `phase13/formulaband.md`. The rows of the paper's table are copied from this file by hand | `phase13/formulaband.jsonl` ← `phase13_formulaband.py --workers 2` | `phase12/arms.jsonl`; simulated samples |
+| README §12.12, other weights of the structure term; the paragraph "Criterion" of the paper's Section 4.1 | `phase13_weight.py` → `phase13/weight.md` | | `phase12/arms.jsonl` |
 | README §12.12, the search repeated; the paper's Section 5.7 ("Repetitions of the search") | `phase13_reruns.py --report` → `phase13/reruns.md`. The two earlier measurements quoted in that section: `phase11/rerun.md` §4 and §5 (the searches of 300 runs made twice) and `phase11/oj.md` §1 (the 22 orange-juice runs made twice) | `phase13/reruns.jsonl`, `reruns_arms.jsonl` ← `phase13_reruns.py --workers 2` | `phase12/arms.jsonl` (repetition 0); simulated samples |
 | README §11 and §12 headline sentences ("96–100% at n = 5000", "97% of the weak-instrument runs", "630 runs", …) | the same summaries | | |
 
@@ -870,16 +921,22 @@ full (Section S6). Each table and figure of both documents, by its printed numbe
 |---|---|---|
 | Table 1 (departures of the procedure as run from the idealized one, `tab:departures`) | no computation: a list, with references to the sections where each difference is measured | |
 | Table 2 (designs, `tab:designs`), Table 3 (laws, `tab:laws`) | definitions: `src/symiv/dgp/designs.py` (D1–D6, D9), `experiments/phase9.py` for D7, D8 and the held-out laws; the number of constants of each law is `law.recovery_constants`; the random laws: `phase12/laws.json` | §8.1, §12.8, §12.11 |
+| Section 3.4, the paragraph "The report as it is computed": the scored fit and the S-minimizing fit of the selected form within 0.08 of the reference function | `phase13_selfcheck.py --report` → `phase13/selfcheck.md` | §12.12 |
+| Section 4.1, the paragraph "Criterion": recovery of the form at weights 0, 0.25, 0.5, 1 and 2 of the structure term | `phase13_weight.py` → `phase13/weight.md` | §12.12 |
 | Table 4 (error of the selected function, `tab:conf-error`) and the text of Section 5.2 | written by `phase12_tables.py` from `phase12/arms.jsonl`; `phase12/summary.md` §5, where the laws of the menu are split by design and not by instrument strength | §12.11 |
-| Table 5 (the verdict against the truth, `tab:conf-verdict`), the text of Section 5.3 and the comparison with the first-stage F | written by `phase12_tables.py` from `phase12/arms.jsonl`; `phase12/summary.md` §7 for every column except "within 0.2 sd"; `phase12/facts.json` for the verdicts by design and the count of 5 in 240 | §12.11 |
-| Table 6 (recovery by candidate set, `tab:conf-recovery`) and the text of Section 5.4 | written by `phase12_tables.py` from `phase12/arms.jsonl`; the same counts are in `phase12/summary.md` §2 ("By group") and §3; the paired tests in §2; the menu with a test in §6; the median number of candidates in §8; the rule and its outcome: `phase12/DECISION.md` | §12.11 |
-| Table 7 (the three outcomes kept apart, `tab:conf-decomp`) | `phase13_decomp.py` → `phase13/decomp.md`, from `phase12/arms.jsonl`; the rows are copied into the paper's source by hand | §12.12 |
-| Table 8 (by law, `tab:conf-laws`) | written by `phase12_tables.py` from `phase12/arms.jsonl`; `phase12/summary.md` §2 ("Fresh runs by law and design", "Held-out laws", "Random laws by law"), §4 (coverage) and §5 (errors by law) hold the same counts by design, which the table pools | §12.11 |
-| Table 9 (inference on an independent sample, `tab:conf-inference`) and Section 5.5 | written by `phase12_tables.py` from `phase12/inference.jsonl`; `phase12/inference.md`; the coverage for the law's own form: `phase12/oracle.md` | §12.11 |
-| Table 10 (a sup-t band around the sieve 2SLS curve, `tab:conf-band`) and Section 5.6 | `phase13_band.py --report` → `phase13/band.md`, from `phase13/band.jsonl`, `band_Jplus2.jsonl` and `band_J10.jsonl`; the rows are copied into the paper's source by hand | §12.12 |
+| Table 5 (the squared-error search with its own pick, `tab:conf-plainsr`) and the paragraph "Symbolic regression without instruments" of Section 5.2 | `phase13_plainsr.py` → `phase13/plainsr.md`, from `phase12/runs.jsonl` and `phase12/arms.jsonl`; the rows are copied into the paper's source by hand | §12.12 |
+| Table 6 (the verdict against the truth, `tab:conf-verdict`), the text of Section 5.3 and the comparison with the first-stage F | written by `phase12_tables.py` from `phase12/arms.jsonl`; `phase12/summary.md` §7 for every column except "within 0.2 sd"; `phase12/facts.json` for the verdicts by design and the count of 5 in 240 | §12.11 |
+| Section 5.3, the paragraph "The verdicts owe something to the trimming" | `phase13_untrimmed.py --report` → `phase13/untrimmed.md` §1, §3 and §4 | §12.12 |
+| Table 7 (recovery by candidate set, `tab:conf-recovery`) and the text of Section 5.4 | written by `phase12_tables.py` from `phase12/arms.jsonl`; the same counts are in `phase12/summary.md` §2 ("By group") and §3; the paired tests in §2; the menu with a test in §6; the median number of candidates in §8; the rule and its outcome: `phase12/DECISION.md` | §12.11 |
+| Table 8 (the three outcomes kept apart, `tab:conf-decomp`) | `phase13_decomp.py` → `phase13/decomp.md`, from `phase12/arms.jsonl`; the rows are copied into the paper's source by hand | §12.12 |
+| Section 5.4, the paragraph "The report with the larger candidate set" | `phase13_poolreport.py --report` → `phase13/poolreport.md`; the method's median of 19 candidates: `phase12/summary.md` §8 | §12.12, §12.11 |
+| Table 9 (by law, `tab:conf-laws`) | written by `phase12_tables.py` from `phase12/arms.jsonl`; `phase12/summary.md` §2 ("Fresh runs by law and design", "Held-out laws", "Random laws by law"), §4 (coverage) and §5 (errors by law) hold the same counts by design, which the table pools | §12.11 |
+| Table 10 (inference on an independent sample, `tab:conf-inference`) and Section 5.5 | written by `phase12_tables.py` from `phase12/inference.jsonl`; `phase12/inference.md`; the coverage for the law's own form: `phase12/oracle.md` | §12.11 |
+| Table 11 (a sup-t band around the sieve 2SLS curve, `tab:conf-band`) and Section 5.6 ("Two bands for the function") | `phase13_band.py --report` → `phase13/band.md`, from `phase13/band.jsonl`, `band_Jplus2.jsonl` and `band_J10.jsonl`; the rows are copied into the paper's source by hand | §12.12 |
+| Table 12 (a band from the formula confidence set, `tab:conf-formulaband`) and the text on it in Section 5.6 | `phase13_formulaband.py --report` → `phase13/formulaband.md`, from `phase13/formulaband.jsonl`; the rows are copied into the paper's source by hand | §12.12 |
 | Section 5.7 (repetitions of the search) | `phase13_reruns.py --report` → `phase13/reruns.md`; the earlier measurements it quotes: `phase11/rerun.md` and `phase11/oj.md` §1 | §12.12, §12.10 |
 | Section 6.1 (Engel curves: design and a small sample) | `phase6/engel.md`; with the candidates of the method: `phase12/apps.md` §1 | §12.5, §12.11 |
-| Table 11 (Engel curves on ENIGH, `tab:enigh-main`) and Section 6.2 | the same sources as Tables S17 and S18 of the supplement: the method's selection on all households and its three verdicts from `phase12/apps.md` §2 (`phase12/apps_enigh.jsonl`); the share of zeros, the verdicts of the pool and the tests of the Working–Leser and quadratic forms from `phase10/enigh.md` (`phase10/enigh.json`). No script writes the table; its rows are assembled from those two files | §12.9, §12.11 |
+| Table 13 (Engel curves on ENIGH, `tab:enigh-main`) and Section 6.2 | the same sources as Tables S17 and S18 of the supplement: the method's selection on all households and its three verdicts from `phase12/apps.md` §2 (`phase12/apps_enigh.jsonl`); the share of zeros, the verdicts of the pool and the tests of the Working–Leser and quadratic forms from `phase10/enigh.md` (`phase10/enigh.json`). No script writes the table; its rows are assembled from those two files | §12.9, §12.11 |
 | Figure 1 (the share of food at home on ENIGH, `fig:enigh-main`) | `phase11_checks.py --part figure` → `paper/figures/enigh_food.pdf` (copy: `phase11/enigh_food.png`); the curve of the method is read from `phase12/apps_enigh.jsonl`; the values of the curves: `phase11/checks.md` §1. The same file is Figure S3 of the supplement | §12.10, §12.11 |
 | Section 6.3 (orange juice and Angrist–Krueger in brief) | the sources of Sections S6.4 and S6.5 below | §12.5, §12.9, §12.10, §12.11 |
 
@@ -918,7 +975,7 @@ full (Section S6). Each table and figure of both documents, by its printed numbe
 | Table S22 (two values of τ, `tab:tau`) | `phase5/summary.md` §3 | §12.4 |
 | Table S23 (compute, `tab:compute`) | §3.3 above; the table has rows up to Phase 12 and none for Phase 13, which §3.3 has | |
 
-The numbers are those of `paper/main.aux` and `paper/supplement.aux` after the build of 45 and 49 pages (the
+The numbers are those of `paper/main.aux` and `paper/supplement.aux` after the build of 53 and 50 pages (the
 `\newlabel` lines of the two files give the printed number of every label). `phase11/arms.md` calls the
 supplement's Section S4 "Section 5" in a heading, as it was numbered when the file was written, and
 `phase12_tables.py` and the files of Phase 12 say "confirmatory evaluation" for what the paper's Section 5 titles
@@ -1049,9 +1106,20 @@ them, where the text files have Windows line endings; §8 says what that means f
 | `phase13/decomp.md` | | the three outcomes of the confirmatory evaluation kept apart; written by `phase13_decomp.py` |
 | `phase13/band.jsonl`, `band_Jplus2.jsonl`, `band_J10.jsonl` | 688 each | one row per one-regressor run of Phase 12 and choice of the sieve dimension: J, the critical value, whether and where the band contains the law, its half-widths, the errors of the sieve curve on the grid, and whether the formulas selected by candidate sets c and a lie inside it |
 | `phase13/band.md` | | written by `phase13_band.py --report` |
-| `phase13/untrimmed.jsonl`, `untrimmed.md` | 688 when complete | one row per one-regressor run of Phase 12: the report of the method computed again, with the verdict under the trimmed and under the untrimmed distance; the summary is written by `phase13_untrimmed.py --report` |
+| `phase13/untrimmed.jsonl`, `untrimmed.md` | 688 | one row per one-regressor run of Phase 12: the report of the method computed again, with the verdict under the trimmed and under the untrimmed distance; the summary is written by `phase13_untrimmed.py --report` |
+| `phase13/selfcheck.jsonl`, `selfcheck.md` | 688 | one row per one-regressor run of Phase 12: the S statistic of the selected form computed again and the one stored by Phase 12, the verdict of Phase 12, and the trimmed and untrimmed distances to the report's reference function of the S-minimizing fit of the selected form (`self_*`) and of the fit that the selection scored (`scored_*`); the summary is written by `phase13_selfcheck.py --report` |
+| `phase13/poolreport.jsonl`, `poolreport.md` | 688 | one row per one-regressor run of Phase 12: the report computed for the pool, with the verdict under the trimmed and the untrimmed distance, the numbers of candidates and of formulas in the confidence set, the largest distances, the pool's recovery, error and coverage, the method's verdict and whether the two selections coincide; the summary is written by `phase13_poolreport.py --report` |
+| `phase13/plainsr.jsonl`, `plainsr.md` | 748 | one row per run of Phase 12 (688 with one regressor, 60 with two): the formula PySR picks from its squared-error front, whether it has the form of the law and its error, next to the method's recovery and error and the error of the sieve curve; both written by `phase13_plainsr.py` |
+| `phase13/formulaband.jsonl`, `formulaband.md` | 688 | one row per one-regressor run of Phase 12: the numbers of candidates and of forms in the formula confidence set, the number of accepted proposals, whether the set is empty, whether the band contains the law on the whole grid and on what share of it, the half-widths and the largest miss in sd of the law, with the recovery, error and verdict of Phase 12; the summary is written by `phase13_formulaband.py --report` |
+| `phase13/weight.md` | | recovery of the form at five weights of the structure term, for the method and for the pool; written by `phase13_weight.py`, which keeps no records |
 | `phase13/reruns.jsonl`, `reruns_arms.jsonl` | 456 each when complete | the repeated plain searches (152 runs × 3 repetitions, with the fronts and the search times) and their scoring as candidate set c (the selection, recovery, error, verdict and the full report) |
 | `phase13/reruns.md` | | written by `phase13_reruns.py --report` |
+
+**The names of the verdicts in the records.** The run records of Phases 12 and 13 (`diagnostic.verdict` in
+`phase12/arms.jsonl`; `verdict`, `verdict_trimmed`, `verdict_untrimmed` and `verdict_method` in the files of Phase 13)
+name the verdicts of the report as the code does: `identified`, `weakly identified` and `rejected`. The paper, README
+§12.11 and §12.12 and the summaries written by the report scripts call them concordant, discordant and rejected, in
+that order: `identified` is concordant and `weakly identified` is discordant.
 
 Not in the package: `data/` (§2), `experiments/phase4/logs/`, `experiments/phase8/logs/`, `experiments/phase9/logs/`, `experiments/phase10/logs/`, `experiments/phase11/logs/` and `logs/` at the repository root (job logs; the timings of §3.3 come from them),
 `outputs/` (PySR's hall-of-fame files, which it writes during a search; safe to delete).
