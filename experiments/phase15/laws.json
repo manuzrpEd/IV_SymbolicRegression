@@ -1,0 +1,77 @@
+{
+ "seed": 20261215,
+ "laws": [
+  {
+   "name": "atanlog",
+   "expr": "1.5*atan(2*log(x0))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "fastwave",
+   "expr": "log(x0) + 0.3*sin(4*log(x0))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "ratiowave",
+   "expr": "2*x0/(1 + x0) + 0.3*cos(2*log(x0))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "twokinks",
+   "expr": "0.8*log(x0) + 0.6*Max(log(x0) - 0.5, 0) - 0.9*Max(log(x0) + 1, 0)",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "wave_025a",
+   "expr": "0.842*log(x0) + -0.576*sin(0.8*log(x0) + 2.421) + 0.075*sin(1.6*log(x0) + 2.914) + -0.056*sin(2.4*log(x0) + 1.797)",
+   "lam": 0.25,
+   "group": "out"
+  },
+  {
+   "name": "wave_025b",
+   "expr": "1.290*log(x0) + -0.159*sin(0.8*log(x0) + 3.050) + 0.038*sin(1.6*log(x0) + 0.156) + 0.194*sin(2.4*log(x0) + 0.310)",
+   "lam": 0.25,
+   "group": "out"
+  },
+  {
+   "name": "wave_050a",
+   "expr": "1.422*log(x0) + 0.084*sin(0.8*log(x0) + 5.538) + -0.234*sin(1.6*log(x0) + 1.746) + 0.182*sin(2.4*log(x0) + 3.969)",
+   "lam": 0.5,
+   "group": "out"
+  },
+  {
+   "name": "wave_050b",
+   "expr": "0.512*log(x0) + -0.053*sin(0.8*log(x0) + 4.730) + -0.053*sin(1.6*log(x0) + 2.043) + -0.111*sin(2.4*log(x0) + 1.916)",
+   "lam": 0.5,
+   "group": "out"
+  },
+  {
+   "name": "wave_100a",
+   "expr": "0.717*log(x0) + 0.080*sin(0.8*log(x0) + 6.150) + 0.773*sin(1.6*log(x0) + 3.060) + -0.107*sin(2.4*log(x0) + 2.643)",
+   "lam": 1.0,
+   "group": "out"
+  },
+  {
+   "name": "wave_100b",
+   "expr": "0.640*log(x0) + -0.054*sin(0.8*log(x0) + 0.013) + -0.198*sin(1.6*log(x0) + 2.256) + -0.324*sin(2.4*log(x0) + 4.069)",
+   "lam": 1.0,
+   "group": "out"
+  },
+  {
+   "name": "wave_150a",
+   "expr": "0.590*log(x0) + -0.756*sin(0.8*log(x0) + 4.131) + 0.790*sin(1.6*log(x0) + 1.874) + 0.674*sin(2.4*log(x0) + 0.756)",
+   "lam": 1.5,
+   "group": "out"
+  },
+  {
+   "name": "wave_150b",
+   "expr": "1.104*log(x0) + -0.686*sin(0.8*log(x0) + 5.127) + -0.634*sin(1.6*log(x0) + 2.988) + 0.927*sin(2.4*log(x0) + 0.998)",
+   "lam": 1.5,
+   "group": "out"
+  }
+ ]
+}
