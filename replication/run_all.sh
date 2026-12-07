@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Reruns every experiment stage behind README section 12, in order (REPLICATION.md, section 5.4). Linux, macOS, Git Bash.
 # Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the confirmatory evaluation;
-# Phase 13, last, analyses the runs of Phase 12 further and repeats the searches of 152 of them.
+# Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14, last, is the
+# second evaluation specified in advance (laws outside the formula class, 708 new searches).
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
 # About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-# about 28 more for Phase 12 and about 7 more for Phase 13 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+# about 28 more for Phase 12 and about 11 more for Phase 13, then Phase 14 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -132,4 +133,23 @@ step phase13-formulaband-report experiments/phase13_formulaband.py --report
 step phase13-weight       experiments/phase13_weight.py
 step phase13-reruns       experiments/phase13_reruns.py --workers 2
 step phase13-reruns-report experiments/phase13_reruns.py --report
-log "phase 13 done; all done"
+step phase13-fullset      experiments/phase13_fullset.py --workers 2
+step phase13-fullset-report experiments/phase13_fullset.py --report
+step phase13-conditions   experiments/phase13_conditions.py --part conditions --workers 2
+step phase13-unguarded    experiments/phase13_conditions.py --part unguarded --workers 2
+step phase13-conditions-report experiments/phase13_conditions.py --report
+step phase13-guards       experiments/phase13_guards.py
+step phase13-union        experiments/phase13_union.py --workers 2
+step phase13-union-report experiments/phase13_union.py --report
+log "phase 13 done"
+
+# phase14-laws draws the laws of the second evaluation again into experiments/phase14/laws.json. The draw is seeded
+# (20261207 and 20261208), so it gives the committed file; it takes tens of minutes. If laws.json is in place (it was
+# not cleared, or the chain is resumed) the step stops with "the laws are drawn once", which is recorded as a failure
+# of the step, and the chain goes on with the file as it is.
+step phase14-laws         experiments/phase14.py --part laws
+step phase14-run          experiments/phase14.py --part run --workers 3
+step phase14-analyse      experiments/phase14.py --part analyse --workers 3
+step phase14-report       experiments/phase14.py --part report
+step phase14-tables       experiments/phase14_tables.py
+log "phase 14 done; all done"

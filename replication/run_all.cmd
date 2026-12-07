@@ -1,7 +1,8 @@
 @echo off
 rem Reruns every experiment stage behind README section 12, in order (REPLICATION.md, section 5.4). Windows.
 rem Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the confirmatory evaluation;
-rem Phase 13, last, analyses the runs of Phase 12 further and repeats the searches of 152 of them.
+rem Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14, last, is the
+rem second evaluation specified in advance (laws outside the formula class, 708 new searches).
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
 rem From a terminal:                     replication\run_all.cmd
@@ -9,7 +10,7 @@ rem Detached, so it survives the terminal closing:
 rem   powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
 rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experiments\phase4\logs\<step>.out.log and .err.log.
 rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-rem about 28 more for Phase 12 and about 7 more for Phase 13 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+rem about 28 more for Phase 12 and about 11 more for Phase 13, then Phase 14 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -123,4 +124,23 @@ echo %date% %time% phase 12 done >> %LOGS%\run_all.out.log
 %PY% -u experiments\phase13_weight.py > %LOGS%\phase13-weight.out.log 2> %LOGS%\phase13-weight.err.log
 %PY% -u experiments\phase13_reruns.py --workers 2 >> %LOGS%\phase13-reruns.out.log 2>> %LOGS%\phase13-reruns.err.log
 %PY% -u experiments\phase13_reruns.py --report > %LOGS%\phase13-reruns-report.out.log 2> %LOGS%\phase13-reruns-report.err.log
-echo %date% %time% phase 13 done; all done >> %LOGS%\run_all.out.log
+%PY% -u experiments\phase13_fullset.py --workers 2 >> %LOGS%\phase13-fullset.out.log 2>> %LOGS%\phase13-fullset.err.log
+%PY% -u experiments\phase13_fullset.py --report > %LOGS%\phase13-fullset-report.out.log 2> %LOGS%\phase13-fullset-report.err.log
+%PY% -u experiments\phase13_conditions.py --part conditions --workers 2 >> %LOGS%\phase13-conditions.out.log 2>> %LOGS%\phase13-conditions.err.log
+%PY% -u experiments\phase13_conditions.py --part unguarded --workers 2 >> %LOGS%\phase13-unguarded.out.log 2>> %LOGS%\phase13-unguarded.err.log
+%PY% -u experiments\phase13_conditions.py --report > %LOGS%\phase13-conditions-report.out.log 2> %LOGS%\phase13-conditions-report.err.log
+%PY% -u experiments\phase13_guards.py > %LOGS%\phase13-guards.out.log 2> %LOGS%\phase13-guards.err.log
+%PY% -u experiments\phase13_union.py --workers 2 >> %LOGS%\phase13-union.out.log 2>> %LOGS%\phase13-union.err.log
+%PY% -u experiments\phase13_union.py --report > %LOGS%\phase13-union-report.out.log 2> %LOGS%\phase13-union-report.err.log
+echo %date% %time% phase 13 done >> %LOGS%\run_all.out.log
+
+rem phase14-laws draws the laws of the second evaluation again into experiments\phase14\laws.json. The draw is seeded
+rem (20261207 and 20261208), so it gives the committed file; it takes tens of minutes. If laws.json is in place (it was
+rem not cleared, or the chain is resumed) the step stops with "the laws are drawn once" in its error log, and the chain
+rem goes on with the file as it is.
+%PY% -u experiments\phase14.py --part laws > %LOGS%\phase14-laws.out.log 2> %LOGS%\phase14-laws.err.log
+%PY% -u experiments\phase14.py --part run --workers 3 >> %LOGS%\phase14-run.out.log 2>> %LOGS%\phase14-run.err.log
+%PY% -u experiments\phase14.py --part analyse --workers 3 >> %LOGS%\phase14-analyse.out.log 2>> %LOGS%\phase14-analyse.err.log
+%PY% -u experiments\phase14.py --part report > %LOGS%\phase14-report.out.log 2> %LOGS%\phase14-report.err.log
+%PY% -u experiments\phase14_tables.py > %LOGS%\phase14-tables.out.log 2> %LOGS%\phase14-tables.err.log
+echo %date% %time% phase 14 done; all done >> %LOGS%\run_all.out.log

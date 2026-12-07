@@ -1,0 +1,13 @@
+% written by experiments/phase14_tables.py
+\code{arctan} & arctangent & \code{2*atan(x - 1) + 1} \\
+\code{wave} & log with a wave & \code{log(x) + 0.5*sin(2*log(x))} \\
+\code{cosroot} & root with a wave & \code{sqrt(x) + 0.4*cos(3*sqrt(x))} \\
+\code{localwave} & log with a local wave & \code{log(x) + 0.6*sin(3*log(x))/(1 + log(x)\^{}2)} \\
+\code{threeknots} & three knots & \code{0.5*log(x) + 0.5*max(x - 0.5, 0) - 0.4*max(x - 2, 0) - 0.3*max(x - 4, 0)} \\
+\code{smooth\_025a} & drawn, $\lambda = 0.25$ & \code{1.376*log(x) + 0.152*sin(0.8*log(x) + 2.902) - 0.136*sin(1.6*log(x) + 2.470) + 0.018*sin(2.4*log(x) + 2.634)} \\
+\code{smooth\_025b} & drawn, $\lambda = 0.25$ & \code{1.009*log(x) - 0.229*sin(0.8*log(x) + 2.002) - 0.034*sin(1.6*log(x) + 3.382) - 0.097*sin(2.4*log(x) + 4.167)} \\
+\code{smooth\_050a} & drawn, $\lambda = 0.5$ & \code{1.334*log(x) + 0.377*sin(0.8*log(x) + 0.044) - 0.247*sin(1.6*log(x) + 1.067) + 0.043*sin(2.4*log(x) + 0.945)} \\
+\code{smooth\_050b} & drawn, $\lambda = 0.5$ & \code{1.057*log(x) + 0.466*sin(0.8*log(x) + 5.707) - 0.291*sin(1.6*log(x) + 5.196) + 0.108*sin(2.4*log(x) + 3.751)} \\
+\code{smooth\_100a} & drawn, $\lambda = 1.0$ & \code{0.798*log(x) + 0.540*sin(0.8*log(x) + 6.098) - 1.203*sin(1.6*log(x) + 3.246) - 0.341*sin(2.4*log(x) + 2.661)} \\
+\code{smooth\_100b} & drawn, $\lambda = 1.0$ & \code{1.258*log(x) - 1.627*sin(0.8*log(x) + 4.575) + 0.558*sin(1.6*log(x) + 2.413) - 0.205*sin(2.4*log(x) + 6.168)} \\
+\bottomrule

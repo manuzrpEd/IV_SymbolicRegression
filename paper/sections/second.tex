@@ -1,0 +1,115 @@
+\section{A second evaluation: laws outside the formula class}
+\label{sec:second}
+
+Every law of Section~\ref{sec:conf} is a short formula, so that evaluation compares a formula with a sieve only where a formula can be exactly right, and it says nothing about what the restriction to short formulas costs when the law is not one. Its primary outcome was the form, while the claim of this paper is about the function; it has two instrument strengths, homoskedastic errors and one sample size; and its twelve random laws all have two constants. This section reports a second simulation that was specified to remove those limits. It was written after the first evaluation had been read, in response to referee reports on an earlier version of this paper, and before any of its own data were drawn.
+
+\subsection{What was fixed in advance}
+\label{sec:second-design}
+
+The script that defines the laws, the runs, the outcomes, the estimators compared, the tables of the report and the expectations below, together with the file of the laws, was committed to the public repository before the first search was run (commit \code{a5fb469}); nothing in it was changed afterwards. The code was tested beforehand on samples with seeds that are not in the design, and those trial runs are not used. The procedure is the method of Section~\ref{sec:conf} with no setting changed: the squared-error front and the eleven templates, the pilot weight, the criterion with $w = 0.5$, the report with $\tau = 0.2$, one search per run.
+
+\emph{Laws outside the class.} Eleven laws that no tree of the search represents (Table~\ref{tab:second-laws}). Five were written down: three use functions that are not operators of the search (an arctangent, and a logarithm and a square root with a sine or cosine wave added), one has a wave that dies out away from the centre of the regressor's distribution, and one is piecewise linear with three knots, which needs more nodes than the maximal size. Six were drawn with a fixed seed from
+\[
+f_0(x) = a\log x + \lambda\sum_{k=1}^{3}b_k\sin(0.8\,k\log x + \varphi_k),
+\]
+with $a \sim U(0.5, 1.5)$, $b_k \sim N(0, 1)/k$ and $\varphi_k \sim U(0, 2\pi)$, two for each $\lambda \in \{0.25, 0.5, 1\}$. The constant $\lambda$ orders these laws by their distance from a line in $\log x$, which is a short formula: it is the dial of approximation difficulty.
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{The eleven laws outside the formula class, as code ($x$ is the regressor). The search has the operators $+$, $-$, $\times$, $/$, powers, \code{max}, $\log$ and $\exp$, and formulas of at most 15 nodes.}
+\label{tab:second-laws}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{10.2cm}@{}}
+\toprule
+Name & Kind & Law \\
+\midrule
+\input{sections/second-laws}
+\end{tabular}
+\end{table}
+
+\emph{New laws inside the class.} Thirty laws drawn from the grammar of the search by the generator and the filter of Section~\ref{sec:conf-protocol}, with a new seed: the first fifteen kept that have two constants and the first fifteen that have three, which took 31{,}404 trees (supplement, Table~\ref{tab:second-newlaws}). The filter checks that a law is finite on a reference sample and does not check for a pole between its points: one of the thirty, \code{q30}, has a pole inside the support of the regressor, and it is kept because the filter kept it.
+
+\emph{Runs.} There are 708, on seeds that no earlier experiment used. Each law outside the class is run at $n = 2{,}000$ on ten seeds in each of four settings: the strong-instrument design D1 of Section~\ref{sec:conf}; D1 with the first-stage coefficient reduced from 1 to 0.3, an instrument of intermediate strength; D1 with a structural error whose conditional variance is proportional to $e^{Z}$; and the nonlinear confounding of D9 (440 runs). Each is also run at $n = 8{,}000$ in D1 on eight seeds (88 runs). Each new law inside the class is run at $n = 2{,}000$ in D1 on six seeds (180 runs).
+
+\emph{Primary outcomes, for the laws outside the class.} The form cannot be recovered, and recovery is not an outcome. (1) The error of the selected function, $\mathrm{RMS}(\hat f - f_0)$ over the sample in standard deviations of $f_0$, against that of the cross-validated sieve curve of the same sample: the share of runs in which the formula is the closer, with an exact sign test over runs and the same count over laws, since the runs are clustered in laws. (2) False concordance: among the runs that the report calls concordant, the share whose selected function is farther than 0.1 and than 0.2 standard deviations from the law.
+
+\emph{Secondary outcomes.} The same errors on a fresh sample of the design, and the error of the derivative with respect to $\log x$ between the 5th and 95th percentiles of the regressor, relative to the root mean square of the true derivative. The error of three other estimates: the formula that the squared-error search picks by its own rule; the templates alone; and a penalized sieve, a second nonparametric IV estimate written for this evaluation and tuned on no run (cubic B-splines in $\log x$ with twelve columns, a penalty on second differences of the coefficients, and the penalty weight chosen from eight values by the held-out moment loss in five folds). The coverage and the half-width of the sup-$t$ sieve band at the cross-validated dimension and with two more terms, and of the sampled band of the formula confidence set, as in Section~\ref{sec:conf-band}. For the new laws inside the class, whether a candidate has the true form and whether the form is recovered, by number of constants.
+
+\emph{Expectations written down beforehand.} That the method loses its advantage over the sieve as the law moves away from short formulas: closer than the sieve in fewer than half of the runs for $\lambda = 1$ and for the two laws with a cosine wave and a localized wave, and in more than half for $\lambda = 0.25$ and for the arctangent. That the share of concordant runs within 0.2 is below the 95\% of the first evaluation, by an amount we did not predict. And for the new laws inside the class, a recovery rate near the 6\% of the first evaluation, lower with three constants than with two.
+
+\subsection{Laws outside the class: the function and the report}
+\label{sec:second-out}
+
+All 708 runs finished and none is excluded. Table~\ref{tab:second-results} has the primary outcomes, and they are less favourable to the procedure than those of Section~\ref{sec:conf}.
+
+\emph{The function.} At $n = 2{,}000$, over the four settings, the selected formula is closer to the law than the cross-validated sieve curve in 254 of the 440 runs (58\%; exact two-sided sign test over runs, $p = 0.001$), and in a majority of the runs of 6 of the 11 laws (sign test over laws, $p = 1$). The runs are clustered in laws, so the test over runs overstates the evidence, and eleven laws are too few for the count over laws to detect a moderate difference: what the data support is that outside the formula class no advantage of the formula over the sieve curve is detectable. We call that parity below. The median errors say the same, 0.17 standard deviations of the law for the formula and 0.18 for the sieve, against 0.09 and 0.15 in the first evaluation. The advantage that Section~\ref{sec:conf} reports, closer in 73\% of runs, is therefore an advantage for laws that are short formulas, and it does not carry over to laws that are not. Nor does the formula lose: it is not the case that a short formula is a worse estimate than a sieve when the law is outside the class, at this sample size. At $n = 8{,}000$ with the strong instrument the formula is the closer in 41 of 88 runs (47\%, $p = 0.59$), and in a majority of the runs of 4 laws, with 3 ties: on the same eight seeds the share at $n = 2{,}000$ is 43 of 88, and the median errors fall from 0.16 to 0.12 for the formula and from 0.17 to 0.13 for the sieve. Four times the sample changes neither the comparison nor, visibly, the gap.
+
+\emph{False concordance.} Of the 200 runs at $n = 2{,}000$ that the report calls concordant, the selected function is within 0.1 standard deviations of the law in 82 (41\%) and within 0.2 in 161 (80\%). One concordant run in five is farther from the law than the report's own threshold, against one in twenty in the first evaluation. The positive verdict is still informative, since 41\% of the discordant runs and 40\% of the rejected ones are within 0.2, but it is not the indication of a small error that it was for laws inside the class. The definition of the verdict allows this, and we think it is the reason, though the records of this evaluation do not hold the error of every candidate and cannot show it directly. The verdict says that the forms which the data do not reject agree with one another; if every short formula misses the same feature of the law, a wave of small amplitude for instance, the candidates agree on a function that is not the law, and a test with thirteen instruments at $n = 2{,}000$ need not reject them all. The verdict is relative to the candidates, as Section~\ref{sec:prop5} states, and this evaluation measures what that qualification costs.
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Second evaluation, laws outside the formula class: the primary outcomes. Errors are $\mathrm{RMS}(\hat f - f_0)$ over the sample in standard deviations of the law, medians over runs. ``Closer'' is the share of runs in which the selected formula has a smaller error than the cross-validated sieve curve. ``Own pick'' is the formula that the squared-error search picks by its own rule, ``Templates'' the selection among the eleven textbook forms alone. The last three columns count the runs reported as concordant and, among them, those whose selected function is within 0.1 and within 0.2 standard deviations of the law. Rows by law pool the four settings at $n = 2{,}000$ (40 runs each).}
+\label{tab:second-results}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{5}{c}{Median error} & \multicolumn{3}{c}{Concordant} \\
+\cmidrule(lr){4-8}\cmidrule(l){9-11}
+Runs & $N$ & Closer & Method & Sieve & \makecell[r]{Penalized\\sieve} & \makecell[r]{Own\\pick} & Templates & $N$ & \makecell[r]{within\\0.1} & \makecell[r]{within\\0.2} \\
+\midrule
+\input{sections/second-results}
+\end{tabular}
+\end{table}
+
+\emph{By setting.} With the instrument of intermediate strength (a median first-stage $F$ of 16) the report is concordant in 4 of 110 runs: it withholds the positive verdict, as it did under the weak instrument of the first evaluation, and the formula is there closer than the cross-validated sieve in 71\% of runs; the penalized sieve, which regularizes more, is closer than the formula in 60 of the 110. Under the heteroskedastic error the concordant runs are within 0.2 in 44 of 61 (72\%), the lowest of the four settings. Under the nonlinear confounding of D9 the formula is the closer in 46\% of runs. At $n = 8{,}000$ the concordant runs are within 0.2 in 46 of 48 (96\%) and within 0.1 in 29 (60\%): with four times the sample the test rejects more often, in 26 of the 88 runs against 14 of the 88 runs on the same seeds at $n = 2{,}000$, and among the runs farther than 0.2 from the law it rejects 11 of 18 against 15 of 36.
+
+\emph{By law.} The rows by law of Table~\ref{tab:second-results} show where each outcome comes from. For the drawn laws the outcomes worsen with $\lambda$ on average over each pair, though not law by law: at $\lambda = 0.25$ the formula is the closer in 92\% and 55\% of runs and every concordant run is within 0.1; at $\lambda = 0.5$ it is the closer in 45\% and 62\% and every concordant run is within 0.2; at $\lambda = 1$ it is the closer in 28\% and 42\%, and for one of the two laws 3 of 11 concordant runs are within 0.2. Read after the results, and not as an outcome that was specified: the failures of the verdict are concentrated in four laws, the two with a wave over the whole range, the piecewise linear one and one of the two with $\lambda = 1$. For these the selected formula is within 0.2 of the law in 18 of 160 runs, whatever the verdict, and 14 of their 52 concordant runs are; for the other seven laws 147 of the 148 concordant runs are within 0.2 and 82 within 0.1. The verdict fails on the laws for which none of the three formulas that we scored (the selected one, the search's own pick and the best template) is close to the law, and nothing in the report distinguishes those laws from the others: their rates of concordance, 33\% against 53\%, overlap.
+
+\subsection{Secondary outcomes}
+\label{sec:second-secondary}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Second evaluation, laws outside the formula class: secondary outcomes, medians over runs. ``Fresh sample'' is the error on a new sample of the design. ``Derivative'' is the error of the derivative with respect to $\log x$ between the 5th and 95th percentiles of the regressor, relative to the root mean square of the true derivative. For each band, the share of runs in which it contains the law at every grid point and its median half-width in standard deviations of the law: the sup-$t$ sieve band at the cross-validated dimension and with two more terms, and the sampled band of the formula confidence set, as in Section~\ref{sec:conf-band}.}
+\label{tab:second-secondary}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Fresh sample} & \multicolumn{3}{c}{Derivative} & \multicolumn{2}{c}{Sieve band, cv} & \multicolumn{2}{c}{Sieve band, $J + 2$} & \multicolumn{2}{c}{Formula band} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(l){13-14}
+Runs & $N$ & Method & Sieve & Pen. & Method & Sieve & Pen. & Covers & Width & Covers & Width & Covers & Width \\
+\midrule
+\input{sections/second-secondary}
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:second-secondary} has the secondary outcomes. On a fresh sample the errors are those of the estimation sample (medians of 0.18 for the formula and 0.19 for the sieve), so neither estimate owes its error to the sample on which it was selected. For the derivative the sieve is the better estimate, with a median relative error of 0.33 against 0.43 for the formula: a formula that is close to a law outside its class in level need not be close in slope, and elasticities read from the selected formula deserve less confidence than its values. The penalized sieve, which was not tuned on any run, is worse than the cross-validated sieve overall (a median error of 0.20) and better than both the sieve and the formula with the intermediate instrument (0.23 against 0.35 and 0.28) and, by its median error, for four laws: the arctangent, the log with a wave and the two with $\lambda = 1$. The formula is closer to the law than the penalized sieve in 264 of the 440 runs. A second nonparametric estimator therefore does not change the reading that the formula has no detectable advantage outside the class, and with the intermediate instrument it removes the one that the formula has over the cross-validated sieve. The formula that the squared-error search picks by its own rule has a median error of 0.40, more than twice that of either IV estimate, as in the first evaluation; the templates alone have 0.24.
+
+The bands behave as their assumptions say. The sampled band of the formula confidence set, whose guarantee requires a candidate with the true form, contains the law over the grid in 134 of 440 runs (30\%) at a half-width of 0.18, and in 4 of 88 at $n = 8{,}000$: when the law is outside the class this band is not a confidence band for it and must not be read as one. The sieve band at the cross-validated dimension covers in 46\% of runs and with two more terms in 84\%, at a half-width of 0.90 standard deviations of the law; at $n = 8{,}000$ these are 14\% and 61\%. No band of the four that this paper computes is both valid and narrow for these laws.
+
+\subsection{Thirty new laws inside the class}
+\label{sec:second-new}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Second evaluation, thirty new random laws of the grammar (six runs each, strong instrument, $n = 2{,}000$). ``Proposed'' is the share of runs in which a candidate has the form of the law, ``Recovered'' the share in which that form is selected. The other columns are as in Table~\ref{tab:second-results}.}
+\label{tab:second-new}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& & & & & & \multicolumn{2}{c}{Median error} & \multicolumn{3}{c}{Concordant} \\
+\cmidrule(lr){7-8}\cmidrule(l){9-11}
+Laws & $N$ & Proposed & Recovered & \makecell[r]{Laws recovered\\at least once} & Closer & Method & Sieve & $N$ & \makecell[r]{within\\0.1} & \makecell[r]{within\\0.2} \\
+\midrule
+\input{sections/second-new}
+\end{tabular}
+\end{table}
+
+For the thirty new laws inside the class (Table~\ref{tab:second-new}) the form is recovered in none of the 180 runs, and a candidate has the true form in 8 (4\%): 6 of 90 runs for laws with two constants and 2 of 90 for laws with three. The first evaluation gave 6\% and 16 runs of 288 on its twelve random laws; on a larger and more varied draw the rate is lower, and for a law drawn from the grammar the form is, in practice, not recovered. The function is another matter: the formula is closer than the sieve in 119 of the 180 runs (66\%), in a majority of the runs of 21 of the 30 laws (sign test over laws, $p = 0.04$), and by more for the laws with three constants (78\% of runs) than for those with two (54\%). Of the 57 runs reported as concordant, 51 (89\%) are within 0.2 and 33 (58\%) within 0.1. For the law with a pole inside the support, \code{q30}, the error is between 0.5 and 1.0 in all six runs and none is reported as concordant.
+
+\subsection{What was expected and what was found}
+\label{sec:second-summary}
+
+Of the expectations of Section~\ref{sec:second-design}, two failed and the others held. The formula is closer than the sieve in fewer than half of the runs for both laws with $\lambda = 1$ (28\% and 42\%) and for the root with a cosine wave (40\%), and in more than half for both laws with $\lambda = 0.25$ (92\% and 55\%) and for the arctangent (72\%), as expected. For the law with a localized wave we expected the sieve to win and the formula is the closer in 90\% of runs. Neither estimate resolves the wave: the selected formula is close to a line in $\log x$, its median error of 0.18 is the size of the wave itself, none of its 26 concordant runs is within 0.1, and the sieve, at a median cross-validated dimension between four and five, does slightly worse (0.20). The formula wins there by missing the feature more cheaply, not by finding it. The share of concordant runs within 0.2 is 80\%, below the 95\% of the first evaluation, as expected, by an amount that we had not predicted and that is larger than we would have guessed. The recovery of the new random laws was expected near 6\% and lower with three constants than with two; it is zero for both, which at a rate of 6\% would have a probability of about one in a hundred thousand, so this expectation failed as well, and in the direction unfavourable to the procedure.
+
+Three conclusions follow, and the rest of the paper is written to them. First, the advantage of the formula over the sieve as an estimate of the function is conditional on the law being a short formula or close to one; outside the class the two are at parity in level and the sieve is better for the derivative. Second, the positive verdict of the report is reliable where some candidate is close to the law and not otherwise: its error rate at the threshold was 5\% in the first evaluation, 11\% for the new laws inside the class and 20\% for the laws outside it at $n = 2{,}000$, and 4\% for the latter at $n = 8{,}000$. A user who cannot assume that the law is close to a short formula should read ``concordant'' as agreement among the candidates and no more. Third, the form of a law drawn at random from the grammar is not recovered. The pre-specified evidence for the procedure is thus an estimate of the function that is as good as a sieve's when nothing is known about the law and better when the law is simple, in the form of a short formula, with a report whose positive verdict has a measured and design-dependent error rate.
