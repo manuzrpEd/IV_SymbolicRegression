@@ -15,7 +15,10 @@ This folder holds what is needed to ask other language models for a referee repo
   major revision, reject) and three reports by fresh Claude instances (`responses/claude-*.md`).
   `responses/round1-response.md` lists every major concern of the three external reports and what was done about it.
 - **Round 2.** The paper rewritten after round 1: a main paper and a supplement, a new title, the theory stated
-  for an idealized procedure, and nine further analyses of the evaluation runs. Replies go in `responses/round2/`.
+  for an idealized procedure, and nine further analyses of the evaluation runs. Replies are in `responses/round2/`.
+- **Round 3.** The paper after round 2: retargeted to a journal in applied or computational econometrics, shortened
+  to 60 pages with a supplement of 67, with a reduced-form check added to the report and two further evaluations
+  that test it. Replies go in `responses/round3/`.
 
 ## How to run a round
 
@@ -23,7 +26,7 @@ For each of Grok, Gemini and ChatGPT, in a new conversation with no earlier cont
 
 1. Attach `paper-anonymous.pdf` and `supplement-anonymous.pdf`. If the site takes one file only, attach the paper.
 2. Paste the whole of `referee-prompt.txt` as the message.
-3. Save the complete reply, unedited, as `responses/round2/grok.md`, `gemini.md` or `chatgpt.md` (plain text or
+3. Save the complete reply, unedited, as `responses/round3/grok.md`, `gemini.md` or `chatgpt.md` (plain text or
    Markdown; a PDF export is fine too, under the same name with `.pdf`).
 4. At the top of the file add two lines: the model and version as the site shows it, and the date.
 
