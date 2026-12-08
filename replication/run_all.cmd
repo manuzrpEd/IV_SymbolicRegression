@@ -1,8 +1,9 @@
 @echo off
 rem Reruns every experiment stage behind README section 12, in order (REPLICATION.md, section 5.4). Windows.
 rem Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the confirmatory evaluation;
-rem Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14, last, is the
-rem second evaluation specified in advance (laws outside the formula class, 708 new searches).
+rem Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14 is the
+rem second evaluation specified in advance (laws outside the formula class, 708 new searches); Phase 15, last, is the
+rem third (the report with a reduced-form check, 512 new searches).
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
 rem From a terminal:                     replication\run_all.cmd
@@ -10,7 +11,7 @@ rem Detached, so it survives the terminal closing:
 rem   powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
 rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experiments\phase4\logs\<step>.out.log and .err.log.
 rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-rem about 28 more for Phase 12 and about 11 more for Phase 13, then Phase 14 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+rem about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14 and about 4 for Phase 15 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -143,4 +144,19 @@ rem goes on with the file as it is.
 %PY% -u experiments\phase14.py --part analyse --workers 3 >> %LOGS%\phase14-analyse.out.log 2>> %LOGS%\phase14-analyse.err.log
 %PY% -u experiments\phase14.py --part report > %LOGS%\phase14-report.out.log 2> %LOGS%\phase14-report.err.log
 %PY% -u experiments\phase14_tables.py > %LOGS%\phase14-tables.out.log 2> %LOGS%\phase14-tables.err.log
-echo %date% %time% phase 14 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 14 done >> %LOGS%\run_all.out.log
+
+rem phase15-laws writes the laws of the third evaluation again into experiments\phase15\laws.json. The draw is seeded
+rem (20261215), so it gives the committed file; it takes seconds. If laws.json is in place (it was not cleared, or the
+rem chain is resumed) the step stops with "the laws are written once" in its error log, and the chain goes on with the
+rem file as it is. phase15-exploration reads the records of Phases 12 and 14 (phase12\arms.jsonl, phase14\arms.jsonl)
+rem and phase15-enigh reads phase12\apps_enigh.jsonl and data\enigh2022.csv, so both come after those phases; neither
+rem runs a search.
+%PY% -u experiments\phase15.py --part laws > %LOGS%\phase15-laws.out.log 2> %LOGS%\phase15-laws.err.log
+%PY% -u experiments\phase15.py --part run --workers 3 >> %LOGS%\phase15-run.out.log 2>> %LOGS%\phase15-run.err.log
+%PY% -u experiments\phase15.py --part analyse --workers 3 >> %LOGS%\phase15-analyse.out.log 2>> %LOGS%\phase15-analyse.err.log
+%PY% -u experiments\phase15.py --part report > %LOGS%\phase15-report.out.log 2> %LOGS%\phase15-report.err.log
+%PY% -u experiments\phase15_tables.py > %LOGS%\phase15-tables.out.log 2> %LOGS%\phase15-tables.err.log
+%PY% -u experiments\phase15_exploration.py --workers 3 > %LOGS%\phase15-exploration.out.log 2> %LOGS%\phase15-exploration.err.log
+%PY% -u experiments\phase15_enigh.py > %LOGS%\phase15-enigh.out.log 2> %LOGS%\phase15-enigh.err.log
+echo %date% %time% phase 15 done; all done >> %LOGS%\run_all.out.log

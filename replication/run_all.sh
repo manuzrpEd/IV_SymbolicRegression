@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Reruns every experiment stage behind README section 12, in order (REPLICATION.md, section 5.4). Linux, macOS, Git Bash.
 # Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the confirmatory evaluation;
-# Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14, last, is the
-# second evaluation specified in advance (laws outside the formula class, 708 new searches).
+# Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14 is the
+# second evaluation specified in advance (laws outside the formula class, 708 new searches); Phase 15, last, is the
+# third (the report with a reduced-form check, 512 new searches).
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
 # About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-# about 28 more for Phase 12 and about 11 more for Phase 13, then Phase 14 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+# about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14 and about 4 for Phase 15 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -152,4 +153,19 @@ step phase14-run          experiments/phase14.py --part run --workers 3
 step phase14-analyse      experiments/phase14.py --part analyse --workers 3
 step phase14-report       experiments/phase14.py --part report
 step phase14-tables       experiments/phase14_tables.py
-log "phase 14 done; all done"
+log "phase 14 done"
+
+# phase15-laws writes the laws of the third evaluation again into experiments/phase15/laws.json. The draw is seeded
+# (20261215), so it gives the committed file; it takes seconds. If laws.json is in place (it was not cleared, or the
+# chain is resumed) the step stops with "the laws are written once", which is recorded as a failure of the step, and
+# the chain goes on with the file as it is. phase15-exploration reads the records of Phases 12 and 14
+# (phase12/arms.jsonl, phase14/arms.jsonl) and phase15-enigh reads phase12/apps_enigh.jsonl and data/enigh2022.csv,
+# so both come after those phases; neither runs a search.
+step phase15-laws         experiments/phase15.py --part laws
+step phase15-run          experiments/phase15.py --part run --workers 3
+step phase15-analyse      experiments/phase15.py --part analyse --workers 3
+step phase15-report       experiments/phase15.py --part report
+step phase15-tables       experiments/phase15_tables.py
+step phase15-exploration  experiments/phase15_exploration.py --workers 3
+step phase15-enigh        experiments/phase15_enigh.py
+log "phase 15 done; all done"

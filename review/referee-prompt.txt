@@ -1,10 +1,10 @@
-You are a referee for a top econometrics journal. Attached are an anonymous working paper, "Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity", and its supplement. Read all of the paper, including its appendix, and consult the supplement where the paper refers to it. Write a referee report with these parts:
+You are a referee for a field journal in applied or computational econometrics (for example the Journal of Applied Econometrics, the Econometrics Journal or Computational Economics). Such a journal publishes methods with careful simulation evidence, applications and replication material; it does not require a new limit theory, but it requires that every claim be correct, supported by the evidence shown, and useful to applied researchers. Attached are an anonymous working paper, "Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity", and its supplement. Read all of the paper, including its appendix, and consult the supplement where the paper refers to it. Write a referee report with these parts:
 
 1. Summary of the claims (5 lines).
 2. MAJOR concerns: anything wrong, unproved but claimed, overclaimed, internally inconsistent (numbers in the abstract, introduction or conclusion that do not match the tables or sections), flaws in the theory, the Monte Carlo design or the empirical applications, and missing baselines or comparisons that you would insist on. For each: where it is (section, and a short quoted phrase), why it is a problem, and the specific change that would resolve it.
 3. MINOR concerns.
 4. Missing literature.
-5. Recommendation (reject / major revision / minor revision / accept) and the three changes that would most improve it.
+5. Recommendation for that kind of journal (reject / major revision / minor revision / accept) and the three changes that would most improve it. Say whether the paper is a finished, standalone piece of work, and if not, what is missing.
 
 Be concrete and adversarial; no praise padding. Separate "flaw that must be fixed" from "would be nice". If a concern is already acknowledged in the paper as a limitation, say so and say whether the acknowledgement is enough.
 Write the report as plain Markdown text in your reply (no file, no canvas), so that it can be copied whole. Number the major concerns M1, M2, ... and the minor ones m1, m2, ...

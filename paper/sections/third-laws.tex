@@ -1,0 +1,14 @@
+% written by experiments/phase15_tables.py
+\code{atanlog} & arctangent of the log & \code{1.5*atan(2*log(x))} \\
+\code{fastwave} & log with a fast wave & \code{log(x) + 0.3*sin(4*log(x))} \\
+\code{ratiowave} & ratio with a wave & \code{2*x/(1 + x) + 0.3*cos(2*log(x))} \\
+\code{twokinks} & two kinks & \code{0.8*log(x) + 0.6*max(log(x) - 0.5, 0) - 0.9*max(log(x) + 1, 0)} \\
+\code{wave\_025a} & drawn, $\lambda = 0.25$ & \code{0.842*log(x) - 0.576*sin(0.8*log(x) + 2.421) + 0.075*sin(1.6*log(x) + 2.914) - 0.056*sin(2.4*log(x) + 1.797)} \\
+\code{wave\_025b} & drawn, $\lambda = 0.25$ & \code{1.290*log(x) - 0.159*sin(0.8*log(x) + 3.050) + 0.038*sin(1.6*log(x) + 0.156) + 0.194*sin(2.4*log(x) + 0.310)} \\
+\code{wave\_050a} & drawn, $\lambda = 0.5$ & \code{1.422*log(x) + 0.084*sin(0.8*log(x) + 5.538) - 0.234*sin(1.6*log(x) + 1.746) + 0.182*sin(2.4*log(x) + 3.969)} \\
+\code{wave\_050b} & drawn, $\lambda = 0.5$ & \code{0.512*log(x) - 0.053*sin(0.8*log(x) + 4.730) - 0.053*sin(1.6*log(x) + 2.043) - 0.111*sin(2.4*log(x) + 1.916)} \\
+\code{wave\_100a} & drawn, $\lambda = 1.0$ & \code{0.717*log(x) + 0.080*sin(0.8*log(x) + 6.150) + 0.773*sin(1.6*log(x) + 3.060) - 0.107*sin(2.4*log(x) + 2.643)} \\
+\code{wave\_100b} & drawn, $\lambda = 1.0$ & \code{0.640*log(x) - 0.054*sin(0.8*log(x) + 0.013) - 0.198*sin(1.6*log(x) + 2.256) - 0.324*sin(2.4*log(x) + 4.069)} \\
+\code{wave\_150a} & drawn, $\lambda = 1.5$ & \code{0.590*log(x) - 0.756*sin(0.8*log(x) + 4.131) + 0.790*sin(1.6*log(x) + 1.874) + 0.674*sin(2.4*log(x) + 0.756)} \\
+\code{wave\_150b} & drawn, $\lambda = 1.5$ & \code{1.104*log(x) - 0.686*sin(0.8*log(x) + 5.127) - 0.634*sin(1.6*log(x) + 2.988) + 0.927*sin(2.4*log(x) + 0.998)} \\
+\bottomrule

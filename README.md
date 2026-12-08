@@ -4,9 +4,9 @@
 
 Symbolic regression that selects a formula for the **structural** function $f(X)$ rather than for the conditional mean $E[y \mid X]$, by scoring candidate formulas with instrumental-variable moment conditions.
 
-**What the paper claims.** The instruments pin down the function, not the form. With a fixed number of instruments, selection is consistent when a true form is among the candidates (a known result, and an event no result here delivers), and the probability that the forms the data do not reject agree on a function farther than a threshold from the law is then at most the level of the test. In a local model, a wrong form with as many constants as the law whose function is within sampling error of it is selected with a probability that no penalty per constant changes. The evidence is two simulations, each specified in a commit before its searches were run. In the first (§12.11), whose laws are all short formulas, the selected formula is closer to the law than a cross-validated sieve IV estimate in 505 of 688 one-regressor runs; its form is that of the law in 253; of the 371 runs the report calls concordant, 292 are within 0.1 standard deviations of the law, the accuracy fixed in advance. In the second (§12.13), on eleven laws that no formula of the class represents, the formula has no detectable advantage over the sieve (it is closer in 254 of 440 runs, for 6 of 11 laws), 161 of the 200 concordant runs are within 0.2 of the law, and the form of thirty further random laws is recovered in none of 180 runs. The paper presents the procedure as a way to obtain a short formula for a structural function that is better than a sieve estimate when the law is a short formula and no worse in level when it is not, with a report whose positive verdict has a measured, design-dependent error rate; it does not present it as a method for discovering structural equations.
+**What the paper claims.** The instruments pin down the function, not the form. With a fixed number of instruments, selection is consistent when a true form is among the candidates (a known result, and an event no result here delivers), and the probability that the forms the data do not reject agree on a function farther than a threshold from the law is then at most the level of the test. In a local model, a wrong form with as many constants as the law whose function is within sampling error of it is selected with a probability that no penalty per constant changes. The evidence is three simulations, each specified in a commit before its searches were run. In the first (§12.11), whose laws are all short formulas, the selected formula is closer to the law than a cross-validated sieve IV estimate in 505 of 688 one-regressor runs; its form is that of the law in 253; of the 371 runs the report calls concordant, 292 are within 0.1 standard deviations of the law, the accuracy fixed in advance, and 19 are farther than 0.2. In the second (§12.13), on eleven laws that no formula of the class represents, the formula and the sieve are at parity (the formula is closer in 254 of 440 runs, for 6 of 11 laws), 39 of the 200 concordant runs are farther than 0.2 from the law, and the form of thirty further random laws is recovered in none of 180 runs. In the third (§12.14), a check of the selected formula against a control-function regression, added to the report after the second, is tested on twelve new laws outside the class: with it 3 of 101 concordant runs are farther than 0.2, where the report alone has 46 of 201, and 57 of the 155 concordant runs that were within 0.2 are withheld. The paper presents the procedure as a way to obtain a short formula for a structural function that is better than a sieve estimate when the law is a short formula and no worse in level when it is not, with a report whose positive verdict has a measured error rate; it does not present it as a method for discovering structural equations.
 
-**The method in one paragraph.** A symbolic-regression search on squared error proposes formulas, and a list of eleven textbook forms (the templates) is added to them; every candidate is refitted by GMM on sieve instruments, one is selected by a GMM model-selection criterion (§6.3), and the selection is reported with an Anderson–Rubin confidence set over the candidate formulas (§6.4). Which candidates the method uses was decided by a rule written down before the data of a confirmatory evaluation were drawn (§12.11): the Pareto front of the plain search with the templates, and the plain front alone with two or more regressors, for which there are no templates. A larger pool of four sources (the plain front, a front distilled from a nonparametric IV fit, a sparse-IV library path and the templates) is the set the method was developed with; it is reported next to the method as an extension, and it does better on laws that are not textbook forms and worse on those that are. The report states whether the candidate forms that the data do not reject describe the same function as the selected one; it is a statement about the function and not about the form (§6.4). The experiments of §12.1–§12.10 are the development experiments; §12.11 is the test, and §12.12 adds analyses of its runs. Every law of §12.11 is a short formula that the search can write; §12.13 is a second evaluation, also fixed in advance, on laws that it cannot.
+**The method in one paragraph.** A symbolic-regression search on squared error proposes formulas, and a list of eleven textbook forms (the templates) is added to them; every candidate is refitted by GMM on sieve instruments, one is selected by a GMM model-selection criterion (§6.3), and the selection is reported with an Anderson–Rubin confidence set over the candidate formulas (§6.4). Which candidates the method uses was decided by a rule written down before the data of a confirmatory evaluation were drawn (§12.11): the Pareto front of the plain search with the templates, and the plain front alone with two or more regressors, for which there are no templates. A larger pool of four sources (the plain front, a front distilled from a nonparametric IV fit, a sparse-IV library path and the templates) is the set the method was developed with; it is reported next to the method as an extension, and it does better on laws that are not textbook forms and worse on those that are. The report states whether the candidate forms that the data do not reject describe the same function as the selected one; it is a statement about the function and not about the form (§6.4). A positive verdict is kept only if a reduced-form check under a control-function condition finds no structure that the selected formula lacks (§12.14). The experiments of §12.1–§12.10 are the development experiments; §12.11 is the test, and §12.12 adds analyses of its runs. Every law of §12.11 is a short formula that the search can write; §12.13 is a second evaluation, also fixed in advance, on laws that it cannot; §12.14 is a third, which tests the report with that check on new laws of both kinds.
 
 Results: §12. Theory, with proofs and a referee log: [THEORY.md](THEORY.md). Working paper (LaTeX source and compiled PDFs): [paper/](paper/), in two documents, the paper ([paper/main.pdf](paper/main.pdf)) and a supplement ([paper/supplement.pdf](paper/supplement.pdf)) with further theory, the development experiments and the applications in full. The first version was posted on SSRN on 11 October 2026 under the title "Symbolic IV: Discovering Structural Equations under Endogeneity": https://papers.ssrn.com/abstract=7598359. Repository archived on Zenodo at v0.1: https://doi.org/10.5281/zenodo.23304890. Code layout and setup: §13. Replication guide (exact versions, data provenance, measured runtimes, what reproduces exactly, where every table comes from): [REPLICATION.md](REPLICATION.md). Licences: MIT for the code ([LICENSE](LICENSE)), CC BY 4.0 for the paper ([paper/LICENSE.md](paper/LICENSE.md)); citation in [CITATION.cff](CITATION.cff).
 
@@ -216,7 +216,7 @@ Selection and inference use different data:
 1. Split the sample: part A for search and selection, part B for everything reported.
 2. On B: refit the selected formula's constants by efficient GMM; standard errors; Hansen $J$ test; weak-identification-robust (Anderson–Rubin type, [Stock & Wright 2000](https://doi.org/10.1111/1468-0262.00151)) confidence sets for the constants. The specification-test role that a [Horowitz (2006)](https://doi.org/10.1111/j.1468-0262.2006.00670.x) test would play is taken by $J$ and by the $S$ tests of item 4; Horowitz is cited, not run.
 3. This is valid conditional on the selected formula. Uniformly valid inference after selection without splitting is not claimed ([Leeb & Pötscher 2005](https://doi.org/10.1017/S0266466605050036); [Berk et al. 2013](https://doi.org/10.1214/12-aos1077)) *(beyond the paper)*.
-4. **Identification diagnostic** (`symiv.identification`; simulations in §12.4; [THEORY.md](THEORY.md) Proposition 5). After selection, report the first-stage $F$ of $X$ on the instruments, Anderson–Rubin intervals for the constants, and the **formula confidence set**: the candidate formulas whose Stock–Wright $S$ statistic the data do not reject. It contains the true form with probability at least $1 - \alpha$ whatever the instrument strength, so when a wrong formula is selected while the true form was a candidate, the set shows a second formula with probability at least $1 - \alpha$. The verdict is "identified", "weakly identified" (listing the formulas the data also allow) or "rejected" (no candidate of the selected form fits the moments). The paper calls the same three verdicts "concordant", "discordant" and "rejected": the code and the earlier result files print the first set of names, the paper and the files of §12.11 the second, and "concordant" says what the verdict establishes, agreement among the formulas the data do not reject to within $\tau = 0.2$ sd, which is a statement about the function and not about the form (§12.11). The distance the verdict uses drops the 5% of observations at which two formulas differ most (`distance` in the report; `distance_full` is the same over the whole sample); §12.12 recomputes the verdict with the second. Under the weak instrument (D5) the report flags 97% of the runs as weakly identified or rejected; where the instrument is strong and the selection right it flags 7% (§12.4).
+4. **Identification diagnostic** (`symiv.identification`; simulations in §12.4; [THEORY.md](THEORY.md) Proposition 5). After selection, report the first-stage $F$ of $X$ on the instruments, Anderson–Rubin intervals for the constants, and the **formula confidence set**: the candidate formulas whose Stock–Wright $S$ statistic the data do not reject. It contains the true form with probability at least $1 - \alpha$ whatever the instrument strength, so when a wrong formula is selected while the true form was a candidate, the set shows a second formula with probability at least $1 - \alpha$. The verdict is "identified", "weakly identified" (listing the formulas the data also allow) or "rejected" (no candidate of the selected form fits the moments). The paper calls the same three verdicts "concordant", "discordant" and "rejected": the code and the earlier result files print the first set of names, the paper and the files of §12.11 the second, and "concordant" says what the verdict establishes, agreement among the formulas the data do not reject to within $\tau = 0.2$ sd, which is a statement about the function and not about the form (§12.11). The distance the verdict uses drops the 5% of observations at which two formulas differ most (`distance` in the report; `distance_full` is the same over the whole sample); §12.12 recomputes the verdict with the second. The report compares candidates with one another, so it cannot see a feature of the law that every candidate misses. A **reduced-form check** (`symiv.reduced_form.control_function_deviation`, one regressor) is therefore added to it: the residual of the selected formula is regressed on a spline in $\log X$ after partialling out the first-stage basis, a spline in the first-stage residual and the gradient of the formula in its constants, and the size of what the spline still explains is the deviation, in sd of the fitted function. The amended verdict is concordant when the report is concordant and the deviation is at most 0.10. The check rests on a control-function condition ($E[u \mid X, Z]$ a function of the first-stage residual; Newey, Powell and Vella 1999), which is stronger than the moment restriction that the instruments give, and it can only withhold a verdict; §12.14 tests it. Under the weak instrument (D5) the report flags 97% of the runs as weakly identified or rejected; where the instrument is strong and the selection right it flags 7% (§12.4).
 
 ### 6.5 Interpretation on real data
 
@@ -426,9 +426,9 @@ The four held-out laws are used in §12.8 and, on new seeds, in §12.11. They an
 
 ## 11. Checkpoints
 
-The work was organized in fifteen phases, from the literature check (Phase 0) to the paper and the package (Phase 7), a comparison of selection statistics (Phase 8), an evaluation of the resulting method on the main grid, across instrument strengths and on held-out laws and designs (Phase 9), two further applications to real data (Phase 10), a set of checks of the evaluation and of the applications made after an independent read of the paper (Phase 11), a confirmatory evaluation specified before its data were drawn, which decided the candidate set of the method (Phase 12), further analyses of the runs of that evaluation, made for the rewrite of the paper around the difference between the function and the form and in answer to referee reports (Phase 13), and a second evaluation specified before its data were drawn, on laws that no formula of the search can represent, with an intermediate instrument, a heteroskedastic error, a second sample size and new random laws (Phase 14). Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the test of it, Phase 13 describes the runs of Phase 12 further without changing the method, and Phase 14 tests the same method where Phase 12 did not. Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
+The work was organized in sixteen phases, from the literature check (Phase 0) to the paper and the package (Phase 7), a comparison of selection statistics (Phase 8), an evaluation of the resulting method on the main grid, across instrument strengths and on held-out laws and designs (Phase 9), two further applications to real data (Phase 10), a set of checks of the evaluation and of the applications made after an independent read of the paper (Phase 11), a confirmatory evaluation specified before its data were drawn, which decided the candidate set of the method (Phase 12), further analyses of the runs of that evaluation, made for the rewrite of the paper around the difference between the function and the form and in answer to referee reports (Phase 13), a second evaluation specified before its data were drawn, on laws that no formula of the search can represent, with an intermediate instrument, a heteroskedastic error, a second sample size and new random laws (Phase 14), and a third evaluation specified before its data were drawn, which tests the report amended with a reduced-form check on twelve new laws outside the formula class and four textbook laws (Phase 15). Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the test of it, Phase 13 describes the runs of Phase 12 further without changing the method, Phase 14 tests the same method where Phase 12 did not, and Phase 15 tests a check that was added to the report after Phase 14 was read. Each list below records what a phase set out to do, what was done and when, and what remains. The results are in §12, whose subsections name the phase that produced them.
 
-The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so the numbers of §12.1 and §12.2 are those of that rule, and Phase 11 gives both rules on a second run of the same units. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics. Phases 9 and 10 use the rule of Phases 4 to 7 with the templates among the candidates; Phase 10 clusters the weights and the tests. Phase 11 changes nothing in the method: it re-analyses the saved searches of Phases 9 and 10 under their rule, simulates from the ENIGH sample with the application's own code, and runs the units of Phases 2 and 3 again with every front saved, so that each candidate list is selected under the rule of those two phases and under the rule of Phases 4 to 10. Phase 12 keeps that rule and compares candidate sets under it; from Phase 12 on, "the method" is the plain front with the templates (the plain front alone with two or more regressors), and the four sources pooled, the method of Phases 9 to 11, is called "the pool". The recovery check counts the constants of a law on its tree from Phase 12 on (§8.1), and Phases 9 and 11 were analysed again with that count. Phase 13 uses the rule and the candidates of the method as Phase 12 fixed them, on the 688 one-regressor runs of Phase 12; only its repetition of the searches runs new ones. Phase 14 uses the same rule and candidates, with one plain search per run, on new laws, settings and seeds.
+The selection rule differs between phases. Phases 2 and 3 select with the two-step $J$ statistic and BIC without a structure term (§6.3); they did not save their candidate fronts, so the numbers of §12.1 and §12.2 are those of that rule, and Phase 11 gives both rules on a second run of the same units. Phases 4 to 7 saved every front, and the figures quoted for them below and in §12.3–§12.6 are computed from those fronts with the pilot robust weight and the structure term. Phase 8 compares the statistics. Phases 9 and 10 use the rule of Phases 4 to 7 with the templates among the candidates; Phase 10 clusters the weights and the tests. Phase 11 changes nothing in the method: it re-analyses the saved searches of Phases 9 and 10 under their rule, simulates from the ENIGH sample with the application's own code, and runs the units of Phases 2 and 3 again with every front saved, so that each candidate list is selected under the rule of those two phases and under the rule of Phases 4 to 10. Phase 12 keeps that rule and compares candidate sets under it; from Phase 12 on, "the method" is the plain front with the templates (the plain front alone with two or more regressors), and the four sources pooled, the method of Phases 9 to 11, is called "the pool". The recovery check counts the constants of a law on its tree from Phase 12 on (§8.1), and Phases 9 and 11 were analysed again with that count. Phase 13 uses the rule and the candidates of the method as Phase 12 fixed them, on the 688 one-regressor runs of Phase 12; only its repetition of the searches runs new ones. Phase 14 uses the same rule and candidates, with one plain search per run, on new laws, settings and seeds. Phase 15 does the same on further new laws and seeds; the selection and the report are unchanged, and the verdict is amended: it is concordant when the report is concordant and the control-function deviation of the selected formula is at most 0.10 (§6.4).
 
 ### Phase 0: literature and novelty
 - [x] OpenAlex, arXiv, GitHub and web searches (2026-09-26)
@@ -619,9 +619,24 @@ Every law of Phase 12 is a short formula of the grammar of the search, so the fo
 - [x] The analysis: the other estimates, the fresh sample, the derivative and the bands (`--part analyse`)
 - [x] The report (`--part report`): `experiments/phase14/summary.md`
 
+### Phase 15: a third evaluation, of the report with a reduced-form check (specified 2026-12-07; run 2026-12-07 and 2026-12-08; results in §12.14)
+In Phase 14, 39 of the 200 concordant runs on laws outside the formula class were farther than 0.2 sd from the law: the report compares candidates with one another and cannot see a feature that all of them miss. A check that does not depend on the candidates was added to the report, and Phase 15 tests the amended verdict on new laws and new samples; the selection and the report are those of Phase 12, unchanged.
+- [x] The check (`symiv.reduced_form.control_function_deviation`, `src/symiv/reduced_form.py`; `tests/test_reduced_form.py`): the part of the residual of the selected formula that a spline in $\log X$ explains beyond the first stage, a spline in the first-stage residual and the gradient of the formula, in sd of the fitted function, under a control-function condition (Newey, Powell and Vella 1999). The amended verdict is concordant when the report is concordant and the deviation is at most 0.10
+- [x] The exploration on which the check, its spline dimensions and the threshold were chosen (`experiments/phase15_exploration.py`; 57 seconds with 3 workers, no searches): the deviation on the saved runs of Phases 12 and 14, 1,396 runs. With the rule, 113 of the 200 concordant runs of Phase 14 on laws outside the class are kept, 111 of them within 0.2 sd, and 348 of the 371 of Phase 12, 343 within 0.2: [`experiments/phase15/exploration.md`](experiments/phase15/exploration.md). These runs had been seen, so the counts are not evidence for the rule
+- [x] Specification committed and pushed before the first search (the docstring of `experiments/phase15.py`, with `experiments/phase15/laws.json` and `src/symiv/reduced_form.py`; commit `a31acce`): twelve new laws that no tree of the search can represent (four written down, eight drawn from the family of Phase 14, two for each $\lambda$ in 0.25, 0.5, 1.0 and 1.5) and the four one-regressor textbook laws, in four settings (strong instruments, a heteroskedastic error, nonlinear confounding, a heteroskedastic first stage) with 8 seeds each at $n = 2000$; 512 runs, seeds 300 to 307, which no earlier experiment used. The primary outcomes, for the laws outside the class, are the share of concordant runs within 0.2 sd of the law under the amended verdict and under the report alone, and the number of concordant runs within 0.2 that the amendment withholds; the secondary outcomes, the tables of the report and the expectations are fixed in the same file
+- [x] The laws written (`--part laws`; seeded, seconds)
+- [x] Trial runs made to test the script use seeds of 900 and above, which are not in the design, are written to a git-ignored folder (`experiments/phase15/trial/`) and are not used
+- [x] The 512 searches and their scoring (`--part run`; 3 h 34 min with 3 workers)
+- [x] The analysis: the check, the error of the method and of the sieve curve (`--part analyse`; 14 seconds, no searches)
+- [x] The report (`--part report`): `experiments/phase15/summary.md`; records and report in commit `064c39c`
+- [x] The tables of the laws and of the results for the paper written from `laws.json` and `analysis.jsonl` (`experiments/phase15_tables.py`)
+- [x] After the results were read, not pre-specified: the check on the 24 Engel curves of ENIGH 2022 selected in Phase 12 (`experiments/phase15_enigh.py`; 28 seconds, no searches): [`experiments/phase15/enigh_check.md`](experiments/phase15/enigh_check.md)
+- [x] Paper revised (2026-12-08): a section "A third evaluation: the report with a reduced-form check" after the second evaluation ([paper/sections/third.tex](paper/sections/third.tex)), with the table of its results in the paper and the table of its laws in the supplement; a paragraph on the check in the ENIGH application; the abstract, introduction and conclusion state the three evaluations. The subsection "Two bands for the function" of the first evaluation, with its two tables, moved to the supplement ([paper/sections/supp-bands.tex](paper/sections/supp-bands.tex)), and the paper keeps a paragraph that summarizes it. 68 pages, and 53 for the supplement
+- [ ] Not done: the check with two or more regressors; other thresholds or sample sizes on new data; an intermediate instrument; dependent data *(beyond the paper)*
+
 ## 12. Results
 
-Every number in this section is produced by the scripts of §13 from the committed run records in `experiments/phase*/`. [REPLICATION.md](REPLICATION.md) §6 maps each table and figure to its script and output file, and its §5 says how to regenerate them. §12.1–§12.10 are the experiments on which the method was developed, in the order in which they were made; the paper reports them in its supplement. §12.11 is the confirmatory evaluation, specified before its data were drawn, which is the evaluation of the paper and from which the figures of its abstract come; §12.12 has the analyses added to it afterwards; §12.13 is a second evaluation specified before its data were drawn, on laws that no formula of the search can represent.
+Every number in this section is produced by the scripts of §13 from the committed run records in `experiments/phase*/`. [REPLICATION.md](REPLICATION.md) §6 maps each table and figure to its script and output file, and its §5 says how to regenerate them. §12.1–§12.10 are the experiments on which the method was developed, in the order in which they were made; the paper reports them in its supplement. §12.11 is the confirmatory evaluation, specified before its data were drawn, which is the evaluation of the paper and from which the figures of its abstract come; §12.12 has the analyses added to it afterwards; §12.13 is a second evaluation specified before its data were drawn, on laws that no formula of the search can represent; §12.14 is a third, also specified before its data were drawn, of the report amended with a reduced-form check.
 
 ### 12.1 First Monte Carlo (Phase 2)
 
@@ -1637,6 +1652,156 @@ Verdict against the error of the selected function (n = 2,000):
 | Two constants | 90 | 0.124 | 0.159 | 0.204 | 0.222 | 0.282 | 0.472 | 51/90 (57%); 0.308 | 85/90 (94%); 0.818 | 74/90 (82%); 0.394 |
 | Three constants | 90 | 0.204 | 0.286 | 0.297 | 0.338 | 0.484 | 0.631 | 39/90 (43%); 0.374 | 79/90 (88%); 1.005 | 55/90 (61%); 0.519 |
 
+### 12.14 A third evaluation: the report with a reduced-form check (Phase 15)
+
+In §12.13, 39 of the 200 concordant runs on laws outside the formula class have a selected function farther than 0.2 sd from the law. The report compares candidates with one another, so when every short formula misses the same feature of the law it reports their agreement on a function that is not the law. This evaluation tests the report with a check that does not depend on the candidates. Its specification is the docstring of `experiments/phase15.py`, committed and pushed with the laws (`experiments/phase15/laws.json`) and the check (`src/symiv/reduced_form.py`) before the first search was run (commit `a31acce`); nothing in it was changed afterwards. Trial runs made to test the code use seeds of 900 and above, which are not in the design, and are not used.
+
+**The check** (`symiv.reduced_form.control_function_deviation`; `tests/test_reduced_form.py`). Let $V$ be the residual of a first-stage regression of $\log X$ on a spline in $Z$. Under the control-function condition $E[u \mid X, Z] = h(V)$ (Newey, Powell and Vella 1999), the residual of the true structural function satisfies $E[y - f_0(X) \mid X, Z] = h(V)$: given $V$, nothing in $X$ is left. The check regresses the residual of the selected formula, at its selected constants, on a cubic spline in $\log X$ (6 columns) after partialling out the first-stage basis (8 spline columns in the instrument, with a constant), a spline in $V$ (6 columns) and the gradient of the formula in its constants, which absorbs the estimation error of the constants. The **deviation** is the root mean square of what the spline in $\log X$ still explains, corrected for the noise of its own coefficients, in sd of the fitted function; the function also returns a heteroskedasticity-robust Wald statistic that it is zero. The conditional mean that the check uses is estimated at the rate of a regression and not at that of an ill-posed inverse problem. The condition is stronger than the conditional moment restriction that the instruments give: where it fails the check can find a deviation that is not there. It is a diagnostic that can only withhold a verdict, no estimate is built on it, and it is defined for one regressor.
+
+**The amended verdict** is concordant if the report of the method says concordant and the deviation is at most 0.10, half the report's threshold $\tau = 0.2$; otherwise the run is not concordant.
+
+**How the rule was chosen.** The check, its spline dimensions and the threshold were chosen on the saved runs of §12.11 and §12.13, after §12.13 was read. `experiments/phase15_exploration.py` computes the deviation again for the selected formula of every one-regressor run of the two evaluations (1,396 runs: 688 and 708), from the stored candidates and the regenerated samples ([`experiments/phase15/exploration.md`](experiments/phase15/exploration.md), records in `exploration.jsonl`). These counts are exploratory and are not evidence for the rule, which this evaluation tests on new laws and new samples:
+
+| Runs | N | Concordant, report alone | of which within 0.2 | Kept with deviation ≤ 0.10 | of which within 0.2 |
+|---|---|---|---|---|---|
+| §12.11, one regressor | 688 | 371 | 352 | 348 | 343 |
+| §12.13, laws outside the class, n = 2,000 | 440 | 200 | 161 | 113 | 111 |
+| §12.13, laws outside the class, n = 8,000 | 88 | 48 | 46 | 42 | 42 |
+| §12.13, new random laws | 180 | 57 | 51 | 51 | 48 |
+
+The same file has the thresholds 0.05, 0.15 and 0.20 and the Wald test at the 5% level, which keeps 171 of the 371 concordant runs of §12.11 and 1 of the 200 of §12.13 and was judged too strict.
+
+**The method** is that of §12.11 and §12.13, unchanged: the front of one plain search per run with the eleven templates, the same selection and the same report.
+
+**The laws**, none used in an earlier experiment.
+
+- *Outside the class*: twelve laws that no tree of the search can represent. Four are written down in the specification: `atanlog`, $1.5 \arctan(2 \log x)$; `fastwave`, $\log x + 0.3 \sin(4 \log x)$; `ratiowave`, $2x/(1 + x) + 0.3 \cos(2 \log x)$; `twokinks`, $0.8 \log x + 0.6 \max(\log x - 0.5, 0) - 0.9 \max(\log x + 1, 0)$. Eight are drawn from the family of §12.13, $a\,t + \lambda \sum_{k=1}^{3} b_k \sin(0.8\,k\,t + \varphi_k)$ with $t = \log x$, two for each $\lambda$ in 0.25, 0.5, 1.0 and 1.5 (`wave_025a` to `wave_150b`), with generator seed 20261215.
+- *Textbook laws*: the four one-regressor laws of the main grid (`log`, `power`, `kink`, `saturation`), to measure what the check costs where the form of the law is among the candidates.
+
+**The runs.** All at $n = 2000$, seeds 300 to 307; no earlier experiment used a seed between 210 and 899.
+
+| Setting | Design | Control-function condition | Laws × seeds | Runs |
+|---|---|---|---|---|
+| strong | D1 | holds | 16 × 8 | 128 |
+| het | D1 with the heteroskedastic structural error of §12.13 (`het = 0.5`) | fails: $E[u \mid X, Z]$ depends on $Z$ beyond $V$ | 16 × 8 | 128 |
+| D9 | nonlinear confounding | holds, with a nonlinear $h$ | 16 × 8 | 128 |
+| D2 | heteroskedastic first stage | fails by design | 16 × 8 | 128 |
+| All | | | | 512 (384 on laws outside the class, 128 on textbook laws) |
+
+**Primary outcomes**, for the laws outside the class:
+
+1. Among the runs concordant under the amended verdict, the share whose selected function is within 0.2 sd of the law, and within 0.1, next to the same share among the runs concordant under the report alone.
+2. The cost: the number of runs concordant under the report alone and within 0.2 sd that the amended verdict does not call concordant.
+
+**Secondary outcomes**: 1 and 2 by setting, by law and for the textbook laws; for the textbook laws, the runs in which the form is recovered and the amended verdict is withheld; the error of the selected function against that of the cross-validated sieve curve (share of runs and of laws in which the method is the closer), as a replication of the primary outcome of §12.13; and the amended verdict with the Wald test at the 5% level ($p \ge 0.05$) in place of the threshold on the deviation.
+
+**Expectations written down beforehand.** For the laws outside the class, at least 95% of the runs concordant under the amended verdict within 0.2 sd, against 85% or less under the report alone, and the amended verdict keeping between half and three quarters of the report's concordant runs that are within 0.2. For the textbook laws, the amended verdict keeping at least 90% of the report's concordant runs in the settings strong and D9, and fewer in het and D2, where the condition behind the check fails, by an amount not predicted. No clear advantage of the formula or of the sieve for the laws outside the class, as in §12.13.
+
+Anything not in this list is not fixed in advance and is marked as such where it is added. Files, in `experiments/phase15/`: `laws.json`; `runs.jsonl` (the searches) and `arms.jsonl` (their scoring), written by `phase15.py --part run`; `analysis.jsonl` (per run: the verdict of the report, the first-stage $F$, the errors of the method and of the sieve curve, and the deviation with its Wald statistic), by `--part analyse`; `summary.md`, by `--part report`, whose tables are fixed in the specification; `exploration.jsonl` and `exploration.md`, by `phase15_exploration.py`; `enigh_check.json` and `enigh_check.md`, by `phase15_enigh.py`.
+
+**Results** ([`experiments/phase15/summary.md`](experiments/phase15/summary.md); all 512 runs finished, none excluded). On the laws outside the class the report alone calls 201 of 384 runs concordant, and 155 of them (77%) are within 0.2 sd of the law. The amended verdict calls 101 concordant, and 98 of them (97%) are within 0.2. The check withholds 43 of the 46 wrong positive verdicts and 57 of the 155 right ones. Its cost is concentrated where its condition fails: it withholds 26 of the 33 right verdicts under the heteroskedastic error and 24 of 40 in D2, against 3 of 41 under strong instruments and 4 of 41 in D9. Of the expectations written beforehand, one failed: on the textbook laws the check was expected to keep fewer verdicts in D2 and kept all 21.
+
+**Primary outcomes.** Laws outside the class:
+
+| Runs | N | Concordant, report alone | of which within 0.1 | within 0.2 | Concordant, amended | of which within 0.1 | within 0.2 | Within 0.2 and withheld by the amendment | Farther than 0.2 and withheld |
+|---|---|---|---|---|---|---|---|---|---|
+| All | 384 | 201 | 47/201 (23%) | 155/201 (77%) | 101 | 35/101 (35%) | 98/101 (97%) | 57 | 43 |
+| Setting strong | 96 | 51 | 15/51 (29%) | 41/51 (80%) | 38 | 15/38 (39%) | 38/38 (100%) | 3 | 10 |
+| Setting het | 96 | 41 | 12/41 (29%) | 33/41 (80%) | 7 | 6/7 (86%) | 7/7 (100%) | 26 | 8 |
+| Setting D9 | 96 | 51 | 13/51 (25%) | 41/51 (80%) | 38 | 13/38 (34%) | 37/38 (97%) | 4 | 9 |
+| Setting D2 | 96 | 58 | 7/58 (12%) | 40/58 (69%) | 18 | 1/18 (6%) | 16/18 (89%) | 24 | 16 |
+
+By law (four settings pooled; `lam` is the size of the part of a drawn law that is not a line in log x):
+
+| Law | N | Concordant, report alone | of which within 0.1 | within 0.2 | Concordant, amended | of which within 0.1 | within 0.2 | Within 0.2 and withheld by the amendment | Farther than 0.2 and withheld |
+|---|---|---|---|---|---|---|---|---|---|
+| atanlog | 32 | 17 | 0/17 (0%) | 16/17 (94%) | 10 | 0/10 (0%) | 10/10 (100%) | 6 | 1 |
+| fastwave | 32 | 31 | 0/31 (0%) | 31/31 (100%) | 15 | 0/15 (0%) | 15/15 (100%) | 16 | 0 |
+| ratiowave | 32 | 0 | – | – | 0 | – | – | 0 | 0 |
+| twokinks | 32 | 0 | – | – | 0 | – | – | 0 | 0 |
+| wave_025a (lam = 0.25) | 32 | 26 | 18/26 (69%) | 26/26 (100%) | 24 | 18/24 (75%) | 24/24 (100%) | 2 | 0 |
+| wave_025b (lam = 0.25) | 32 | 28 | 28/28 (100%) | 28/28 (100%) | 16 | 16/16 (100%) | 16/16 (100%) | 12 | 0 |
+| wave_050a (lam = 0.5) | 32 | 24 | 1/24 (4%) | 24/24 (100%) | 20 | 1/20 (5%) | 20/20 (100%) | 4 | 0 |
+| wave_050b (lam = 0.5) | 32 | 29 | 0/29 (0%) | 29/29 (100%) | 13 | 0/13 (0%) | 13/13 (100%) | 16 | 0 |
+| wave_100a (lam = 1.0) | 32 | 7 | 0/7 (0%) | 1/7 (14%) | 2 | 0/2 (0%) | 0/2 (0%) | 1 | 4 |
+| wave_100b (lam = 1.0) | 32 | 24 | 0/24 (0%) | 0/24 (0%) | 0 | – | – | 0 | 24 |
+| wave_150a (lam = 1.5) | 32 | 9 | 0/9 (0%) | 0/9 (0%) | 1 | 0/1 (0%) | 0/1 (0%) | 0 | 8 |
+| wave_150b (lam = 1.5) | 32 | 6 | 0/6 (0%) | 0/6 (0%) | 0 | – | – | 0 | 6 |
+
+- The 3 wrong verdicts that the amendment leaves are on `wave_100a` (two, in D2) and `wave_150a` (one, in D9).
+- The wrong positive verdicts of the report alone are on the four laws with $\lambda \ge 1$, with one on `atanlog`. For those four laws the selected formula is within 0.2 sd of the law in 4 of 128 runs, the report alone calls 46 runs concordant, and 1 of the 46 is within 0.2.
+- The 101 runs concordant under the amended verdict come from 8 of the 12 laws; no run on `ratiowave` or `twokinks` is concordant under either verdict.
+- Where the control-function condition fails the amended verdict is rarely given on these laws: 7 of 96 runs under the heteroskedastic error and 18 of 96 in D2, against 38 of 96 in each of the other two settings.
+
+**Secondary outcomes.** The textbook laws:
+
+| Runs | N | Concordant, report alone | of which within 0.1 | within 0.2 | Concordant, amended | of which within 0.1 | within 0.2 | Within 0.2 and withheld by the amendment | Farther than 0.2 and withheld |
+|---|---|---|---|---|---|---|---|---|---|
+| All | 128 | 78 | 73/78 (94%) | 77/78 (99%) | 67 | 65/67 (97%) | 67/67 (100%) | 10 | 1 |
+| Setting strong | 32 | 20 | 18/20 (90%) | 20/20 (100%) | 19 | 18/19 (95%) | 19/19 (100%) | 1 | 0 |
+| Setting het | 32 | 20 | 17/20 (85%) | 19/20 (95%) | 10 | 9/10 (90%) | 10/10 (100%) | 9 | 1 |
+| Setting D9 | 32 | 17 | 17/17 (100%) | 17/17 (100%) | 17 | 17/17 (100%) | 17/17 (100%) | 0 | 0 |
+| Setting D2 | 32 | 21 | 21/21 (100%) | 21/21 (100%) | 21 | 21/21 (100%) | 21/21 (100%) | 0 | 0 |
+
+| Law | N | Concordant, report alone | of which within 0.1 | within 0.2 | Concordant, amended | of which within 0.1 | within 0.2 | Within 0.2 and withheld by the amendment | Farther than 0.2 and withheld |
+|---|---|---|---|---|---|---|---|---|---|
+| log | 32 | 31 | 31/31 (100%) | 31/31 (100%) | 24 | 24/24 (100%) | 24/24 (100%) | 7 | 0 |
+| power | 32 | 29 | 29/29 (100%) | 29/29 (100%) | 29 | 29/29 (100%) | 29/29 (100%) | 0 | 0 |
+| kink | 32 | 18 | 13/18 (72%) | 17/18 (94%) | 14 | 12/14 (86%) | 14/14 (100%) | 3 | 1 |
+| saturation | 32 | 0 | – | – | 0 | – | – | 0 | 0 |
+
+Runs in which the form is recovered, and how many of them the amendment withholds among those the report calls concordant:
+
+| Setting | Form recovered | of which concordant, report alone | of which withheld by the amendment |
+|---|---|---|---|
+| Setting strong | 26 | 18 | 0 |
+| Setting het | 24 | 17 | 8 |
+| Setting D9 | 27 | 17 | 0 |
+| Setting D2 | 28 | 20 | 0 |
+
+- On the textbook laws the report alone calls 78 runs concordant, 77 of them within 0.2; the amended verdict calls 67 concordant, all within 0.2 and 65 within 0.1. It keeps 19 of 20 under strong instruments, 10 of 20 under the heteroskedastic error, 17 of 17 in D9 and 21 of 21 in D2.
+- Among the runs in which the form is recovered and the report is concordant, the check withholds 8 of 17 under the heteroskedastic error and none of 55 in the other three settings.
+
+The method against the cross-validated sieve curve:
+
+| Runs | N | Method closer than sieve | Laws with a majority of runs | Sign test over runs, p | Median error: method | sieve |
+|---|---|---|---|---|---|---|
+| Laws outside the class | 384 | 181/384 (47%) | 4 of 12 | 0.284 | 0.242 | 0.235 |
+| Textbook laws | 128 | 120/128 (94%) | 4 of 4 | 8.99e-27 | 0.021 | 0.107 |
+
+The amendment with the Wald test at 5% in place of the threshold:
+
+| Runs | N | Concordant, report alone | of which within 0.1 | within 0.2 | Concordant, amended | of which within 0.1 | within 0.2 | Within 0.2 and withheld by the amendment | Farther than 0.2 and withheld |
+|---|---|---|---|---|---|---|---|---|---|
+| Laws outside the class | 384 | 201 | 47/201 (23%) | 155/201 (77%) | 14 | 0/14 (0%) | 14/14 (100%) | 141 | 46 |
+| Setting strong | 96 | 51 | 15/51 (29%) | 41/51 (80%) | 8 | 0/8 (0%) | 8/8 (100%) | 33 | 10 |
+| Setting het | 96 | 41 | 12/41 (29%) | 33/41 (80%) | 0 | – | – | 33 | 8 |
+| Setting D9 | 96 | 51 | 13/51 (25%) | 41/51 (80%) | 6 | 0/6 (0%) | 6/6 (100%) | 35 | 10 |
+| Setting D2 | 96 | 58 | 7/58 (12%) | 40/58 (69%) | 0 | – | – | 40 | 18 |
+| Textbook laws | 128 | 78 | 73/78 (94%) | 77/78 (99%) | 33 | 33/33 (100%) | 33/33 (100%) | 44 | 1 |
+| Setting strong | 32 | 20 | 18/20 (90%) | 20/20 (100%) | 17 | 17/17 (100%) | 17/17 (100%) | 3 | 0 |
+| Setting het | 32 | 20 | 17/20 (85%) | 19/20 (95%) | 2 | 2/2 (100%) | 2/2 (100%) | 17 | 1 |
+| Setting D9 | 32 | 17 | 17/17 (100%) | 17/17 (100%) | 14 | 14/14 (100%) | 14/14 (100%) | 3 | 0 |
+| Setting D2 | 32 | 21 | 21/21 (100%) | 21/21 (100%) | 0 | – | – | 21 | 0 |
+
+- With the test in place of the threshold, 14 runs on the laws outside the class are concordant, all within 0.2, and 33 of the 78 on the textbook laws: the test is too strict to serve as the rule, as the exploration had found.
+
+**The expectations against the outcomes.**
+
+| Expectation | Found | |
+|---|---|---|
+| Laws outside the class: at least 95% of the runs concordant under the amended verdict within 0.2 sd | 98 of 101 (97%) | held |
+| 85% or less under the report alone | 155 of 201 (77%) | held |
+| The amended verdict keeps between half and three quarters of the report's concordant runs within 0.2 | 98 of 155 (63%) | held |
+| Textbook laws: at least 90% of the report's concordant runs kept in strong and D9 | 19 of 20 (95%) and 17 of 17 (100%) | held |
+| Fewer kept in het | 10 of 20 | held |
+| Fewer kept in D2 | 21 of 21 | failed |
+| No clear advantage of the formula or of the sieve outside the class | closer in 181 of 384 runs (47%), 4 of 12 laws, p = 0.28; medians 0.242 and 0.235 | held |
+
+**What this evaluation does not show.** The threshold is one value, chosen on the earlier runs and tested once. There is one sample size and one regressor. The runs are clustered in 12 laws, and the 101 runs concordant under the amended verdict come from 8 of them. The amended verdict was not tried with an intermediate-strength instrument or with dependent data. Where the control-function condition fails the amended verdict is rarely given (7 of 96 runs under the heteroskedastic error on the laws outside the class), so its reliability there rests on few runs, and its cost is high: the check cannot tell a formula that misses structure from a failure of its own condition.
+
+**The check on the Engel curves of ENIGH 2022** (`experiments/phase15_enigh.py`, [`experiments/phase15/enigh_check.md`](experiments/phase15/enigh_check.md); computed after the results above were read, not pre-specified). The deviation is computed for the 24 selections of the method of §12.11 (eight shares, three samples) and for those of the larger candidate set, with log expenditure as the regressor and log household wages as the instrument; it is not clustered by sampling unit, which the point value does not depend on. Of the method's 8 concordant verdicts, 5 have a deviation of at most 0.10: food at home in all three samples, and communications and public transport for households with children. Three do not: food away from home on all households and on households without children, and clothing on households without children, with deviations of 0.12 to 0.17. For food at home on all households the deviation is 0.026 for the method's formula and 0.031 for the formula of opposite curvature that the larger candidate set selects: both pass, and the check, which is about the function, does not choose between the two forms.
+
 
 ## 13. Code
 
@@ -1654,6 +1819,8 @@ src/symiv/
   metrics.py      function, extrapolation and elasticity errors; implied constants (§8.1)
   diagnostics.py  success / search failure / statistical failure (§7)
   identification.py  after selection: first-stage F, AR intervals, the formula confidence set and a verdict (§6.4)
+  reduced_form.py    a reduced-form check of the selected formula under a control-function condition: the deviation and
+                  its Wald statistic; one regressor (§6.4, §12.14)
   templates.py    a fixed library of 11 economic shapes, scored as candidates like any formula (§11, §12.6)
   search.py       PySR wrappers; the loss is julia/moment_loss.jl (§6.6)
   baselines/      Phase 3: fixed_form (oracle and wrong-form IV), npiv (sieve 2SLS, KIV), deepiv (torch),
@@ -1707,9 +1874,13 @@ experiments/
   phase13_guards.py   Phase 13: each guard of the S statistic removed alone on 12 runs; writes phase13/guards.md (§12.12)
   phase13_union.py    Phase 13: the fronts of the four searches of the 152 runs pooled and scored once as the method; --report writes phase13/union.md (§12.12)
   phase14.py          Phase 14: the second evaluation, specified in its docstring before its data: --part laws (the laws), run (708 searches and their scoring), analyse, report; --part count prints the design (§12.13)
-  phase14_tables.py   Phase 14: writes the tables of the laws, paper/sections/second-laws.tex and second-newlaws.tex, from phase14/laws.json
+  phase14_tables.py   Phase 14: writes the tables of the laws, paper/sections/second-laws.tex and second-newlaws.tex, from phase14/laws.json, and the three tables of the results from phase14/analysis.jsonl
+  phase15.py          Phase 15: the third evaluation, specified in its docstring before its data: --part laws (the laws), run (512 searches and their scoring), analyse (the reduced-form check and the errors), report; --part count prints the design (§12.14)
+  phase15_tables.py   Phase 15: writes the table of the laws and the table of the results, paper/sections/third-laws.tex and third-results.tex, from phase15/laws.json and phase15/analysis.jsonl
+  phase15_exploration.py  Phase 15: the reduced-form check on the saved one-regressor runs of Phases 12 and 14, on which the rule was chosen; exploratory; writes phase15/exploration.jsonl and exploration.md (§12.14)
+  phase15_enigh.py    Phase 15: the reduced-form check on the 24 ENIGH selections of phase12/apps_enigh.jsonl; not pre-specified; writes phase15/enigh_check.json and enigh_check.md (§12.14)
   fetch_data.py       downloads the four public application files into data/ (§8.3)
-  phase2/ ... phase14/  one JSON record per run, and summary.md; phase12/DECISION.md is the rule that names the method
+  phase2/ ... phase15/  one JSON record per run, and summary.md; phase12/DECISION.md is the rule that names the method
 tests/            pytest; `pytest -m julia` runs the PySR tests, `pytest -m slow` the DeepIV test
 THEORY.md         Phase 5: assumptions, theorems and proofs (§7)
 lean/             Lean 4 + Mathlib formalization of the deterministic content of the theory: one file per result (except Lemma 2, Corollary 1.1 and Lemma 4(b), and Proposition 1.2 and Lemma 5, which are not machine-checked; §7) under SymbolicIV/, FORMALIZATION_PLAN.md, REPORT.md (the 7 GB build cache under lean/.lake is git-ignored)
@@ -1776,9 +1947,15 @@ python experiments/phase13_union.py --workers 2; then --report                  
 python experiments/phase14.py --part laws                                                              # 27 minutes with 4 workers; seeded, gives the committed laws.json
 python experiments/phase14.py --part run --workers 3; then --part analyse --workers 3; --part report   # 708 searches; times in REPLICATION.md §3.3
 python experiments/phase14_tables.py                                                                   # seconds; writes the two tables of the laws of the paper
+python experiments/phase15.py --part laws                                                              # seconds; seeded, gives the committed laws.json
+python experiments/phase15.py --part run --workers 3                                                   # 512 searches, 3 h 34 min
+python experiments/phase15.py --part analyse --workers 3; then --part report                           # 14 seconds; no searches
+python experiments/phase15_tables.py                                                                   # seconds; writes the tables of the laws and of the results of the paper
+python experiments/phase15_exploration.py --workers 3                                                  # 57 seconds; no searches; reads the records of phase12/ and phase14/
+python experiments/phase15_enigh.py                                                                    # 28 seconds; no searches; needs data/enigh2022.csv and phase12/apps_enigh.jsonl
 ```
 
-The times are measured with 8 workers on the machine described in REPLICATION.md §3 (those of `phase12*.py`, `phase13*.py` and `phase14*.py` with the workers shown), which has every step's time, including the applications and checks of §12.9 and §12.10, which are not listed here. The scripts of §12.1 and §12.2 (`phase2.py`, `phase3.py`) pin the selection rule those experiments were run with, the two-step statistic with BIC and no structure term, so that rerunning them reproduces their tables; every later script uses the defaults of `symiv.selection`.
+The times are measured with 8 workers on the machine described in REPLICATION.md §3 (those of `phase12*.py`, `phase13*.py`, `phase14*.py` and `phase15*.py` with the workers shown), which has every step's time, including the applications and checks of §12.9 and §12.10, which are not listed here. The scripts of §12.1 and §12.2 (`phase2.py`, `phase3.py`) pin the selection rule those experiments were run with, the two-step statistic with BIC and no structure term, so that rerunning them reproduces their tables; every later script uses the defaults of `symiv.selection`.
 
 Phase 4 runs for longer than a terminal session should be trusted with. On Windows, start each search as a detached process with logs, e.g. `Start-Process .venv\Scripts\python.exe -ArgumentList "-u","experiments\phase4.py",... -WindowStyle Hidden -RedirectStandardOutput experiments\phase4\logs\search-0.out.log -RedirectStandardError experiments\phase4\logs\search-0.err.log`; elsewhere use `nohup ... &`. Every script skips finished runs, so an interrupted job resumes where it stopped. `logs/` is git-ignored.
 

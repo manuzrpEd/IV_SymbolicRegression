@@ -1,0 +1,71 @@
+\section{A third evaluation: the report with a reduced-form check}
+\label{sec:third}
+
+The second evaluation left the report with a defect that its definition explains. The verdict compares candidates with one another, and when every short formula misses the same feature of the law it certifies their agreement on a function that is not the law. This section adds to the report a check that does not depend on the candidates, and tests the amended verdict in a third simulation that was specified before its data were drawn.
+
+\subsection{The check}
+\label{sec:third-check}
+
+The conditional mean of the outcome given the regressor is estimated at the rate of a regression and not at the rate of an ill-posed inverse problem, so it can show a wave that thirteen instruments at $n = 2{,}000$ do not resolve. It is not the structural function. It becomes informative about it under a control-function condition \citep{neweypowellvella1999}: with $V = \log X - \E[\log X \mid Z]$,
+\begin{equation}
+\label{eq:cf}
+\E[u \mid X, Z] = h(V) \quad\text{for some function } h,
+\end{equation}
+so that $\E[y - f(X) \mid X, Z] = f_0(X) - f(X) + h(V)$ for any formula $f$. Given $V$, the residual of the law has nothing left that depends on $X$, and the residual of a formula that misses a feature of the law has that feature. Condition~\eqref{eq:cf} is stronger than the conditional moment restriction of Section~\ref{sec:model}: it holds in the designs D1 and D9 and fails under a heteroskedastic structural error and under the heteroskedastic first stage of D2.
+
+The check regresses the residual $y - \hat f(X)$ of the selected formula on a cubic spline in $\log X$ with five columns, after partialling out three sets of terms: the first-stage basis in $Z$ (an intercept and a spline with seven columns per instrument), which is there to absorb the estimation error of $V$; a spline with five columns in the first-stage residual $\hat V$, which estimates $h$; and the gradient of $\hat f$ in its constants, which is there to absorb their estimation error. All splines have knots at sample quantiles. The \emph{deviation} is the root mean square of what the spline in $\log X$ still explains, corrected for the sampling noise of its coefficients with a heteroskedasticity-robust variance, in standard deviations of $\hat f$ over the sample. The amended verdict is
+\[
+\text{concordant} \iff \text{the report of Section~\ref{sec:impl-report} is concordant and the deviation is at most } 0.10,
+\]
+half the threshold $\tau$ of the report. The check costs a few least-squares regressions. It is a diagnostic that can withhold a positive verdict and nothing else: no estimate is built on~\eqref{eq:cf}, the selected formula is unchanged, and where~\eqref{eq:cf} fails the check can find a deviation that is not there, at the cost of a withheld verdict. Because functions of $Z$ and of $\hat V$ are partialled out, and $\log X$ is the sum of one of each, a deviation that is linear in $\log X$ is in principle invisible to it; such a deviation projects on the instruments and is what the moment conditions detect. The check is meant for the curvature in $X$ that the instruments do not resolve. In the computation the linear direction is removed in most runs and not in all: of the five directions of the spline, four are left in 397 of the 512 runs of the evaluation below and five in 113.
+
+\emph{Where the rule comes from.} The check, the dimensions of its splines and the threshold were chosen after the second evaluation had been read, on its runs and on those of the first. On those runs the amended verdict keeps 113 of the 200 concordant runs of the laws outside the class at $n = 2{,}000$, of which 111 are within 0.2 standard deviations of the law, 42 of 48 at $n = 8{,}000$, all within 0.2, 51 of the 57 on the new random laws, 48 of them within 0.2, and 348 of the 371 of the first evaluation, 343 within 0.2. A robust Wald test that the deviation is zero was tried in place of the threshold and is too strict: at the 5\% level it keeps one of the 200. These counts are an exploration on data that had been seen and are evidence of nothing; the script that reproduces them is in the repository. The evaluation below is the test.
+
+\subsection{What was fixed in advance}
+\label{sec:third-design}
+
+The check, the rule, the laws, the runs, the outcomes, the tables and the expectations were committed to the public repository before the first search was run (commit \code{a31acce}), and nothing was changed afterwards. Selection and the report are those of Sections~\ref{sec:conf} and~\ref{sec:second}, with one search per run.
+
+\emph{Laws.} Twelve new laws that no tree of the search represents (supplement, Table~\ref{tab:third-laws}): an arctangent of $\log x$, a logarithm with a faster wave than that of the second evaluation, a ratio with a cosine wave, a law that is piecewise linear in $\log x$ with two kinks, and eight drawn with a new seed from the family of Section~\ref{sec:second-design}, two for each $\lambda \in \{0.25, 0.5, 1, 1.5\}$. And the four textbook laws of Section~\ref{sec:conf} (log, power, kink, saturation), to measure what the check costs where the form of the law is among the candidates.
+
+\emph{Runs.} Each of the sixteen laws at $n = 2{,}000$ on eight new seeds in four settings, 512 runs: the strong-instrument design D1; D1 with the heteroskedastic error of Section~\ref{sec:second-design}, under which~\eqref{eq:cf} fails; the nonlinear confounding of D9, under which it holds with a nonlinear $h$; and D2, under which it fails by design.
+
+\emph{Outcomes.} Primary, for the laws outside the class: among the runs concordant under the amended verdict, the share whose selected function is within 0.2 standard deviations of the law, and within 0.1, beside the same share under the report alone; and the cost, the number of runs concordant under the report alone and within 0.2 that the amended verdict does not call concordant. Secondary: the same by setting, by law and for the textbook laws; for the textbook laws, the runs in which the form is recovered and the check withholds the verdict; the comparison of the formula with the cross-validated sieve, as a replication of the primary outcome of the second evaluation; and the amended verdict with the Wald test at the 5\% level in place of the threshold.
+
+\emph{Expectations written down beforehand.} For the laws outside the class, at least 95\% of the runs concordant under the amended verdict within 0.2, against 85\% or less under the report alone, with the amended verdict keeping between half and three quarters of the report's concordant runs that are within 0.2. For the textbook laws, at least 90\% of the report's concordant runs kept in D1 and D9, and fewer under the heteroskedastic error and in D2, by an amount we did not predict. No clear advantage of the formula or of the sieve for the laws outside the class.
+
+\subsection{Results}
+\label{sec:third-results}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Third evaluation: the report alone and the report with the reduced-form check ($n = 2{,}000$; 8 seeds for each law and setting). ``Concordant'' counts the runs with a positive verdict and, among them, those whose selected function is within 0.1 and within 0.2 standard deviations of the law. The last two columns count the positive verdicts of the report that the check withholds, by whether the selected function is within 0.2 of the law (a cost) or farther (the purpose).}
+\label{tab:third-results}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Report alone} & \multicolumn{3}{c}{Report with the check} & \multicolumn{2}{c}{Withheld by the check} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(l){9-10}
+Runs & $N$ & Concordant & \makecell[r]{within\\0.1} & \makecell[r]{within\\0.2} & Concordant & \makecell[r]{within\\0.1} & \makecell[r]{within\\0.2} & \makecell[r]{within\\0.2} & \makecell[r]{farther\\than 0.2} \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Twelve laws outside the class}} \\
+\input{sections/third-results}
+\end{tabular}}
+\end{table}
+
+All 512 runs finished and none is excluded (Table~\ref{tab:third-results}).
+
+\emph{The report alone fails again.} On the twelve new laws outside the class the report is concordant in 201 of 384 runs, and the selected function is within 0.2 of the law in 155 of them (77\%): 46 positive verdicts go with a function farther from the law than the report's threshold, as 39 of 200 did in the second evaluation. The failure is again concentrated: for the four laws with $\lambda \ge 1$ the selected formula is within 0.2 of the law in 4 of 128 runs, and 46 of those runs are reported as concordant, one of them rightly; for the other eight laws, 154 of 155 concordant runs are within 0.2.
+
+\emph{The amended verdict.} With the check, 101 runs are concordant and 98 of them are within 0.2 of the law (97\%; an exact 95\% interval that ignores the clustering of runs in laws is 92\% to 99\%). The check withholds 43 of the 46 wrong positive verdicts. The three that remain are on two laws with $\lambda \ge 1$, with errors of 0.24, 0.25 and 0.32 and deviations between 0.07 and 0.10; two of them are in D2. The accuracy that the amended verdict supports is the threshold of the report, 0.2, and not 0.1: 35 of its 101 runs are within 0.1.
+
+\emph{The cost.} The check withholds 57 of the 155 positive verdicts that were right at the threshold (37\%), and the cost is concentrated in the two settings where condition~\eqref{eq:cf} fails: 26 of 33 under the heteroskedastic error and 24 of 40 in D2, against 3 of 41 in D1 and 4 of 41 in D9. Where the condition holds the check removes 19 of the 20 wrong verdicts and 7 of the 82 right ones. Where it fails it still removes 24 of the 26 wrong verdicts, but most of the right ones with them, so that under the heteroskedastic error the amended verdict is rarely given (7 of 96 runs). For the four textbook laws the check keeps 67 of the 78 concordant runs, all 67 within 0.2 and 65 within 0.1: 19 of 20 in D1, 17 of 17 in D9, 21 of 21 in D2 and 10 of 20 under the heteroskedastic error. Among the textbook runs in which the form of the law is selected and the report is concordant, the check withholds 8 of 17 under the heteroskedastic error and none of 55 in the other three settings. The failure of the condition is therefore not by itself the cause of the cost in D2, where nothing is withheld when the form is that of the law: there the cost appears when the formula is also an approximation, and only the heteroskedastic error produces it for a formula of the right form.
+
+\emph{The threshold.} Read after the results, and not an outcome that was specified: the counts move with the threshold. At 0.05, 0.15 and 0.20 in place of 0.10 the amended verdict would be given in 28, 128 and 149 of the 384 runs, of which 28, 121 and 126 within 0.2 of the law. Twenty concordant runs have a deviation between 0.09 and 0.11, two of the three wrong verdicts that remain among them.
+
+\emph{Other outcomes.} The formula is closer to the law than the cross-validated sieve in 181 of the 384 runs on the laws outside the class (47\%; sign test over runs, $p = 0.28$) and in a majority of the runs of 4 of the 12 laws, with median errors of 0.242 and 0.235: the parity of Section~\ref{sec:second-out} is replicated on new laws. For the textbook laws it is closer in 120 of 128 runs. With the Wald test at the 5\% level in place of the threshold, 14 runs on the laws outside the class are concordant, all within 0.2, and 33 of the 78 on the textbook laws: the test withholds too much to be of use at this sample size, as in the exploration.
+
+\emph{Expectations.} All held but one part of one. The share within 0.2 is 97\% under the amended verdict (at least 95\% expected) and 77\% under the report alone (85\% or less expected); the amended verdict keeps 98 of the 155 right verdicts, 63\% (between half and three quarters expected); for the textbook laws it keeps 95\% in D1 and 100\% in D9 (at least 90\% expected) and fewer under the heteroskedastic error; and neither the formula nor the sieve has a clear advantage. What failed is the expectation for D2 with the textbook laws, where we expected the check to withhold verdicts and it withheld none.
+
+\emph{What this establishes.} The positive verdict of the report, on its own, is not evidence that the selected function is close to the law unless the law is close to a short formula; two evaluations on 23 laws outside the class give similar rates of failure, about one in five. With the reduced-form check the positive verdict went with a function within the report's threshold in 97\% of the runs in which it was given, on laws and samples that played no part in the choice of the rule. The price is that the verdict is given half as often outside the class, and rarely when the structural error is heteroskedastic in the instrument. The rule has one threshold, chosen on earlier runs and tested once; the evaluation has one sample size and one regressor, and the check is defined for one regressor only. From here on, a positive verdict in this paper's recommendations means the amended one, and the outcomes of Sections~\ref{sec:conf} and~\ref{sec:second} remain those of the report alone, as they were specified.

@@ -1,9 +1,9 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
-What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 54 pages) and
-a supplement (`supplement.pdf`, 50 pages, numbered with an S), which refer to each other by section, table and
+What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 68 pages) and
+a supplement (`supplement.pdf`, 53 pages, numbered with an S), which refer to each other by section, table and
 result number. Read `main.pdf` first: at least the abstract, the statements of the results (Section 3) and the
-tables of Section 5 (the evaluation). Then tag the release and post. Everything below is done
+tables of Sections 5 to 7 (the three evaluations). Then tag the release and post. Everything below is done
 by you in a browser; nothing is automated. Sections 2 to 4 describe a first posting; the first version was
 posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6.
 
@@ -32,7 +32,7 @@ belong together; how each platform takes a second file is noted in Section 6.
 
 **Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Symbolic regression returns the formula that best predicts an outcome, which under endogeneity describes the conditional mean and not the structural function. We score candidate formulas with instrumental-variable moment conditions instead: candidates from a squared-error search and from a list of textbook forms are refitted by GMM, one is selected by a GMM model-selection criterion, and an Anderson-Rubin confidence set over the candidate forms reports whether the forms that the data do not reject describe the same function. For a fixed number of instruments and an idealized fit, selection is consistent when a true form is among the candidates, a known result that we restate for formula classes and an event that no result here delivers; if the function is identified within that form, the limiting probability that the forms of the set agree on a function farther than a threshold from the law is at most the level of the test. What the instruments pin down is the function and not the form: in a local model, a wrong form with as many constants as the law whose function is within sampling error of it is selected with a probability that no penalty per constant changes. The evidence is two simulations, each specified in a public commit before its searches were run. In the first, whose laws are all short formulas, the selected formula is closer to the law than a cross-validated sieve IV estimate in 505 of the 688 runs with one regressor; its form is that of the law in 253 of them, and in 16 of the 288 on laws drawn at random; of the 371 runs in which the report says that the candidates agree, 292 are within 0.1 standard deviations of the law, the accuracy fixed in advance, and none of the 80 runs under a weak instrument is so reported. In the second, on eleven laws that no formula of the class represents, the formula is closer than the sieve in 254 of 440 runs and for 6 of the 11 laws, no detectable advantage; of the 200 runs reported as agreeing, 82 are within 0.1 of the law and 161 within 0.2, and with four times the sample 46 of 48 are within 0.2; and the form of thirty further random laws is recovered in none of 180 runs. The procedure thus delivers an estimate of the function that is better than a sieve's when the law is a short formula and no worse in level when it is not, written as a formula whose form is not a finding, with a report whose positive verdict was wrong at its own threshold in 19 of 371 runs in the first simulation, in 6 of 57 on the new random laws and in 39 of 200 on the laws outside the class. On a Mexican expenditure survey two sets of candidates select formulas of opposite curvature for the Engel curve of food at home, each reported as agreeing with its own candidates; the two functions are close over the bulk of the sample.
+Symbolic regression returns the formula that best predicts an outcome, which under endogeneity describes the conditional mean and not the structural function. We score candidate formulas with instrumental-variable moment conditions instead: candidates from a squared-error search and from a list of textbook forms are refitted by GMM, one is selected by a GMM model-selection criterion, and a report says whether the forms that an Anderson-Rubin test does not reject describe the same function. What the instruments pin down is the function and not the form: selection is consistent when a true form is among the candidates, an event that no result here delivers, and in a local model a wrong form whose function is within sampling error of the law is selected with a probability that no penalty per constant changes. The evidence is three simulations, each specified in a public commit before its searches were run. When the law is a short formula, the selected formula is closer to it than a cross-validated sieve IV estimate in 505 of 688 runs; when it is not, in 254 of 440 runs and in 181 of 384, no detectable advantage. Its form is that of the law in 253 of the 688 runs, in 16 of 288 on laws drawn at random and in none of 180 on thirty further random laws. Of the 371 positive verdicts of the report in the first simulation, 292 went with a function within 0.1 standard deviations of the law, the accuracy fixed in advance, and 19 with one farther than 0.2; on laws that no formula of the class represents, 39 of 200 were farther than 0.2 in the second simulation. A check of the selected formula against a control-function regression, added for that reason and tested in the third simulation on twelve new laws, left 3 such verdicts in 101 where the report alone had 46 in 201, and withheld 57 of the 155 positive verdicts that were right. On a Mexican expenditure survey two sets of candidates select formulas of opposite curvature for the Engel curve of food at home; each is reported as agreeing with its own candidates and passes the check, and the two functions are close over the bulk of the sample.
 
 **Keywords.** symbolic regression; instrumental variables; nonparametric IV; GMM model selection; weak
 identification
@@ -40,8 +40,8 @@ identification
 **JEL codes.** C14 (semiparametric and nonparametric methods), C26 (instrumental variables), C52 (model
 evaluation, validation and selection)
 
-**Date.** This version 7 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
-says 6 December 2026); first version 11 October 2026. **Status.** Working paper, preliminary draft.
+**Date.** This version 8 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
+says 7 December 2026); first version 11 October 2026. **Status.** Working paper, preliminary draft.
 
 **Code and data statement.** Code, run records and replication guide at
 https://github.com/manuzrpEd/IV_SymbolicRegression (make the repository public at the same time as the
@@ -112,7 +112,7 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 
 The author, keywords and JEL codes are unchanged. The title is new (Section 1); the title page of the paper gives
 the earlier title next to the date of the first version. The abstract is new: paste the one in Section 1 on every
-platform. The paper is now two files: `paper/main.pdf` has 54 pages and `paper/supplement.pdf` has 50. The results
+platform. The paper is now two files: `paper/main.pdf` has 68 pages and `paper/supplement.pdf` has 53. The results
 are numbered differently from the earlier versions, and those of the supplement carry an S (`REPLICATION.md`
 section 6.2 has the correspondence; section 6.1 has the tables and figures).
 

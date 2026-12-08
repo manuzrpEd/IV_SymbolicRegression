@@ -14,6 +14,18 @@ Name & Constants & Nodes & Sd & Law \\
 \label{app:tables}
 
 \begin{table}[ht]
+\centering\scriptsize
+\caption{The twelve laws outside the formula class of the third evaluation (main paper, Section~\ref{sec:third}), as code; constants are rounded for display.}
+\label{tab:third-laws}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{10.2cm}@{}}
+\toprule
+Name & Kind & Law \\
+\midrule
+\input{sections/third-laws}
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \caption{\res{Corollary}{2.3} in the data: the same candidates (D1 strong, $n = 1000$ fronts, 12 seeds) selected on the sample they were fitted to, on five fresh samples of $n = 1000$ each, and, as the full-sample reference, same-sample selection at $n = 2000$ on fronts generated at $n = 2000$. Beaters are wrong candidates whose score beats the true form's, per run: same-sample 1000 / split / same-sample 2000.}
@@ -90,4 +102,4 @@ Angrist--Krueger with the candidates of the method (Section~\ref{sec:ak}) & 2 & 
 \end{tabular}}
 \end{table}
 
-The analyses made after the evaluation are not in Table~\ref{tab:compute} and not in its sum; together they took about 7 hours. Those that run no search read the saved records and draw the samples again: the sieve bands of Section~\ref{sec:conf-band} took about a minute for each of the three variants on the 688 runs, and the band of the formula confidence set one hour with two workers; the report with untrimmed distances (Section~\ref{sec:conf-verdict}) took 51 minutes with two workers and the report for the pool (Section~\ref{sec:conf-recovery}) 1.8 hours; the decomposition of Table~\ref{tab:conf-decomp}, the scoring of the search's own pick, the recount at other weights of the structure term and the check of the fits that the report compares took minutes. The repeated searches of Section~\ref{sec:conf-reruns} are 456 searches and took 3.2 hours with two workers. The analyses added for the whole accepted set, the conditions of the theory, the statistic without its guards and the pooled searches (Sections~\ref{sec:conf-verdict} and~\ref{sec:conf-reruns}) run no search and took about three hours more. The second evaluation (Section~\ref{sec:second}) is not in the table either: its 708 searches and scorings took 5.0 hours with three workers, and its analysis 1.2 hours.
+The analyses made after the evaluation are not in Table~\ref{tab:compute} and not in its sum; together they took about 7 hours. Those that run no search read the saved records and draw the samples again: the sieve bands of Section~\ref{sec:conf-band} took about a minute for each of the three variants on the 688 runs, and the band of the formula confidence set one hour with two workers; the report with untrimmed distances (Section~\ref{sec:conf-verdict}) took 51 minutes with two workers and the report for the pool (Section~\ref{sec:conf-recovery}) 1.8 hours; the decomposition of Table~\ref{tab:conf-decomp}, the scoring of the search's own pick, the recount at other weights of the structure term and the check of the fits that the report compares took minutes. The repeated searches of Section~\ref{sec:conf-reruns} are 456 searches and took 3.2 hours with two workers. The analyses added for the whole accepted set, the conditions of the theory, the statistic without its guards and the pooled searches (Sections~\ref{sec:conf-verdict} and~\ref{sec:conf-reruns}) run no search and took about three hours more. The second evaluation (Section~\ref{sec:second}) is not in the table either: its 708 searches and scorings took 5.0 hours with three workers, and its analysis 1.2 hours. The third evaluation (Section~\ref{sec:third}) took 3.6 hours with three workers for its 512 searches and scorings and under a minute for its analysis; the exploration that preceded it, on the saved runs of the first two, runs no search and took a few minutes.
