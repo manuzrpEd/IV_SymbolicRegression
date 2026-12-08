@@ -1,0 +1,229 @@
+{
+ "seed": 20261220,
+ "laws": [
+  {
+   "name": "wave_025a",
+   "family": "wave",
+   "expr": "0.546*log(x0) + 0.120*sin(0.8*log(x0) + 3.484) + -0.095*sin(1.6*log(x0) + 4.479) + -0.116*sin(2.4*log(x0) + 5.504)",
+   "lam": 0.25,
+   "group": "out"
+  },
+  {
+   "name": "wave_025b",
+   "family": "wave",
+   "expr": "1.225*log(x0) + 0.081*sin(0.8*log(x0) + 3.731) + -0.170*sin(1.6*log(x0) + 2.782) + 0.026*sin(2.4*log(x0) + 4.877)",
+   "lam": 0.25,
+   "group": "out"
+  },
+  {
+   "name": "wave_050a",
+   "family": "wave",
+   "expr": "1.117*log(x0) + -0.245*sin(0.8*log(x0) + 5.609) + -0.033*sin(1.6*log(x0) + 1.697) + -0.070*sin(2.4*log(x0) + 1.602)",
+   "lam": 0.5,
+   "group": "out"
+  },
+  {
+   "name": "wave_050b",
+   "family": "wave",
+   "expr": "1.055*log(x0) + -0.074*sin(0.8*log(x0) + 0.008) + -0.088*sin(1.6*log(x0) + 1.675) + 0.022*sin(2.4*log(x0) + 3.939)",
+   "lam": 0.5,
+   "group": "out"
+  },
+  {
+   "name": "wave_100a",
+   "family": "wave",
+   "expr": "0.662*log(x0) + 2.177*sin(0.8*log(x0) + 5.112) + -0.377*sin(1.6*log(x0) + 1.208) + 0.105*sin(2.4*log(x0) + 1.183)",
+   "lam": 1.0,
+   "group": "out"
+  },
+  {
+   "name": "wave_100b",
+   "family": "wave",
+   "expr": "0.944*log(x0) + 0.381*sin(0.8*log(x0) + 1.188) + -1.079*sin(1.6*log(x0) + 2.497) + -0.032*sin(2.4*log(x0) + 1.124)",
+   "lam": 1.0,
+   "group": "out"
+  },
+  {
+   "name": "wave_150a",
+   "family": "wave",
+   "expr": "1.234*log(x0) + -0.920*sin(0.8*log(x0) + 5.796) + 1.100*sin(1.6*log(x0) + 2.231) + 0.348*sin(2.4*log(x0) + 2.515)",
+   "lam": 1.5,
+   "group": "out"
+  },
+  {
+   "name": "wave_150b",
+   "family": "wave",
+   "expr": "1.057*log(x0) + -2.688*sin(0.8*log(x0) + 3.189) + -0.785*sin(1.6*log(x0) + 5.013) + 0.337*sin(2.4*log(x0) + 2.447)",
+   "lam": 1.5,
+   "group": "out"
+  },
+  {
+   "name": "step_1",
+   "family": "step",
+   "expr": "1.003*log(x0) + 0.415*atan(1.892*(log(x0) - 0.066)) + -0.925*atan(2.510*(log(x0) - 0.915))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "step_2",
+   "family": "step",
+   "expr": "0.654*log(x0) + 0.412*atan(4.445*(log(x0) - 1.323)) + -0.572*atan(4.676*(log(x0) - -1.239))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "step_3",
+   "family": "step",
+   "expr": "0.900*log(x0) + -0.523*atan(4.079*(log(x0) - 0.400)) + -0.804*atan(3.047*(log(x0) - 0.564))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "step_4",
+   "family": "step",
+   "expr": "0.873*log(x0) + -0.512*atan(4.095*(log(x0) - -0.335)) + 0.656*atan(2.437*(log(x0) - -0.566))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "step_5",
+   "family": "step",
+   "expr": "0.381*log(x0) + -1.107*atan(2.674*(log(x0) - 0.824)) + 1.067*atan(2.091*(log(x0) - -1.320))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "step_6",
+   "family": "step",
+   "expr": "0.978*log(x0) + -1.124*atan(4.657*(log(x0) - 0.770)) + -0.919*atan(3.475*(log(x0) - -0.312))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "step_7",
+   "family": "step",
+   "expr": "1.127*log(x0) + 0.430*atan(3.919*(log(x0) - -0.241)) + 0.527*atan(4.483*(log(x0) - 1.114))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "step_8",
+   "family": "step",
+   "expr": "0.376*log(x0) + -0.833*atan(3.411*(log(x0) - -0.819)) + -1.105*atan(3.276*(log(x0) - -1.477))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "level_1",
+   "family": "level",
+   "expr": "0.863*sqrt(x0) + 0.607*atan(0.804*(x0 - 0.697))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "level_2",
+   "family": "level",
+   "expr": "0.989*sqrt(x0) + 0.761*atan(2.956*(x0 - 0.523))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "level_3",
+   "family": "level",
+   "expr": "0.726*sqrt(x0) + -0.666*atan(1.205*(x0 - 2.463))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "level_4",
+   "family": "level",
+   "expr": "0.630*sqrt(x0) + 0.506*atan(1.310*(x0 - 1.909))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "level_5",
+   "family": "level",
+   "expr": "0.932*sqrt(x0) + -1.367*atan(1.154*(x0 - 2.534))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "level_6",
+   "family": "level",
+   "expr": "0.850*sqrt(x0) + -0.858*atan(2.271*(x0 - 2.624))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "level_7",
+   "family": "level",
+   "expr": "0.796*sqrt(x0) + -0.774*atan(2.697*(x0 - 1.752))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "level_8",
+   "family": "level",
+   "expr": "0.413*sqrt(x0) + 1.037*atan(1.998*(x0 - 0.535))",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "bump_1",
+   "family": "bump",
+   "expr": "0.617*log(x0) + 0.610*cos(1.311*log(x0) + 5.562)/(1 + (log(x0) - 0.145)**2)",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "bump_2",
+   "family": "bump",
+   "expr": "1.488*log(x0) + 1.246*cos(2.901*log(x0) + 2.504)/(1 + (log(x0) - -0.884)**2)",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "bump_3",
+   "family": "bump",
+   "expr": "1.336*log(x0) + -0.553*cos(1.490*log(x0) + 3.518)/(1 + (log(x0) - -0.740)**2)",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "bump_4",
+   "family": "bump",
+   "expr": "1.467*log(x0) + 0.983*cos(1.205*log(x0) + 2.123)/(1 + (log(x0) - 0.735)**2)",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "bump_5",
+   "family": "bump",
+   "expr": "1.383*log(x0) + -0.560*cos(1.282*log(x0) + 5.646)/(1 + (log(x0) - 0.331)**2)",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "bump_6",
+   "family": "bump",
+   "expr": "1.499*log(x0) + -0.642*cos(3.488*log(x0) + 1.289)/(1 + (log(x0) - 0.585)**2)",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "bump_7",
+   "family": "bump",
+   "expr": "1.393*log(x0) + 1.337*cos(3.901*log(x0) + 0.936)/(1 + (log(x0) - 0.153)**2)",
+   "lam": null,
+   "group": "out"
+  },
+  {
+   "name": "bump_8",
+   "family": "bump",
+   "expr": "1.326*log(x0) + -1.043*cos(2.671*log(x0) + 1.434)/(1 + (log(x0) - 0.880)**2)",
+   "lam": null,
+   "group": "out"
+  }
+ ]
+}
