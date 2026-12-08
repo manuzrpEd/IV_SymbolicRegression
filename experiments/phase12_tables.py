@@ -1,4 +1,4 @@
-"""Phase 12: the rows of the LaTeX tables of the confirmatory evaluation (paper/sections/confirmatory.tex), from arms.jsonl and inference.jsonl.
+"""Phase 12: the rows of the LaTeX tables of the confirmatory evaluation (paper/sections/confirmatory.tex and supp-first.tex), from arms.jsonl and inference.jsonl.
 
     python experiments/phase12_tables.py
 
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from phase2_report import wilson  # noqa: E402
 from phase12 import ARMS_FILE, OUT_DIR, key, read  # noqa: E402
 
-SECTION = Path(__file__).parent.parent / "paper" / "sections" / "confirmatory.tex"
+SECTIONS = [Path(__file__).parent.parent / "paper" / "sections" / f for f in ("confirmatory.tex", "supp-first.tex")]
 LAWS = {"log": r"$1 + 2\log x$", "power": r"$2x^{0.7}$", "kink": r"$x - 0.8\max(x - 1.5, 0)$", "saturation": r"$3x/(1 + x)$",
         "cobb_douglas": r"$1.5\,x_1^{0.3}x_2^{0.5}$", "inverse": r"$3 - 1.2/x$", "shiftpower": r"$1 + 2x^{0.4}$",
         "log1p": r"$2\log(1 + 1.5x)$", "expsat": r"$3(1 - e^{-0.8x})$",
@@ -56,11 +56,13 @@ def rec(rs, arm, field="recovered"):
 
 def write(name: str, lines: list[str]) -> None:
     """Writes the rows, and the closing rule, between the markers `% BEGIN name` and `% END name` of the section
-    file. (A tabular cannot take its rows from an input file when one of them starts with a multicolumn.)"""
-    text = SECTION.read_text(encoding="utf-8")
+    file that has them: the paper's section or, for the tables that moved to the supplement, supp-first.tex.
+    (A tabular cannot take its rows from an input file when one of them starts with a multicolumn.)"""
+    section = next(s for s in SECTIONS if f"% BEGIN {name}" in s.read_text(encoding="utf-8"))
+    text = section.read_text(encoding="utf-8")
     a, b = text.index(f"% BEGIN {name}"), text.index(f"% END {name}")
     a = text.index("\n", a) + 1
-    SECTION.write_text(text[:a] + "\n".join(lines) + "\n\\bottomrule\n" + text[b:], encoding="utf-8", newline="\n")
+    section.write_text(text[:a] + "\n".join(lines) + "\n\\bottomrule\n" + text[b:], encoding="utf-8", newline="\n")
     print(f"wrote {name} ({len(lines)} rows)")
 
 

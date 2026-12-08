@@ -2,8 +2,9 @@
 rem Reruns every experiment stage behind README section 12, in order (REPLICATION.md, section 5.4). Windows.
 rem Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the confirmatory evaluation;
 rem Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14 is the
-rem second evaluation specified in advance (laws outside the formula class, 708 new searches); Phase 15, last, is the
-rem third (the report with a reduced-form check, 512 new searches).
+rem second evaluation specified in advance (laws outside the formula class, 708 new searches); Phase 15 is the
+rem third (the report with a reduced-form check, 512 new searches); Phase 16, last, is the fourth (the amended report at
+rem a larger sample and with an intermediate instrument, 384 new searches).
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
 rem From a terminal:                     replication\run_all.cmd
@@ -11,7 +12,7 @@ rem Detached, so it survives the terminal closing:
 rem   powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
 rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experiments\phase4\logs\<step>.out.log and .err.log.
 rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-rem about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14 and about 4 for Phase 15 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+rem about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15 and about 4 for Phase 16 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -159,4 +160,13 @@ rem runs a search.
 %PY% -u experiments\phase15_tables.py > %LOGS%\phase15-tables.out.log 2> %LOGS%\phase15-tables.err.log
 %PY% -u experiments\phase15_exploration.py --workers 3 > %LOGS%\phase15-exploration.out.log 2> %LOGS%\phase15-exploration.err.log
 %PY% -u experiments\phase15_enigh.py > %LOGS%\phase15-enigh.out.log 2> %LOGS%\phase15-enigh.err.log
-echo %date% %time% phase 15 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 15 done >> %LOGS%\run_all.out.log
+
+rem Phase 16 draws no laws: it reads experiments\phase15\laws.json, so it comes after phase15-laws. phase16-run makes
+rem 384 new searches and scores them; phase16-analyse and phase16-report run no search. phase16-tables writes
+rem paper\sections\fourth-results.tex.
+%PY% -u experiments\phase16.py --part run --workers 3 >> %LOGS%\phase16-run.out.log 2>> %LOGS%\phase16-run.err.log
+%PY% -u experiments\phase16.py --part analyse --workers 3 >> %LOGS%\phase16-analyse.out.log 2>> %LOGS%\phase16-analyse.err.log
+%PY% -u experiments\phase16.py --part report > %LOGS%\phase16-report.out.log 2> %LOGS%\phase16-report.err.log
+%PY% -u experiments\phase16_tables.py > %LOGS%\phase16-tables.out.log 2> %LOGS%\phase16-tables.err.log
+echo %date% %time% phase 16 done; all done >> %LOGS%\run_all.out.log

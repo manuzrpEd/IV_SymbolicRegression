@@ -1,9 +1,9 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
-What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 68 pages) and
-a supplement (`supplement.pdf`, 53 pages, numbered with an S), which refer to each other by section, table and
+What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 60 pages) and
+a supplement (`supplement.pdf`, 67 pages, numbered with an S), which refer to each other by section, table and
 result number. Read `main.pdf` first: at least the abstract, the statements of the results (Section 3) and the
-tables of Sections 5 to 7 (the three evaluations). Then tag the release and post. Everything below is done
+tables of Sections 5 to 7 (the four evaluations). Then tag the release and post. Everything below is done
 by you in a browser; nothing is automated. Sections 2 to 4 describe a first posting; the first version was
 posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6.
 
@@ -24,15 +24,16 @@ posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6
 **Earlier title** (the first version, 11 October 2026). Symbolic IV: Discovering Structural Equations under Endogeneity
 
 **Supplement.** Supplement to "Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity"
-(`supplement.pdf`): further theory with its proofs, the experiments on which the method was developed, the four
-applications in full, and additional tables. The paper cites it by section and table number, so the two files
+(`supplement.pdf`): remarks on the results of the paper and further theory with its proofs, further analyses of
+the first and second evaluations, the experiments on which the method was developed, the four applications in
+full, and additional tables. The paper cites it by section and table number, so the two files
 belong together; how each platform takes a second file is noted in Section 6.
 
 **Author.** Manuel Sanchez, Independent researcher, manuzrp@gmail.com
 
 **Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Symbolic regression returns the formula that best predicts an outcome, which under endogeneity describes the conditional mean and not the structural function. We score candidate formulas with instrumental-variable moment conditions instead: candidates from a squared-error search and from a list of textbook forms are refitted by GMM, one is selected by a GMM model-selection criterion, and a report says whether the forms that an Anderson-Rubin test does not reject describe the same function. What the instruments pin down is the function and not the form: selection is consistent when a true form is among the candidates, an event that no result here delivers, and in a local model a wrong form whose function is within sampling error of the law is selected with a probability that no penalty per constant changes. The evidence is three simulations, each specified in a public commit before its searches were run. When the law is a short formula, the selected formula is closer to it than a cross-validated sieve IV estimate in 505 of 688 runs; when it is not, in 254 of 440 runs and in 181 of 384, no detectable advantage. Its form is that of the law in 253 of the 688 runs, in 16 of 288 on laws drawn at random and in none of 180 on thirty further random laws. Of the 371 positive verdicts of the report in the first simulation, 292 went with a function within 0.1 standard deviations of the law, the accuracy fixed in advance, and 19 with one farther than 0.2; on laws that no formula of the class represents, 39 of 200 were farther than 0.2 in the second simulation. A check of the selected formula against a control-function regression, added for that reason and tested in the third simulation on twelve new laws, left 3 such verdicts in 101 where the report alone had 46 in 201, and withheld 57 of the 155 positive verdicts that were right. On a Mexican expenditure survey two sets of candidates select formulas of opposite curvature for the Engel curve of food at home; each is reported as agreeing with its own candidates and passes the check, and the two functions are close over the bulk of the sample.
+Symbolic regression returns the formula that best predicts an outcome, which under endogeneity describes the conditional mean and not the structural function. We score candidate formulas with instrumental-variable moment conditions instead: candidates from a squared-error search and from a list of textbook forms are refitted by GMM, one is selected by a GMM model-selection criterion, and a report says whether the forms that an Anderson-Rubin test does not reject describe the same function. What the instruments pin down is the function and not the form: selection is consistent when a true form is among the candidates, an event that no result here delivers, and in a local model a wrong form whose function is within sampling error of the law is selected with a probability that no penalty per constant changes. The evidence is four simulations, each specified in a public commit before its searches were run. When the law is a short formula, the selected formula is closer to it than a cross-validated sieve IV estimate in 505 of 688 runs; when it is not, in 254 of 440 runs, 181 of 384 and 137 of 288, no detectable advantage overall. Its form is that of the law in 253 of the 688 runs, in 16 of 288 on laws drawn at random and in none of 180 on thirty further random laws. Of the 371 positive verdicts of the report in the first simulation, 292 went with a function within 0.1 standard deviations of the law, the accuracy fixed in advance, and 19 with one farther than 0.2; on laws that no formula of the class represents, 39 of 200 were farther than 0.2 in the second simulation. A check of the selected formula against a control-function regression, added for that reason and tested in the third and fourth simulations on twelve new laws, at two sample sizes and two instrument strengths, left 6 such verdicts in 154 where the report alone had 72 in 297, and withheld 77 of the 225 positive verdicts that were right, 69 of them where the condition behind the check fails. On a Mexican expenditure survey two sets of candidates select formulas of opposite curvature for the Engel curve of food at home; each is reported as agreeing with its own candidates and passes the check, and the two functions are close over the bulk of the sample.
 
 **Keywords.** symbolic regression; instrumental variables; nonparametric IV; GMM model selection; weak
 identification
@@ -41,7 +42,7 @@ identification
 evaluation, validation and selection)
 
 **Date.** This version 8 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
-says 7 December 2026); first version 11 October 2026. **Status.** Working paper, preliminary draft.
+says the same date); first version 11 October 2026. **Status.** Working paper, preliminary draft.
 
 **Code and data statement.** Code, run records and replication guide at
 https://github.com/manuzrpEd/IV_SymbolicRegression (make the repository public at the same time as the
@@ -112,7 +113,7 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 
 The author, keywords and JEL codes are unchanged. The title is new (Section 1); the title page of the paper gives
 the earlier title next to the date of the first version. The abstract is new: paste the one in Section 1 on every
-platform. The paper is now two files: `paper/main.pdf` has 68 pages and `paper/supplement.pdf` has 53. The results
+platform. The paper is now two files: `paper/main.pdf` has 60 pages and `paper/supplement.pdf` has 67. The results
 are numbered differently from the earlier versions, and those of the supplement carry an S (`REPLICATION.md`
 section 6.2 has the correspondence; section 6.1 has the tables and figures).
 

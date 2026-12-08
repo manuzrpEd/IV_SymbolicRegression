@@ -2,15 +2,16 @@
 # Reruns every experiment stage behind README section 12, in order (REPLICATION.md, section 5.4). Linux, macOS, Git Bash.
 # Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the confirmatory evaluation;
 # Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14 is the
-# second evaluation specified in advance (laws outside the formula class, 708 new searches); Phase 15, last, is the
-# third (the report with a reduced-form check, 512 new searches).
+# second evaluation specified in advance (laws outside the formula class, 708 new searches); Phase 15 is the
+# third (the report with a reduced-form check, 512 new searches); Phase 16, last, is the fourth (the amended report at
+# a larger sample and with an intermediate instrument, 384 new searches).
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
 # About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-# about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14 and about 4 for Phase 15 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+# about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15 and about 4 for Phase 16 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -168,4 +169,13 @@ step phase15-report       experiments/phase15.py --part report
 step phase15-tables       experiments/phase15_tables.py
 step phase15-exploration  experiments/phase15_exploration.py --workers 3
 step phase15-enigh        experiments/phase15_enigh.py
-log "phase 15 done; all done"
+log "phase 15 done"
+
+# Phase 16 draws no laws: it reads experiments/phase15/laws.json, so it comes after phase15-laws. phase16-run makes
+# 384 new searches and scores them; phase16-analyse and phase16-report run no search. phase16-tables writes
+# paper/sections/fourth-results.tex.
+step phase16-run          experiments/phase16.py --part run --workers 3
+step phase16-analyse      experiments/phase16.py --part analyse --workers 3
+step phase16-report       experiments/phase16.py --part report
+step phase16-tables       experiments/phase16_tables.py
+log "phase 16 done; all done"
