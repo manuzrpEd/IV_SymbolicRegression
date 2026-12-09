@@ -60,5 +60,8 @@
 \DeclareMathOperator*{\argmin}{arg\,min}
 \newcommand{\ind}{\mathbf{1}}
 \newcommand{\code}[1]{\texttt{#1}}
+% A commit of the repository: its hash in the paper, and no hash in the anonymous review copies, which define
+% \commit before this file is read (paper/make_review_copies.py).
+\providecommand{\commit}[1]{commit \code{#1}}
 % Shrink a table to the text width only when it is wider than that; never enlarge it.
 \newcommand{\fittable}[1]{\resizebox{\ifdim\width>\textwidth\textwidth\else\width\fi}{!}{#1}}

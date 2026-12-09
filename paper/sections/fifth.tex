@@ -1,0 +1,141 @@
+\section{Fifth evaluation: new laws, stronger baselines, and the test behind the report}
+\label{sec:fifth}
+
+The third and fourth evaluations tested the amended verdict on the same twelve laws, eight of them from one family, against one nonparametric baseline, with one candidate set and one search per run. A fifth evaluation was specified after both had been read, to answer what they leave open: whether the rate at which the amended verdict is right holds on laws of other kinds that played no part in any earlier evaluation, and by law and not only by run; how the selected formula compares with a penalized sieve, a kernel estimator and a control-function regression; what the other candidate sets and a repetition of the search change outside the formula class; and how often the selected formula comes with no positive verdict at all. Two companion studies, specified with it, measure the size of the test behind the report with and without its two guards, and the sensitivity of the output to three tuning constants. Nothing in the method, the check or the threshold was changed for this evaluation.
+
+\subsection{What was fixed in advance}
+\label{sec:fifth-design}
+
+The laws, the cells, the seeds, the baselines, the outcomes, the tables of the report and seven expectations were committed to the public repository before the first search was run (\commit{eac0cc4}; trial runs on other seeds, which are not used, preceded it), and nothing was changed afterwards. Selection, the report and the check are those of Section~\ref{sec:third}, on the method's candidate set, the squared-error search with the eleven templates.
+
+\emph{Laws.} Thirty-two laws that no tree of the search represents, drawn once from a seeded generator and not screened, eight from each of four families, each built on an operator that the search does not have (supplement, Table~\ref{tab:fifth-laws}). With $t = \log x$:
+\begin{align*}
+\text{waves in } \log x: &\quad a\,t + \textstyle\sum_{k=1}^{3} \lambda\, b_k \sin(0.8\,k\,t + \varphi_k);\\
+\text{smooth steps in } \log x: &\quad a\,t + b_1 \arctan\bigl(s_1 (t - c_1)\bigr) + b_2 \arctan\bigl(s_2 (t - c_2)\bigr);\\
+\text{a step in } x: &\quad a\sqrt{x} + b \arctan\bigl(s\,(x - c)\bigr);\\
+\text{a local oscillation}: &\quad a\,t + b \cos(\omega t + \varphi)\big/\bigl(1 + (t - c)^2\bigr).
+\end{align*}
+The first family is that of the second and third evaluations, with new draws, two for each $\lambda \in \{0.25, 0.5, 1, 1.5\}$; the other three are new. The four textbook laws of Section~\ref{sec:conf} are run as well, to measure what the check costs where the form of the law is among the candidates.
+
+\emph{Cells.} Each law on five seeds that no earlier experiment used, in seven cells. At $n = 2{,}000$: the strong-instrument design D1; the nonlinear confounding of D9; D7, with a uniform instrument and Student-$t(5)$ shocks; D8, in which the first stage is in $Z^2$ and the regressor is uncorrelated with $Z$; D1 with the heteroskedastic error of Section~\ref{sec:second-design}; and D2, with a heteroskedastic first stage. At $n = 8{,}000$: D1. The control-function condition~\eqref{eq:cf} holds in D1, D9, D7 and D8 and fails in the other two; D7 and D8 had not been used for the check, and D1 at $n = 8{,}000$ not for these laws. That is 1{,}120 runs on the laws outside the class and 140 on the textbook laws. Every run of D1 at $n = 2{,}000$ on a law outside the class is searched and scored a second time on the same sample (160 runs), and in D1 and D9 at $n = 2{,}000$ a second front is searched by distilling the sieve curve, so that the candidate sets of Section~\ref{sec:conf} can be compared outside the class (320 searches).
+
+\emph{Baselines.} Four estimates are computed on the sample of each run: the cross-validated sieve of every earlier evaluation; the penalized sieve of Section~\ref{sec:second-design}; kernel instrumental variables \citep{singh2019}, with its sample split and its tuning grid; and a control-function regression, the outcome on a spline with eight columns in $\log x$ and a spline with five columns in the first-stage residual \citep{neweypowellvella1999,blundellpowell2003}. The last assumes condition~\eqref{eq:cf}, which the method does not, and is consistent only under it.
+
+\emph{Outcomes.} Primary, for the laws outside the class: (P1) among the runs concordant under the amended verdict, pooled over the seven cells, the share whose selected function is within 0.2 standard deviations of the law, beside the same share under the report alone; (P2) the same by law, the mean over the laws that have at least one amended positive verdict of each law's share, every law counting once. Secondary: the table of verdicts against errors, with the share of runs in which an amended verdict is given; P1 by cell, by family and by law; the cost of the check; the textbook laws; the stricter verdict over the whole accepted set (Section~\ref{sec:conf-verdict}); the formula against each baseline in the sample, on a fresh sample and for the derivative, by run and by law; the candidate sets against one another and the smallest error among the candidates; and what the second search changes.
+
+\emph{Expectations written down beforehand.} (1) At least 90\% of the amended positive verdicts are within 0.2, against 85\% or less under the report alone. (2) The mean over laws is at least 85\%. (3) Where the condition holds the check keeps at least 80\% of the report's positive verdicts that are within 0.2, and where it fails fewer than 60\%. (4) An amended positive verdict is given in fewer than half of the runs. (5) Against the cross-validated sieve at $n = 2{,}000$ the formula is the closer in between 40\% and 60\% of the runs; at $n = 8{,}000$ the sieve is the closer in a majority; the penalized sieve is closer than the formula in at least half of the runs at $n = 2{,}000$; no prediction for kernel IV or for the control-function regression. (6) For the textbook laws the check keeps at least 90\% of the report's positive verdicts where the condition holds. (7) In the second search the two selected functions are within 0.1 standard deviations of each other in at least 70\% of the runs, although the two formulas have the same form in fewer than half, and the amended verdict is the same in at least 80\%. No prediction for the candidate sets or for the whole-set verdict.
+
+\subsection{The amended verdict on new laws}
+\label{sec:fifth-results}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Fifth evaluation: the report alone and the report with the reduced-form check, on thirty-two new laws outside the class and the four textbook laws (5 seeds for each law and cell; $n = 2{,}000$ unless stated). Columns as in Table~\ref{tab:fourth-results}. The control-function condition holds in the first four cells and in the last, and fails in the other two.}
+\label{tab:fifth-results}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Report alone} & \multicolumn{3}{c}{Report with the check} & \multicolumn{2}{c}{Withheld by the check} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-11}
+Runs & $N$ & $F$ & Concordant & \makecell[r]{within\\0.1} & \makecell[r]{within\\0.2} & Concordant & \makecell[r]{within\\0.1} & \makecell[r]{within\\0.2} & \makecell[r]{within\\0.2} & \makecell[r]{farther\\than 0.2} \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Thirty-two laws outside the class}} \\
+\input{sections/fifth-results}
+\end{tabular}}
+\end{table}
+
+All 1{,}420 searches finished and no run is excluded (Table~\ref{tab:fifth-results}).
+
+\emph{The primary outcomes.} On the thirty-two laws the report alone is concordant in 637 of 1{,}120 runs, and the selected function is within 0.2 of the law in 420 of them (66\%): one positive verdict in three is wrong at the report's own threshold, more than in any earlier evaluation. With the check 347 runs are concordant and 301 are within 0.2 (87\%; an exact 95\% interval that ignores the clustering of runs in laws is 83\% to 90\%), 147 of them within 0.1. The check withholds 171 of the 217 wrong positive verdicts and 119 of the 420 right ones. By law (P2), 29 of the 32 laws have at least one amended positive verdict, and the mean over them of the share within 0.2 is 72\%: for 15 laws every amended positive verdict is right, for 14 at least one is wrong, and for 5 none is right. Both primary expectations failed: 87\% against at least 90\%, and 72\% against at least 85\%.
+
+\emph{Where the wrong verdicts are.} What follows in this paragraph was read after the results. The 46 wrong verdicts have errors between 0.2003 and 0.48: 14 are at most 0.25 and 35 at most 0.30. Twenty-one of them are on one law, a local oscillation (\code{bump\_7}) for which the selected formula is a multiple of $\log x$ in every one of its amended runs and misses the oscillation by 0.28 to 0.33 standard deviations; on that law the median error of the cross-validated sieve is 0.29 and that of the control-function regression 0.24, so no estimate here resolves the feature, and the five spline columns of the check do not span it, which is the first of the limits stated in Section~\ref{sec:supp-tm-check} of the supplement. Without that law the count would be 301 of 326, and we do not report it as an outcome: a user does not know whether the law at hand is of that kind. Forty-four of the 46 are in the cells where the control-function condition holds, where the amended verdict is right in 256 of 300 runs (85\%); the two cells that were new for the check have the lowest shares, 30 of 39 in D7 and 60 of 74 in D8. Resampling the thirty-two laws with replacement in place of the runs gives an interval for P1 of 72\% to 96\%, which is the honest width: the rate depends on which laws are drawn.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Fifth evaluation, laws outside the class: the verdict against the error of the selected function, in standard deviations of the law, over all runs and by whether the control-function condition holds in the cell.}
+\label{tab:fifth-verdicts}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{All seven cells} & \multicolumn{4}{c}{Condition holds (five cells)} & \multicolumn{4}{c}{Condition fails (two cells)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Verdict & Runs & $\le 0.1$ & \makecell[r]{0.1 to\\0.2} & $> 0.2$ & Runs & $\le 0.1$ & \makecell[r]{0.1 to\\0.2} & $> 0.2$ & Runs & $\le 0.1$ & \makecell[r]{0.1 to\\0.2} & $> 0.2$ \\
+\midrule
+\input{sections/fifth-verdicts}
+\end{tabular}}
+\end{table}
+
+\emph{Verdicts against errors.} Table~\ref{tab:fifth-verdicts} is the full cross-tabulation. An amended positive verdict is given in 347 of the 1{,}120 runs (31\%). The selected function is within 0.2 of the law in 566 runs (51\%): in 301 of the 347 with an amended positive verdict (87\%) and in 265 of the 773 without one (34\%). The verdict therefore separates the runs, and it is neither a guarantee where it is given nor a sign of failure where it is not: of the 566 runs in which the selected function is within the threshold, 265 carry no positive verdict. Where the condition fails the amended verdict is given in 47 of 320 runs, 45 of them right, and 81 right verdicts of the report are withheld.
+
+\emph{The cost, and the textbook laws.} Where the condition holds the check keeps 256 of the 294 positive verdicts of the report that are within 0.2 (87\%), and where it fails 45 of 126 (36\%). For the four textbook laws the report is concordant in 88 of 140 runs and the check withholds 7, all under the heteroskedastic error; in the five cells where the condition holds it keeps all 63. Three of the 81 amended positive verdicts on the textbook laws are farther than 0.2: the kink law fitted by a power function, with errors of 0.200, 0.202 and 0.209.
+
+\emph{The stricter verdict.} The verdict over the whole accepted set (Section~\ref{sec:conf-verdict}) is positive in 291 of the 637 concordant runs, 208 of them within 0.2 (71\%); with the check, in 174, of which 156 are within 0.2 (90\%). The stricter reading gains three points on the amended verdict and halves the number of verdicts given.
+
+\emph{The threshold}, read after the results as in Section~\ref{sec:third-results}: at 0.05, 0.15 and 0.20 in place of 0.10 the amended verdict would be given in 117, 471 and 553 of the 1{,}120 runs, of which 111, 368 and 394 within 0.2 (95\%, 78\% and 71\%).
+
+\subsection{The formula against four baselines}
+\label{sec:fifth-baselines}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Fifth evaluation, laws outside the class: the selected formula against four other estimates of the structural function on the same sample. ``Closer'' counts the runs in which the formula has the smaller error, with the $p$-value of a sign test over runs, which ignores their clustering in laws, and the number of the 32 laws for which it is the closer in a majority of runs. Errors are root mean square distances from the law in its standard deviations; for the derivative, with respect to $\log x$ between the 5th and 95th percentiles and relative to the root mean square of the true derivative. The control-function regression assumes condition~\eqref{eq:cf}, which holds in four of the six cells at $n = 2{,}000$ and at $n = 8{,}000$.}
+\label{tab:fifth-baselines}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Formula closer} & \multicolumn{2}{c}{Median error} & \multicolumn{2}{c}{90th percentile} & \makecell[r]{Baseline\\within} & \makecell[r]{Closer,\\fresh} & \multicolumn{3}{c}{Derivative} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){11-13}
+Baseline & Runs & $p$ & Laws & Formula & Baseline & Formula & Baseline & 0.2 & sample & Closer & Formula & Baseline \\
+\midrule
+\multicolumn{13}{@{}l}{\emph{$n = 2{,}000$, six cells (960 runs)}} \\
+\input{sections/fifth-baselines}
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:fifth-baselines} has the comparison. The selected formula is within 0.2 of the law in 474 of the 960 runs at $n = 2{,}000$ and in 92 of the 160 at $n = 8{,}000$. The sign tests of the table are descriptive: there are many of them, none is corrected for the others, they treat the runs of a law as independent, and a $p$-value above 0.05 is not evidence that two estimates are equivalent. The specification wrote its expectation for the baselines in runs, and its second primary expectation by law.
+
+\emph{The two sieves.} At $n = 2{,}000$ the formula is closer to the law than the cross-validated sieve in 463 of 960 runs (48\%) and in a majority of the runs of 14 of the 32 laws, with median errors of 0.204 and 0.212: the parity of the second, third and fourth evaluations holds on thirty-two new laws. The penalized sieve is closer than the formula in 518 runs (54\%) and in a majority of the runs of 19 laws. The upper tail is the formula's weakness: its 90th percentile is 0.63, against 0.54 and 0.56 for the sieves. Run by run, the difference between the error of the formula and that of the cross-validated sieve has a median of 0.002 and 10th and 90th percentiles of $-0.20$ and $0.22$ (0.012, $-0.20$ and $0.24$ against the penalized sieve): the two estimates are not close to each other in a typical run, and neither is the closer on average. The parity is again an average of cells that differ: the formula is the closer in 121 of 160 runs against the cross-validated sieve in D7 and in 112 of 160 against the penalized sieve in D8, and the cross-validated sieve is the closer in 92 of 160 runs in D1 and in 116 in D9. At $n = 8{,}000$ both sieves are better than the formula, in 114 and 107 of 160 runs, with median errors of 0.141 and 0.131 against 0.164: a formula with a few constants stops improving where a sieve with a growing dimension does not. For the derivative the cross-validated sieve is the better estimate at both sample sizes, and the penalized sieve only at $n = 8{,}000$, and there by a small margin (the formula is closer in 69 of 160 runs).
+
+\emph{Kernel IV.} The formula is closer than kernel IV in 797 of 960 runs and for 29 laws, and kernel IV is within 0.2 of the law in 61 runs. We read this as a statement about the kernel estimator with its default tuning at these sample sizes and not as an advantage of the formula over nonparametric IV, which the sieves measure.
+
+\emph{The control-function regression.} Where its condition holds it is far better than everything else: at $n = 2{,}000$ in D1, D9, D7 and D8 the formula is the closer in 5 of 640 runs, with median errors of 0.212 against 0.080, and at $n = 8{,}000$ in 2 of 160 (0.164 against 0.053). Where the condition fails the order is reversed without being large: the formula is the closer in 180 of 320 runs, with medians of 0.190 and 0.208. This is the same fact that makes the check work, seen from the side of estimation: under condition~\eqref{eq:cf} the structural function is identified by a regression, at the rate of a regression, and an estimate that uses only the moment restriction cannot compete with it. A user who is prepared to assume the condition should use the control-function regression as the estimate, and the formula as a short description of it; the case for an estimate built on the moment restriction alone is the case in which the condition is in doubt.
+
+\subsection{Candidate sets and a second search}
+\label{sec:fifth-sets}
+
+\emph{Candidate sets.} In D1 and D9 at $n = 2{,}000$ (320 runs) the method's set gives a smaller error than the templates alone (medians of 0.191 and 0.242) and a slightly larger one than the distilled front with the templates (0.184) and than the pool of four sources (0.175), which selects a closer function in 110 runs and a farther one in 57. Outside the class, on these laws, the pool that the first evaluation set aside is slightly the better set; we had made no prediction. Over all cells the best candidate of the method's set, which only a selection that knew the law would find, is within 0.2 of the law in 673 of 1{,}120 runs against 566 for the selected formula.
+
+\emph{A second search.} In the 160 pairs of searches on the same sample the two selected formulas have the same form in 59 (37\%), the two selected functions are within 0.1 standard deviations of each other in 103 (64\%), and the amended verdict is the same in 148 (92\%). A repetition of the search thus changes the selected function by more than 0.1 in about a third of the runs and the amended verdict in one run in thirteen, which is why the protocol of Section~\ref{sec:limits} asks for the search to be repeated. Section~\ref{sec:supp-fifth-sets} of the supplement has both comparisons in full.
+
+\emph{Expectations.} Of the seven, four held, two failed and one failed in one of its three parts. (1) failed: 87\% of the amended positive verdicts are within 0.2 where at least 90\% was expected; the report alone has 66\%, below the 85\% expected as its ceiling. (2) failed: the mean over laws is 72\% where at least 85\% was expected. (3) held: the check keeps 87\% of the right verdicts where the condition holds and 36\% where it fails. (4) held: the amended verdict is given in 31\% of runs. (5) held: 48\% against the cross-validated sieve at $n = 2{,}000$, the sieve the closer in 114 of 160 runs at $n = 8{,}000$, and the penalized sieve the closer in 54\% at $n = 2{,}000$. (6) held: 63 of 63. (7) failed in its first part: the two functions of the second search are within 0.1 of each other in 64\% of the pairs where at least 70\% was expected; the forms agree in 37\% and the amended verdict in 92\%, as expected.
+
+\subsection{The size of the test behind the report, and three tuning constants}
+\label{sec:fifth-size}
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Rejection of the true form by the statistic of the report, in percent of 2{,}000 samples for each design (500 for each of the four textbook laws; the standard error of a rate of 5\% is 0.5 points). AR: the Anderson--Rubin statistic at the true constants, whose nominal rate is 5\%. S: its minimum over the constants, which the report compares with the same critical value, so that its rate is that at which the true form is left out of the formula confidence set. ``Both'' is the statistic as it is run; the other columns remove one guard or both.}
+\label{tab:fifth-size}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{4}{c}{AR at the true constants} & \multicolumn{4}{c}{S, minimized over the constants} \\
+\cmidrule(lr){4-7}\cmidrule(l){8-11}
+Design & Samples & $K$ & Both & \makecell[r]{Cap\\alone} & \makecell[r]{Envelope\\alone} & Neither & Both & \makecell[r]{Cap\\alone} & \makecell[r]{Envelope\\alone} & Neither \\
+\midrule
+\input{sections/fifth-size}
+\end{tabular}}
+\end{table}
+
+\emph{Size.} The statistic of the report is computed with two guards that the theory does not have, an envelope on the values of the formula and a winsorization of the residuals inside the weight (the cap), and Section~\ref{sec:supp-first-guards} of the supplement shows that the verdicts depend on them. What they do to the level of the test had not been measured. Table~\ref{tab:fifth-size} gives the rejection rate of the true form, apart from any search: the form is that of the law, the constants are fitted as in the report, and the design, the 16{,}000 samples and the four variants were fixed with the specification of the evaluation. At the true constants the statistic as it is run rejects in 4.4\% to 5.0\% of samples in D1 at both sample sizes, in D2 and under the weak instrument of D5, with or without the guards. The envelope changes no rate by more than 0.1 points. The cap raises the rate where the residuals are heteroskedastic or heavy-tailed: to 7.4\% from 3.6\% under the heteroskedastic error, to 6.0\% from 5.6\% in D9, and to 6.6\% from 5.2\% in D7 at $n = 8{,}000$. The statistic that the report uses, minimized over the constants, leaves the true form out of the confidence set in 0.95\% to 3.75\% of samples in every design and variant. The guards therefore cost the confidence set no coverage in these designs, and the excess of the capped statistic over the nominal level, at most 2.4 points at the true constants, leaves the minimized statistic below that level. This is a statement about the true form in eight designs and four laws; it says nothing about the forms that are not the law, which is where the guards change the verdicts.
+
+\emph{Three tuning constants.} The number of instruments $K$, the weight $w$ of the structure term and the bound $C$ on the constants were set in the development experiments, and the evaluations hold them fixed. On the 320 runs of D1 and D9 at $n = 2{,}000$ the saved fronts were scored again, with no new search, with one constant changed at a time: $K$ at 7 and 26 in place of 13, $w$ at 0, 0.25 and 1 in place of 0.5, and $C$ at 5 and 20 in place of 10. The design was committed with the specification of the evaluation; no expectation was written down, and this is a description (supplement, Table~\ref{tab:fifth-sens}). The aggregates do not move much: the median error is between 0.186 and 0.203 over the seven variants (0.191 at the default), the selected function is within 0.2 of the law in 159 to 176 runs (171), the amended verdict is given in 102 to 114 runs (112), and between 88\% and 89\% of the amended verdicts are within 0.2 in every variant. The selection in a given run moves more: the selected function is within 0.1 standard deviations of the one selected at the default in 268 to 312 of the 320 runs, and it is the largest number of instruments that changes it most often (in 52 runs at $K = 26$; in 40 without the penalty per node, in 38 at $K = 7$, and in 35 or fewer in the other variants). The grid of the pilot sieve, the trimming of the report's distance and the cap of its weight were not varied here.
+
+\subsection{What the fifth evaluation changes}
+\label{sec:fifth-summary}
+
+On twelve laws the amended verdict had been right at its threshold in 148 of 154 runs. On thirty-two new laws of four kinds it is right in 301 of 347, and for the average law in 72\% of the runs in which it is given. We take the second pair of numbers as the measure of what the amended verdict is worth, because its laws are more numerous, of more kinds and drawn without screening; both of its primary expectations failed. The check does what it was built to do in a weaker sense than Section~\ref{sec:third} suggested: it removes four fifths of the report's wrong positive verdicts (171 of 217) at the cost of 28\% of the right ones, and it raises the share of right verdicts from 66\% to 87\%; it does not make a positive verdict reliable at the rate of a confidence statement, the rate depends on the law, and for a law with a local feature that neither the instruments nor five spline columns resolve it fails in every run. The amended verdict is a screen. In this paper's recommendations a positive verdict is from here on read as: the candidates that the data do not reject agree with one another, and a regression that does not depend on them finds nothing that the selected formula lacks; in the fifth evaluation that statement went with a function within 0.2 standard deviations of the law about seven times in eight.
+
+The comparison with other estimators goes in the same direction as before, with more baselines. As a point estimate of a function that no short formula represents, the selected formula is on a par with a cross-validated and a penalized sieve at $n = 2{,}000$, worse than both at $n = 8{,}000$ and for the derivative than the first, with a heavier upper tail of errors; and where the control-function condition holds a regression that uses it is about three times more accurate (median errors of 0.080 against 0.212 at $n = 2{,}000$ and of 0.053 against 0.164 at $n = 8{,}000$). What the formula offers outside the class is not accuracy. It is a description with a few constants whose error, on these laws, is that of a nonparametric IV estimate at moderate sample sizes, together with a list of the forms that the data do not reject.

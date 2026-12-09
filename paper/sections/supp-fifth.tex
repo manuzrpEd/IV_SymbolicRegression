@@ -1,0 +1,54 @@
+\section{Further results of the fifth evaluation}
+\label{sec:supp-fifth}
+
+This section belongs to Section~\ref{sec:fifth} of the main paper. Its outcomes were fixed with the specification of that evaluation unless it is said otherwise; the laws are in Table~\ref{tab:fifth-laws}.
+
+\subsection{By law}
+\label{sec:supp-fifth-bylaw}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Fifth evaluation, by law: each of the thirty-two laws outside the class in its 35 runs (seven cells, five seeds). Counts of runs: the positive verdicts of the report and of the report with the check, with those within 0.1 and within 0.2 standard deviations of the law; the runs in which the selected function is within 0.2 whatever the verdict; and the runs in which the formula is closer to the law than the cross-validated sieve. Median errors of the formula, of the two sieves and of the control-function regression (CF), which assumes condition~\eqref{eq:cf} of the main paper.}
+\label{tab:fifth-bylaw}
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Report alone} & \multicolumn{3}{c}{With the check} & \makecell[r]{Selected\\within} & \multicolumn{4}{c}{Median error} & \makecell[r]{Closer\\than} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){8-11}
+Law & Conc. & \makecell[r]{within\\0.2} & Conc. & \makecell[r]{within\\0.1} & \makecell[r]{within\\0.2} & 0.2 & Formula & \makecell[r]{CV\\sieve} & \makecell[r]{Pen.\\sieve} & CF & sieve \\
+\midrule
+\input{sections/fifth-bylaw}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:fifth-bylaw} has the outcomes by law. The laws differ more than the cells. For twelve laws the selected function is within 0.2 standard deviations of the law in at least 30 of the 35 runs, and for ten in at most 3; the other ten lie in between, with 4 to 29 runs. The report's positive verdict is given at both ends. The fifteen laws for which every amended positive verdict is right are ten of the twelve of the first kind, \code{wave\_150b} (12 verdicts, 29 of 35 runs within 0.2), and four on which the amended verdict is given once or twice. The five for which none is right are two local oscillations (\code{bump\_2} and \code{bump\_7}, with 6 and 21 amended positive verdicts), two smooth steps and one wave with $\lambda = 1$ (one verdict each). For \code{bump\_7} the selected formula is $c \log x$ in 17 of the 21 runs and the same function written as $\log x^{c}$ in the other four: the law is a multiple of $\log x$ plus an oscillation that decays away from $\log x = c$, and the formula is the law without the oscillation. The control-function regression, which has eight spline columns in $\log x$ and assumes the condition, has a median error of 0.24 on that law over its 35 runs (0.23 in the four cells with $n = 2{,}000$ where the condition holds), so the oscillation is not resolved by a regression either; the check, with five columns, does not see what eight barely do. These readings by law were made after the results.
+
+\subsection{Candidate sets and a second search}
+\label{sec:supp-fifth-sets}
+
+\emph{Candidate sets.} In D1 and D9 at $n = 2{,}000$ (320 runs), against the templates alone the method's set gives the smaller error in 162 runs and the larger in 67, with medians of 0.191 and 0.242. Against the distilled front with the templates it gives the smaller error in 105 and the larger in 120 (0.191 and 0.184), and against the pool of four sources in 57 and the larger in 110, the two selecting the same formula in the other 153 (0.191 and 0.175). Outside the class, on these laws, the pool that the first evaluation set aside is therefore slightly the better set, and we made no prediction. Over all cells the best candidate of the method's set, which only a selection that knew the law would find, has a median error of 0.163 against 0.197 for the selected formula, and is within 0.2 of the law in 673 of 1{,}120 runs against 566: about a tenth of the runs are lost between the candidates and the selection.
+
+\emph{A second search.} In the 160 pairs of searches on the same sample the two selected formulas have the same form in 59 (37\%). The two selected functions are within 0.1 standard deviations of each other in 103 pairs (64\%) and within 0.2 in 124 (78\%), and the median distance is zero. The verdict of the report is the same in 123 pairs (77\%) and the amended verdict in 148 (92\%): positive in both searches in 56, in one in 12 and in neither in 92. In 16 pairs one of the two selected functions is within 0.2 of the law and the other is not. A repetition of the search thus changes the selected function by more than 0.1 in about a third of the runs and the amended verdict in one run in thirteen, which is why the protocol of Section~\ref{sec:limits} of the main paper asks for the search to be repeated.
+
+\subsection{Sensitivity to three tuning constants}
+\label{sec:supp-fifth-sens}
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Fifth evaluation: the output of the method when one tuning constant is changed, on the 320 runs of D1 and D9 at $n = 2{,}000$ on the laws outside the class. The saved fronts are scored again with the changed constant; nothing is searched. $K$ is the number of instruments, $w$ the weight of the structure term and $C$ the bound on the constants; the default is $K = 13$, $w = 0.5$, $C = 10$. Errors are in standard deviations of the law. The last column counts the runs in which the selected function is within 0.1 of the one selected at the default.}
+\label{tab:fifth-sens}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Selected function} & \multicolumn{2}{c}{Report positive} & \multicolumn{2}{c}{Amended positive} & \makecell[r]{Within 0.1\\of the} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Variant & Runs & $K$ & \makecell[r]{Median\\error} & \makecell[r]{within\\0.2} & \makecell[r]{within\\0.1} & Runs & \makecell[r]{within\\0.2} & Runs & \makecell[r]{within\\0.2} & default \\
+\midrule
+\input{sections/fifth-sens}
+\end{tabular}}
+\end{table}
+
+The number of instruments $K$, the weight $w$ of the structure term and the bound $C$ on the constants were set in the development experiments (Sections~\ref{sec:mc} and~\ref{sec:components}). Table~\ref{tab:fifth-sens} changes one of them at a time on the saved fronts of 320 runs of the fifth evaluation; its design was committed with the specification of that evaluation, no expectation was written down, and it is a description and not a test. The default row is computed again by the same script and reproduces the counts of the evaluation in those two cells (182 positive verdicts of the report, 112 amended, 100 of them within 0.2).
+
+Three things can be read from it. The aggregates are stable: over the seven variants the median error is between 0.186 and 0.203, the number of amended positive verdicts between 102 and 114, and the share of them within 0.2 between 88\% and 89\%. No variant is better than the default by more than the difference between two searches of the same sample (Section~\ref{sec:supp-fifth-sets}): doubling the bound on the constants or dropping the structure term changes the counts by a few runs in either direction, and halving the bound to 5 is the only change that lowers the number of runs within 0.2 by more than ten (159 against 171). And the selection in a given run is less stable than the aggregates: the selected function is more than 0.1 standard deviations from the default's in 38 runs at $K = 7$, in 52 at $K = 26$, in 40 at $w = 0$, in 20 at $w = 0.25$ and at $w = 1$, in 35 at $C = 5$ and in 8 at $C = 20$. That is the reason the protocol of the main paper asks for the selection to be repeated over the number of instruments. The grid of the pilot sieve, the trimming of the report's distance and the cap of its weight were not varied.
