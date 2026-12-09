@@ -9,7 +9,7 @@ are those of the revised paper (`paper/main.pdf`, 69 pages) and its supplement (
 
 1. **A fifth evaluation on new laws, specified before its data (Section 8).** Thirty-two laws outside the formula
    class, drawn from a seeded generator without screening, eight from each of four families of which three are new;
-   seven cells, of which three had not been used for the check; 1,420 searches. The method, the reduced-form check
+   seven cells, of which two had not been used for the check; 1,420 searches. The method, the reduced-form check
    and its threshold were not changed. The specification, with seven expectations, was committed before the first
    search. **Both primary expectations failed, and the paper says so in the abstract.** The amended verdict went
    with a function within 0.2 standard deviations of the law in 301 of 347 runs (87%, at least 90% expected), and
@@ -53,7 +53,7 @@ eight designs (heavy tails, heteroskedasticity, a weak instrument, two sample si
   4.4% to 5.0% of samples in D1, D2 and the weak-instrument design, with or without the guards; the envelope changes
   no rate by more than 0.1 points; the cap raises the rate to 7.4% (from 3.6%) under the heteroskedastic error, to
   6.0% (from 5.6%) under nonlinear confounding and to 6.6% (from 5.2%) with heavy tails at n = 8,000. Minimized over
-  the constants, as the report uses it, the statistic leaves the true form out in 0.9% to 3.8% of samples. Not done:
+  the constants, as the report uses it, the statistic leaves the true form out in 0.95% to 3.75% of samples. Not done:
   oracle starts and a more exhaustive minimization; a separate unguarded confidence set reported beside the guarded
   one in every run.
 - **M2 (concordance compares representative fits).** The wording was changed after round 3 (the verdict is
