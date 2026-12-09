@@ -3,15 +3,17 @@
 # Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the confirmatory evaluation;
 # Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14 is the
 # second evaluation specified in advance (laws outside the formula class, 708 new searches); Phase 15 is the
-# third (the report with a reduced-form check, 512 new searches); Phase 16, last, is the fourth (the amended report at
-# a larger sample and with an intermediate instrument, 384 new searches).
+# third (the report with a reduced-form check, 512 new searches); Phase 16 is the fourth (the amended report at
+# a larger sample and with an intermediate instrument, 384 new searches); Phase 17, last, is the fifth (the amended
+# report on thirty-two new laws with four baselines, 1,420 new searches), with the size of the report's test, the
+# sensitivity to three tuning constants and the functionals of the food-at-home Engel curve on ENIGH 2022.
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
 # About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-# about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15 and about 4 for Phase 16 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+# about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15, about 4 for Phase 16 and about 34 for Phase 17 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -178,4 +180,29 @@ step phase16-run          experiments/phase16.py --part run --workers 3
 step phase16-analyse      experiments/phase16.py --part analyse --workers 3
 step phase16-report       experiments/phase16.py --part report
 step phase16-tables       experiments/phase16_tables.py
-log "phase 16 done; all done"
+log "phase 16 done"
+
+# phase17-laws draws the thirty-two laws of the fifth evaluation again into experiments/phase17/laws.json. The draw is
+# seeded (20261220) and has no screening, so it gives the committed file; it takes seconds. If laws.json is in place
+# (it was not cleared, or the chain is resumed) the step stops with "the laws are drawn once", which is recorded as a
+# failure of the step, and the chain goes on with the file as it is. phase17-run makes 1,420 new searches (1,740 with
+# the distilled fronts of two cells) and scores them; phase17-analyse computes the check, the four baselines and the
+# other candidate sets and runs no search (it is slow at n = 8,000, where kernel IV takes minutes per run).
+# The size study (phase17-size-*) simulates its own samples and reads no record. The sensitivity study
+# (phase17-sens-*) reads the fronts of phase17/runs.jsonl, so it comes after phase17-run. phase17-enigh-search makes
+# three searches on data/enigh2022.csv; phase17-enigh-analyse also reads phase10/enigh.json and
+# phase12/apps_enigh.jsonl, so it comes after those phases. phase17-tables writes paper/sections/fifth-*.tex from the
+# files of all four and comes last.
+step phase17-laws           experiments/phase17.py --part laws
+step phase17-run            experiments/phase17.py --part run --workers 3
+step phase17-analyse        experiments/phase17.py --part analyse --workers 3
+step phase17-report         experiments/phase17.py --part report
+step phase17-size-run       experiments/phase17_size.py --part run --workers 1
+step phase17-size-report    experiments/phase17_size.py --part report
+step phase17-sens-run       experiments/phase17_sensitivity.py --part run --workers 3
+step phase17-sens-report    experiments/phase17_sensitivity.py --part report
+step phase17-enigh-search   experiments/phase17_enigh.py --part search
+step phase17-enigh-analyse  experiments/phase17_enigh.py --part analyse
+step phase17-enigh-report   experiments/phase17_enigh.py --part report
+step phase17-tables         experiments/phase17_tables.py
+log "phase 17 done; all done"

@@ -3,8 +3,10 @@ rem Reruns every experiment stage behind README section 12, in order (REPLICATIO
 rem Phases 2 to 11 are the experiments on which the method was developed; Phase 12 is the confirmatory evaluation;
 rem Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14 is the
 rem second evaluation specified in advance (laws outside the formula class, 708 new searches); Phase 15 is the
-rem third (the report with a reduced-form check, 512 new searches); Phase 16, last, is the fourth (the amended report at
-rem a larger sample and with an intermediate instrument, 384 new searches).
+rem third (the report with a reduced-form check, 512 new searches); Phase 16 is the fourth (the amended report at
+rem a larger sample and with an intermediate instrument, 384 new searches); Phase 17, last, is the fifth (the amended
+rem report on thirty-two new laws with four baselines, 1,420 new searches), with the size of the report's test, the
+rem sensitivity to three tuning constants and the functionals of the food-at-home Engel curve on ENIGH 2022.
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
 rem From a terminal:                     replication\run_all.cmd
@@ -12,7 +14,7 @@ rem Detached, so it survives the terminal closing:
 rem   powershell -Command "Start-Process cmd.exe -ArgumentList '/c','replication\run_all.cmd' -WindowStyle Hidden"
 rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experiments\phase4\logs\<step>.out.log and .err.log.
 rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-rem about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15 and about 4 for Phase 16 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+rem about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15, about 4 for Phase 16 and about 34 for Phase 17 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -169,4 +171,28 @@ rem paper\sections\fourth-results.tex.
 %PY% -u experiments\phase16.py --part analyse --workers 3 >> %LOGS%\phase16-analyse.out.log 2>> %LOGS%\phase16-analyse.err.log
 %PY% -u experiments\phase16.py --part report > %LOGS%\phase16-report.out.log 2> %LOGS%\phase16-report.err.log
 %PY% -u experiments\phase16_tables.py > %LOGS%\phase16-tables.out.log 2> %LOGS%\phase16-tables.err.log
-echo %date% %time% phase 16 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 16 done >> %LOGS%\run_all.out.log
+
+rem phase17-laws draws the thirty-two laws of the fifth evaluation again into experiments\phase17\laws.json. The draw is
+rem seeded (20261220) and has no screening, so it gives the committed file; it takes seconds. If laws.json is in place
+rem (it was not cleared, or the chain is resumed) the step stops with "the laws are drawn once" in its error log, and
+rem the chain goes on with the file as it is. phase17-run makes 1,420 new searches (1,740 with the distilled fronts of
+rem two cells) and scores them; phase17-analyse computes the check, the four baselines and the other candidate sets
+rem and runs no search (it is slow at n = 8,000, where kernel IV takes minutes per run). The size study
+rem (phase17-size-*) simulates its own samples and reads no record. The sensitivity study (phase17-sens-*) reads the
+rem fronts of phase17\runs.jsonl, so it comes after phase17-run. phase17-enigh-search makes three searches on
+rem data\enigh2022.csv; phase17-enigh-analyse also reads phase10\enigh.json and phase12\apps_enigh.jsonl, so it comes
+rem after those phases. phase17-tables writes paper\sections\fifth-*.tex from the files of all four and comes last.
+%PY% -u experiments\phase17.py --part laws > %LOGS%\phase17-laws.out.log 2> %LOGS%\phase17-laws.err.log
+%PY% -u experiments\phase17.py --part run --workers 3 >> %LOGS%\phase17-run.out.log 2>> %LOGS%\phase17-run.err.log
+%PY% -u experiments\phase17.py --part analyse --workers 3 >> %LOGS%\phase17-analyse.out.log 2>> %LOGS%\phase17-analyse.err.log
+%PY% -u experiments\phase17.py --part report > %LOGS%\phase17-report.out.log 2> %LOGS%\phase17-report.err.log
+%PY% -u experiments\phase17_size.py --part run --workers 1 >> %LOGS%\phase17-size-run.out.log 2>> %LOGS%\phase17-size-run.err.log
+%PY% -u experiments\phase17_size.py --part report > %LOGS%\phase17-size-report.out.log 2> %LOGS%\phase17-size-report.err.log
+%PY% -u experiments\phase17_sensitivity.py --part run --workers 3 >> %LOGS%\phase17-sens-run.out.log 2>> %LOGS%\phase17-sens-run.err.log
+%PY% -u experiments\phase17_sensitivity.py --part report > %LOGS%\phase17-sens-report.out.log 2> %LOGS%\phase17-sens-report.err.log
+%PY% -u experiments\phase17_enigh.py --part search >> %LOGS%\phase17-enigh-search.out.log 2>> %LOGS%\phase17-enigh-search.err.log
+%PY% -u experiments\phase17_enigh.py --part analyse >> %LOGS%\phase17-enigh-analyse.out.log 2>> %LOGS%\phase17-enigh-analyse.err.log
+%PY% -u experiments\phase17_enigh.py --part report > %LOGS%\phase17-enigh-report.out.log 2> %LOGS%\phase17-enigh-report.err.log
+%PY% -u experiments\phase17_tables.py > %LOGS%\phase17-tables.out.log 2> %LOGS%\phase17-tables.err.log
+echo %date% %time% phase 17 done; all done >> %LOGS%\run_all.out.log
