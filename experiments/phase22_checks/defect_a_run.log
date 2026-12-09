@@ -1,0 +1,11 @@
+round 0: 8 rows in 3s
+round 10: 88 rows in 55s
+round 20: 168 rows in 102s
+round 30: 248 rows in 182s
+round 40: 328 rows in 250s
+round 50: 408 rows in 319s
+round 60: 488 rows in 372s
+round 70: 568 rows in 417s
+round 80: 648 rows in 445s
+time budget reached before round 90
+720 rows written in 481s
