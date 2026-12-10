@@ -25,7 +25,12 @@ Formulas covered (all read from saved records; none is refitted):
   FES (budget shares): the 21 selections of the method and of the pool (phase12/apps_fes.jsonl);
   orange juice (log quantity; x = price in cents per ounce): the 22 selections of both sets (apps_oj.jsonl);
   schooling (log wage; x = years + 1): the selections and all scored candidates (ak_method.json, apps_ak.jsonl);
-  and, when their records exist, the selections and non-rejected forms of the other Phase 20 parts.
+  and, when their records exist, the selections and non-rejected forms of the other Phase 20 parts, and the
+    orange-juice selections of `phase20_oj.py` under each of its five covariances and both BIC conventions (source
+    "orange juice, covariances of Phase 20"; added after the first report, which had left them out). For a formula
+    with a pole inside the range of its sample the record also counts the observations below the pole and within
+    0.05 of it in the regressor. For every pole on the extended range the record gives whether it is inside the range
+    of the sample, those two counts and the largest absolute fitted value among the observations within 0.05 of it.
 The non-rejected candidates of the 24 ENIGH runs, the FES runs and the orange-juice runs other than the selection
 were not saved at their S minimizers and are not covered; the food-at-home cells of phase17 are.
 """
@@ -108,6 +113,19 @@ def formulas() -> list[dict]:
                 out.append(dict(source=f"Phase 20, {fname[:-6]}", label=f"{tag}, selected ({C.VERDICT[a['verdict']]})", expr=a["selected"]["expr"], x=x0, share=True))
                 for m in a["set"]:
                     out.append(dict(source=f"Phase 20, {fname[:-6]}", label=f"{tag}, non-rejected form", expr=m["fitted"], x=x0, share=True))
+    import phase20_oj as O20
+
+    xs: dict = {}
+    for unit, r in C.records(O20.PATH).items():
+        key = (r["brand"], r["spec"])
+        if key not in xs:
+            xs[key] = OJ.load(*key)["X"][:, 0]
+        for rule, name in O20.RULES:
+            if rule == "score_weeks" and not r["changed"]:
+                continue
+            a = r[rule]
+            out.append(dict(source="orange juice, covariances of Phase 20", expr=a["fitted"], x=xs[key], share=False,
+                            label=f"product {r['brand']}, {r['spec']}, {r['cov']}, {name} ({C.VERDICT[a['diagnostic']['verdict']]})"))
     return out
 
 
@@ -130,6 +148,11 @@ def check(f: dict) -> dict:
     rec["sample_nonfinite"] = int((~np.isfinite(vals)).sum())
     if f["share"]:
         rec["households_below_0"], rec["households_above_1"] = int((vals < 0).sum()), int((vals > 1).sum())
+    with np.errstate(all="ignore"):
+        fitted = np.abs(_fn(_canon(f["expr"]))(x))
+    rec["poles_in_sample"] = [dict(at=float(q["at"]), inside=bool(lo <= q["at"] <= hi), below=int((x < q["at"]).sum()), near=int((np.abs(x - q["at"]) <= 0.05).sum()),
+                                   max_abs_fitted_near=float(np.nanmax(fitted[np.abs(x - q["at"]) <= 0.05])) if (np.abs(x - q["at"]) <= 0.05).any() else None)
+                              for q in rec["reports"]["wide"].get("poles", [])]  # the poles on the extended range; "inside": within the range of the sample
     kinks = [k for k in rec["reports"]["sample"].get("kinks", []) if k["active"]]
     rec["kinks"] = [dict(at=k["at"], percentile=float(100 * np.mean(x <= k["at"])), left=k["left"], right=k["right"]) for k in kinks]
     rec["quartiles_near_kink"] = []

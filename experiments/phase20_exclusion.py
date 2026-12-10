@@ -1,6 +1,7 @@
 """Phase 20, part 1: sensitivity of the food-at-home application to a bounded violation of the exclusion restriction.
 
     python experiments/phase20_exclusion.py --part run --workers 2     # resumable -> phase20/exclusion.jsonl
+    python experiments/phase20_exclusion.py --part quad                 # resumable -> phase20/exclusion_quad.jsonl (see below)
     python experiments/phase20_exclusion.py --part report               # -> phase20/exclusion.md
     (--only lin:+1 sq:-0.5 ... restricts the units; --limit N)
 
@@ -47,6 +48,15 @@ The thresholds 0.01 and 0.05 are fixed here; they are about the width that Secti
 and half the narrowest width it quotes for the elasticity in the larger compositions (0.07).
 
 Measured time: one unit is one call of analyse_one, 316 s on this machine when it is not loaded (phase17's record).
+
+Part "quad" (added after the first report had been read; not in the list fixed above). In two rows of the report
+the S statistic of the quadratic equals that of the Working-Leser line to the digit printed. The line is nested in
+the quadratic, so the two minima coincide only if the S-minimizing coefficient of the squared term is zero. For
+each unit this part repeats the two tests of `phase6_engel.run_one` on the shifted outcome (two-step GMM from four
+starts, then `s_statistic` with the envelope 3 max|y|) and keeps what `analyse_one` does not: the constants at the
+S minimizer. It then minimizes the statistic of the quadratic again by Nelder-Mead with tight tolerances from two
+starts, its own S minimizer and the S minimizer of the line with a zero squared term, and records the lowest value.
+The values of S must reproduce those of the unit's analysis.
 """
 from __future__ import annotations
 
@@ -60,6 +70,7 @@ import phase20_common as C
 
 PATH = C.OUT / "exclusion.jsonl"
 MD = C.OUT / "exclusion.md"
+QUAD = C.OUT / "exclusion_quad.jsonl"
 GRID = (0.25, 0.5, 1.0, 2.0)
 DIRECTIONS = {"lin": "standardized log earnings", "sq": "its square, standardized"}
 TOL_SHARE, TOL_ELAST = 0.01, 0.05
@@ -94,6 +105,81 @@ def task(u: dict) -> dict:
     for m in a["set"]:
         m["curvature_quartiles"] = C.curvature(P17.of_expr(m["fitted"]), q)
     return dict(reduced_form_slope=slope, gamma_over_slope=u["gamma_pp"] / 100.0 / slope, analysis=a)
+
+
+def quad_task(u: dict) -> dict:
+    import phase17_enigh as P17
+    import phase6_engel as P6
+    import sympy as sp
+    from scipy.optimize import minimize
+
+    from symiv.expressions import parametrize, variables
+    from symiv.gmm import fit_gmm
+    from symiv.identification import ar_statistic, s_statistic
+
+    s = C.enigh()["S0"]
+    psi = directions(s["Z"])[u["direction"]]
+    y, X = s["y"] - u["gamma_pp"] / 100.0 * psi, s["X"]
+    crit = P17.criterion(s, "U")
+    envelope = 3 * float(np.max(np.abs(y)))
+    x0 = variables(1)[0]
+    out, kept = {}, {}
+    for key, (_, e) in P6.FORMS.items():
+        form = parametrize(e, 1)
+        fit = fit_gmm(form, X, y, crit, n_starts=4)
+        S, th = s_statistic(form, X, y, crit, fit.theta, envelope=envelope)
+        names = [str(sp.diff(form.form, c)) for c in form.params]  # "1", "x0", "x0**2": the term each constant multiplies
+        out[key] = dict(S=float(S), two_step=dict(zip(names, map(float, fit.theta))), s_minimizer=dict(zip(names, map(float, th))))
+        kept[key] = (form, names, np.asarray(th, float))
+    form, names, th = kept["quad"]
+    wl = out["wl"]["s_minimizer"]
+    from_line = np.array([wl.get(n, 0.0) for n in names])
+    best = (out["quad"]["S"], th)
+    for start in (th, from_line):
+        r = minimize(lambda t: ar_statistic(form, X, y, crit, t, envelope), start, method="Nelder-Mead", options=dict(xatol=1e-9, fatol=1e-9, maxfev=4000, maxiter=4000))
+        if r.fun < best[0]:
+            best = (float(r.fun), r.x)
+    out["quad"]["S_long"] = float(best[0])
+    out["quad"]["s_minimizer_long"] = dict(zip(names, map(float, best[1])))
+    assert str(x0**2) in names
+    return out
+
+
+def report_quad(w, rows: dict) -> None:
+    q = C.records(QUAD)
+    w("## The quadratic against the Working–Leser line\n")
+    w("In two rows above the S statistic of the quadratic equals that of the line to the digit printed (lin γ = -2; sq γ = +2). The line is nested in the quadratic, so the minima "
+      "coincide only where the S-minimizing coefficient of the squared term is zero. The table repeats the two tests of each unit and keeps the constants at the S minimizers "
+      "(written by `--part quad`). \"S, longer search\": the statistic of the quadratic minimized again with tight tolerances from its own minimizer and from the line's "
+      "minimizer with a zero squared term.\n")
+    if not q:
+        w("Not run.\n")
+        return
+    w("| Unit | S, line | S, quadratic | reproduce the analysis | S, longer search | Line minus quadratic | Coefficient of x0² at the S minimizer | at the two-step fit |")
+    w("|---|---|---|---|---|---|---|---|")
+    for d in DIRECTIONS:
+        for g in sorted({0.0} | {s * x for x in GRID for s in (1, -1)}):
+            key = "lin:+0" if g == 0 else f"{d}:{g:+g}"
+            if key not in q or (g == 0 and d != "lin"):
+                continue
+            r = q[key]
+            ok = "–"
+            if key in rows:
+                e = rows[key]["analysis"]["estimators"]
+                ok = "yes" if abs(e["wl"]["S"] - r["wl"]["S"]) < 1e-6 and abs(e["quad"]["S"] - r["quad"]["S"]) < 1e-6 else "no"
+            w(f"| {key} | {r['wl']['S']:.3f} | {r['quad']['S']:.3f} | {ok} | {r['quad']['S_long']:.3f} | {r['wl']['S'] - r['quad']['S_long']:.3f} | "
+              f"{r['quad']['s_minimizer_long']['x0**2']:+.5f} | {r['quad']['two_step']['x0**2']:+.5f} |")
+    w("")
+    gaps = {k: r["analysis"]["estimators"]["wl"]["S"] - r["analysis"]["estimators"]["quad"]["S"] for k, r in rows.items()}
+    small = sorted(gaps, key=gaps.get)[:2]
+    rest = min(v for k, v in gaps.items() if k not in small)
+    w("Line minus quadratic in the analyses of all " + str(len(gaps)) + " units: " + ", ".join(f"{k} {v:.2f}" for k, v in sorted(gaps.items(), key=lambda kv: kv[1])) + ".\n")
+    w(f"Reading. The S-minimizing coefficient of the squared term falls towards zero as γ moves to -2 in the linear direction and to +2 in the square direction (the last two "
+      f"columns; the two-step estimate of the same coefficient changes sign there), and at those two grid points the S-minimizing quadratic is, to the precision of the "
+      f"statistic, the line: the quadratic adds nothing to it ({', '.join(f'{k}: a difference of {gaps[k]:.3f}' for k in small)}). The equality is a property of the two nested "
+      f"tests at those values of γ and not a failure of the minimization or a constant at a bound: the values of the analysis are reproduced, the constants are interior, and the "
+      f"longer search from two starts does not lower the statistic of the quadratic. No other row is affected: in the other {len(gaps) - 2} units the statistic of the quadratic is "
+      f"below that of the line by at least {rest:.1f}. Both forms are rejected in every row either way.\n")
 
 
 def first_change(rows: dict, changed) -> dict:
@@ -160,6 +246,7 @@ def report() -> None:
                                                   for m in a["set"]) or "none"))
         w("")
 
+    report_quad(w, rows)
     w("## At which |γ| each conclusion first changes\n")
     b_share, b_el, b_sign = fs(base, "share_q50"), fs(base, "elast_q50"), base["selected"]["functionals"]["curvature_sign"]
     base_signs = [sorted({m["curvature_quartiles"]["signs"][j] for m in base["set"]}) for j in range(3)]
@@ -202,7 +289,7 @@ def report() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--part", required=True, choices=["run", "report"])
+    parser.add_argument("--part", required=True, choices=["run", "quad", "report"])
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--only", nargs="+", default=None)
     parser.add_argument("--limit", type=int, default=None)
@@ -213,6 +300,9 @@ def main() -> None:
     if args.part == "run":
         us = [u for u in units() if not args.only or u["unit"] in args.only]
         C.run_units(us, task, PATH, args.workers, args.limit)
+    elif args.part == "quad":
+        us = [u for u in units() if not args.only or u["unit"] in args.only]
+        C.run_units(us, quad_task, QUAD, args.workers, args.limit)
     else:
         report()
 

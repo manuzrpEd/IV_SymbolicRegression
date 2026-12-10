@@ -15,7 +15,8 @@ Written by `experiments/phase20_domain.py` with `symiv.domain`. Intervals of the
 | Phase 20, exclusion | 22 | 0 | 4 | 4 | 18 | 4 |
 | Phase 20, weighted | 7 | 0 | 2 | 2 | 5 | 2 |
 | Phase 20, stability | 22 | 0 | 5 | 5 | 17 | 5 |
-| all | 292 | 23 | 85 | 97 | 81 | 83 |
+| orange juice, covariances of Phase 20 | 128 | 2 | 6 | 9 | 9 | – |
+| all | 420 | 25 | 91 | 106 | 90 | 83 |
 
 ## Violations on the central interval (1st–99th percentile)
 
@@ -44,6 +45,8 @@ Written by `experiments/phase20_domain.py` with `symiv.domain`. Intervals of the
 | ENIGH food at home, phase17 | c4k2|W, non-rejected form at its S minimizer | `0.947 - 0.01694*x0**2` | [4.34, 7.48] | share below 0 on [7.477, 7.477] | 38 below 0, 0 above 1, 0 non-finite of 3724 |
 | schooling | 30 within-cohort QOB contrasts (AK Table V): candidate 5 | `0.3519/(x0 - 8.089)` | [5, 21] | denominator x0 - 8.08940028660498 is zero at 8.0894 | 0 non-finite of 329509 |
 | schooling | 3 overall QOB contrasts: candidate 8 | `0.5219/(x0 - 6.04)` | [5, 21] | denominator x0 - 6.04033090467795 is zero at 6.0403 | 0 non-finite of 329509 |
+| orange juice, covariances of Phase 20 | product 4, promo, indep, ln n (rejected) | `-0.0515*x0/(x0 - 2.358)` | [2.33, 4.78] | denominator x0 - 2.35777040552495 is zero at 2.3578 | 0 non-finite of 9649 |
+| orange juice, covariances of Phase 20 | product 4, cross, indep, ln n (rejected) | `0.005137/(-0.0268 + exp(-1.35421617892875*x0))` | [2.33, 4.78] | denominator -0.0268044928175292 + exp(-1.35421617892875*x0) is zero at 2.6725 | 0 non-finite of 9649 |
 
 ## Violations on the sample range that are not on the central interval
 
@@ -111,6 +114,10 @@ Written by `experiments/phase20_domain.py` with `symiv.domain`. Intervals of the
 | Phase 20, stability | analyse:5, non-rejected form | `Max(0.1037, -0.009962*x0**2 - 0.3679*log(x0) + 1.341)` | [1.51, 9.74] | share above 1 on [1.512, 2.212] | 0 below 0, 2 above 1, 0 non-finite of 32007 |
 | Phase 20, stability | analyse:pooled, non-rejected form | `2.212 - 1.056*log(Max(4.73272019842707, x0))` | [1.51, 9.74] | share below 0 on [8.122, 9.743] | 46 below 0, 0 above 1, 0 non-finite of 32007 |
 | Phase 20, stability | analyse:pooled, non-rejected form | `Max(0.1037, -0.009962*x0**2 - 0.3679*log(x0) + 1.341)` | [1.51, 9.74] | share above 1 on [1.512, 2.212] | 0 below 0, 2 above 1, 0 non-finite of 32007 |
+| orange juice, covariances of Phase 20 | product 3, promo, indep, ln n (rejected) | `-0.02731/(x0 - 2.408)` | [1.95, 5.23] | denominator x0 - 2.40749589934108 is zero at 2.4075 | 0 non-finite of 9649 |
+| orange juice, covariances of Phase 20 | product 9, promo, indep, ln n (rejected) | `-0.02631/(x0 - 1.553)` | [1.08, 4.81] | denominator x0 - 1.55284643415208 is zero at 1.5528 | 0 non-finite of 9649 |
+| orange juice, covariances of Phase 20 | product 8, cross, indep, ln n (rejected) | `-0.06773/(x0 - 1.549)` | [1.42, 4.2] | denominator x0 - 1.54926192807922 is zero at 1.5493 | 0 non-finite of 9649 |
+| orange juice, covariances of Phase 20 | product 8, cross, hac8, ln weeks (discordant) | `0.04081/(x0 - 1.545)` | [1.42, 4.2] | denominator x0 - 1.54544589768253 is zero at 1.5454 | 0 non-finite of 9649 |
 
 ## Violations on the wide interval that are not on the sample range
 
@@ -128,6 +135,9 @@ Written by `experiments/phase20_domain.py` with `symiv.domain`. Intervals of the
 | FES | fuel, nokids, method (concordant) | `0.1147/(x0 - 3.366)` | [3.28, 7.28] | denominator x0 - 3.36554018228408 is zero at 3.3655; share below 0 on [3.275, 3.365]; share above 1 on [3.366, 3.479] | 0 below 0, 0 above 1, 0 non-finite of 628 |
 | FES | leisure, kids, method (discordant) | `0.0004845*exp(x0)` | [4.16, 7.73] | share above 1 on [7.632, 7.726] | 0 below 0, 0 above 1, 0 non-finite of 1027 |
 | FES | leisure, kids, pool (discordant) | `0.0004845*exp(x0)` | [4.16, 7.73] | share above 1 on [7.632, 7.726] | 0 below 0, 0 above 1, 0 non-finite of 1027 |
+| orange juice, covariances of Phase 20 | product 8, promo, hac4, ln n (discordant) | `0.06529/(x0 - 1.419)` | [1.14, 4.48] | denominator x0 - 1.41914669051722 is zero at 1.4191 | 0 non-finite of 9649 |
+| orange juice, covariances of Phase 20 | product 8, promo, hac8, ln n (discordant) | `0.1069/(x0 - 1.417)` | [1.14, 4.48] | denominator x0 - 1.41685529705438 is zero at 1.4169 | 0 non-finite of 9649 |
+| orange juice, covariances of Phase 20 | product 8, promo, hac13, ln n (discordant) | `0.1412/(x0 - 1.415)` | [1.14, 4.48] | denominator x0 - 1.41450360521938 is zero at 1.4145 | 0 non-finite of 9649 |
 
 ## Active kinks of max/min terms
 
@@ -228,9 +238,18 @@ The percentile is the share of the run's sample at or below the kink. Left and r
 | Phase 20, stability | analyse:pooled, non-rejected form | `2.212 - 1.056*log(Max(4.73272019842707, x0))` | 4.733 (3.7) | 0 | -0.2232 |
 | Phase 20, stability | analyse:pooled, non-rejected form | `Max(0.114, -0.3551*x0 + log(x0) + 0.664)` | 7.049 (96.9) | -0.2132 | -2.706e-12 |
 | Phase 20, stability | analyse:pooled, non-rejected form | `Max(0.1037, -0.009962*x0**2 - 0.3679*log(x0) + 1.341)` | 7.172 (97.8) | -0.1942 | -1.52e-11 |
+| orange juice, covariances of Phase 20 | product 1, promo, week, ln n (discordant) | `Max(-0.3173, 4.071 - x0)` | 4.388 (40.6) | -1 | -2.776e-13 |
+| orange juice, covariances of Phase 20 | product 1, promo, hac8, ln n (discordant) | `Max(-0.2853, 4.022 - x0)` | 4.307 (38.6) | -1 | 0 |
+| orange juice, covariances of Phase 20 | product 1, promo, indep, ln n (rejected) | `Max(0.6809 - 0.1875*x0, 3.981 - x0)` | 4.062 (32.8) | -1 | -0.1875 |
+| orange juice, covariances of Phase 20 | product 1, promo, hac4, ln n (discordant) | `Max(-0.2898, 4.028 - x0)` | 4.318 (38.6) | -1 | -2.748e-11 |
+| orange juice, covariances of Phase 20 | product 1, promo, hac13, ln n (discordant) | `Max(-0.2708, 4.011 - x0)` | 4.282 (38.3) | -1 | -3.83e-11 |
+| orange juice, covariances of Phase 20 | product 3, promo, indep, ln weeks (rejected) | `(4.885 - x0)*Max(3.227 - x0, x0 - 4.241)` | 3.734 (4.5) | -0.6439 | 1.658 |
+| orange juice, covariances of Phase 20 | product 3, cross, indep, ln n (concordant) | `(4.649 - x0)*Max(3.496 - x0, x0 - 3.751)` | 3.623 (4.4) | -0.8985 | 1.154 |
+| orange juice, covariances of Phase 20 | product 7, cross, indep, ln weeks (rejected) | `0.8686*Max(-0.1235, 6.305 - 2.0*x0)` | 3.214 (31.4) | -1.737 | -1.277e-11 |
+| orange juice, covariances of Phase 20 | product 10, cross, indep, ln n (rejected) | `4.936 - 5.004*Max(0.7009, log(x0))` | 2.016 (7.0) | -6.661e-12 | -2.483 |
 
 ## Quartiles within 0.01 of an active kink
 
-0 of 292 formulas have a quartile of the regressor within 0.01 of an active kink; for these the derivative and the elasticity at that quartile are not defined, and the two one-sided values are:
+0 of 420 formulas have a quartile of the regressor within 0.01 of an active kink; for these the derivative and the elasticity at that quartile are not defined, and the two one-sided values are:
 
 

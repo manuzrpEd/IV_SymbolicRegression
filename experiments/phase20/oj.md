@@ -145,6 +145,79 @@ Runs in which the two BIC conventions select different forms: independent store-
 | Dominick's 128 oz | cross | hac8 | `1.0 - log(x0)` | 8.1 | 2.5 (12.6) | discordant | 20 of 20 | 0.97 | -1.00 | 0.6 | 0.8 |
 | Dominick's 128 oz | cross | hac13 | `1.58 - 0.557*x0` | 2.0 | 1.0 (12.6) | discordant | 19 of 19 | 0.92 | -1.56 | 0.6 | 1.0 |
 
+## Audit: J against S, and the rejections minimized again
+
+J and S use the same covariance estimator (one criterion object per unit) and are different statistics: J is evaluated at the constants of the selection step with the pilot weight (the variance of the moments at the residuals of the cross-validated sieve 2SLS fit, one weight for every candidate); S is the minimum over the constants of the statistic whose variance is evaluated at the formula's own residuals, with the report's guards (fitted values within 3 max|y|; residuals winsorized inside the variance), searched from three starts. For every unit in which a selection is reported as rejected, the table gives both, the statistic with the formula's own residuals at the constants of the selection step (without and with the guards), and S minimized again from 24 more starts with the same guards. "sd": the standard deviation of the sieve residuals that the pilot weight uses, over that of the outcome.
+
+Units audited: 20 of 20.
+
+| Product | Controls | Covariance | BIC term | Selected | sd | J (pilot weight) | Own residuals, same constants: no guards | with guards | S of the report | reproduced | a constant at the bound | S from more starts | Verdict of the report | after the audit |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Tropicana Premium 64 oz | promo | indep | ln n, ln weeks | `Max(0.681 - 0.188*x0, 3.98 - x0)` | 0.65 | 10.0 | 27.2 | 27.3 | 26.7 | yes | no | 26.7 | rejected | rejected |
+| Tropicana Premium 96 oz | promo | indep | ln n | `1.57 - log(x0)` | 0.91 | 98.0 | 173.0 | 173.4 | 173.2 | yes | no | 173.2 | rejected | rejected |
+| Tropicana Premium 96 oz | promo | indep | ln weeks | `-0.949 + 4.54/x0` | 0.91 | 89.3 | 164.6 | 165.0 | 163.9 | yes | no | 163.9 | rejected | rejected |
+| Florida's Natural 64 oz | promo | indep | ln n | `-0.0273/(x0 - 2.41)` | 0.98 | 37.7 | 35.5 | inf | 43.5 | yes | no | 43.5 | rejected | rejected |
+| Florida's Natural 64 oz | promo | indep | ln weeks | `(4.89 - x0)*Max(3.23 - x0, x0 - 4.24)` | 0.98 | 22.0 | 23.8 | 23.9 | 23.7 | yes | no | 23.7 | rejected | rejected |
+| Tropicana 64 oz | promo | indep | ln n, ln weeks | `-0.0515*x0/(x0 - 2.36)` | 0.87 | 22.4 | 12.7 | inf | 87.7 | yes | no | 76.0 | rejected | rejected |
+| Minute Maid 64 oz | promo | indep | ln n, ln weeks | `2.8 - 2.27*log(x0)` | 0.84 | 11.5 | 27.4 | 27.4 | 26.7 | yes | no | 26.7 | rejected | rejected |
+| Minute Maid 96 oz | promo | indep | ln n, ln weeks | `0.365*x0**2 - 3.48*x0 + 8.07` | 1.02 | 35.7 | 45.7 | 45.7 | 40.2 | yes | yes | 40.2 | rejected | rejected |
+| Citrus Hill 64 oz | promo | indep | ln n, ln weeks | `0.576*x0**2 - 4.3*x0 + 7.85` | 0.88 | 58.8 | 58.3 | 58.4 | 56.9 | yes | no | 56.9 | rejected | rejected |
+| Citrus Hill 64 oz | promo | hac4 | ln n, ln weeks | `3.74/x0**3.71` | 0.88 | 4.6 | 10.3 | 20.2 | 19.9 | yes | yes | 2.3 | rejected | discordant |
+| Tree Fresh 64 oz | promo | indep | ln n, ln weeks | `0.982*x0**2 - 6.34*x0 + 10.0` | 1.14 | 137.0 | 157.4 | 159.2 | 136.7 | yes | yes | 136.7 | rejected | rejected |
+| Florida Gold 64 oz | promo | indep | ln n, ln weeks | `-0.0263/(x0 - 1.55)` | 3.82 | 16.2 | 459.2 | 460.5 | 445.6 | yes | no | 417.0 | rejected | rejected |
+| Dominick's 64 oz | promo | indep | ln n, ln weeks | `3.43 - 1.26*x0` | 0.77 | 300.4 | 297.0 | 297.4 | 297.2 | yes | no | 297.2 | rejected | rejected |
+| Dominick's 128 oz | promo | indep | ln n | `1.35 - 1.3*log(x0)` | 0.86 | 22.3 | 19.4 | 19.4 | 19.3 | yes | no | 19.3 | rejected | rejected |
+| Tropicana Premium 64 oz | cross | indep | ln n, ln weeks | `4.43 - 2.99*log(x0)` | 0.67 | 23.8 | 24.8 | 24.8 | 24.7 | yes | no | 24.7 | rejected | rejected |
+| Tropicana Premium 96 oz | cross | indep | ln n, ln weeks | `-1.84 + 8.82/x0` | 0.89 | 29.8 | 90.3 | 90.4 | 77.5 | yes | yes | 77.5 | rejected | rejected |
+| Tropicana 64 oz | cross | indep | ln n, ln weeks | `0.00514/(-0.0268 + exp(-1.35421617892875*x0))` | 0.78 | 10.1 | 4.3 | inf | 352.3 | yes | no | 229.6 | rejected | rejected |
+| Citrus Hill 64 oz | cross | indep | ln n | `-2.46 + 8.67/x0` | 1.26 | 41.9 | 142.9 | 143.2 | 128.8 | yes | no | 128.8 | rejected | rejected |
+| Citrus Hill 64 oz | cross | indep | ln weeks | `0.869*Max(-0.123, 6.31 - 2.0*x0)` | 1.26 | 32.8 | 97.2 | 97.4 | 92.8 | yes | no | 92.8 | rejected | rejected |
+| Citrus Hill 64 oz | cross | week | ln n, ln weeks | `3.6 - x0` | 1.26 | 6.5 | 21.0 | 21.0 | 20.9 | yes | no | 20.9 | rejected | rejected |
+| Tree Fresh 64 oz | cross | indep | ln n, ln weeks | `-0.0677/(x0 - 1.55)` | 1.26 | 25.6 | 31.2 | inf | 44.3 | yes | no | 44.3 | rejected | rejected |
+| Florida Gold 64 oz | cross | indep | ln n, ln weeks | `4.95 - 1.53*x0` | 1.94 | 6.9 | 19.3 | 20.9 | 20.1 | yes | no | 20.1 | rejected | rejected |
+| Dominick's 64 oz | cross | indep | ln n, ln weeks | `4.94 - 5.0*Max(0.701, log(x0))` | 0.99 | 34.0 | 61.8 | 62.1 | 59.5 | yes | no | 59.5 | rejected | rejected |
+
+Counts of the verdicts after the audit (a rejection that the larger search overturns becomes the verdict that the other statistics of the report give):
+
+| Covariance | BIC term | Rejected in the report | Still rejected after the audit | Overturned |
+|---|---|---|---|---|
+| independent store-weeks | ln n | 18 | 18 | 0 |
+| independent store-weeks | ln weeks | 17 | 17 | 0 |
+| clusters = weeks | ln n | 1 | 1 | 0 |
+| clusters = weeks | ln weeks | 1 | 1 | 0 |
+| Bartlett, 4 lags | ln n | 1 | 0 | 1 |
+| Bartlett, 4 lags | ln weeks | 1 | 0 | 1 |
+| Bartlett, 8 lags | ln n | 0 | 0 | 0 |
+| Bartlett, 8 lags | ln weeks | 0 | 0 | 0 |
+| Bartlett, 13 lags | ln n | 0 | 0 | 0 |
+| Bartlett, 13 lags | ln weeks | 0 | 0 | 0 |
+
+Overturned: Citrus Hill 64 oz, promo, Bartlett, 4 lags (ln n): discordant; Citrus Hill 64 oz, promo, Bartlett, 4 lags (ln weeks): discordant. In these the report's search had stopped with a constant at the bound of the cube; the verdict after the audit is the one the report gives when the selection passes and a non-rejected candidate is more than 0.2 standard deviations away.
+
+## Domain of the selections under each covariance
+
+`symiv.domain.check_domain` on the selection of every unit (both BIC conventions), on the central interval of prices (1st to 99th percentile), on the range of the sample and on that range extended by 10% on each side; written by `phase20_domain.py`. A violation is a pole, an invalid operation or a non-finite value.
+
+| Covariance | Selections checked | Violation on the central interval | on the sample range | on the extended range | With an active kink |
+|---|---|---|---|---|---|
+| independent store-weeks | 26 | 2 | 5 | 5 | 5 |
+| clusters = weeks | 24 | 0 | 0 | 0 | 1 |
+| Bartlett, 4 lags | 26 | 0 | 0 | 1 | 1 |
+| Bartlett, 8 lags | 27 | 0 | 1 | 2 | 1 |
+| Bartlett, 13 lags | 25 | 0 | 0 | 1 | 1 |
+
+| Run | Formula | Prices: minimum, 1st percentile, 99th percentile, maximum | Smallest interval with a violation | Violations | Store-weeks with a price below the pole / within 0.05 of it |
+|---|---|---|---|---|---|
+| product 3, promo, indep, ln n (rejected) | `-0.02731/(x0 - 2.408)` | 1.95, 2.95, 5.23, 5.23 | sample | denominator x0 - 2.40749589934108 is zero at 2.4075 | pole at 2.407 (inside the range of the sample): 9 below, 79 within 0.05 (of 9649), largest |fitted value| among these 21.9 |
+| product 4, promo, indep, ln n (rejected) | `-0.0515*x0/(x0 - 2.358)` | 1.55, 2.33, 4.78, 4.78 | central | denominator x0 - 2.35777040552495 is zero at 2.3578 | pole at 2.358 (inside the range of the sample): 476 below, 481 within 0.05 (of 9649), largest |fitted value| among these 75.7 |
+| product 8, promo, hac4, ln n (discordant) | `0.06529/(x0 - 1.419)` | 1.42, 2.33, 4.2, 4.2 | wide | denominator x0 - 1.41914669051722 is zero at 1.4191 | pole at 1.419 (outside the range of the sample): 0 below, 9 within 0.05 (of 9649), largest |fitted value| among these 23.9 |
+| product 8, promo, hac8, ln n (discordant) | `0.1069/(x0 - 1.417)` | 1.42, 2.33, 4.2, 4.2 | wide | denominator x0 - 1.41685529705438 is zero at 1.4169 | pole at 1.417 (outside the range of the sample): 0 below, 9 within 0.05 (of 9649), largest |fitted value| among these 21.3 |
+| product 8, promo, hac13, ln n (discordant) | `0.1412/(x0 - 1.415)` | 1.42, 2.33, 4.2, 4.2 | wide | denominator x0 - 1.41450360521938 is zero at 1.4145 | pole at 1.415 (outside the range of the sample): 0 below, 9 within 0.05 (of 9649), largest |fitted value| among these 19.2 |
+| product 9, promo, indep, ln n (rejected) | `-0.02631/(x0 - 1.553)` | 1.08, 1.62, 4.81, 4.81 | sample | denominator x0 - 1.55284643415208 is zero at 1.5528 | pole at 1.553 (inside the range of the sample): 96 below, 90 within 0.05 (of 9649), largest |fitted value| among these 4.41 |
+| product 4, cross, indep, ln n (rejected) | `0.005137/(-0.0268 + exp(-1.35421617892875*x0))` | 1.55, 2.33, 4.78, 4.78 | central | denominator -0.0268044928175292 + exp(-1.35421617892875*x0) is zero at 2.6725 | pole at 2.673 (inside the range of the sample): 1109 below, 544 within 0.05 (of 9649), largest |fitted value| among these 215 |
+| product 8, cross, indep, ln n (rejected) | `-0.06773/(x0 - 1.549)` | 1.42, 2.33, 4.2, 4.2 | sample | denominator x0 - 1.54926192807922 is zero at 1.5493 | pole at 1.549 (inside the range of the sample): 25 below, 16 within 0.05 (of 9649), largest |fitted value| among these 28.4 |
+| product 8, cross, hac8, ln weeks (discordant) | `0.04081/(x0 - 1.545)` | 1.42, 2.33, 4.2, 4.2 | sample | denominator x0 - 1.54544589768253 is zero at 1.5454 | pole at 1.545 (inside the range of the sample): 9 below, 16 within 0.05 (of 9649), largest |fitted value| among these 28.6 |
+
 ## Cross-check: moving-block bootstrap of weeks
 
 Anderson–Rubin statistic at the constants that minimize S under week clustering, with the variance of the moments from each estimator; rejections at the 5% level (critical value 12.6) over 22 runs. At fixed constants the statistic bounds the S statistic from above.

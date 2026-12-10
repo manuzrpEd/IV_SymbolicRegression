@@ -60,6 +60,21 @@ Non-rejected forms at their S minimizers:
 - γ = +1: none
 - γ = +2: none
 
+## The quadratic against the Working–Leser line
+
+In two rows above the S statistic of the quadratic equals that of the line to the digit printed (lin γ = -2; sq γ = +2). The line is nested in the quadratic, so the minima coincide only where the S-minimizing coefficient of the squared term is zero. The table repeats the two tests of each unit and keeps the constants at the S minimizers (written by `--part quad`). "S, longer search": the statistic of the quadratic minimized again with tight tolerances from its own minimizer and from the line's minimizer with a zero squared term.
+
+| Unit | S, line | S, quadratic | reproduce the analysis | S, longer search | Line minus quadratic | Coefficient of x0² at the S minimizer | at the two-step fit |
+|---|---|---|---|---|---|---|---|
+| lin:-2 | 192.757 | 192.757 | yes | 192.757 | 0.000 | -0.00003 | -0.00341 |
+| lin:-1 | 106.321 | 103.246 | yes | 103.246 | 3.075 | +0.00694 | +0.00649 |
+| sq:+1 | 132.294 | 130.000 | yes | 130.000 | 2.294 | +0.00631 | +0.00287 |
+| sq:+2 | 227.815 | 227.794 | yes | 227.794 | 0.022 | +0.00066 | -0.01049 |
+
+Line minus quadratic in the analyses of all 17 units: lin:-2 0.00, sq:+2 0.02, sq:+1 2.29, lin:-1 3.08, sq:+0.5 6.44, lin:-0.5 7.98, sq:+0.25 10.45, lin:-0.25 11.67, lin:+0 16.31, lin:+0.25 21.97, sq:-0.25 24.52, lin:+0.5 28.66, sq:-0.5 35.36, lin:+1 44.89, sq:-1 63.23, lin:+2 84.94, sq:-2 129.72.
+
+Reading. The S-minimizing coefficient of the squared term falls towards zero as γ moves to -2 in the linear direction and to +2 in the square direction (the last two columns; the two-step estimate of the same coefficient changes sign there), and at those two grid points the S-minimizing quadratic is, to the precision of the statistic, the line: the quadratic adds nothing to it (lin:-2: a difference of 0.000, sq:+2: a difference of 0.022). The equality is a property of the two nested tests at those values of γ and not a failure of the minimization or a constant at a bound: the values of the analysis are reproduced, the constants are interior, and the longer search from two starts does not lower the statistic of the quadratic. No other row is affected: in the other 15 units the statistic of the quadratic is below that of the line by at least 2.3. Both forms are rejected in every row either way.
+
 ## At which |γ| each conclusion first changes
 
 Smallest |γ| of the grid (0.25, 0.5, 1, 2 percentage points) at which the statement becomes true; "never": at none of the four.

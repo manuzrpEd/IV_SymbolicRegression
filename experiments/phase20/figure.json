@@ -4,8 +4,21 @@
   7.442297050917583
  ],
  "selected": {
+  "expr": "x0/(0.0359311691626211*exp(x0) + 4.46436533635995)",
+  "source": "five searches pooled (phase20 stability): selected",
+  "kinks": [],
+  "share_range": [
+   0.11312739087086579,
+   0.6014598502613727
+  ],
+  "elasticity_range": [
+   0.20222815468983768,
+   0.8499706276854117
+  ]
+ },
+ "saved": {
   "expr": "Max(0.114691173315328, -0.354897045466352*x0 + log(x0) + 0.66305477140621)",
-  "source": "phase17, unweighted: selected",
+  "source": "saved single search (phase17, unweighted): selected",
   "kinks": [
    7.04702870063813
   ],
@@ -20,8 +33,23 @@
  },
  "others": [
   {
+   "expr": "Max(0.114047956276179, -0.355055974409879*x0 + log(x0) + 0.66395406404019)",
+   "source": "saved search, unweighted; search 5; five searches pooled",
+   "kinks": [
+    7.049010820953086
+   ],
+   "share_range": [
+    0.114047956276179,
+    0.5914328262480886
+   ],
+   "elasticity_range": [
+    -0.8432441752261828,
+    1.0
+   ]
+  },
+  {
    "expr": "Max(0.110159070846967, -0.356456899566753*x0 + log(x0) + 0.67964085344969)",
-   "source": "phase17, weighted moments",
+   "source": "saved search, weighted moments",
    "kinks": [
     7.094120158518699
    ],
@@ -36,7 +64,7 @@
   },
   {
    "expr": "Max(0.135027074398957, -0.530382491903858*x0 + 1.9625345155222*log(x0))",
-   "source": "phase17, weighted moments",
+   "source": "saved search, weighted moments",
    "kinks": [
     6.883760284627007
    ],
@@ -51,7 +79,7 @@
   },
   {
    "expr": "-0.765479059248961 + 6.48644916128505/Max(4.95354572985356, x0)",
-   "source": "the pool's selection of the paper",
+   "source": "selection of the pool of four sources",
    "kinks": [
     4.953545729853559
    ],
@@ -66,7 +94,7 @@
   },
   {
    "expr": "x0/(0.0359793039620048*exp(x0) + 4.45205581602821)",
-   "source": "phase20 stability, 1",
+   "source": "search 1; five searches pooled",
    "kinks": [],
    "share_range": [
     0.11300742019389004,
@@ -79,7 +107,7 @@
   },
   {
    "expr": "x0/(Max(3.75947946062777, 0.0367296284264922*exp(x0)) + 4.18099887924821)",
-   "source": "phase20 stability, 1",
+   "source": "search 1; five searches pooled",
    "kinks": [
     4.628452042046494
    ],
@@ -94,7 +122,7 @@
   },
   {
    "expr": "x0/(0.0347906200253789*exp(x0) + Max(4.6608551362294, x0 - 1.04795083167266))",
-   "source": "phase20 stability, 1",
+   "source": "search 1; five searches pooled",
    "kinks": [
     5.708805967902059
    ],
@@ -109,7 +137,7 @@
   },
   {
    "expr": "x0/(0.0324849048944778*exp(x0) + Max(5.04460012000569, 2.52225698726082*x0 - 9.14780870539247))",
-   "source": "phase20 stability, 1",
+   "source": "search 1; five searches pooled",
    "kinks": [
     5.6268686724151795
    ],
@@ -124,7 +152,7 @@
   },
   {
    "expr": "Max(0.106780067304147, log(0.739551591588788**x0*(x0 + 2.44851547331046)))",
-   "source": "phase20 stability, 2",
+   "source": "search 2; five searches pooled",
    "kinks": [
     7.137810630092659
    ],
@@ -139,7 +167,7 @@
   },
   {
    "expr": "2.21210393505454 - 1.05618773176567*log(Max(4.73272019918672, x0))",
-   "source": "phase20 stability, 4",
+   "source": "search 4; five searches pooled",
    "kinks": [
     4.732720199186719
    ],
@@ -153,23 +181,8 @@
    ]
   },
   {
-   "expr": "Max(0.114047956301338, -0.355055974431346*x0 + log(x0) + 0.663954064163715)",
-   "source": "phase20 stability, 5",
-   "kinks": [
-    7.049010820704694
-   ],
-   "share_range": [
-    0.114047956301338,
-    0.5914328262785412
-   ],
-   "elasticity_range": [
-    -0.8432441758591014,
-    1.0
-   ]
-  },
-  {
    "expr": "Max(0.103676743375818, -0.00996163557198704*x0**2 - 0.367908654373801*log(x0) + 1.34095174383757)",
-   "source": "phase20 stability, 5",
+   "source": "search 5; five searches pooled",
    "kinks": [
     7.172126604759502
    ],
@@ -179,124 +192,6 @@
    ],
    "elasticity_range": [
     -0.8518618575000039,
-    1.0
-   ]
-  },
-  {
-   "expr": "x0/(0.0359793039584134*exp(x0) + 4.45205581820236)",
-   "source": "phase20 stability, pooled",
-   "kinks": [],
-   "share_range": [
-    0.11300742020067697,
-    0.6021810680883616
-   ],
-   "elasticity_range": [
-    0.20196927496674777,
-    0.8490035701767749
-   ]
-  },
-  {
-   "expr": "x0/(Max(3.75947899438037, 0.0367296239850241*exp(x0)) + 4.18099992072777)",
-   "source": "phase20 stability, pooled",
-   "kinks": [
-    4.6284520389506625
-   ],
-   "share_range": [
-    0.11130132899604162,
-    0.582738337117562
-   ],
-   "elasticity_range": [
-    0.19689496861798406,
-    1.2306483425989385
-   ]
-  },
-  {
-   "expr": "x0/(0.0347906284530503*exp(x0) + Max(4.66085372123298, x0 - 1.04795217427898))",
-   "source": "phase20 stability, pooled",
-   "kinks": [
-    5.70880589551196
-   ],
-   "share_range": [
-    0.11315584463969368,
-    0.592469494944087
-   ],
-   "elasticity_range": [
-    0.216385026908269,
-    0.8675638243740529
-   ]
-  },
-  {
-   "expr": "x0/(0.0324849043692405*exp(x0) + Max(5.04460013932787, 2.52225762401746*x0 - 9.14781226899892))",
-   "source": "phase20 stability, pooled",
-   "kinks": [
-    5.626868672408284
-   ],
-   "share_range": [
-    0.11438344332324188,
-    0.5761211419980289
-   ],
-   "elasticity_range": [
-    0.24350996542078507,
-    0.900981803693959
-   ]
-  },
-  {
-   "expr": "Max(0.106780067310905, log(0.739551591586512**x0*(x0 + 2.44851547345486)))",
-   "source": "phase20 stability, pooled",
-   "kinks": [
-    7.137810630023445
-   ],
-   "share_range": [
-    0.106780067310905,
-    0.6064839949924365
-   ],
-   "elasticity_range": [
-    -0.8257754459905611,
-    1.0
-   ]
-  },
-  {
-   "expr": "2.21210393456786 - 1.0561877314942*log(Max(4.73272019842707, x0))",
-   "source": "phase20 stability, pooled",
-   "kinks": [
-    4.732720198427069
-   ],
-   "share_range": [
-    0.09214552465895842,
-    0.5702599665379846
-   ],
-   "elasticity_range": [
-    -0.5401388317580276,
-    1.0
-   ]
-  },
-  {
-   "expr": "Max(0.114047956241958, -0.355055974367135*x0 + log(x0) + 0.663954063793409)",
-   "source": "phase20 stability, pooled",
-   "kinks": [
-    7.049010821369345
-   ],
-   "share_range": [
-    0.114047956241958,
-    0.591432826186629
-   ],
-   "elasticity_range": [
-    -0.8432441739965961,
-    1.0
-   ]
-  },
-  {
-   "expr": "Max(0.103676628714639, -0.00996171216709313*x0**2 - 0.367902985859125*log(x0) + 1.34094440173474)",
-   "source": "phase20 stability, pooled",
-   "kinks": [
-    7.17212660822096
-   ],
-   "share_range": [
-    0.103676628714639,
-    0.6140268873235127
-   ],
-   "elasticity_range": [
-    -0.8518667661450801,
     1.0
    ]
   }
@@ -324,8 +219,8 @@
   }
  },
  "elasticity_axis": [
-  -1.2584932483787121,
-  1.5553189849003712
+  -1.2584932483785605,
+  1.5553189848992086
  ],
  "clipped": [],
  "quartiles": [

@@ -7,17 +7,25 @@ NOT PRE-SPECIFIED: a display of results already seen. No existing figure is over
 
 All 32,007 households, unweighted. Horizontal axis: log expenditure between its 1st and 99th percentiles (the
 central 98% of the sample). Three panels on that axis:
-  upper:  the budget share. The formula selected by the method (phase17, S0|U); every other form that is not
-          rejected in an analysis of this sample whose records exist, each at the constants that minimize its S
-          statistic: the unweighted and weighted analyses of phase17, and, when they have been run, the analyses of
-          phase20_stability.py (five searches and their pool) and of phase20_weighted.py (weighted front), with the
-          pool's selection of the paper; the cross-validated sieve 2SLS curve; the control-function spline
-          (`phase17.fit_cf_spline`), which is consistent only under the control-function condition.
+  upper:  the budget share. Highlighted: the output of the application, the formula selected from the five
+          fronts of phase20_stability.py pooled with the templates (unit analyse:pooled; if that record does not
+          exist, the selection of the saved single search, phase17 S0|U, is highlighted instead). Reference lines:
+          the selection of the saved single search (phase17, S0|U), with a line style of its own; every other form
+          that is not rejected in an analysis of this sample whose records exist, each at the constants that
+          minimize its S statistic: the unweighted and weighted analyses of phase17, the analyses of
+          phase20_stability.py (five searches and their pool) and of phase20_weighted.py (weighted front), with
+          the selection of the pool of four sources of the paper; the cross-validated sieve 2SLS curve; the
+          control-function spline (`phase17.fit_cf_spline`), which is consistent only under the control-function
+          condition. A form that several analyses do not reject, with constants equal to four significant digits,
+          is drawn once and figure.json lists every analysis it comes from.
   middle: the expenditure elasticity 1 + f'(t)/f(t) of the same curves. For a formula with a max or min term the
           elasticity is not defined at an active kink (`symiv.domain`); the line is broken there.
   lower:  the distribution of log expenditure (a histogram scaled to a density).
-Line styles are distinguishable without colour: selected, solid black; other non-rejected forms, thin solid grey;
-sieve, dashed black; control-function spline, dash-dotted black. No uncertainty band is drawn.
+Line styles are distinguishable without colour: pooled selection, thick solid black; selection of the saved single
+search, dotted black; other non-rejected forms, thin solid grey; sieve, dashed black; control-function spline,
+dash-dotted black. No uncertainty band is drawn.
+(The first version of this figure highlighted the selection of the saved single search and drew the pooled
+selection among the grey lines; it was changed when the pooled analysis became the output of the application.)
 The elasticity axis is limited to the range of the formulas plus a margin; a nonparametric curve that leaves it is
 clipped and figure.json records its range.
 """
@@ -39,32 +47,47 @@ MD = C.OUT / "figure.md"
 H = 1e-4
 
 
-def collect() -> tuple[dict, list[dict]]:
-    """The selected formula and the other non-rejected forms (one per distinct form and source)."""
-    from symiv.expressions import parametrize
-
+def collect() -> tuple[dict, dict | None, list[dict]]:
+    """The highlighted formula (the pooled selection), the selection of the saved single search (None when it is the
+    highlighted one) and the other non-rejected forms, one per formula (constants to four significant digits)."""
     p17 = C.phase17()
-    sel = p17["analysis"]["S0|U"]["selected"]["expr"]
-    others, seen = [], {str(parametrize(sel, 1).form)}
+    saved = dict(expr=p17["analysis"]["S0|U"]["selected"]["expr"], source="saved single search (phase17, unweighted): selected")
+    pooled = C.records(C.OUT / "stability.jsonl").get("analyse:pooled")
+    if pooled:
+        main = dict(expr=pooled["analysis"]["selected"]["expr"], source="five searches pooled (phase20 stability): selected")
+    else:
+        main, saved = saved, None
+    others: list[dict] = []
+
+    def rounded(expr) -> str:
+        import sympy as sp
+
+        e = sp.sympify(expr)
+        return str(e.xreplace({f: sp.Float(f, 4) for f in e.atoms(sp.Float)}))
 
     def add(expr, source):
-        k = (str(parametrize(expr, 1).form), source.split(",")[0])
-        if k[0] in seen and source.startswith("phase17, unweighted"):
-            return
-        if any(o["expr"] == expr for o in others):
-            return
-        others.append(dict(expr=expr, source=source))
+        key = rounded(expr)
+        for o in others:
+            if o["key"] == key:
+                if source not in o["sources"]:
+                    o["sources"].append(source)
+                return
+        others.append(dict(expr=expr, key=key, sources=[source]))
 
-    for cell, name in (("S0|U", "phase17, unweighted"), ("S0|W", "phase17, weighted moments")):
+    for cell, name in (("S0|U", "saved search, unweighted"), ("S0|W", "saved search, weighted moments")):
         for m in p17["analysis"][cell]["set"]:
             add(m["fitted"], name)
-    add(p17["analysis"]["S0|U"]["estimators"]["pooled"]["expr"], "the pool's selection of the paper")
-    for fname, label in (("stability.jsonl", "stability"), ("weighted.jsonl", "weighted")):
+    add(p17["analysis"]["S0|U"]["estimators"]["pooled"]["expr"], "selection of the pool of four sources")
+    for fname, label in (("stability.jsonl", "search"), ("weighted.jsonl", "weighted search")):
         for unit, r in C.records(C.OUT / fname).items():
             if unit.startswith("analyse:") and not (fname.startswith("weighted") and unit.split(":")[1][0] == "U"):
+                tag = unit.split(":")[1]
                 for m in r["analysis"]["set"]:
-                    add(m["fitted"], f"phase20 {label}, {unit.split(':')[1]}")
-    return dict(expr=sel, source="phase17, unweighted: selected"), others
+                    add(m["fitted"], "five searches pooled" if tag == "pooled" else f"{label} {tag}")
+    for o in others:
+        o["source"] = "; ".join(o.pop("sources"))
+        del o["key"]
+    return main, saved, others
 
 
 def figure() -> None:
@@ -84,7 +107,7 @@ def figure() -> None:
     lo, hi = (float(v) for v in np.quantile(x, [0.01, 0.99]))
     grid = np.linspace(lo, hi, 800)
     crit = P17.criterion(s, "U")
-    sel, others = collect()
+    sel, saved, others = collect()
     curves = {"sieve": P17.of_curve(fit_sieve_iv(X, y, crit)), "cf": P17.of_curve(P17b.fit_cf_spline(X, y, crit))}
 
     def level_elasticity(f, kinks=()):
@@ -100,7 +123,7 @@ def figure() -> None:
 
     plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42})
     fig, (a1, a2, a3) = plt.subplots(3, 1, figsize=(6.3, 6.6), sharex=True, gridspec_kw=dict(height_ratios=[3, 3, 1], hspace=0.08))
-    note = dict(interval=[lo, hi], selected=sel, others=[], curves={})
+    note = dict(interval=[lo, hi], selected=sel, saved=saved, others=[], curves={})
     for i, o in enumerate(others):
         ks = kinks_of(o["expr"])
         lev, el = level_elasticity(P17.of_expr(o["expr"]), ks)
@@ -113,12 +136,21 @@ def figure() -> None:
         a1.plot(grid, lev, color="k", lw=1.1, ls=style, label=label, zorder=3)
         a2.plot(grid, el, color="k", lw=1.1, ls=style, zorder=3)
         note["curves"][name] = dict(share_range=[float(np.nanmin(lev)), float(np.nanmax(lev))], elasticity_range=[float(np.nanmin(el)), float(np.nanmax(el))])
+    main_label = "selected from five pooled searches" if saved else "selected formula"
+    saved_label = "selected by the saved single search"
+    if saved:
+        ks = kinks_of(saved["expr"])
+        lev, el = level_elasticity(P17.of_expr(saved["expr"]), ks)
+        dotted = (0, (1, 1.3))
+        a1.plot(grid, lev, color="k", lw=1.5, ls=dotted, label=saved_label, zorder=4)
+        a2.plot(grid, el, color="k", lw=1.5, ls=dotted, zorder=4)
+        note["saved"].update(kinks=ks, share_range=[float(np.nanmin(lev)), float(np.nanmax(lev))], elasticity_range=[float(np.nanmin(el)), float(np.nanmax(el))])
     ks = kinks_of(sel["expr"])
     lev, el = level_elasticity(P17.of_expr(sel["expr"]), ks)
-    a1.plot(grid, lev, color="k", lw=1.9, label="selected formula", zorder=4)
-    a2.plot(grid, el, color="k", lw=1.9, zorder=4)
+    a1.plot(grid, lev, color="k", lw=1.9, label=main_label, zorder=5)
+    a2.plot(grid, el, color="k", lw=1.9, zorder=5)
     note["selected"].update(kinks=ks, share_range=[float(np.nanmin(lev)), float(np.nanmax(lev))], elasticity_range=[float(np.nanmin(el)), float(np.nanmax(el))])
-    form_el = [note["selected"]["elasticity_range"]] + [o["elasticity_range"] for o in note["others"]]
+    form_el = [note["selected"]["elasticity_range"]] + ([note["saved"]["elasticity_range"]] if saved else []) + [o["elasticity_range"] for o in note["others"]]
     e_lo, e_hi = min(r[0] for r in form_el), max(r[1] for r in form_el)
     pad = 0.15 * (e_hi - e_lo)
     ylim = [e_lo - pad, e_hi + pad]
@@ -128,7 +160,7 @@ def figure() -> None:
     a1.set_ylabel("budget share of food at home")
     a2.set_ylabel("expenditure elasticity, 1 + f′/f")
     handles, labels = a1.get_legend_handles_labels()
-    order = [labels.index(l) for l in ("selected formula", "other forms not rejected", "sieve 2SLS (cross-validated)", "control-function spline") if l in labels]
+    order = [labels.index(l) for l in (main_label, saved_label, "other forms not rejected", "sieve 2SLS (cross-validated)", "control-function spline") if l in labels]
     a1.legend([handles[i] for i in order], [labels[i] for i in order], frameon=False, loc="upper right", handlelength=3.2)
     a3.hist(x[(x >= lo) & (x <= hi)], bins=60, density=True, color="0.75", edgecolor="white", linewidth=0.3)
     a3.set_ylabel("density")
@@ -161,11 +193,16 @@ def report() -> None:
          "| Curve | Source | Line | Share: minimum to maximum on the interval | Elasticity: minimum to maximum | Active kinks |", "|---|---|---|---|---|---|"]
     row = lambda label, src, line, c: (f"| {label} | {src} | {line} | {c['share_range'][0]:.3f} to {c['share_range'][1]:.3f} | "  # noqa: E731
                                        f"{c['elasticity_range'][0]:.3f} to {c['elasticity_range'][1]:.3f} | {', '.join(f'{k:.3f}' for k in c.get('kinks', [])) or '–'} |")
-    L.append(row(C.short(n["selected"]["expr"]), n["selected"]["source"], "solid black", n["selected"]))
+    L.append(row(C.short(n["selected"]["expr"]), n["selected"]["source"], "thick solid black (highlighted)", n["selected"]))
+    if n.get("saved"):
+        L.append(row(C.short(n["saved"]["expr"]), n["saved"]["source"], "dotted black", n["saved"]))
     for o in n["others"]:
         L.append(row(C.short(o["expr"]), o["source"], "thin grey", o))
     L.append(row("sieve 2SLS", "fit_sieve_iv, cross-validated", "dashed", n["curves"]["sieve"]))
     L.append(row("control-function spline", "phase17.fit_cf_spline", "dash-dotted", n["curves"]["cf"]))
+    L.append(f"\n{len(n['others'])} other forms are drawn in grey; a form that several analyses do not reject, with constants equal to four significant digits, is drawn once "
+             "and its row lists the analyses. The grey lines include the form of the pooled selection and the form of the saved search at the constants that minimize "
+             "their S statistics, which differ from the constants of the selection step in the third digit and lie under the highlighted and the dotted line.")
     L.append(f"\nElasticity axis: {n['elasticity_axis'][0]:.2f} to {n['elasticity_axis'][1]:.2f}; curves that leave it and are clipped: {', '.join(n['clipped']) or 'none'}.")
     MD.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))

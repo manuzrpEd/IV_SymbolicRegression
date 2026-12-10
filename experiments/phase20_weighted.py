@@ -48,6 +48,12 @@ The estimation sample is a subpopulation of the survey (nuclear households, head
 or stratum is counted when it has at least one household of the subpopulation.
 
 Measured times are in the report.
+
+Added to the report after it had first been read (no new computation; from the saved records): the p-value of
+the Wald statistic of the unweighted check beside that of the weighted one, with the reading of a small deviation
+with a small p-value; and the interval of phase17's bootstrap of the cell UW beside the psu bootstrap of this
+script, which is the same scheme with another seed, with the Monte Carlo standard deviation of the ends of a
+percentile interval from 200 replications (from the saved draws of phase17, resampled 2,000 times, seed 0).
 """
 from __future__ import annotations
 
@@ -218,13 +224,26 @@ def report() -> None:
         w("")
     an = {c: rows[f"analyse:{c}"] for c in CELLS if f"analyse:{c}" in rows}
     w("## Selection, report and check\n")
-    w("| Cell (search, moments) | Selected formula | S (critical) | Verdict | Forms not rejected | Check, unweighted | Check, weighted (Wald p, clustered) | Verdict after the check of the cell |")
+    from scipy.stats import chi2
+
+    pf = lambda p: "<0.0001" if p < 1e-4 else f"{p:.4f}"  # noqa: E731
+    w("| Cell (search, moments) | Selected formula | S (critical) | Verdict | Forms not rejected | Check, unweighted: deviation (Wald statistic, p; not clustered) | "
+      "Check, weighted: deviation (Wald statistic, p; clustered by sampling unit) | Verdict after the check of the cell |")
     w("|---|---|---|---|---|---|---|---|")
     for c, r in an.items():
         a, ck = r["analysis"], r["checks"]
         w(f"| {c} | {C.short(a['selected']['expr'])} | {a['S_selected']:.1f} ({a['critical']:.1f}) | {C.VERDICT[a['verdict']]} | {len(a['set'])} of {a['n_candidates'] + 1} | "
-          f"{ck['unweighted']['dev']:.3f} | {ck['weighted']['dev']:.3f} ({ck['weighted']['p']:.3f}) | {r['amended']} |")
+          f"{ck['unweighted']['dev']:.3f} ({ck['unweighted']['stat']:.1f}, {pf(chi2.sf(ck['unweighted']['stat'], ck['unweighted']['df']))}) | "
+          f"{ck['weighted']['dev']:.3f} ({ck['weighted']['stat']:.1f}, {pf(ck['weighted']['p'])}) | {r['amended']} |")
     w("")
+    if an:
+        df = next(iter(an.values()))["checks"]["unweighted"]["df"]
+        w(f"The deviation is the root mean square of what a spline in log expenditure still explains of the residual, in standard deviations of the fitted function; the Wald "
+          f"statistic tests that it is zero (chi-squared with {df} degrees of freedom). With 32,007 households the Wald test rejects deviations of about 0.03 standard deviations "
+          f"with and without weights (p below 0.01 in every row, for both versions): the small p-values are not particular to the weighted check. The rule of the method does not "
+          f"use the Wald test; it withholds a positive verdict when the deviation exceeds 0.10, the threshold of the simulations, and no deviation here is above 0.04. A deviation "
+          f"that is statistically distinguishable from zero and far below the threshold is what the rule is meant to let pass at this sample size; it also means that none of these "
+          f"formulas is the conditional mean exactly under the control-function condition.\n")
     for c, r in an.items():
         w(f"- {c}, forms not rejected at their S minimizers: " + ("; ".join(f"{C.short(m['fitted'])} (S {m['S']:.1f})" for m in r["analysis"]["set"]) or "none"))
     w("")
@@ -244,6 +263,23 @@ def report() -> None:
           f"{sv['share_q50']:.3f}, {sv['elast_q50']:.3f} |")
     w("")
     w("The number in parentheses is the number of replications used.\n")
+    b17, b20 = C.phase17()["bootstrap"].get("S0|W"), rows.get("boot:UW:psu")
+    if b17 and b20:
+        D = np.array(b17["draws"], float)
+        rng = np.random.default_rng(0)
+        mc = {}
+        for n in ("share_q50", "elast_q50"):
+            j = b17["columns"].index(n)
+            ends = np.array([np.quantile(rng.choice(D[:, j], len(D)), [0.025, 0.975]) for _ in range(2000)])
+            mc[n] = ends.std(axis=0)
+        w(f"Two bootstraps of the cell UW with the same scheme (sampling units drawn from the whole sample, the constants of the selected form refitted) exist and differ only "
+          f"in their random draws: that of `phase17_enigh.py` (generator seed {b17['seed']}, {b17['B']} replications; the one that `uncertainty.md` and the tables of the "
+          f"functionals quote) gives the share [{b17['interval']['share_q50'][0]:.3f}, {b17['interval']['share_q50'][1]:.3f}] and the elasticity "
+          f"[{b17['interval']['elast_q50'][0]:.3f}, {b17['interval']['elast_q50'][1]:.3f}]; the psu bootstrap of this script (seed {b20['seed']}, {b20['used']} replications; "
+          f"drawn so that the stratified scheme has a comparison made by the same code) gives [{b20['interval']['share_q50'][0]:.3f}, {b20['interval']['share_q50'][1]:.3f}] and "
+          f"[{b20['interval']['elast_q50'][0]:.3f}, {b20['interval']['elast_q50'][1]:.3f}]. The Monte Carlo standard deviation of an end of a percentile interval from 200 "
+          f"replications is {mc['share_q50'][0]:.4f} and {mc['share_q50'][1]:.4f} for the share and {mc['elast_q50'][0]:.3f} and {mc['elast_q50'][1]:.3f} for the elasticity "
+          f"(lower and upper end), so the two intervals agree to within the noise of 200 draws.\n")
     bt = {k: r for k, r in rows.items() if k.startswith("boot:") and k.count(":") == 2}
     if bt:
         d = next(iter(bt.values()))["design"]

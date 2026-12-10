@@ -9,12 +9,14 @@ Weighted search: 8 formulas on the front in 385 s; the unweighted front has 9; 4
 
 ## Selection, report and check
 
-| Cell (search, moments) | Selected formula | S (critical) | Verdict | Forms not rejected | Check, unweighted | Check, weighted (Wald p, clustered) | Verdict after the check of the cell |
+| Cell (search, moments) | Selected formula | S (critical) | Verdict | Forms not rejected | Check, unweighted: deviation (Wald statistic, p; not clustered) | Check, weighted: deviation (Wald statistic, p; clustered by sampling unit) | Verdict after the check of the cell |
 |---|---|---|---|---|---|---|---|
-| UU | `Max(0.1147, -0.3549*x0 + log(x0) + 0.6631)` | 38.9 (46.2) | concordant | 1 of 18 | 0.026 | 0.032 (0.002) | concordant |
-| UW | `Max(0.1009, -0.3545*x0 + log(x0) + 0.6684)` | 41.3 (46.2) | concordant | 2 of 18 | 0.029 | 0.036 (0.000) | concordant |
-| WU | `2.111 - log(x0)` | 62.9 (46.2) | rejected | 0 of 18 | 0.026 | 0.028 (0.000) | rejected |
-| WW | `2.118 - log(x0)` | 69.7 (46.2) | rejected | 0 of 18 | 0.026 | 0.028 (0.000) | rejected |
+| UU | `Max(0.1147, -0.3549*x0 + log(x0) + 0.6631)` | 38.9 (46.2) | concordant | 1 of 18 | 0.026 (23.3, 0.0001) | 0.032 (16.9, 0.0020) | concordant |
+| UW | `Max(0.1009, -0.3545*x0 + log(x0) + 0.6684)` | 41.3 (46.2) | concordant | 2 of 18 | 0.029 (29.7, <0.0001) | 0.036 (21.4, 0.0003) | concordant |
+| WU | `2.111 - log(x0)` | 62.9 (46.2) | rejected | 0 of 18 | 0.026 (54.1, <0.0001) | 0.028 (30.0, <0.0001) | rejected |
+| WW | `2.118 - log(x0)` | 69.7 (46.2) | rejected | 0 of 18 | 0.026 (54.1, <0.0001) | 0.028 (30.0, <0.0001) | rejected |
+
+The deviation is the root mean square of what a spline in log expenditure still explains of the residual, in standard deviations of the fitted function; the Wald statistic tests that it is zero (chi-squared with 4 degrees of freedom). With 32,007 households the Wald test rejects deviations of about 0.03 standard deviations with and without weights (p below 0.01 in every row, for both versions): the small p-values are not particular to the weighted check. The rule of the method does not use the Wald test; it withholds a positive verdict when the deviation exceeds 0.10, the threshold of the simulations, and no deviation here is above 0.04. A deviation that is statistically distinguishable from zero and far below the threshold is what the rule is meant to let pass at this sample size; it also means that none of these formulas is the conditional mean exactly under the control-function condition.
 
 - UU, forms not rejected at their S minimizers: `Max(0.114, -0.3551*x0 + log(x0) + 0.664)` (S 38.9)
 - UW, forms not rejected at their S minimizers: `Max(0.1102, -0.3565*x0 + log(x0) + 0.6796)` (S 41.3); `Max(0.135, -0.5304*x0 + 1.963*log(x0))` (S 42.4)
@@ -33,6 +35,8 @@ Brackets: 2.5th and 97.5th percentiles of the bootstrap of the scheme, condition
 | WW | 0.354 | – | – | – | 0.516 | – | – | – | +, +, + | 0.360, 0.208 |
 
 The number in parentheses is the number of replications used.
+
+Two bootstraps of the cell UW with the same scheme (sampling units drawn from the whole sample, the constants of the selected form refitted) exist and differ only in their random draws: that of `phase17_enigh.py` (generator seed 20261209, 200 replications; the one that `uncertainty.md` and the tables of the functionals quote) gives the share [0.359, 0.367] and the elasticity [0.470, 0.526]; the psu bootstrap of this script (seed 20261219, 200 replications; drawn so that the stratified scheme has a comparison made by the same code) gives [0.358, 0.367] and [0.469, 0.522]. The Monte Carlo standard deviation of an end of a percentile interval from 200 replications is 0.0006 and 0.0003 for the share and 0.003 and 0.004 for the elasticity (lower and upper end), so the two intervals agree to within the noise of 200 draws.
 
 Design in the sample: 9003 sampling units in 558 strata; units per stratum: median 8, maximum 138; 12 strata have one unit (36 households; kept fixed by the stratified scheme) and 57 have two.
 
