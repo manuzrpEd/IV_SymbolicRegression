@@ -1512,20 +1512,20 @@ and have a label in the same style but no entry in THEORY.md: `res:Proposition1.
 | Theorem 1 (i), (ii) | Theorem 1 | paper | `Thm1.lean` |
 | Corollary 1.1 | Corollary 1 | paper | not formalized: its proof applies cited theorems |
 | Proposition 1.3 (the pilot-weight statistic; new) | Proposition 1 | paper | its deterministic steps are in `PilotWeight.lean`; the probabilistic ones are not formalized |
-| Theorem 1 (iii) | Theorem 2 | paper | `Thm1iiiSelected.lean` |
-| Proposition NS (formulas with a switch; label `res:PropositionNS`, no entry in THEORY.md) | Proposition 2 | paper | no file in `lean/SymbolicIV/`; not machine-checked |
-| Proposition 5 | Proposition 3 | paper | `Prop33Prop5.lean` (the event logic and part (c)) |
-| Proposition ND (near-duplicates; label `res:PropositionND`, no entry in THEORY.md) | Proposition 4 | paper | no file in `lean/SymbolicIV/`; not machine-checked |
+| Theorem 1 (iii) | Theorem S1 | supplement | `Thm1iiiSelected.lean` |
+| Proposition NS (formulas with a switch; label `res:PropositionNS`, no entry in THEORY.md) | Proposition S1 | supplement | no file in `lean/SymbolicIV/`; not machine-checked |
+| Proposition 5 | Proposition 2 | paper | `Prop33Prop5.lean` (the event logic and part (c)) |
+| Proposition ND (near-duplicates; label `res:PropositionND`, no entry in THEORY.md) | Proposition 3 | paper | no file in `lean/SymbolicIV/`; not machine-checked |
 | Lemma 5 (trimmed distances; new) | Lemma 3 | paper | added after the formalization; not machine-checked |
-| Proposition 1.2 | Proposition S1 | supplement | added after the formalization; not machine-checked |
-| Proposition 4 | Proposition S2 | supplement | `Prop4.lean` |
-| Theorem 3(a), Theorem 3(b) | Theorem S1, Theorem S2 | supplement | `Thm3a.lean`, `Thm3b.lean` |
+| Proposition 1.2 | Proposition S2 | supplement | added after the formalization; not machine-checked |
+| Proposition 4 | Proposition S3 | supplement | `Prop4.lean` |
+| Theorem 3(a), Theorem 3(b) | Theorem S2, Theorem S3 | supplement | `Thm3a.lean`, `Thm3b.lean` |
 | Lemma 4 | Lemma S1 | supplement | `Lemma4a.lean` for part (a); part (b) not formalized: its proof applies cited theorems |
-| Proposition 3.3 | Proposition S3 | supplement | `Prop33Prop5.lean` |
-| Proposition 2.1 | Proposition S4 | supplement | `Prop21.lean` |
-| Theorem 2 | Theorem S3 | supplement | `Thm2Assembly.lean`, `Thm2Conditioning.lean`, `TreeCount.lean` |
+| Proposition 3.3 | Proposition S4 | supplement | `Prop33Prop5.lean` |
+| Proposition 2.1 | Proposition S5 | supplement | `Prop21.lean` |
+| Theorem 2 | Theorem S4 | supplement | `Thm2Assembly.lean`, `Thm2Conditioning.lean`, `TreeCount.lean` |
 | Corollary 2.2, Corollary 2.3 | Corollary S1, Corollary S2 | supplement | `Cor22.lean` (the algebra of Corollary 2.2) |
-| Proposition 2.4 | Proposition S5 | supplement | `Prop24.lean` |
+| Proposition 2.4 | Proposition S6 | supplement | `Prop24.lean` |
 | Corollary 2.5 | Corollary S3 | supplement | `Lemma3Algebra.lean` (the sandwich) |
 | Lemma 3 (concentration) | Lemma S2 | supplement | `Lemma3Algebra.lean`, `Thm2Conditioning.lean` |
 | Conjecture 4(c) | Conjecture S1 | supplement | a conjecture; not proved |
@@ -1534,7 +1534,8 @@ and have a label in the same style but no entry in THEORY.md: `res:Proposition1.
 The last column names the file of `lean/SymbolicIV/` by its file name; `lean/REPORT.md` and
 `lean/FORMALIZATION_PLAN.md` say what each file proves and are the reference for it. In the paper, Lemma 3 is now
 the lemma on trimmed distances; the concentration lemma that earlier versions printed as Lemma A.1 is Lemma S2 of
-the supplement. The proofs of the paper's results are in its Appendix A, those of the supplement's in its Section S4.
+the supplement. The proofs of the paper's results are in its Appendix A, those of the supplement's in its Section S4,
+except Theorem S1 and Proposition S1, which are proved where they are stated (Sections S1.4 and S1.5).
 
 ---
 
