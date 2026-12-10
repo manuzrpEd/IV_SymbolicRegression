@@ -77,20 +77,18 @@ All households, unweighted: the 8 forms of the 36 pooled candidates of five sear
 | Selected formula (constants of the selection step) | 1 | 0.354 | 0.444 |
 | (b) across the non-rejected forms at their S minimizers | 8 | 0.354 to 0.361 | 0.355 to 0.500 |
 | (c) all accepted constants of the selected form | 1 | 0.349 to 0.359 | 0.413 to 0.474 |
-| (c) all accepted constants, INCOMPLETE: the 2 forms computed so far of 8 | 2 | 0.348 to 0.360 | 0.361 to 0.474 ? |
-
-30 of the 40 units remain; the range over the forms computed so far is not the range over the set and can only widen as forms are added. To continue: `python experiments/phase20_uncertainty.py --part run --only envp` (resumable; add `--limit N` to run N units), then `--part report`.
+| (c) all accepted constants of all the non-rejected forms | 8 | 0.344 to 0.368 B | 0.295 to 0.524 B ? |
 
 | Form at its S minimizer | Constants | S saved | S recomputed | Accepted starts | Lower minimum found | Share: at the minimizer | range | Elasticity: at the minimizer | range | Units done | Seconds |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `x0/(0.03598*exp(x0) + 4.452)` | 2 | 29.68 | 29.68 | 9 | no | 0.354 | 0.349 to 0.359 | 0.444 | 0.413 to 0.474 | 5 of 5 | 618 |
 | `x0/(Max(3.759, 0.03673*exp(x0)) + 4.181)` | 3 | 25.76 | 25.76 | 13 | no | 0.354 | 0.348 to 0.360 | 0.427 | 0.361 to 0.474 ? | 5 of 5 | 1494 |
-| `x0/(0.03479*exp(x0) + Max(4.661, x0 - 1.048))` | – | 27.29 | – | – | – | 0.356 | not computed | 0.403 | not computed | 0 of 5 | 0 |
-| `x0/(0.03249*exp(x0) + Max(5.045, 2.522*x0 - 9.148))` | – | 25.99 | – | – | – | 0.356 | not computed | 0.355 | not computed | 0 of 5 | 0 |
-| `Max(0.1068, log(0.739551591586512**x0*(x0 + 2.44851547345486)))` | – | 36.64 | – | – | – | 0.359 | not computed | 0.497 | not computed | 0 of 5 | 0 |
-| `2.212 - 1.056*log(Max(4.73272019842707, x0))` | – | 42.91 | – | – | – | 0.354 | not computed | 0.487 | not computed | 0 of 5 | 0 |
-| `Max(0.114, -0.3551*x0 + log(x0) + 0.664)` | – | 38.86 | – | – | – | 0.361 | not computed | 0.494 | not computed | 0 of 5 | 0 |
-| `Max(0.1037, -0.009962*x0**2 - 0.3679*log(x0) + 1.341)` | – | 37.34 | – | – | – | 0.358 | not computed | 0.500 | not computed | 0 of 5 | 0 |
+| `x0/(0.03479*exp(x0) + Max(4.661, x0 - 1.048))` | 3 | 27.29 | 27.29 | 11 | no | 0.356 | 0.347 to 0.362 | 0.403 | 0.363 to 0.476 ? | 5 of 5 | 1673 |
+| `x0/(0.03249*exp(x0) + Max(5.045, 2.522*x0 - 9.148))` | 4 | 25.99 | 25.99 | 14 | no | 0.356 | 0.344 to 0.368 B | 0.355 | 0.295 to 0.477 B | 5 of 5 | 1794 |
+| `Max(0.1068, log(0.739551591586512**x0*(x0 + 2.44851547345486)))` | 3 | 36.64 | 36.64 | 9 | no | 0.359 | 0.356 to 0.362 | 0.497 | 0.469 to 0.523 | 5 of 5 | 930 |
+| `2.212 - 1.056*log(Max(4.73272019842707, x0))` | 3 | 42.91 | 42.91 | 9 | no | 0.354 | 0.352 to 0.357 | 0.487 | 0.473 to 0.500 | 5 of 5 | 555 |
+| `Max(0.114, -0.3551*x0 + log(x0) + 0.664)` | 3 | 38.86 | 38.86 | 9 | no | 0.361 | 0.358 to 0.364 | 0.494 | 0.467 to 0.518 | 5 of 5 | 663 |
+| `Max(0.1037, -0.009962*x0**2 - 0.3679*log(x0) + 1.341)` | 4 | 37.34 | 37.34 | 9 | no | 0.358 | 0.352 to 0.365 | 0.500 | 0.473 to 0.524 | 5 of 5 | 1376 |
 
 ## The sieve 2SLS by its number of splines
 
@@ -98,8 +96,8 @@ The sieve 2SLS of (d) chooses the number J of cubic B-splines in log expenditure
 
 | Cell | J chosen on the sample | Elasticity at the median, J = 4, 5, 6, 7, 8, 9, 10 | Share at the median, J = 4 to 10: minimum to maximum | Loss of the chosen J over the next | Resamples choosing J = 4, 5, 6, 7, 8, 9, 10 | Resamples with the J of the sample | Percentile interval of the elasticity | equals that of (d) |
 |---|---|---|---|---|---|---|---|---|
-| S0:U | 7 | 0.452, 0.456, 0.381, **0.373**, 0.435, 0.548, 0.941 | 0.350 to 0.419 | 0.97 | 26, 29, 28, 10, 4, 3, 0 | 10 of 100 | [0.309, 0.532] | not comparable (100 resamples) |
-| S0:W | 8 | 0.448, 0.458, 0.337, 0.354, **0.208**, 0.102, -1.258 | 0.359 to 0.428 | 0.94 | 24, 28, 35, 6, 6, 1, 0 | 6 of 100 | [0.014, 0.481] | not comparable (100 resamples) |
+| S0:U | 7 | 0.452, 0.456, 0.381, **0.373**, 0.435, 0.548, 0.941 | 0.350 to 0.419 | 0.97 | 50, 57, 56, 24, 10, 3, 0 | 24 of 200 | [0.287, 0.577] | yes |
+| S0:W | 8 | 0.448, 0.458, 0.337, 0.354, **0.208**, 0.102, -1.258 | 0.359 to 0.428 | 0.94 | 44, 46, 77, 15, 15, 2, 1 | 15 of 200 | [-0.043, 0.481] | yes |
 | c2k0:U | 6 | 0.348, 0.352, **0.242**, 0.276, -0.960, -0.707, -3.536 | 0.292 to 0.328 | 0.95 | 71, 19, 71, 15, 15, 5, 4 | 71 of 200 | [-1.891, 0.409] | yes |
 | c2k0:W | 4 | **0.327**, 0.331, 0.209, 0.200, -0.351, -0.115, 3.520 | 0.297 to 0.392 | 0.73 | 89, 26, 63, 14, 4, 2, 2 | 89 of 200 | [-0.067, 0.447] | yes |
 | c3k1:U | 4 | **0.341**, 0.348, 0.311, 0.337, -1.146, -0.913, -3.680 | 0.325 to 0.361 | 1.00 | 110, 27, 43, 17, 3, 0, 0 | 110 of 200 | [0.006, 0.436] | yes |
@@ -112,8 +110,8 @@ Reading. The point estimate of (d) is the sieve at the J chosen on the sample; t
 - c4k2:W: the sample chooses J = 8 (elasticity 1.496), which 4 of 200 resamples choose; 141 choose 4 or 5, at which the weighted sieve gives 0.363 and 0.358 on the sample and the unweighted one 0.380 and 0.392.
 
 So the two point estimates outside their intervals are neither an error of the weighted sieve nor a derivative taken at a knot (the curve is a cubic spline, twice differentiable at its knots; the weighted median is a sample point, not a knot): they are the sieve at a dimension that cross-validation chooses on the sample by a small margin and almost never on a resample, where the fit oscillates.
-- All households, without weights: J = 7 is chosen on the sample (elasticity 0.373) and in 10 of 100 resamples; for J of 4 to 8 the elasticity at the median is 0.373 to 0.456 and the share 0.350 to 0.358; at J = 4 and 5, which 55 resamples choose, the elasticity is 0.452 and 0.456.
-- All households, with weights: J = 8 is chosen on the sample (elasticity 0.208) and in 6 of 100 resamples; for J of 4 to 8 the elasticity at the median is 0.208 to 0.458 and the share 0.359 to 0.363; at J = 4 and 5, which 52 resamples choose, the elasticity is 0.448 and 0.458.
+- All households, without weights: J = 7 is chosen on the sample (elasticity 0.373) and in 24 of 200 resamples; for J of 4 to 8 the elasticity at the median is 0.373 to 0.456 and the share 0.350 to 0.358; at J = 4 and 5, which 107 resamples choose, the elasticity is 0.452 and 0.456.
+- All households, with weights: J = 8 is chosen on the sample (elasticity 0.208) and in 15 of 200 resamples; for J of 4 to 8 the elasticity at the median is 0.208 to 0.458 and the share 0.359 to 0.363; at J = 4 and 5, which 90 resamples choose, the elasticity is 0.448 and 0.458.
 
 The point estimate of the sieve's elasticity on all households is therefore not determined to better than the range over J of 4 to 8, without weights as with them; the difference between the unweighted and the weighted point estimate is a difference in the J chosen (at equal J the two differ by at most 0.05 for J of 4 to 7), and the percentile interval of (d), which includes the choice of J, is the summary to read. The share at the median is not sensitive to J below 9.
 
@@ -130,6 +128,6 @@ The point estimate of the sieve's elasticity on all households is therefore not 
 
 ## Timings
 
-alt:c3k1:U:B10: 39 s; alt:c3k1:W:B10: 15 s; env:c2k0:W: 79 s; alt:S0:U:B3: 37 s; env:S0:U: 1382 s; alt:S0:U: 1055 s; alt:S0:W: 1281 s; alt:c2k0:U: 205 s; alt:c2k0:W: 242 s; alt:c3k1:U: 212 s; alt:c3k1:W: 208 s; alt:c4k2:U: 203 s; alt:c4k2:W: 191 s; env:S0:W: 2422 s; env:c2k0:U: 203 s; env:c3k1:U: 724 s; env:c3k1:W: 642 s; env:c4k2:U: 366 s; env:c4k2:W: 530 s; sievej:c2k0:U: 122 s; sievej:c2k0:W: 96 s; sievej:c3k1:U: 73 s; sievej:c3k1:W: 94 s; sievej:c4k2:U: 74 s; sievej:c4k2:W: 96 s; sievej:S0:U:B100: 243 s; sievej:S0:W:B100: 272 s.
+alt:c3k1:U:B10: 39 s; alt:c3k1:W:B10: 15 s; env:c2k0:W: 79 s; alt:S0:U:B3: 37 s; env:S0:U: 1382 s; alt:S0:U: 1055 s; alt:S0:W: 1281 s; alt:c2k0:U: 205 s; alt:c2k0:W: 242 s; alt:c3k1:U: 212 s; alt:c3k1:W: 208 s; alt:c4k2:U: 203 s; alt:c4k2:W: 191 s; env:S0:W: 2422 s; env:c2k0:U: 203 s; env:c3k1:U: 724 s; env:c3k1:W: 642 s; env:c4k2:U: 366 s; env:c4k2:W: 530 s; sievej:c2k0:U: 122 s; sievej:c2k0:W: 96 s; sievej:c3k1:U: 73 s; sievej:c3k1:W: 94 s; sievej:c4k2:U: 74 s; sievej:c4k2:W: 96 s; sievej:S0:U:B100: 243 s; sievej:S0:W:B100: 272 s; sievej:S0:U: 444 s; sievej:S0:W: 503 s.
 
-Units of the pooled set (envp): 10 done, 35 minutes in all; by form in the table of that section.
+Units of the pooled set (envp): 40 done, 152 minutes in all; by form in the table of that section.
