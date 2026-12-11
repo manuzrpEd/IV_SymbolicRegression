@@ -1,0 +1,108 @@
+\section{Sixth evaluation: the final procedure against its simpler competitors}
+\label{sec:sixth}
+
+Every evaluation so far ran one search per sample, although Section~\ref{sec:limits} asks for the search to be repeated, and none compared the selected formula with the eleven templates alone or with tuned machine-learning estimators. A sixth evaluation does both. Two of its three primary expectations failed.
+
+\subsection{What was fixed in advance}
+\label{sec:sixth-design}
+
+The design, the tables of the report and fifteen expectations were committed before the first search (\commit{fe06032}; trial runs on other seeds preceded it), and nothing was changed afterwards. The final procedure pools the fronts of three squared-error searches with the eleven templates and applies the refit, the selection, the report and the check of Section~\ref{sec:third} unchanged; its verdict is the amended verdict on that pool. There are thirty-two laws (supplement, Table~\ref{tab:sixth-laws}): twenty outside the class, four new draws from each of the four families of Section~\ref{sec:fifth-design} and four from a new family, $a\sqrt{x} + b \sin(\omega x + \varphi)$; and twelve inside it, the four textbook laws and eight random laws of the grammar. Each is run on four new seeds in four cells: D1, D9 and D1 with the heteroskedastic error at $n = 2{,}000$, and D1 at $n = 8{,}000$; condition~\eqref{eq:cf} fails in the third. That is 512 samples and 2{,}560 searches, some of them for other candidate sets. The baselines are those of Section~\ref{sec:fifth-design} and two added for this evaluation, tuned on trial samples only: a tuned kernel IV \citep{singh2019} and the RKHS minimax estimator of \citet{zhang2023}, of the family of \citet{dikkala2020}. Three expectations are primary and twelve secondary.
+
+\subsection{The primary expectations}
+\label{sec:sixth-primary}
+
+All searches finished and no run is excluded.
+
+\emph{The search adds accuracy to the templates outside the class: met.} The final procedure is closer to the law than the templates alone in more runs than it is farther for 15 of the 20 laws, where at least 12 were expected (12 if ties count against it), and in 191 of 320 runs against 64, with median errors of 0.295 and 0.512.
+
+\emph{The amended verdict outside the class: not met.} It is positive in 56 of 320 runs and the selected function is within 0.2 standard deviations of the law in 43 of them (76.8\%), where at least 80\% was expected. The second part holds: over the 9 laws with a positive verdict the mean share is 80.6\%, against a threshold of 65\%. Eleven of the 13 wrong verdicts are on one law, a local oscillation (\code{bump\_4}), for which the selected formula is a multiple of $\log x$, in one run up to a negligible constant, in all 11 of its positive verdicts: the failure of the fifth evaluation on \code{bump\_7}, on a new draw. Resampling laws gives an interval of 38\% to 100\% for the first part.
+
+\emph{The fallback rule: not met.} The rule of Section~\ref{sec:supp-re-fallback} of the supplement, the formula where the amended verdict is positive and the penalized sieve elsewhere, has a median error of 0.260 outside the class, below the 0.295 of the formula and above the 0.251 of the penalized sieve; it is within 0.2 in 126 runs against 108 and 132. The rule was found on the records of the fifth evaluation; on new data it does not beat the penalized sieve alone.
+
+\subsection{Against other estimators}
+\label{sec:sixth-baselines}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Sixth evaluation: errors of the final procedure, of two simpler candidate sets, of the baselines and of two fallback rules, on the twenty laws outside the class and the twelve inside it. Errors are root mean square distances from the law in its standard deviations; ``within 0.2'' counts runs. ``Closer'' counts the runs in which the estimate of the row is closer to the law than the final procedure, and ``farther'' those in which the final procedure is closer; the remaining runs are ties, in which the same formula is selected. The second panel has the three cells at $n = 2{,}000$ only, where the untuned kernel IV was computed and for which the expectation on the new baselines was written. The control-function spline assumes condition~\eqref{eq:cf}, which fails in one of the four cells.}
+\label{tab:sixth-errors}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Outside the class} & \multicolumn{5}{c}{Inside the class} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Estimate & Runs & \makecell[r]{Median\\error} & \makecell[r]{Within\\0.2} & Closer & Farther & Runs & \makecell[r]{Median\\error} & \makecell[r]{Within\\0.2} & Closer & Farther \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{All four cells}} \\
+Final procedure & 320 & 0.295 & 108 & &  & 192 & 0.068 & 141 & &  \\
+One search and templates & 320 & 0.303 & 102 & 32 & 74 & 192 & 0.081 & 139 & 12 & 16 \\
+Templates alone & 320 & 0.512 & 76 & 64 & 191 & 192 & 0.122 & 124 & 24 & 72 \\
+Penalized sieve & 320 & 0.251 & 132 & 209 & 111 & 192 & 0.211 & 91 & 40 & 152 \\
+Control-function spline & 320 & 0.181 & 178 & 268 & 52 & 192 & 0.071 & 161 & 81 & 111 \\
+Fallback to the penalized sieve & 320 & 0.260 & 126 & 180 & 84 & 192 & 0.105 & 126 & 32 & 77 \\
+Fallback to the control-function spline & 320 & 0.183 & 176 & 214 & 50 & 192 & 0.060 & 161 & 63 & 46 \\
+\addlinespace
+\multicolumn{11}{@{}l}{\emph{The three cells at $n = 2{,}000$}} \\
+Final procedure & 240 & 0.300 & 74 & &  & 144 & 0.094 & 101 & &  \\
+Penalized sieve & 240 & 0.267 & 90 & 159 & 81 & 144 & 0.220 & 62 & 28 & 116 \\
+Control-function spline & 240 & 0.195 & 122 & 191 & 49 & 144 & 0.087 & 113 & 60 & 84 \\
+Kernel IV, tuned & 240 & 0.317 & 84 & 162 & 78 & 144 & 0.271 & 58 & 28 & 116 \\
+RKHS minimax & 240 & 0.303 & 66 & 139 & 101 & 144 & 0.173 & 81 & 28 & 116 \\
+Cross-validated sieve & 240 & 0.430 & 53 & 98 & 142 & 144 & 0.225 & 63 & 31 & 113 \\
+Kernel IV, untuned & 240 & 0.638 & 5 & 33 & 207 & 144 & 0.640 & 10 & 16 & 128 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Outside the class, at $n = 2{,}000$, four baselines are closer to the law than the final procedure in a majority of the 240 runs (Table~\ref{tab:sixth-errors}): the penalized sieve in 159, the tuned kernel IV in 162, the RKHS estimator in 139 and the control-function spline in 191. Two are farther: the cross-validated sieve, closer in 98, and the untuned kernel IV, in 33. The control-function spline and the penalized sieve also have the smaller median error; the two kernel estimators do not, and the RKHS estimator is within 0.2 in fewer runs than the procedure (66 against 74). Inside the class the procedure is closer than every baseline but one in at least 113 of the 144 runs at $n = 2{,}000$. The exception is the control-function spline, with which it is level: over the four cells the procedure is closer in 111 of 192 runs, the medians are 0.068 and 0.071, and the spline is within 0.2 in 161 runs against 141.
+
+\subsection{The verdict as a selective prediction}
+\label{sec:sixth-verdict}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Sixth evaluation: the verdict of the final procedure. Counts of runs: those in which the selected function is within 0.2 standard deviations of the law; the positive verdicts of the report alone and of the report with the check (the amended verdict), with those within 0.2; the laws with at least one amended positive verdict and the mean over them of each law's share within 0.2; and the runs within 0.2 that carry no positive verdict.}
+\label{tab:sixth-verdict}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& & \makecell[r]{Selected\\within} & \multicolumn{2}{c}{Report alone} & \multicolumn{4}{c}{Report with the check} & \multicolumn{2}{c}{Within 0.2, no positive verdict} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-9}\cmidrule(l){10-11}
+Laws & Runs & 0.2 & Positive & \makecell[r]{within\\0.2} & Positive & \makecell[r]{within\\0.2} & Laws & \makecell[r]{Mean\\over laws} & \makecell[r]{Report\\alone} & \makecell[r]{With the\\check} \\
+\midrule
+Outside the class & 320 & 108 & 101 & 65 & 56 & 43 & 9 of 20 & 80.6\% & 43 & 65 \\
+\quad Waves in $\log x$ & 64 & 56 & 40 & 36 & 26 & 25 & 4 of 4 & 93.8\% & 20 & 31 \\
+\quad Smooth steps in $\log x$ & 64 & 23 & 12 & 11 & 8 & 8 & 1 of 4 & 100.0\% & 12 & 15 \\
+\quad A step in $x$ & 64 & 7 & 5 & 1 & 2 & 1 & 1 of 4 & 50.0\% & 6 & 6 \\
+\quad A local oscillation & 64 & 22 & 44 & 17 & 20 & 9 & 3 of 4 & 66.7\% & 5 & 13 \\
+\quad A wave in $x$ & 64 & 0 & 0 & 0 & 0 & 0 & 0 of 4 & -- & 0 & 0 \\
+\addlinespace
+Inside the class & 192 & 141 & 98 & 93 & 83 & 82 & 10 of 12 & 95.0\% & 48 & 59 \\
+\quad Textbook laws & 64 & 58 & 42 & 39 & 34 & 34 & 4 of 4 & 100.0\% & 19 & 24 \\
+\quad Random laws of the grammar & 128 & 83 & 56 & 54 & 49 & 48 & 6 of 8 & 91.7\% & 29 & 35 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Inside the class the amended verdict is positive in 83 of 192 runs and right in 82 (Table~\ref{tab:sixth-verdict}). Outside it is positive in 56 of 320 (18\%) and right in 43. It abstains more than it errs: of the 108 runs outside the class in which the selected function is within 0.2, 65 (60\%) carry no positive verdict. For the new family, the wave in $x$, the report is concordant in none of the 64 runs and the function is within 0.2 in none, so the verdict was not tested there.
+
+\emph{Weak identification.} The report flags the selected formula as weakly identified, that is discordant, in 242 of the 512 runs. A flagged formula is within 0.2 of the law in 64 runs (26\%) against 185 of the 270 others (69\%): the flag carries information, and it withholds 64 accurate runs. The smallest singular value of the moment Jacobian does not order accuracy outside the class: its middle tercile has the fewest runs within 0.2 (supplement, Table~\ref{tab:sixth-jacobian}).
+
+\subsection{The secondary expectations}
+\label{sec:sixth-secondary}
+
+Of the twelve, seven were met, one was not, and four cannot be decided because their wording admits readings that disagree on the records. That is a defect of the specification; Section~\ref{sec:supp-sixth-expect} of the supplement gives every reading. Met: where condition~\eqref{eq:cf} holds, a formula that compresses the control-function spline has a lower median error than the procedure in D1 (0.164 against 0.317), and the compression of the sieve does not; multiplying $x$ and $y$ by 100 raises the median error from 0.206 to 0.692; the wave in $x$ is the hardest family; without its guards the report is positive in 90 runs against 199; and the expectations on the RKHS estimator and on the cell where the fallback gains most. Not decidable: those on the textbook laws, on pooling against one search (median errors of 0.295 and 0.303), on the moment-loss search, and on the agreement of three single searches.
+
+The one that failed matters. It said that where recovery fails the search fails and not the selection: with the true form written among the candidates of the eight random laws, the selected formula would have that form in at least 80\% of runs. It has it in 64 of 128; the final procedure selects the true form in 22 and has it among its candidates in 39. The selection rule, given the true form, passes over it in one run of two.
+
+\subsection{Four seeds}
+\label{sec:sixth-seeds}
+
+The simulator seeds its generator with the seed alone. The 512 samples therefore contain 8 distinct arrays of regressor and instruments, one for each seed and sample size, and 16 distinct arrays of structural errors: within a cell and a seed every law is run on the same draws. A count over runs rests on four replications per cell, and the intervals that resample laws do not capture this. By seed, the count of laws of the first primary expectation is 12, 16, 14 and 16 of 20; the amended verdict outside the class is right in 10 of 14, 9 of 12, 11 of 14 and 13 of 16 positive verdicts; and the median error of the fallback rule is below that of the penalized sieve in no seed. The three verdicts hold in every seed, except that the fourth alone would pass the 80\%; the magnitudes rest on four draws (supplement, Table~\ref{tab:sixth-seeds}).
+
+\subsection{What the sixth evaluation changes}
+\label{sec:sixth-summary}
+
+The claim that the records support is narrower than the one this evaluation was designed to confirm. Inside the formula class the procedure is accurate, level with a control-function regression and ahead of the other baselines, and its positive verdict is right in 82 of 83 runs. Outside the class nonparametric estimators are more accurate: a penalized sieve, a tuned kernel IV and a control-function regression are closer to the law in two runs of three or more at $n = 2{,}000$. The search still improves on the templates. The positive verdict is rare outside the class and right about three times in four, below the 80\% expected. A fallback to the penalized sieve where the verdict is withheld is no better than the penalized sieve alone. And the selection rule, not only the search, misses the true form.

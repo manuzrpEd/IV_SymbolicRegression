@@ -1,0 +1,365 @@
+\section{Further results of the sixth evaluation}
+\label{sec:supp-sixth}
+
+This section belongs to Section~\ref{sec:sixth} of the main paper. Its tables were fixed with the specification of that evaluation unless it is said otherwise; the laws are in Table~\ref{tab:sixth-laws}. ``The final procedure'' is the selection from three pooled searches and the eleven templates; ``closer'' compares two estimates on the same run and counts a difference of errors above $10^{-9}$, a smaller one being a tie; ``within 0.2'' is an error of at most 0.2 standard deviations of the law.
+
+\subsection{The fifteen expectations}
+\label{sec:supp-sixth-expect}
+
+\begin{table}[p]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Sixth evaluation: the fifteen expectations of the specification, in a shortened wording, with the numbers that decide each and its verdict. ``Met'': the expectation holds under every reading of its wording; ``not met'': a part of it fails under every reading; ``not decidable'': the readings disagree. P: primary; S: secondary; het: D1 with the heteroskedastic error.}
+\label{tab:sixth-expect}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{7.35cm}l@{}}
+\toprule
+& Expectation & Deciding numbers & Verdict \\
+\midrule
+P1 & Outside the class the final procedure is closer than the templates alone in more runs than it is farther for at least 12 of the 20 laws, and its median error is lower. & 15 of 20 laws (12 if a tie counts against the procedure); medians 0.295 and 0.512. & Met \\
+P2 & Outside the class at least 80\% of the amended positive verdicts are within 0.2, and the mean over the laws with a positive verdict is at least 65\%. & 43 of 56 (76.8\%; 45 were needed); mean over 9 laws 80.6\%. & Not met \\
+P3 & Outside the class the fallback to the penalized sieve has a lower median error than the formula and than the penalized sieve, and more runs within 0.2 than either. & Medians 0.260, 0.295 and 0.251; within 0.2 in 126, 108 and 132 of 320 runs. & Not met \\
+S1 & On the textbook laws the procedure and the templates do not differ (medians within 0.01, the templates closer at least as often); on the eight random laws the procedure has the lower median in at least 6. & Medians 0.019 and 0.019; each closer in 7 of 64 runs; for the power law the procedure is closer in 3 runs and the templates in 2; 7 of 8 random laws. & \makecell[tl]{Not\\decidable} \\
+S2 & Outside the class the median error of three pooled searches is within 10\% of that of one search; on the random laws the true form is selected more often from the pool, by fewer than 10 points. & Medians 0.295 and 0.303; true form selected in 22 against 23 of 128 runs by the test of form without the bound on the number of constants, 20 against 19 with it. & \makecell[tl]{Not\\decidable} \\
+S3 & Outside the class, where the condition holds, the control-function spline is closer than the procedure in at least 85\% of runs; in D1 the formula that compresses the spline has the lower median; under het its median is above that of the procedure or within 10\%. & 233 of 240 (97.1\%); D1: 0.164 against 0.317; het: 0.343 against 0.300. & Met \\
+S4 & The compression of the sieve has a median error above that of the procedure outside the class, in D1 and under het. & 0.343 against 0.317; 0.469 against 0.300. & Met \\
+S5 & The moment-loss search adds nothing: its median error is within 10\% of that of one search in both cells, and it is closer in fewer than 55\% of the runs in which they differ. & All laws: ratios 1.061 and 1.112, closer in 47 of 85 (55.3\%) and 46 of 92; laws outside the class: ratios 0.968 and 0.981, closer in 33 of 59 (55.9\%) and 30 of 60; the two cells pooled: 93 of 177 and 63 of 119. & \makecell[tl]{Not\\decidable} \\
+S6 & On the random laws, with the true form inserted the selected formula has it in at least 80\% of runs; the procedure, in fewer than 60\%. & 64 of 128 (50.0\%); 22 of 128 (17.2\%). & Not met \\
+S7 & With $x$ and $y$ multiplied by 100 the median error is at least 1.5 times that of one search and the verdict is positive less often; with normalized variables the median is within 15\%. & D1, 128 runs: 0.692 and 0.210 against 0.206; amended positive in 1 and 43 against 37. & Met \\
+S8 & For the wave in $x$ the procedure is within 0.2 in fewer than 30\% of runs and the amended verdict is positive in fewer than 15\%. & 0 of 64; 0 of 64. & Met \\
+S9 & The runs in which three single searches all have a positive amended verdict and are within 0.2 of one another are within 0.2 of the law more often than the runs with a positive amended verdict of the procedure. & All laws: 99 of 111 (89.2\%) against 125 of 139 (89.9\%) for the formula of the procedure, 100 of 111 for that of the first search; outside the class: 24 of 36 against 43 of 56. & \makecell[tl]{Not\\decidable} \\
+S10 & With the guards removed the report of the procedure is positive in fewer runs. & 90 against 199 of 512. & Met \\
+S11 & Outside the class at $n = 2{,}000$ the RKHS estimator is closer than the procedure in 40\% to 65\% of runs, and the control-function spline is closer than it in most runs of D1 and D9. & 139 of 240 (57.9\%); the spline closer than the RKHS estimator in 155 of 160 and than the procedure in 156 of 160. & Met \\
+S12 & The gain of the fallback rule over the formula in median error is largest at $n = 8{,}000$. & Outside the class: $+0.052$ (D1), $+0.022$ (D9), $-0.026$ (het), $+0.066$ ($n = 8{,}000$). & Met \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sixth-expect} scores the fifteen expectations. The scoring was written after the evaluation had finished, by a script that reads the records and compares 159 of its numbers with the report that was fixed in advance; none differs. Eight expectations are met, three are not, and four are not decidable. Of the three primary ones, one is met and two are not.
+
+\emph{The readings.} The four that are not decidable are so because the specification was not precise enough, and the records separate its readings. For S1 the textbook laws can be pooled or taken one by one: pooled, the templates are closer as often as the procedure (7 runs each of 64, 50 ties), and for the kink and the power law taken alone the counts are 3 against 4 and 3 against 2. For S2 the records hold two tests of whether a formula has the true form, with and without a bound on its number of constants, and the pool selects the true form in one run more or one run fewer than a single search according to the test. For S5 no class of laws is named: over all laws the median error of the moment-loss set is 6\% and 11\% above that of one search in the two cells, and over the laws outside the class 3\% and 2\% below; the share of 55\% is passed in D1 and not in the two cells pooled. For S9 the statement does not say which of the formulas of a stable run is to be within 0.2: with that of the procedure the stable runs are right in 99 of 111 against 125 of 139 for all positive verdicts, with that of the first search in 100 of 111, and outside the class the stable runs are right less often under every reading (24 of 36, 25 of 36 or 23 of 36 against 43 of 56). Read for its substance, S9 found no support: agreement of three single searches does not mark the more accurate runs. Other expectations have more than one reading as well (the laws of P1 with or without ties, the cells of S3 pooled or apart, the class of laws of S7 and S12), and hold under each.
+
+\emph{P2 near its threshold.} One wrong positive verdict has an error of 0.2009; counted as right it would give 44 of 56, still below the 45 needed. By cell the amended verdict outside the class is right in 12 of 17 runs in D1, 14 of 17 in D9, 3 of 3 under the heteroskedastic error and 14 of 19 at $n = 8{,}000$. Three laws give 32 of the 56 positive verdicts (\code{wave\_050} 12, \code{bump\_4} 11, \code{wave\_025} 9). For the selection from one search with the templates the same counts are 40 of 53 and a mean over 10 laws of 80.0\%.
+
+\subsection{Errors by cell and by family}
+\label{sec:supp-sixth-errors}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Sixth evaluation: median errors and runs within 0.2, by cell and by family of laws. Errors in standard deviations of the law. ``One search'' is the selection from one search with the templates; the fallback is the formula of the final procedure where its amended verdict is positive and the penalized sieve elsewhere. The control-function spline assumes condition~\eqref{eq:cf} of the main paper, which fails under the heteroskedastic error.}
+\label{tab:sixth-groups}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{7}{c}{Median error} & \multicolumn{4}{c}{Runs within 0.2} & \multicolumn{2}{c}{Fallback} \\
+\cmidrule(lr){3-9}\cmidrule(lr){10-13}\cmidrule(l){14-15}
+Runs & $N$ & \makecell[r]{Final\\procedure} & \makecell[r]{One\\search} & \makecell[r]{Templates\\alone} & \makecell[r]{Pen.\\sieve} & \makecell[r]{CF\\spline} & \makecell[r]{Kernel IV,\\tuned} & RKHS & \makecell[r]{Final\\procedure} & \makecell[r]{Templates\\alone} & \makecell[r]{Pen.\\sieve} & \makecell[r]{CF\\spline} & Median & \makecell[r]{within\\0.2} \\
+\midrule
+\multicolumn{15}{@{}l}{\emph{Twenty laws outside the class}} \\
+All & 320 & 0.295 & 0.303 & 0.512 & 0.251 & 0.181 & 0.304 & 0.299 & 108 & 76 & 132 & 178 & 0.260 & 126 \\
+\quad D1 & 80 & 0.317 & 0.331 & 0.519 & 0.260 & 0.141 & 0.320 & 0.278 & 23 & 20 & 35 & 53 & 0.265 & 32 \\
+\quad D9, nonlinear confounding & 80 & 0.282 & 0.297 & 0.516 & 0.254 & 0.142 & 0.308 & 0.335 & 28 & 20 & 32 & 54 & 0.260 & 31 \\
+\quad D1 with the heteroskedastic error & 80 & 0.300 & 0.321 & 0.514 & 0.326 & 0.323 & 0.363 & 0.284 & 23 & 12 & 23 & 15 & 0.326 & 23 \\
+\quad D1, $n = 8{,}000$ & 80 & 0.265 & 0.295 & 0.504 & 0.195 & 0.130 & 0.265 & 0.274 & 34 & 24 & 42 & 56 & 0.199 & 40 \\
+\addlinespace
+\quad Waves in $\log x$ & 64 & 0.118 & 0.127 & 0.177 & 0.117 & 0.053 & 0.110 & 0.137 & 56 & 49 & 58 & 58 & 0.117 & 57 \\
+\quad Smooth steps in $\log x$ & 64 & 0.264 & 0.308 & 0.594 & 0.208 & 0.141 & 0.322 & 0.235 & 23 & 16 & 30 & 49 & 0.208 & 30 \\
+\quad A step in $x$ & 64 & 0.331 & 0.423 & 0.842 & 0.306 & 0.163 & 0.362 & 0.350 & 7 & 0 & 9 & 45 & 0.306 & 8 \\
+\quad A local oscillation & 64 & 0.247 & 0.267 & 0.291 & 0.196 & 0.235 & 0.224 & 0.258 & 22 & 11 & 35 & 26 & 0.203 & 31 \\
+\quad A wave in $x$ & 64 & 0.598 & 0.598 & 0.608 & 0.492 & 0.374 & 0.476 & 0.510 & 0 & 0 & 0 & 0 & 0.492 & 0 \\
+\addlinespace
+\multicolumn{15}{@{}l}{\emph{Twelve laws inside the class}} \\
+All & 192 & 0.068 & 0.081 & 0.122 & 0.211 & 0.071 & 0.229 & 0.169 & 141 & 124 & 91 & 161 & 0.105 & 126 \\
+\quad D1 & 48 & 0.118 & 0.118 & 0.120 & 0.215 & 0.059 & 0.245 & 0.158 & 34 & 31 & 22 & 46 & 0.118 & 31 \\
+\quad D9, nonlinear confounding & 48 & 0.095 & 0.107 & 0.123 & 0.216 & 0.058 & 0.267 & 0.225 & 33 & 32 & 21 & 47 & 0.123 & 30 \\
+\quad D1 with the heteroskedastic error & 48 & 0.061 & 0.072 & 0.195 & 0.242 & 0.260 & 0.299 & 0.149 & 34 & 25 & 19 & 20 & 0.139 & 27 \\
+\quad D1, $n = 8{,}000$ & 48 & 0.023 & 0.023 & 0.065 & 0.136 & 0.050 & 0.165 & 0.140 & 40 & 36 & 29 & 48 & 0.080 & 38 \\
+\addlinespace
+\quad Textbook laws & 64 & 0.019 & 0.019 & 0.019 & 0.136 & 0.045 & 0.117 & 0.134 & 58 & 57 & 39 & 57 & 0.028 & 51 \\
+\quad Random laws of the grammar & 128 & 0.125 & 0.127 & 0.197 & 0.247 & 0.081 & 0.320 & 0.206 & 83 & 67 & 52 & 104 & 0.148 & 75 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:sixth-groups} splits the errors of Table~\ref{tab:sixth-errors} of the main paper. The families differ more than the cells. For the waves in $\log x$ the final procedure is within 0.2 in 56 of 64 runs, and for the wave in $x$ in none, with a median error of 0.598; no estimator of the table has a median error below 0.37 on that family at these sample sizes. The gain of the fallback rule over the formula in median error is positive in three cells and negative under the heteroskedastic error, where the amended verdict is positive in 3 of 80 runs and the rule is the penalized sieve in the other 77. Inside the class the rule is worse than the formula in every cell but D1 (medians of 0.118 and 0.118 in D1, 0.123 against 0.095 in D9, 0.139 against 0.061 under the heteroskedastic error and 0.080 against 0.023 at $n = 8{,}000$): a user who does not know whether the law is in the class loses accuracy by the fallback where the formula is right and the verdict is withheld.
+
+\subsection{What each source of candidates adds}
+\label{sec:supp-sixth-attribution}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Sixth evaluation: every candidate set and every formula picked without a criterion, against the final procedure. The sets with 160 and 96 runs exist in two cells only, D1 and D1 with the heteroskedastic error, both at $n = 2{,}000$; the median of the final procedure is given on the same runs. The last three rows of each panel are formulas that the search itself picks by its default rule, with no refit and no criterion.}
+\label{tab:sixth-attribution}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & & & \multicolumn{4}{c}{Against the final procedure on the same runs} \\
+\cmidrule(l){5-8}
+Candidates & Runs & \makecell[r]{Median\\error} & \makecell[r]{Within\\0.2} & \makecell[r]{Its\\median} & \makecell[r]{Procedure\\closer} & \makecell[r]{Set\\closer} & Ties \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Laws outside the class}} \\
+The final procedure: three searches and the templates & 320 & 0.295 & 108 & & & & \\
+One search and the templates & 320 & 0.303 & 102 & 0.295 & 74 & 32 & 214 \\
+The templates alone & 320 & 0.512 & 76 & 0.295 & 191 & 64 & 65 \\
+One search, no templates & 320 & 0.302 & 104 & 0.295 & 90 & 74 & 156 \\
+Three searches, no templates & 320 & 0.293 & 111 & 0.295 & 18 & 40 & 262 \\
+Moment-loss search and the templates & 160 & 0.318 & 44 & 0.314 & 61 & 58 & 41 \\
+Search on the sieve curve and the templates & 160 & 0.323 & 41 & 0.314 & 50 & 60 & 50 \\
+Search on the control-function curve and the templates & 160 & 0.303 & 45 & 0.314 & 54 & 55 & 51 \\
+Six fronts and the templates & 160 & 0.301 & 52 & 0.314 & 30 & 57 & 73 \\
+The search's own pick on the sieve curve & 160 & 0.394 & 39 & 0.314 & 92 & 68 & 0 \\
+The search's own pick on the control-function curve & 160 & 0.255 & 59 & 0.314 & 54 & 106 & 0 \\
+The search's own pick on the data (no instruments) & 320 & 0.528 & 3 & 0.295 & 299 & 17 & 4 \\
+\addlinespace
+\multicolumn{8}{@{}l}{\emph{Laws inside the class}} \\
+The final procedure: three searches and the templates & 192 & 0.068 & 141 & & & & \\
+One search and the templates & 192 & 0.081 & 139 & 0.068 & 16 & 12 & 164 \\
+The templates alone & 192 & 0.122 & 124 & 0.068 & 72 & 24 & 96 \\
+One search, no templates & 192 & 0.119 & 130 & 0.068 & 65 & 33 & 94 \\
+Three searches, no templates & 192 & 0.110 & 133 & 0.068 & 48 & 23 & 121 \\
+Moment-loss search and the templates & 96 & 0.124 & 67 & 0.093 & 30 & 28 & 38 \\
+Search on the sieve curve and the templates & 96 & 0.126 & 70 & 0.093 & 25 & 28 & 43 \\
+Search on the control-function curve and the templates & 96 & 0.128 & 66 & 0.093 & 25 & 29 & 42 \\
+Six fronts and the templates & 96 & 0.125 & 67 & 0.093 & 27 & 29 & 40 \\
+The final procedure with the true form inserted & 192 & 0.040 & 160 & 0.068 & 7 & 46 & 139 \\
+The search's own pick on the sieve curve & 96 & 0.205 & 47 & 0.093 & 76 & 20 & 0 \\
+The search's own pick on the control-function curve & 96 & 0.101 & 66 & 0.093 & 61 & 35 & 0 \\
+The search's own pick on the data (no instruments) & 192 & 0.384 & 55 & 0.068 & 189 & 3 & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{Sets.} Table~\ref{tab:sixth-attribution} has every set. Outside the class the templates alone are far behind every set that holds a search (a median error of 0.512 against 0.29 to 0.32), and the sets with a search are close to one another: one search with the templates has 0.303, three searches with them 0.295, three searches without the templates 0.293, and the six fronts with the templates 0.301 on the runs where the final procedure has 0.314. The moment-loss search, which costs six times the squared-error search (a median of 223 seconds against 37), and the searches on the sieve curve and on the control-function curve do not give a better set than one squared-error search. Inside the class the templates matter: without them three searches have a median error of 0.110 against 0.068.
+
+\emph{Compression.} The formula that the search picks on the control-function curve, with no instrument in its search and no refit, has a median error of 0.255 outside the class against 0.314 for the final procedure on the same runs and is closer in 106 of 160; in D1 alone it is closer in 74 of 80 runs (0.164 against 0.317), and under the heteroskedastic error the final procedure is closer in 48 of 80 (0.300 against 0.343). Where the control-function condition holds, a user who wants a formula is better served, outside the class, by compressing the control-function estimate than by the procedure of this paper. The pick on the sieve curve is worse than the procedure (0.394 against 0.314), and symbolic regression without instruments is the worst estimate of the table.
+
+\emph{Where the selected formula comes from.} Outside the class the selected formula of the final procedure comes from a search and not from a template in 260 of 320 runs, and inside it in 121 of 192; the pool holds a median of 37 and 35 candidates against 20 and 19 for one search. The best candidate of the pool, which only a selection that knew the law would find, is within 0.2 of the law in 155 of 320 runs outside the class against 108 for the selected formula, and in 171 of 192 against 141 inside it; its median error is 0.205 outside the class against 0.295. Of the 155 runs outside the class in which a candidate is within 0.2, 47 are lost at the selection.
+
+\emph{The true form.} On the eight random laws a candidate of the final procedure has the true form in 39 of 128 runs and the selected formula in 22 (20 by the stricter test of form); for one search the counts are 31 and 23 (19). With the true form inserted among the candidates, written with the constants of the law, the selected formula has it in 64 of 128 runs: in 14, 3, 15 and 15 of the 16 runs of the four laws with two constants and in 9, 0, 1 and 7 of those with three. With the form inserted the selected function is within 0.2 in 102 of the 128 runs against 83 without it, and over the twelve laws inside the class the median error falls from 0.068 to 0.040. On the four textbook laws, whose forms are templates, a candidate has the true form in every run and the selected function is within 0.2 in 58 of 64.
+
+\emph{Three searches against one.} The pooled set selects the same form as the first search in 208 of 320 runs outside the class and in 164 of 192 inside it. The three single searches select one form in 110 of 320 runs outside the class and in 122 of 192 inside it, and the largest distance between their three selected functions is at most 0.2 in 206 and 168 runs. Their three amended verdicts agree in 281 of 320 and 177 of 192 runs. The amended verdict is positive for the pool and not for the first search in 9 runs outside the class and the reverse in 6.
+
+\subsection{The verdict by law}
+\label{sec:supp-sixth-verdict}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Sixth evaluation, by law: each law in its 16 runs (four cells, four seeds). Counts of runs: the selected function of the final procedure within 0.2; the positive verdicts of the report and of the report with the check, with those within 0.2; the runs in which the final procedure is closer to the law than the templates alone, and the reverse. Median errors of the final procedure, of the templates alone, of the penalized sieve and of the control-function spline (CF).}
+\label{tab:sixth-bylaw}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& & \makecell[r]{Selected\\within} & \multicolumn{2}{c}{Report alone} & \multicolumn{2}{c}{With the check} & \multicolumn{2}{c}{Against templates} & \multicolumn{4}{c}{Median error} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-13}
+Law & Runs & 0.2 & Pos. & \makecell[r]{within\\0.2} & Pos. & \makecell[r]{within\\0.2} & Closer & Farther & \makecell[r]{Final\\proc.} & \makecell[r]{Tem-\\plates} & \makecell[r]{Pen.\\sieve} & CF \\
+\midrule
+\code{wave\_025} & 16 & 16 & 10 & 10 & 9 & 9 & 0 & 12 & 0.070 & 0.066 & 0.075 & 0.036 \\
+\code{wave\_050} & 16 & 16 & 12 & 12 & 12 & 12 & 16 & 0 & 0.090 & 0.194 & 0.106 & 0.044 \\
+\code{wave\_100} & 16 & 15 & 8 & 7 & 1 & 1 & 13 & 1 & 0.133 & 0.142 & 0.159 & 0.044 \\
+\code{wave\_150} & 16 & 9 & 10 & 7 & 4 & 3 & 7 & 1 & 0.199 & 0.199 & 0.123 & 0.061 \\
+\code{step\_1} & 16 & 1 & 1 & 0 & 0 & 0 & 15 & 0 & 0.511 & 0.626 & 0.331 & 0.174 \\
+\code{step\_2} & 16 & 3 & 0 & 0 & 0 & 0 & 13 & 1 & 0.290 & 0.643 & 0.207 & 0.126 \\
+\code{step\_3} & 16 & 16 & 11 & 11 & 8 & 8 & 12 & 4 & 0.134 & 0.135 & 0.093 & 0.068 \\
+\code{step\_4} & 16 & 3 & 0 & 0 & 0 & 0 & 15 & 0 & 0.257 & 0.588 & 0.212 & 0.138 \\
+\code{level\_1} & 16 & 5 & 3 & 1 & 2 & 1 & 15 & 0 & 0.247 & 0.776 & 0.300 & 0.196 \\
+\code{level\_2} & 16 & 1 & 1 & 0 & 0 & 0 & 11 & 3 & 0.373 & 0.528 & 0.251 & 0.119 \\
+\code{level\_3} & 16 & 1 & 1 & 0 & 0 & 0 & 16 & 0 & 0.319 & 0.886 & 0.275 & 0.161 \\
+\code{level\_4} & 16 & 0 & 0 & 0 & 0 & 0 & 13 & 0 & 0.413 & 1.035 & 0.462 & 0.089 \\
+\code{bump\_1} & 16 & 15 & 13 & 12 & 7 & 7 & 16 & 0 & 0.116 & 0.248 & 0.115 & 0.067 \\
+\code{bump\_2} & 16 & 7 & 10 & 5 & 2 & 2 & 5 & 9 & 0.200 & 0.197 & 0.103 & 0.070 \\
+\code{bump\_3} & 16 & 0 & 8 & 0 & 0 & 0 & 1 & 13 & 0.484 & 0.482 & 0.361 & 0.284 \\
+\code{bump\_4} & 16 & 0 & 13 & 0 & 11 & 0 & 2 & 13 & 0.299 & 0.299 & 0.246 & 0.244 \\
+\code{xwave\_1} & 16 & 0 & 0 & 0 & 0 & 0 & 2 & 2 & 0.650 & 0.636 & 0.489 & 0.373 \\
+\code{xwave\_2} & 16 & 0 & 0 & 0 & 0 & 0 & 9 & 3 & 0.468 & 0.484 & 0.460 & 0.370 \\
+\code{xwave\_3} & 16 & 0 & 0 & 0 & 0 & 0 & 7 & 2 & 0.648 & 0.672 & 0.535 & 0.393 \\
+\code{xwave\_4} & 16 & 0 & 0 & 0 & 0 & 0 & 3 & 0 & 0.598 & 0.598 & 0.487 & 0.333 \\
+\addlinespace
+\code{g01} & 16 & 16 & 14 & 14 & 14 & 14 & 16 & 0 & 0.016 & 0.124 & 0.383 & 0.076 \\
+\code{g02} & 16 & 7 & 3 & 3 & 1 & 1 & 4 & 2 & 0.230 & 0.250 & 0.193 & 0.082 \\
+\code{g03} & 16 & 6 & 0 & 0 & 0 & 0 & 11 & 1 & 0.337 & 0.536 & 0.158 & 0.089 \\
+\code{g04} & 16 & 16 & 15 & 15 & 15 & 15 & 16 & 0 & 0.015 & 0.090 & 0.118 & 0.023 \\
+\code{g05} & 16 & 1 & 1 & 0 & 0 & 0 & 1 & 1 & 0.446 & 0.446 & 0.483 & 0.169 \\
+\code{g06} & 16 & 16 & 9 & 9 & 9 & 9 & 5 & 3 & 0.044 & 0.047 & 0.435 & 0.092 \\
+\code{g07} & 16 & 16 & 10 & 10 & 8 & 8 & 1 & 9 & 0.124 & 0.121 & 0.112 & 0.048 \\
+\code{g08} & 16 & 5 & 4 & 3 & 2 & 1 & 11 & 1 & 0.221 & 0.412 & 0.222 & 0.068 \\
+\addlinespace
+\code{log} & 16 & 16 & 16 & 16 & 13 & 13 & 1 & 1 & 0.010 & 0.009 & 0.079 & 0.015 \\
+\code{power} & 16 & 16 & 15 & 15 & 15 & 15 & 3 & 2 & 0.008 & 0.008 & 0.197 & 0.025 \\
+\code{kink} & 16 & 11 & 10 & 7 & 5 & 5 & 3 & 4 & 0.172 & 0.176 & 0.334 & 0.072 \\
+\code{saturation} & 16 & 15 & 1 & 1 & 1 & 1 & 0 & 0 & 0.037 & 0.037 & 0.088 & 0.053 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:sixth-bylaw} has the outcomes by law. Of the twenty laws outside the class, 9 have at least one amended positive verdict; for 6 of them every one is right, for \code{wave\_150} 3 of 4, for \code{level\_1} 1 of 2 and for \code{bump\_4} none of 11. On \code{bump\_4} the selected formula is $c \log x$ in 7 of the 11 runs, the same function written as $\log x^{c}$ in 3 and $\log(x^{c} + 0.0005)$ in 1, with errors between 0.290 and 0.304; the median error of the penalized sieve on that law is 0.246 and that of the control-function spline 0.244, so the oscillation is not resolved by a regression either, as for \code{bump\_7} in the fifth evaluation (Section~\ref{sec:supp-fifth-bylaw}). The one wrong verdict inside the class is on the random law \code{g08} at $n = 8{,}000$, with an error of 0.238.
+
+\emph{Verdicts against errors.} Outside the class the 56 amended positive verdicts have 19 runs within 0.1, 24 between 0.1 and 0.2 and 13 farther; the check withholds 45 positive verdicts of the report, of which 1, 21 and 23. In 55 of the 56 the screened set holds other forms besides the selected one.
+
+\emph{The whole accepted set.} The verdict over the whole screened set (Section~\ref{sec:conf-verdict} of the main paper) is positive in 28 of the 101 concordant runs outside the class, 25 of them within 0.2, and with the check in 15, all within 0.2; inside the class in 41 of 98, all within 0.2, and with the check in 39. The stricter reading is right in every run in which it is given with the check, and it is given in 15 of 320 runs outside the class.
+
+\subsection{The guards, side by side}
+\label{sec:supp-sixth-guards}
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Sixth evaluation: the report of the final procedure with the guarded statistic, as it is run, and with the two guards removed (the envelope and the cap of Section~\ref{sec:fifth-size} of the main paper). ``Forms'' is the median number of forms that are not rejected besides the selected one.}
+\label{tab:sixth-guards}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Laws outside the class (320 runs)} & \multicolumn{4}{c}{Laws inside the class (192 runs)} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+& Guarded & \makecell[r]{within\\0.2} & Unguarded & \makecell[r]{within\\0.2} & Guarded & \makecell[r]{within\\0.2} & Unguarded & \makecell[r]{within\\0.2} \\
+\midrule
+Report positive & 101 & 65 & 51 & 35 & 98 & 93 & 39 & 38 \\
+Amended verdict positive & 56 & 43 & 30 & 24 & 83 & 82 & 35 & 35 \\
+Positive under both statistics & \multicolumn{4}{c}{50} & \multicolumn{4}{c}{38} \\
+Selected form rejected & 55 & & 50 & & 16 & & 11 & \\
+Forms & 11 & & 12 & & 10 & & 11 & \\
+Only the selected form not rejected & 5 & & 0 & & 0 & & 0 & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:sixth-guards} puts the two statistics side by side. Without the guards the screened set is larger by one form at the median and the report is concordant half as often outside the class (51 runs against 101) and less than half as often inside it (39 against 98): the guards do not make the report stricter, they remove forms from the set and so make it positive more often. The share of positive verdicts that are right is about the same with and without them (64\% and 69\% for the report alone outside the class, 77\% and 80\% with the check), so in these records the guards buy verdicts and not reliability; the unguarded statistic is the one that \res{Proposition}{5} covers.
+
+\subsection{Units}
+\label{sec:supp-sixth-units}
+
+In D1 (128 runs) each sample was searched and scored again with $x$ and $y$ multiplied by 100, and with $x$ divided by its median and $y$ standardized; the selected formula is carried back to the original units before its error is computed. Multiplied by 100, the median error is 0.692 against 0.206 for one search in the original units (0.810 against 0.331 outside the class and 0.422 against 0.118 inside it), the selected function is within 0.2 in 9 of 128 runs against 57, the report is positive in 13 runs against 55 and the amended verdict in 1 against 37. A constant of the selected formula sits at its bound of 10 in 72 of the 128 runs against 5, and the denominator of the formula changes sign on the range of the data in 24: the loss is that of a bound on the constants that the rescaled law does not respect, as much as that of the search. With the normalized variables the median error is 0.210 (0.289 outside the class, below the 0.331 of the original units, and 0.138 against 0.118 inside it) and the amended verdict is positive in 43 runs. A second search in the original units changes less than either rescaling: outside the class the amended verdict is the same in 78 of 80 runs for a second search, in 63 for the data multiplied by 100 and in 71 for the normalized data. The procedure is not invariant to the units of the data, and the bound on the constants presumes variables of order one.
+
+\subsection{Weak identification and the Jacobian}
+\label{sec:supp-sixth-jacobian}
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Sixth evaluation: the final procedure by the verdict of the report and by terciles of the smallest singular value of the standardized moment Jacobian of the selected formula, columns scaled. Eleven runs in which the formula has no constants or the Jacobian is not finite are left out of the terciles. The specification set no threshold on the singular value.}
+\label{tab:sixth-jacobian}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Laws outside the class} & \multicolumn{4}{c}{Laws inside the class} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+& Runs & \makecell[r]{Median\\error} & \makecell[r]{Within\\0.2} & \makecell[r]{Amended positive,\\within 0.2} & Runs & \makecell[r]{Median\\error} & \makecell[r]{Within\\0.2} & \makecell[r]{Amended positive,\\within 0.2} \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Verdict of the report}} \\
+Weakly identified (discordant) & 164 & 0.403 & 25 & & 78 & 0.202 & 39 & \\
+Concordant & 101 & 0.139 & 65 & 43 of 56 & 98 & 0.016 & 93 & 82 of 83 \\
+Rejected & 55 & 0.287 & 18 & & 16 & 0.131 & 9 & \\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Smallest singular value}} \\
+Lowest tercile & 103 & 0.279 & 32 & 8 of 10 & 63 & 0.082 & 43 & 24 of 24 \\
+Middle tercile & 103 & 0.402 & 27 & 12 of 12 & 64 & 0.037 & 49 & 29 of 30 \\
+Highest tercile & 104 & 0.240 & 47 & 23 of 34 & 64 & 0.095 & 48 & 29 of 29 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The report calls the selected formula weakly identified when a form that the guarded statistic does not reject lies farther than 0.2 from it. That happens in 242 of the 512 runs: 164 of 320 outside the class and 78 of 192 inside it (Table~\ref{tab:sixth-jacobian}). A flagged formula is within 0.2 of the law in 64 of 242 runs against 185 of the 270 others, with median errors of 0.338 and 0.131; outside the class in 25 of 164 against 83 of 156. The flag withholds 64 of the 249 runs within 0.2. The Jacobian diagnostics do not separate the runs outside the class: the middle tercile of the smallest singular value has the largest median error, and the report's flag is raised in 76 of the 103 runs of the lowest tercile and in 32 of the 104 of the highest. With cuts chosen after the results, the scaled singular value is below 0.01 in 21 of the 501 runs with a finite Jacobian (8 within 0.2, no positive verdict) and the condition number is above 100 in 27 (11 within 0.2, no positive verdict).
+
+\subsection{Four seeds and shared draws}
+\label{sec:supp-sixth-seeds}
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Sixth evaluation: the three primary outcomes computed on the runs of one seed at a time (seeds 600 to 603 in that order; 80 runs outside the class for each seed, one for each law and cell). Not pre-specified. With one seed a law has four runs, so the counts of laws of the first two rows are over four runs per law.}
+\label{tab:sixth-seeds}
+\fittable{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& Seed 1 & Seed 2 & Seed 3 & Seed 4 & All \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{The final procedure against the templates alone}} \\
+Laws with the procedure closer in more runs than farther (of 20) & 12 & 16 & 14 & 16 & 15 \\
+Laws with the procedure closer in more than half of the runs & 10 & 10 & 10 & 11 & 12 \\
+Runs with the procedure closer & 49 of 80 & 46 of 80 & 44 of 80 & 52 of 80 & 191 of 320 \\
+Runs with the templates closer & 17 of 80 & 16 of 80 & 18 of 80 & 13 of 80 & 64 of 320 \\
+Median error, final procedure & 0.277 & 0.309 & 0.301 & 0.289 & 0.295 \\
+Median error, templates alone & 0.491 & 0.527 & 0.508 & 0.527 & 0.512 \\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{The amended verdict outside the class}} \\
+Positive & 14 & 12 & 14 & 16 & 56 \\
+Of which within 0.2 & 10 & 9 & 11 & 13 & 43 \\
+Laws with a positive verdict & 7 & 7 & 6 & 7 & 9 \\
+Mean over those laws of the share within 0.2 & 81.0\% & 71.4\% & 83.3\% & 85.7\% & 80.6\% \\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{The fallback rule}} \\
+Median error, fallback to the penalized sieve & 0.294 & 0.260 & 0.241 & 0.245 & 0.260 \\
+Median error, penalized sieve & 0.272 & 0.259 & 0.219 & 0.245 & 0.251 \\
+Within 0.2, fallback & 31 & 30 & 33 & 32 & 126 \\
+Within 0.2, final procedure & 27 & 25 & 27 & 29 & 108 \\
+Within 0.2, penalized sieve & 33 & 32 & 35 & 32 & 132 \\
+\addlinespace
+\multicolumn{6}{@{}l}{\emph{The amended verdict inside the class (48 runs for each seed)}} \\
+Positive & 20 & 18 & 23 & 22 & 83 \\
+Of which within 0.2 & 20 & 18 & 22 & 22 & 82 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The simulator draws a sample from a generator that is seeded with the seed of the run alone, and it draws the instrument, the first-stage shock and the structural shock in that order whatever the law. For a seed, the regressor and the instruments are therefore the same numbers for every law and in the three cells at $n = 2{,}000$, and the cell at $n = 8{,}000$ is another draw: the 512 samples hold 8 distinct arrays of regressor and instruments (the first-stage $F$ takes 8 values, with medians of 161 at $n = 2{,}000$ and 412 at $n = 8{,}000$) and 16 distinct arrays of structural errors, one for each cell and seed. The 16 runs of a law are four seeds, and the laws of a cell are compared on the same four draws. The comparisons between estimators on a run are paired and are not affected; what is affected is the precision of every count over runs, which is that of four replications per cell and not of 320 or 512 independent samples, and the intervals of the report, which resample laws and treat the runs of different laws as independent.
+
+The first five evaluations were drawn by the same simulator and share the property. Counted from the keys of their records (design, parameters, sample size, seed), the 748 samples of the first evaluation have 20 seeds and 40 distinct draws of the shocks, the 708 of the second 10 and 18, the 512 of the third 8 and 8, the 384 of the fourth 6 and 12, and the 1{,}420 of the fifth 5 and 15 (\code{experiments/phase18/byseed.md}). Their counts over runs, sign tests and intervals that resample runs or laws overstate their precision in the same way.
+
+Table~\ref{tab:sixth-seeds} repeats the three primary outcomes by seed. The first holds in each of the four seeds by its wording (12, 16, 14 and 16 laws, with the lower median in each), and in none if a tie of two runs against two is counted against the procedure, which with four runs per law is a severe reading. The first part of the second fails in three seeds and holds in the fourth (13 of 16); the second part holds in each. For the third, the median error of the fallback rule is not below that of the penalized sieve in any seed, and the rule is within 0.2 in more runs than the penalized sieve in none. The verdicts of the three primary expectations are thus not an accident of one seed, and the magnitudes are known to the precision of four draws.
+
+\subsection{The stable version of the check}
+\label{sec:supp-sixth-stable}
+
+The evaluation ran the reduced-form check as coded, which is what the specification fixed. With the stable version of Section~\ref{sec:supp-tm-check} in its place, computed afterwards on the regenerated samples (not pre-specified), the deviation of the selected formula of the final procedure differs from the saved one by more than 0.01 in 13 of the 512 runs and by at most 0.059, and one amended verdict changes: a positive verdict inside the class (the random law \code{g02} at $n = 8{,}000$, a formula with an error of 0.176) is withheld, its deviation moving from 0.099 to 0.135. No verdict outside the class changes, the count of the second primary expectation stays at 43 of 56, and no expectation changes its verdict. The check as coded, run again on the regenerated samples, reproduces every saved deviation.
+
+\subsection{Failures, values that are not finite, and times}
+\label{sec:supp-sixth-records}
+
+All 2{,}560 searches finished without an error, and no candidate set, baseline, whole-set verdict or scoring raised an exception in any of the 512 samples. A refit has no finite $J$ in 130 of 30{,}754 refits, and a two-step fit inside the report in 130 of 32{,}175. The $S$ statistic is not finite in 1{,}700 of 64{,}090 computations (2.7\%, guarded and unguarded, in 434 of the 512 samples). The pilot weight is of full rank in every sample, and the check is computable for each of the 5{,}056 candidate sets. No estimate is non-finite on its sample; eight are on the fresh sample (three for the data multiplied by 100, two for the pick on the sieve curve, and one each for the normalized data, the moment-loss set and one search without templates), and no expectation is stated on the fresh sample. The selected formula of the final procedure is not finite somewhere between the smallest and the largest $x$ in 1 of 512 runs and has a denominator that changes sign there in 1; neither run has a positive verdict. The untuned kernel IV was computed at $n = 2{,}000$ only, and DeepIV was not run; both choices were written in the specification before the commit, from the times of the trial.
+
+At $n = 2{,}000$ a squared-error search took 37 to 38 seconds at the median, the refit and selection of the final procedure 32.6 seconds, its report 10.5, and the scoring of all the candidate sets of a sample 144 seconds (417 at the 90th percentile); at $n = 8{,}000$, 75 to 77, 40.9, 51.4 and 286 seconds. The tuned kernel IV and the RKHS estimator took 0.4 seconds each at $n = 2{,}000$ and 1.3 and 1.1 at $n = 8{,}000$. The searches and the scoring took 28.0 hours with three workers on a machine that ran other jobs, the analysis 68 minutes, and the recomputation of the check 74 seconds.
+
+\subsection{The laws}
+\label{sec:supp-sixth-laws}
+
+\begin{table}[ht]
+\centering\scriptsize
+\caption{The laws of the sixth evaluation that were drawn for it, as code, in the order in which they were drawn: twenty outside the formula class and eight random laws of the grammar inside it; constants are rounded for display. The four textbook laws are those of Section~\ref{sec:conf} of the main paper.}
+\label{tab:sixth-laws}
+\fittable{%
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{10.2cm}@{}}
+\toprule
+Name & Kind & Law \\
+\midrule
+\code{wave\_025} & wave in $\log x$, $\lambda = 0.25$ & \code{0.992*log(x) - 0.251*sin(0.8*log(x) + 2.924) - 0.050*sin(1.6*log(x) + 1.287) + 0.085*sin(2.4*log(x) + 2.316)} \\
+\code{wave\_050} & wave in $\log x$, $\lambda = 0.5$ & \code{1.381*log(x) - 1.646*sin(0.8*log(x) + 3.046) + 0.021*sin(1.6*log(x) + 5.652) - 0.345*sin(2.4*log(x) + 5.581)} \\
+\code{wave\_100} & wave in $\log x$, $\lambda = 1$ & \code{1.460*log(x) - 0.881*sin(0.8*log(x) + 0.856) - 0.410*sin(1.6*log(x) + 4.199) + 0.140*sin(2.4*log(x) + 6.191)} \\
+\code{wave\_150} & wave in $\log x$, $\lambda = 1.5$ & \code{0.890*log(x) + 0.483*sin(0.8*log(x) + 0.404) - 0.207*sin(1.6*log(x) + 4.708) - 0.279*sin(2.4*log(x) + 0.120)} \\
+\code{step\_1} & two smooth steps & \code{1.062*log(x) - 0.780*atan(3.874*(log(x) + 0.810)) - 1.103*atan(4.599*(log(x) + 0.988))} \\
+\code{step\_2} & two smooth steps & \code{0.874*log(x) + 1.083*atan(4.222*(log(x) - 1.378)) - 1.035*atan(3.233*(log(x) + 0.141))} \\
+\code{step\_3} & two smooth steps & \code{1.108*log(x) + 1.163*atan(3.512*(log(x) + 1.041)) - 0.970*atan(3.173*(log(x) + 1.309))} \\
+\code{step\_4} & two smooth steps & \code{0.465*log(x) - 0.855*atan(4.157*(log(x) - 0.620)) - 0.603*atan(1.623*(log(x) + 0.378))} \\
+\code{level\_1} & a step in $x$ & \code{0.348*sqrt(x) - 1.458*atan(2.743*(x - 2.685))} \\
+\code{level\_2} & a step in $x$ & \code{0.391*sqrt(x) - 0.981*atan(1.729*(x - 1.277))} \\
+\code{level\_3} & a step in $x$ & \code{0.913*sqrt(x) - 1.161*atan(2.764*(x - 1.236))} \\
+\code{level\_4} & a step in $x$ & \code{0.837*sqrt(x) - 0.834*atan(1.527*(x - 0.939))} \\
+\code{bump\_1} & local oscillation & \code{1.278*log(x) + 1.470*cos(1.336*log(x) + 0.468)/(1 + (log(x) + 0.968)\^{}2)} \\
+\code{bump\_2} & local oscillation & \code{1.004*log(x) - 0.706*cos(2.225*log(x) + 4.312)/(1 + (log(x) + 0.941)\^{}2)} \\
+\code{bump\_3} & local oscillation & \code{0.811*log(x) - 1.381*cos(3.443*log(x) + 4.831)/(1 + (log(x) - 0.147)\^{}2)} \\
+\code{bump\_4} & local oscillation & \code{1.111*log(x) - 1.106*cos(3.802*log(x) + 2.342)/(1 + (log(x) - 0.096)\^{}2)} \\
+\code{xwave\_1} & wave in $x$ & \code{0.434*sqrt(x) + 0.585*sin(1.057*x + 2.621)} \\
+\code{xwave\_2} & wave in $x$ & \code{0.869*sqrt(x) + 0.699*sin(1.628*x + 0.173)} \\
+\code{xwave\_3} & wave in $x$ & \code{0.548*sqrt(x) - 0.595*sin(1.740*x + 4.829)} \\
+\code{xwave\_4} & wave in $x$ & \code{0.508*sqrt(x) - 0.503*sin(1.217*x + 5.252)} \\
+\addlinespace
+\code{g01} & random law, 2 constants & \code{x\^{}0.4 - x + 2.2} \\
+\code{g02} & random law, 2 constants & \code{exp((x - 2.6)/(x + 1.7))} \\
+\code{g03} & random law, 2 constants & \code{2.5 + 1.06471073699243/x\^{}x} \\
+\code{g04} & random law, 2 constants & \code{log((x + 1.7)\^{}(-2.9))} \\
+\code{g05} & random law, 3 constants & \code{(x + 0.693147180559945)\^{}(0.434782608695652/x\^{}1.2)} \\
+\code{g06} & random law, 3 constants & \code{1.49182469764127/(x*(2.6\^{}x + 2.22554092849247))} \\
+\code{g07} & random law, 3 constants & \code{-1.4*(x + 2.2)\^{}(1.1 - x)} \\
+\code{g08} & random law, 3 constants & \code{0.8\^{}x*(1.9 - x) - 1.4} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The laws outside the class were drawn once from a seeded generator and not screened. The eight random laws inside it were drawn by the generator and the admissibility screen of the second evaluation, the first four kept with two constants and the first four with three, a tree being set aside if it has the form of a law of an earlier evaluation, of a law already kept or of a template.
