@@ -4,16 +4,25 @@
 # Phase 13 analyses the runs of Phase 12 further and repeats the searches of 152 of them; Phase 14 is the
 # second evaluation specified in advance (laws outside the formula class, 708 new searches); Phase 15 is the
 # third (the report with a reduced-form check, 512 new searches); Phase 16 is the fourth (the amended report at
-# a larger sample and with an intermediate instrument, 384 new searches); Phase 17, last, is the fifth (the amended
+# a larger sample and with an intermediate instrument, 384 new searches); Phase 17 is the fifth (the amended
 # report on thirty-two new laws with four baselines, 1,420 new searches), with the size of the report's test, the
 # sensitivity to three tuning constants and the functionals of the food-at-home Engel curve on ENIGH 2022.
+# Phase 18 is the sixth evaluation (three searches pooled with the templates against the simpler candidate sets,
+# 2,560 new searches on 512 samples), with the scoring of its fifteen expectations; Phase 19 audits the report
+# numerically on 216 runs of Phase 17 and studies the size and power of three statistics; Phase 20 is the
+# robustness of the applications (six new searches on ENIGH 2022); Phase 21 analyses the records of the five
+# earlier evaluations again; Phase 22, last, recomputes the reduced-form check with a stable version.
+# Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads.
+# The steps of Phases 18 to 22 were added after those phases were run, and the chain was not executed with them.
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
 # Detached:                            nohup bash replication/run_all.sh > /dev/null 2>&1 &
 # Progress: experiments/phase4/logs/run_all.out.log; each step writes experiments/phase4/logs/<step>.out.log and .err.log.
 # About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
-# about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15, about 4 for Phase 16 and about 34 for Phase 17 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+# about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15, about 4 for Phase 16, about 34 for Phase 17,
+# about 30 for Phase 18 with 3 workers, about 32 worker-hours for Phase 19, about 12 for Phase 20, about 6 for Phase 21
+# and under one for Phase 22 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -205,4 +214,91 @@ step phase17-enigh-search   experiments/phase17_enigh.py --part search
 step phase17-enigh-analyse  experiments/phase17_enigh.py --part analyse
 step phase17-enigh-report   experiments/phase17_enigh.py --part report
 step phase17-tables         experiments/phase17_tables.py
-log "phase 17 done; all done"
+log "phase 17 done"
+
+# phase18-laws draws the twenty-eight laws of the sixth evaluation again into experiments/phase18/laws.json (the
+# four textbook laws are not drawn). The draw is seeded (20261222, 20261223) and is expected to give the committed
+# file; the script's docstring gives 73 minutes with 3 workers. It reads the laws of Phases 12, 14 and 17, so it comes
+# after their laws steps. If laws.json is in place the step stops with "the laws are drawn once", which is recorded as
+# a failure of the step, and the chain goes on with the file as it is. phase18-run makes 2,560 new searches on 512
+# samples and scores 5,056 candidate sets (28.0 h with 3 workers as measured); phase18-analyse computes the six
+# baselines, the errors and the whole-set verdicts and runs no search. phase18-stable recomputes the reduced-form
+# check with the stable version; phase18-expectations scores the fifteen expectations from summary.md, the records
+# and stable_check.jsonl, and reads the git history, so it comes after phase18-report and phase18-stable.
+# phase18-byseed also reads arms.jsonl of Phases 12 and 14 to 17.
+step phase18-laws          experiments/phase18.py --part laws
+step phase18-run           experiments/phase18.py --part run --workers 3
+step phase18-analyse       experiments/phase18.py --part analyse --workers 3
+step phase18-report        experiments/phase18.py --part report
+step phase18-stable        experiments/phase18_expectations.py --part stable
+step phase18-expectations  experiments/phase18_expectations.py --part report
+step phase18-byseed        experiments/phase18_byseed.py
+log "phase 18 done"
+
+# Phase 19, the numerical audits, runs no search. phase19-stat-sets, phase19-fullset-run and phase19-audit-run
+# read 216 runs of Phase 17 (phase17/arms.jsonl, analysis.jsonl), so they come after phase17-analyse;
+# phase19-stat-size simulates 4,800 samples of its own and reads no record. About 32 worker-hours in all as measured
+# (2.0, 10.6, 3.6 and 15.9); the number of workers of the original runs was not recorded, 3 is the scripts' default.
+step phase19-stat-sets       experiments/phase19_stat.py --part sets --workers 3
+step phase19-stat-size       experiments/phase19_stat.py --part size --workers 3
+step phase19-stat-report     experiments/phase19_stat.py --part report
+step phase19-fullset-run     experiments/phase19_fullset.py --part run --workers 3
+step phase19-fullset-report  experiments/phase19_fullset.py --part report
+step phase19-audit-run       experiments/phase19_audit.py --part run --workers 3
+step phase19-audit-report    experiments/phase19_audit.py --part report
+log "phase 19 done"
+
+# Phase 20, the robustness of the applications. The ENIGH steps read data/enigh2022.csv and the fronts of
+# phase17/enigh_use.json, so they come after phase17-enigh-analyse; phase20-rank-run reads data/ak91.dta and records
+# of Phases 4, 5 and 12; phase20-oj-run reads the orange-juice file and records of Phases 11 and 12.
+# phase20-weighted-search makes one weighted search and phase20-stability-search five unseeded ones; a search whose
+# front is saved is not made again. The two --only arguments give the units of the committed records: without them
+# phase20-weighted-run bootstraps all four cells and phase20-exclusion-quad computes all 17 units.
+# phase20-uncertainty-run reads the pooled set of stability.jsonl. phase20-domain-run reads the records of the
+# weighted, stability, exclusion and orange-juice steps, so it comes after them, and the report of phase20_oj.py
+# reads domain.jsonl, so the reports come after it. phase20-figure reads stability.jsonl and weighted.jsonl and writes
+# paper/figures/enigh_food_forms.pdf. About 12 hours summed over the units as measured; the number of workers of the
+# original runs was not recorded, 2 is the example of the scripts' docstrings.
+step phase20-weighted-search     experiments/phase20_weighted.py --part search
+step phase20-weighted-run        experiments/phase20_weighted.py --part run --workers 2 --only analyse boot:UW
+step phase20-stability-search    experiments/phase20_stability.py --part search
+step phase20-stability-run       experiments/phase20_stability.py --part run --workers 2
+step phase20-exclusion-run       experiments/phase20_exclusion.py --part run --workers 2
+step phase20-exclusion-quad      experiments/phase20_exclusion.py --part quad --only lin:-1 lin:-2 sq:+1 sq:+2
+step phase20-uncertainty-run     experiments/phase20_uncertainty.py --part run --workers 2
+step phase20-rank-run            experiments/phase20_rank.py --part run --workers 2
+step phase20-oj-run              experiments/phase20_oj.py --part run --workers 2
+step phase20-oj-audit            experiments/phase20_oj.py --part audit
+step phase20-domain-run          experiments/phase20_domain.py --part run
+step phase20-weighted-report     experiments/phase20_weighted.py --part report
+step phase20-stability-report    experiments/phase20_stability.py --part report
+step phase20-exclusion-report    experiments/phase20_exclusion.py --part report
+step phase20-uncertainty-report  experiments/phase20_uncertainty.py --part report
+step phase20-rank-report         experiments/phase20_rank.py --part report
+step phase20-domain-report       experiments/phase20_domain.py --part report
+step phase20-oj-report           experiments/phase20_oj.py --part report
+step phase20-figure              experiments/phase20_figure.py --part figure
+step phase20-figure-report       experiments/phase20_figure.py --part report
+log "phase 20 done"
+
+# Phase 21, the re-analysis of the five evaluations, runs no search and reads arms.jsonl and analysis.jsonl of
+# Phases 12 and 14 to 17 and phase15/exploration.jsonl. phase21-tplreport took 5 h 37 min as measured.
+# phase21_reanalysis.py --part check is not a step: it asserts the counts of the committed records and fails after
+# new searches (REPLICATION.md, section 5.5). phase21-chronology reads the git history and logs/phaseNN_run.log at the
+# repository root, which this chain does not write, and says "log not found" for each.
+step phase21-metrics     experiments/phase21_reanalysis.py --part metrics --workers 3
+step phase21-tplreport   experiments/phase21_reanalysis.py --part tplreport --workers 3
+step phase21-report      experiments/phase21_reanalysis.py --part report
+step phase21-chronology  experiments/phase21_chronology.py
+log "phase 21 done"
+
+# Phase 22, the reduced-form check recomputed with the stable version, runs no search. It reads the records of
+# Phases 15, 16 and 17, of Phase 20 (weighted, exclusion, stability) and of Phase 21 (metrics, tplreport), so it comes
+# last. The two run steps stop after 480 seconds by default and are meant to be launched again; the budget passed here
+# is not reached (15 and 22 minutes as measured). phase22-stable-report reads defect_a_rows_v2.jsonl.
+# phase22_checks/defect_b_ar_pinv.py is not a step: its rows depend on where its time budget stops it, and its part
+# p17 appends to its file at each invocation (REPLICATION.md, section 5.4, step 18).
+step phase22-defect-a       experiments/phase22_checks/defect_a_cf_deviation.py --part run --budget 100000
+step phase22-stable-run     experiments/phase22_stable.py --part run --budget 100000
+step phase22-stable-report  experiments/phase22_stable.py --part report
+log "phase 22 done; all done"
