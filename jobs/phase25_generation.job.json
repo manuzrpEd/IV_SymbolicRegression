@@ -1,0 +1,4 @@
+{"name": "phase25 candidate-generation trials",
+ "done": "experiments/phase25/trial/gen_done.txt",
+ "match": "phase25_generation.py --part run",
+ "cmd": "jobs/phase25_generation_chain.cmd"}

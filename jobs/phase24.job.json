@@ -1,0 +1,4 @@
+{"name": "phase24 replication with independent draws",
+ "done": "experiments/phase24/logs/chain_done.txt",
+ "match": "phase24.py --part",
+ "cmd": "jobs/phase24_chain.cmd"}
