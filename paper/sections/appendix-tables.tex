@@ -78,7 +78,7 @@ Weak-instrument runs not reported as concordant & 97\% & 100\% \\
 
 \begin{table}[ht]
 \centering\footnotesize
-\caption{Measured compute on a four-core laptop (Intel i7-1165G7, 32 GB), from the run records and job logs. Searches are stochastic; everything after the saved fronts is deterministic. The eleven rows before the last four were run while the machine was shared with other jobs, so their times are upper bounds. The rows but the last four sum to about 185 hours. The three rows before the last are the re-analysis of Section~\ref{sec:supp-reanalysis} and the recomputation of the check of Section~\ref{sec:supp-tm-check}, which run no search and read the saved records; the first two times are wall times from the logs of those jobs and the third is the sum of the times in its records. The last row is the sixth evaluation, which is not in that sum: wall times from its job logs, on a machine that ran other jobs (Section~\ref{sec:supp-sixth-records}).}
+\caption{Measured compute on a four-core laptop (Intel i7-1165G7, 32 GB), from the run records and job logs. Searches are stochastic; everything after the saved fronts is deterministic. The eleven rows before the last seven were run while the machine was shared with other jobs, so their times are upper bounds. The rows but the last seven sum to about 185 hours. The six rows before the last run no search: the first three are the re-analysis of Section~\ref{sec:supp-reanalysis} and the recomputation of the check of Section~\ref{sec:supp-tm-check}, which run no search and read the saved records; the first two times are wall times from the logs of those jobs and the third is the sum of the times in its records; the next three are the study of the statistics on new samples and the two audits of saved runs, with the worker-hours that their records sum. The last row is the sixth evaluation, which is not in that sum: wall times from its job logs, on a machine that ran other jobs (Section~\ref{sec:supp-sixth-records}).}
 \label{tab:compute}
 \fittable{%
 \begin{tabular}{@{}lcl@{}}
@@ -113,6 +113,9 @@ Angrist--Krueger with the candidates of the method (Section~\ref{sec:ak}) & 2 & 
 Re-analysis of the five evaluations: errors, distances and the check for the method and for the templates alone (Section~\ref{sec:supp-reanalysis}) & 3{,}552 saved runs & 6 min \\
 Re-analysis of the five evaluations: the report for the templates alone (Section~\ref{sec:supp-re-templates}) & 3{,}552 saved runs & 5.6 h \\
 The check recomputed as coded and with the stable version (Sections~\ref{sec:supp-tm-check} and~\ref{sec:supp-re-stable}) & 9{,}911 computations & 22 min, summed over runs \\
+Size and power of the three statistics (Section~\ref{sec:supp-tm-stat}) & 4{,}800 samples & 10.6 worker-hours \\
+The verdict over whole accepted sets (Table~\ref{tab:fullset}) & 215 saved runs & 3.6 worker-hours \\
+Audit of the minimizations (Section~\ref{sec:supp-tm-audit}) & 216 saved runs & 15.9 worker-hours \\
 Sixth evaluation: searches and scoring of every candidate set; baselines and whole-set verdicts; the check recomputed with the stable version (Section~\ref{sec:sixth} of the main paper) & 512 samples, 2{,}560 searches & 28.0 h with 3 workers; 68 min; 74 s \\
 \bottomrule
 \end{tabular}}
