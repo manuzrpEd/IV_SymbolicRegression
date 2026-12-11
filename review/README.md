@@ -27,13 +27,21 @@ This folder holds what is needed to ask other language models for a referee repo
   survey; and the claim narrowed to a point estimate with a screen. The paper has 69 pages and the supplement 73. The review copies
   give no commit hash ("a public commit"). Replies go in `responses/round4/`.
 
+- **Round 5.** The paper after round 4: a sixth evaluation of the procedure with three searches pooled, against
+  templates alone, a penalized sieve, a tuned kernel IV, an RKHS minimax estimator and a control-function spline, in
+  which two of three primary expectations failed; a study of the size of the report's statistic and a calibrated
+  critical value; an audit of its minimizations; a re-analysis of the records of the five earlier evaluations; the
+  applications rerun with five searches; and the claim narrowed to the selection of a parametric form with a verdict
+  that can be withheld. The first five evaluations are now in the supplement. The paper has 50 pages and the
+  supplement 147. Replies go in `responses/round5/`.
+
 ## How to run a round
 
 For each of Grok, Gemini and ChatGPT, in a new conversation with no earlier context:
 
 1. Attach `paper-anonymous.pdf` and `supplement-anonymous.pdf`. If the site takes one file only, attach the paper.
 2. Paste the whole of `referee-prompt.txt` as the message.
-3. Save the complete reply, unedited, as `responses/round4/grok.md`, `gemini.md` or `chatgpt.md` (plain text or
+3. Save the complete reply, unedited, as `responses/round5/grok.md`, `gemini.md` or `chatgpt.md` (plain text or
    Markdown; a PDF export is fine too, under the same name with `.pdf`).
 4. At the top of the file add two lines: the model and version as the site shows it, and the date.
 
