@@ -39,7 +39,7 @@ Fifth, outside the class & 1{,}120 & 291 & 0.197 & 0.264 & 566 & 420 & 509 & 295
 \end{tabular}}
 \end{table}
 
-\emph{On the textbook laws the search adds nothing that these runs can show.} The four textbook laws are on the menu. In the four evaluations that have them the method and the templates alone select the same function in 228 of 320, 106 of 128, 81 of 96 and 121 of 140 runs; in the others the method is the closer in 47, 5, 8 and 9 runs and the templates alone in 45, 17, 7 and 10. The selected function is within 0.2 of the law in 249, 118, 76 and 128 runs for the method and in 246, 122, 79 and 128 for the templates alone, and the two are closer than the sieve equally often (263 and 265 of 320 in the first evaluation). The method's own selection has the form of a template in 226 of the 320 runs of the first evaluation, 105 of 128 in the third, 77 of 96 in the fourth and 114 of 140 in the fifth. The numbers of positive verdicts differ by at most seven runs and their accuracy by at most three points. The count with which the abstract of earlier versions opened and which Section~\ref{sec:earlier} of the main paper reports, a formula closer than the sieve in 505 of the 688 runs of the first evaluation, is 263 of 320 on the textbook laws, where the templates alone reach 265, and 242 of 368 on the held-out and random laws, where they reach 120: the part of that count that comes from the laws on the menu is matched by the menu alone.
+\emph{On the textbook laws the search adds nothing that these runs can show.} The four textbook laws are on the menu. In the four evaluations that have them the method and the templates alone select the same function in 228 of 320, 106 of 128, 81 of 96 and 121 of 140 runs; in the others the method is the closer in 47, 5, 8 and 9 runs and the templates alone in 45, 17, 7 and 10. The selected function is within 0.2 of the law in 249, 118, 76 and 128 runs for the method and in 246, 122, 79 and 128 for the templates alone, and the two are closer than the sieve equally often (263 and 265 of 320 in the first evaluation). The method's own selection has the form of a template in 226 of the 320 runs of the first evaluation, 105 of 128 in the third, 77 of 96 in the fourth and 114 of 140 in the fifth. The numbers of positive verdicts differ by at most seven runs and their accuracy by at most three points. The first count that Section~\ref{sec:earlier} of the main paper reports for the first evaluation, a formula closer than the sieve in 505 of the 688 runs of the first evaluation, is 263 of 320 on the textbook laws, where the templates alone reach 265, and 242 of 368 on the held-out and random laws, where they reach 120: the part of that count that comes from the laws on the menu is matched by the menu alone.
 
 \emph{Off the menu the search adds accuracy.} For every group of laws without a template the method is within 0.2 of the law more often than the templates alone: 78 against 56 of 80 runs on the held-out laws and 196 against 119 of 288 on the random laws of the first evaluation; 258 against 189 of 440, 70 against 40 of 88 and 100 against 74 of 180 in the second; 189 against 160 of 384 in the third; 119 against 99 of 288 in the fourth; and 566 against 420 of 1{,}120 in the fifth. In the fifth evaluation the method is the closer of the two in 598 runs, the templates alone in 231 and the two are the same in 291; the method is the closer in a majority of the runs of 18 of the 32 laws and the templates alone of 5. The size of the gain differs between evaluations. In the fifth, over the 829 runs in which the selections differ, the median difference in error is 0.072 and the method is better by more than 0.05 in 455 runs against 29. In the third and fourth it is 0.008 and 0.009 at the median, and the method is better by more than 0.05 in 107 of 260 and 71 of 201 runs against 3 and 12: in most runs there the search changes the formula and hardly the function. Against the cross-validated sieve on the laws outside the class, the templates alone are the closer in 295 of the 1{,}120 runs of the fifth evaluation where the method is in 509, so the parity with the sieve that the main paper reports outside the class belongs to the method and not to the menu. On a fresh sample and for the derivative the order is the same (medians of 0.203 against 0.265 and of 0.511 against 0.553 in the fifth evaluation).
 
@@ -155,7 +155,7 @@ Formula, else control-function regression & 0.130 & 0.159 & 0.286 & 821 & 0.111 
 
 \emph{The control-function regression.} It is better than every rule of the table over all cells, with a median error of 0.113 and 836 runs within 0.2, and where its condition holds it is better by a wide margin: 0.080 and 549 of 640 runs at $n = 2{,}000$, 0.053 and 140 of 160 at $n = 8{,}000$. Replacing it by the formula where the amended verdict is positive makes it worse: in the 347 runs in which the rule keeps the formula, the formula is the closer in 38 and the regression in 309, and in the 225 of them at $n = 2{,}000$ where the condition holds, in 3 and 222. Among the runs with an amended positive verdict the median error of the regression is 0.051, half that of the formula. Where the condition fails the regression is the least accurate of the four estimates, with a median of 0.208 and 147 of 320 runs within 0.2, and the formula with either sieve as its fallback is better. The reading of Section~\ref{sec:fifth-baselines} stands and is sharpened: a user who is prepared to assume the condition should report the control-function regression in every run, verdict or not, and a user who is not can report the formula where the amended verdict is positive and a penalized sieve elsewhere, which on these runs is better than either alone at $n = 2{,}000$ and no better than the sieve at $n = 8{,}000$.
 
-A second version of the rule, which one referee proposed, uses the deviation alone and keeps the formula when it is at most 0.10 whatever the report says. It keeps the formula in 471 runs and, with the penalized sieve as the fallback, has a median error of 0.171 and 663 runs within 0.2, slightly better than the rule above on the same runs. Both rules have been selected on these runs. They need new laws and new samples before either is a result, and the comparison between them is within what a selection on the same runs can produce.
+A second version of the rule uses the deviation alone and keeps the formula when it is at most 0.10 whatever the report says. It keeps the formula in 471 runs and, with the penalized sieve as the fallback, has a median error of 0.171 and 663 runs within 0.2, slightly better than the rule above on the same runs. Both rules have been selected on these runs. They need new laws and new samples before either is a result, and the comparison between them is within what a selection on the same runs can produce.
 
 \subsection{Sensitivity to the stable version of the check}
 \label{sec:supp-re-stable}
@@ -195,67 +195,3 @@ Computed after the results & The count at 0.2, the counts by law, the bands, the
 \end{table}
 
 Read across its rows, the table says that the selection rule and the report were not changed after the specification of the first evaluation, and that two things were: the candidate set that the paper calls the method, settled by the first evaluation, and the verdict, amended after the second with a check designed on the runs of the first two. The amended verdict therefore has one first test, one repetition on the same laws and one test on new laws, and it met its primary expectation in the first only. Two facts of the history do not show in the table. The script of the exploration on which the check and its threshold were chosen, and its records, entered the repository after the third evaluation had been run and read; the specification of the third evaluation quotes the counts of that exploration and was committed with the code of the check, but the script that produced the counts was not public before the test. And the script that computes the tables of the first evaluation and the rule that names the method were committed after its specification, while its searches were running; the history shows that they precede the commit of the search records, and cannot show that no result had been looked at.
-
-Tables~\ref{tab:re-abstract} and~\ref{tab:re-intro} classify the numbers of the abstract and of the introduction of the main paper as they stood in the version of 9 December 2026, before the sixth evaluation. The abstract and the introduction were rewritten after it and no longer use the statements that this paragraph finds not to be outcomes of a specification; the classification is kept as a record of what the earlier versions claimed. Most are primary or secondary outcomes of a specification. Those that are not are of four kinds. Two statements of the introduction are aggregates over evaluations that no specification named and that the text does not mark: the rate of ``one in twenty-five'' for the amended verdict on twelve laws pools the third and fourth evaluations, which share their laws (6 wrong of 154), and ``about a third of the right positive verdicts'' withheld matches none of the three specified counts (57 of 155, 20 of 70 and 119 of 420) and is 196 of 645 pooled. Two statements about the control-function regression, that it is ``about three times more accurate'' in the abstract and the 5 of 640 runs of the introduction, are a ratio of medians and a sum over four cells of a secondary outcome whose specification named neither the ratio nor the grouping, and the first stands in the part of the abstract that says that its counts are outcomes named in the specifications. Several counts of the first evaluation (505 of 688, 292 of 371, none of 80, 46 to 58\%) are outcomes of scripts committed while the searches were running, under a secondary outcome that the specification names in general terms. And the statements about the Mexican survey are an application whose functionals were not specified in advance; the sentence of the abstract about outcomes named in specifications precedes them and does not cover them.
-
-\begin{table}[ht]
-\centering\footnotesize
-\renewcommand{\arraystretch}{1.1}
-\caption{The numbers of the abstract of the main paper, with the evaluation that they come from and their status in its specification.}
-\label{tab:re-abstract}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
-\toprule
-Number & Evaluation & Status \\
-\midrule
-505 of 688 closer than the sieve & First & Secondary outcome; the count is a column of the script of the tables, committed during the searches \\
-253 with the form of the law & First & Primary outcome \\
-463 of 960 and 46 of 160 closer than the cross-validated sieve & Fifth & Secondary outcome, with an expectation \\
-``About three times more accurate'' & Fifth & A ratio of two medians of a secondary outcome over a group of cells; neither the ratio nor the group is named in the specification, and no expectation was written \\
-420 of 637 & Fifth & Primary outcome, the term of comparison \\
-98 of 101 & Third & Primary outcome \\
-50 of 53 & Fourth & Primary outcome \\
-301 of 347, 90\% expected & Fifth & Primary outcome and its expectation \\
-72\% by law, 85\% expected & Fifth & Primary outcome and its expectation \\
-Amended verdict given in 31\% of runs & Fifth & Secondary outcome, with an expectation \\
-Engel curve: opposite curvature; share and elasticity determined more closely than the curvature & Application & Not an outcome of a specification \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[ht]
-\centering\scriptsize
-\renewcommand{\arraystretch}{1.1}
-\caption{The numbers of the introduction of the main paper, in the order of the text, with the evaluation that they come from and their status in its specification.}
-\label{tab:re-intro}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
-\toprule
-Number & Evaluation & Status \\
-\midrule
-Positive verdict wrong in one run in five (39 of 200) & Second & Primary outcome \\
-One in twenty-five on twelve laws in two simulations (6 of 154) & Third, fourth & Not pre-specified: a pooled rate over two evaluations that share their laws; not marked in the text \\
-From one in three to one in eight (217 of 637 to 46 of 347); short of one in ten & Fifth & Primary outcome and its expectation \\
-Withholds about a third of the right positive verdicts & Third to fifth & Matches no specified count (37\%, 29\%, 28\%); 196 of 645 pooled; not marked in the text \\
-505 (73\%), 253 (37\%), 16 of 288 & First & Secondary; primary; primary by group of laws \\
-292 of 371 (79\%) within 0.1 & First & A column of the script of the tables, committed during the searches \\
-352 of 371 (95\%) within 0.2 & First & Not pre-specified; the text says so \\
-None of 80 weak-instrument runs concordant & First & Secondary \\
-Intervals contain the law in 46 to 58\% of runs & First & A script committed during the searches; not named in the specification \\
-254 of 440 (58\%); 6 of 11 laws & Second & Primary outcome \\
-Derivative: medians of 0.33 and 0.43 & Second & Secondary outcome \\
-82 (41\%) and 161 (80\%) of 200 & Second & Primary outcome \\
-0 of 180 on thirty random laws & Second & Secondary outcome \\
-201 of 384; 155 (77\%); 101; 98 (97\%) & Third & Primary outcome \\
-57 of 155 withheld, 50 of them where the condition fails & Third & Primary outcome; by setting, secondary \\
-Textbook laws: 67 of 78 kept & Third & Secondary \\
-96 of 288; 70 (73\%); 53; 50 (94\%) & Fourth & Primary outcome \\
-19 of 26 withheld under the heteroskedastic error; 1 of 44 elsewhere & Fourth & Secondary; the second count pools three cells \\
-637 of 1{,}120; 420 (66\%); 347; 301 (87\%); 72\% & Fifth & Primary outcomes \\
-31\% of runs; 463 of 960; 46 of 160 & Fifth & Secondary \\
-5 of 640 closer than the control-function regression & Fifth & A sum over four cells of a secondary outcome; the grouping is not in the specification \\
-Size of 4.4\% to 7.4\%; true form left out in at most 3.8\% & Fifth & Outcome of the size study specified with the evaluation \\
-True form among the candidates in 57\% of runs & First & Not pre-specified; the text says so \\
-Counts of the expectations that failed & First to fifth & Counts of the written expectations \\
-32{,}007 households; functions that differ by at most 0.05 & Application & Not an outcome of a specification \\
-\bottomrule
-\end{tabular}
-\end{table}
