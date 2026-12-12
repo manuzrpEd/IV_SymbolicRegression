@@ -40,3 +40,22 @@
 [39] d=3 n=1000 hom h301       seed=1 A  G0:Y0.04 G1r:n0.08 G1c:n0.14 G3:n0.31 G5b:Y0.14 oracle 0.00 | 1287s   30780s elapsed
 [40] d=3 n=1000 hom h302       seed=1 A  G0:Y0.01 G1r:Y0.01 G1c:Y0.01 G3:n0.57 G5b:Y0.01 oracle 0.01 | 921s   31301s elapsed
 [41] d=3 n=1000 hom h303       seed=1 A  G0:Y0.01 G1r:Y0.01 G1c:Y0.01 G3:Y0.01 G5b:Y0.01 oracle 0.01 | 1171s   31950s elapsed
+[42] d=2 n=250 hom satpower   seed=0 AD G0:n0.28 G1r:n0.28 G1c:n0.28 G3:Y0.13 G5b:Y0.28 oracle 0.13 | 868s   32169s elapsed
+[43] d=2 n=250 hom loglin     seed=0 AD G0:n0.07 G1r:n0.30 G1c:n0.36 G3:n0.36 G5b:n0.30 oracle 0.05 | 969s   32919s elapsed
+[44] d=2 n=250 hom leontief   seed=0 AD G0:n0.18 G1r:Y0.11 G1c:n0.11 G3:Y0.12 G5b:Y0.11 oracle 0.09 | 1160s   33328s elapsed
+[45] d=2 n=4000 hom satpower   seed=0 AN G0:n0.15 G1r:n0.11 G1c:Y0.03 G3:Y0.03 G5b:Y0.03 oracle 0.03 | 3106s   36025s elapsed
+[46] d=2 n=4000 hom loglin     seed=0 AN G0:Y0.04 G1r:n0.08 G1c:Y0.04 G3:n0.17 G5b:Y0.08 oracle 0.02 | 2754s   36083s elapsed
+[47] d=2 n=1000 het satpower   seed=0 A  G0:Y0.24 G1r:n0.13 G1c:Y0.28 G3:Y0.05 G5b:Y0.05 oracle 0.05 | 1929s   38012s elapsed
+[48] d=2 n=4000 hom leontief   seed=0 AN G0:n0.07 G1r:Y0.01 G1c:n0.08 G3:Y0.02 G5b:Y0.01 oracle 0.01 | 2695s   38720s elapsed
+[49] d=2 n=1000 het loglin     seed=0 A  G0:Y0.07 G1r:n0.07 G1c:Y0.07 G3:n0.19 G5b:Y0.07 oracle 0.05 | 2904s   40915s elapsed
+[50] d=2 n=1000 het leontief   seed=0 A  G0:n0.15 G1r:Y0.10 G1c:n0.12 G3:Y0.11 G5b:Y0.10 oracle 0.10 | 2811s   41531s elapsed
+[51] d=2 n=1000 hom loglin     seed=0 AB G0:n0.11 G1r:n0.15 G1c:n0.15 G3:n0.21 G5b:n0.15 oracle 0.05 | 759s   42289s elapsed
+[52] d=2 n=1000 hom satpower   seed=0 AB G0:n0.16 G1r:n0.13 G1c:n0.13 G3:Y0.02 G5b:Y0.13 oracle 0.02 | 2136s   43051s elapsed
+[53] d=3 n=250 hom satpower   seed=0 AD G0:n0.19 G1r:n0.25 G1c:n0.25 G3:Y0.13 G5b:Y0.25 oracle 0.15 | 2381s   45432s elapsed
+[54] d=3 n=250 hom loglin     seed=0 AD G0:n0.21 G1r:n0.20 G1c:n0.20 G3:n0.34 G5b:n0.20 oracle 0.09 | 1685s   47117s elapsed
+[55] d=2 n=1000 hom leontief   seed=0 AB G0:n0.13 G1r:Y0.10 G1c:n0.13 G3:Y0.12 G5b:Y0.10 oracle 0.11 | 6476s   48765s elapsed
+[56] d=3 n=4000 hom loglin     seed=0 AN G0:Y0.07 G1r:n0.10 G1c:n0.10 G3:n0.21 G5b:Y0.10 oracle 0.02 | 3853s   52619s elapsed
+[57] d=3 n=4000 hom satpower   seed=0 AN G0:n0.10 G1r:n0.19 G1c:n0.19 G3:Y0.01 G5b:Y0.01 oracle 0.01 | 6171s   53288s elapsed
+[58] d=1 n=1000 het g01        seed=0 A  G0:Y0.05 G1r:Y0.04 G1c:Y0.04 G3:Y0.09 G5b:Y0.05 oracle 0.04 | 2247s   55535s elapsed
+[59] d=1 n=1000 het log1p      seed=0 A  G0:Y0.09 G1r:n0.09 G1c:Y0.09 G3:Y0.09 G5b:Y0.09 oracle 0.02 | 3081s   55700s elapsed
+07:39:05  stopped with 27 units left
