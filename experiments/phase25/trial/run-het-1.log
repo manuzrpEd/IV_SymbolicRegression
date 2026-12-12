@@ -1,0 +1,6 @@
+11:23:50  job het: 9 units to do (0 done), 2 workers, stop submitting after 11.0 min
+[1] d=1 n= 1000 log1p         search  380s score   25s base    3s | p3 0.072 pen_add 0.298 weakly identified    413s elapsed
+[2] d=1 n= 1000 power         search  412s score   24s base    2s | p3 0.035 pen_add 0.111 identified    443s elapsed
+[3] d=1 n= 1000 wave_1        search  237s score   21s base    3s | p3 0.205 pen_add 0.285 identified    674s elapsed
+[4] d=2 n= 1000 cobb_douglas  search  409s score   36s base    4s | p3 0.099 pen_add 0.375 identified    892s elapsed
+11:38:42  job het: stopped with 5 units left

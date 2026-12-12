@@ -1,0 +1,12 @@
+08:31:05  job grid: 27 units to do (0 done), 2 workers, stop submitting after 22.0 min
+[1] d=1 n=  250 power         search  328s score   25s base    2s | p3 0.062 pen_add 0.199 weakly identified    361s elapsed
+[2] d=1 n=  250 log1p         search  345s score   24s base    2s | p3 0.208 pen_add 0.167 weakly identified    376s elapsed
+[3] d=1 n=  250 wave_1        search  120s score   10s base    1s | p3 0.267 pen_add 0.169 weakly identified    492s elapsed
+[4] d=2 n=  250 cobb_douglas  search  195s score   55s base    5s | p3 0.058 pen_add 0.388 weakly identified    632s elapsed
+[5] d=2 n=  250 satpower      search  211s score   88s base    8s | p3 0.280 pen_add 0.465 weakly identified    799s elapsed
+[6] d=2 n=  250 xstep_1       search  198s score   38s base    9s | p3 0.588 pen_add 1.030 weakly identified    877s elapsed
+[7] d=3 n=  250 cobb_douglas  search  282s score   75s base    6s | p3 0.102 pen_add 0.413 weakly identified   1162s elapsed
+[8] d=3 n=  250 satpower      search  270s score   91s base   11s | p3 0.134 pen_add 0.452 weakly identified   1250s elapsed
+[9] d=3 n=  250 xstep_1       search  212s score   62s base   17s | p3 0.410 pen_add 0.622 weakly identified   1453s elapsed
+[10] d=1 n= 1000 power         search  829s score   67s base    3s | p3 0.001 pen_add 0.311 identified   2149s elapsed
+09:06:54  job grid: stopped with 17 units left

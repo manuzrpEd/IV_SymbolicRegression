@@ -1,0 +1,6 @@
+11:05:12  job rest: 4 units to do (14 done), 2 workers, stop submitting after 15.0 min
+[1] d=2 n= 4000 cobb_douglas  search  179s score   33s base    6s | p3 0.021 pen_add 0.419 identified    222s elapsed
+[2] d=3 n= 4000 cobb_douglas  search  157s score   80s base   10s | p3 0.018 pen_add 0.477 identified    251s elapsed
+[3] d=3 n= 1000 ces           search  577s score   57s base    8s | p3 0.246 pen_add 0.304 weakly identified    893s elapsed
+[4] d=2 n= 1000 ces           search  765s score   71s base    4s | p3 0.064 pen_add 0.297 identified   1061s elapsed
+11:22:53  job rest: stopped with 0 units left

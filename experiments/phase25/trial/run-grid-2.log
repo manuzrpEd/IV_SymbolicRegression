@@ -1,0 +1,2 @@
+09:07:47  job grid: 17 units to do (10 done), 2 workers, stop submitting after 18.0 min
+[1] d=1 n= 1000 wave_1        search  666s score   26s base    4s | p3 0.258 pen_add 0.126 rejected    706s elapsed

@@ -1,0 +1,8 @@
+11:57:43  83 units to do, 2 workers, stop submitting after 420.0 min
+[1] d=2 n=1000 hom loglin     seed=0 A  G0:n0.11 G1r:n0.15 G1c:n0.15 G3:n0.21 G5b:n0.15 oracle 0.05 | 1060s    1065s elapsed
+[2] d=2 n=1000 hom satpower   seed=0 A  G0:n0.16 G1r:n0.13 G1c:n0.13 G3:Y0.02 G5b:Y0.13 oracle 0.02 | 1450s    1455s elapsed
+[3] d=2 n=1000 hom leontief   seed=0 A  G0:n0.13 G1r:Y0.10 G1c:n0.13 G3:Y0.12 G5b:Y0.10 oracle 0.11 | 1053s    2118s elapsed
+[4] d=2 n=1000 hom h201       seed=0 A  G0:Y0.04 G1r:Y0.04 G1c:Y0.04 G3:Y0.04 G5b:Y0.04 oracle 0.04 | 1457s    2911s elapsed
+[5] d=2 n=1000 hom h202       seed=0 A  G0:n0.14 G1r:n0.23 G1c:n0.14 G3:n0.23 G5b:n0.23 oracle 0.31 | 1828s    3946s elapsed
+[6] d=2 n=1000 hom h203       seed=0 A  G0:n0.05 G1r:Y0.17 G1c:Y0.06 G3:n0.05 G5b:Y0.06 oracle 0.03 | 1543s    4455s elapsed
+[7] d=2 n=1000 hom h204       seed=0 A  G0:Y0.16 G1r:n0.02 G1c:Y0.02 G3:Y0.16 G5b:Y0.02 oracle 0.02 | 2076s    6021s elapsed

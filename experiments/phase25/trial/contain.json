@@ -1,0 +1,479 @@
+{
+ "1:g01": {
+  "library": [
+   "sum(lin,pow)",
+   "sum(lin,spow)",
+   "sum(pow,spow)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "sum(lin,pow)",
+    4.151658072062056e-33
+   ],
+   [
+    "sum(lin,spow)",
+    5.59679193349137e-33
+   ],
+   [
+    "sum(pow,spow)",
+    1.7502308058455436e-32
+   ]
+  ]
+ },
+ "1:g02": {
+  "library": [
+   "comp(exp,spow)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "comp(exp,spow)",
+    7.53217938984991e-32
+   ],
+   [
+    "sum(sat,exp)",
+    2.091528649057077e-06
+   ],
+   [
+    "comp(sat,pow)",
+    4.185992014437688e-06
+   ]
+  ]
+ },
+ "1:g03": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "comp(sat,exp)",
+    0.0009532501596735305
+   ],
+   [
+    "comp(sat,pow)",
+    0.0009570868825532954
+   ],
+   [
+    "sum(exp,spow)",
+    0.0022303790745869627
+   ]
+  ]
+ },
+ "1:g04": {
+  "library": [
+   "one(slog)",
+   "one0(slog)",
+   "prod(pow,slog)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "one(slog)",
+    3.116276893388255e-32
+   ],
+   [
+    "one0(slog)",
+    9.361284717482924e-32
+   ],
+   [
+    "prod(pow,slog)",
+    3.7611192700840484e-32
+   ]
+  ]
+ },
+ "1:g05": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "comp(sat,pow)",
+    0.001769164817614887
+   ],
+   [
+    "sum(slog,exp)",
+    0.007089453268351349
+   ],
+   [
+    "sum(exp,spow)",
+    0.007997414421835346
+   ]
+  ]
+ },
+ "1:g06": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "comp(sat,exp)",
+    4.0621325553841325e-08
+   ],
+   [
+    "sum(exp,spow)",
+    4.112493306902241e-06
+   ],
+   [
+    "comp(sat,pow)",
+    4.542093021447877e-06
+   ]
+  ]
+ },
+ "1:g07": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "comp(exp,spow)",
+    1.8571993930630724e-06
+   ],
+   [
+    "comp(exp,pow)",
+    2.0941997305162046e-05
+   ],
+   [
+    "comp(spow,exp)",
+    3.3373542381195567e-05
+   ]
+  ]
+ },
+ "1:g08": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "sum(sat,exp)",
+    0.0010075825112019806
+   ],
+   [
+    "sum(exp,spow)",
+    0.0014024422093619543
+   ],
+   [
+    "comp(sat,pow)",
+    0.0044533030089352055
+   ]
+  ]
+ },
+ "1:log1p": {
+  "library": [
+   "one0(slog)",
+   "sum(lin,slog)",
+   "sum(log,slog)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "one0(slog)",
+    3.538813873332647e-32
+   ],
+   [
+    "sum(lin,slog)",
+    2.792150203292888e-32
+   ],
+   [
+    "sum(log,slog)",
+    2.992454962443484e-32
+   ]
+  ]
+ },
+ "1:shiftpower": {
+  "library": [
+   "one0(pow)",
+   "comp(pow,pow)",
+   "comp(exp,log)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "one0(pow)",
+    1.9400807267536336e-32
+   ],
+   [
+    "comp(pow,pow)",
+    0.0
+   ],
+   [
+    "comp(exp,log)",
+    0.0
+   ]
+  ]
+ },
+ "2:satpower": {
+  "library": [
+   "prod(sat,pow)",
+   "prod(sat,spow)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "prod(sat,pow)",
+    3.9927918478163456e-32
+   ],
+   [
+    "prod(sat,spow)",
+    8.99608420902696e-32
+   ],
+   [
+    "ces(sat,pow)",
+    0.0008660345128585419
+   ]
+  ]
+ },
+ "2:loglin": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "max(slog,slog)",
+    0.02098625525593394
+   ],
+   [
+    "max(slog,pow)",
+    0.021350359191879
+   ],
+   [
+    "max(pow,slog)",
+    0.021490206787532252
+   ]
+  ]
+ },
+ "2:leontief": {
+  "library": [
+   "min(log,log)",
+   "min(log,slog)",
+   "min(slog,log)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "min(log,log)",
+    1.3073319043012997e-32
+   ],
+   [
+    "min(log,slog)",
+    6.974976923202201e-31
+   ],
+   [
+    "min(slog,log)",
+    1.3073319043012997e-32
+   ]
+  ]
+ },
+ "2:h201": {
+  "library": [
+   "prod(slog,log)",
+   "prod(slog,slog)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "prod(slog,log)",
+    0.0
+   ],
+   [
+    "prod(slog,slog)",
+    1.6235168987850957e-32
+   ],
+   [
+    "prod(spow,log)",
+    0.0005816989163332509
+   ]
+  ]
+ },
+ "2:h202": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "ces(slog,pow)",
+    0.0017932552205535003
+   ],
+   [
+    "prod(spow,spow)",
+    0.002447428371514059
+   ],
+   [
+    "prod(spow,pow)",
+    0.002618438075867736
+   ]
+  ]
+ },
+ "2:h203": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "prod(spow,spow)",
+    0.001993555467218792
+   ],
+   [
+    "prod(spow,pow)",
+    0.0020487132647488433
+   ],
+   [
+    "ces(slog,pow)",
+    0.01176086873055028
+   ]
+  ]
+ },
+ "2:h204": {
+  "library": [
+   "sum(log,exp)",
+   "sum(slog,exp)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "sum(log,exp)",
+    1.4706217727426445e-31
+   ],
+   [
+    "sum(slog,exp)",
+    8.393555530749e-33
+   ],
+   [
+    "sum(log,spow)",
+    0.000760844853748324
+   ]
+  ]
+ },
+ "3:satpower": {
+  "library": [
+   "prod(sat,pow,pow)",
+   "prod(sat,pow,spow)",
+   "prod(sat,spow,pow)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "prod(sat,pow,pow)",
+    0.0
+   ],
+   [
+    "prod(sat,pow,spow)",
+    1.8485444561856579e-34
+   ],
+   [
+    "prod(sat,spow,pow)",
+    2.1792724407473095e-32
+   ]
+  ]
+ },
+ "3:loglin": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "ces(slog,sat,pow)",
+    0.02734817858001579
+   ],
+   [
+    "ces(slog,slog,spow)",
+    0.02806787708660976
+   ],
+   [
+    "ces(slog,pow,pow)",
+    0.02850323051993475
+   ]
+  ]
+ },
+ "3:leontief": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "sum(sat,sat,log)",
+    0.09404588541753615
+   ],
+   [
+    "sum(sat,sat,slog)",
+    0.09363941755911266
+   ],
+   [
+    "sum(sat,sat,pow)",
+    0.09383739351756251
+   ]
+  ]
+ },
+ "3:ces": {
+  "library": [
+   "ces(pow,pow,pow)",
+   "ces(pow,pow,spow)",
+   "ces(pow,spow,pow)"
+  ],
+  "templates": [
+   "ces"
+  ],
+  "best": [
+   [
+    "ces(pow,pow,pow)",
+    1.6889239853129659e-31
+   ],
+   [
+    "ces(pow,pow,spow)",
+    6.613529288142309e-32
+   ],
+   [
+    "ces(pow,spow,pow)",
+    8.073640176764246e-32
+   ]
+  ]
+ },
+ "3:h301": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "sum(log,lin,spow)",
+    0.11843990188089937
+   ],
+   [
+    "sum(pow,lin,spow)",
+    0.11848479819347289
+   ],
+   [
+    "sum(exp,pow,pow)",
+    0.12273886038680477
+   ]
+  ]
+ },
+ "3:h302": {
+  "library": [],
+  "templates": [],
+  "best": [
+   [
+    "prod(pow,pow,spow)",
+    0.11022661566604774
+   ],
+   [
+    "prod(pow,spow,spow)",
+    0.11020107098479658
+   ],
+   [
+    "prod(spow,pow,spow)",
+    0.11027222961338158
+   ]
+  ]
+ },
+ "3:h303": {
+  "library": [
+   "ces(lin,lin,lin)",
+   "ces(lin,sat,lin)",
+   "ces(sat,lin,lin)"
+  ],
+  "templates": [],
+  "best": [
+   [
+    "ces(lin,lin,lin)",
+    2.5427671264116643e-32
+   ],
+   [
+    "ces(lin,sat,lin)",
+    0.0010823817443244592
+   ],
+   [
+    "ces(sat,lin,lin)",
+    0.0012953919247653337
+   ]
+  ]
+ }
+}

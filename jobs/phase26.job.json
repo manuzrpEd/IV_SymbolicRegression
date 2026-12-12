@@ -1,0 +1,4 @@
+{"name": "phase26 evaluation over d and n",
+ "done": "experiments/phase26/logs/chain_done.txt",
+ "match": "phase26.py --part",
+ "cmd": "jobs/phase26_chain.cmd"}

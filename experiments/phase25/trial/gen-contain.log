@@ -1,0 +1,24 @@
+1 g01 library: ['sum(lin,pow)', 'sum(lin,spow)', 'sum(pow,spow)'] templates: [] 18s
+1 g02 library: ['comp(exp,spow)'] templates: [] 13s
+1 g03 library: [] templates: [] 21s
+1 g04 library: ['one(slog)', 'one0(slog)', 'prod(pow,slog)'] templates: [] 13s
+1 g05 library: [] templates: [] 14s
+1 g06 library: [] templates: [] 12s
+1 g07 library: [] templates: [] 12s
+1 g08 library: [] templates: [] 20s
+1 log1p library: ['one0(slog)', 'sum(lin,slog)', 'sum(log,slog)'] templates: [] 10s
+1 shiftpower library: ['one0(pow)', 'comp(pow,pow)', 'comp(exp,log)'] templates: [] 9s
+2 satpower library: ['prod(sat,pow)', 'prod(sat,spow)'] templates: [] 51s
+2 loglin library: [] templates: [] 52s
+2 leontief library: ['min(log,log)', 'min(log,slog)', 'min(slog,log)'] templates: [] 57s
+2 h201 library: ['prod(slog,log)', 'prod(slog,slog)'] templates: [] 50s
+2 h202 library: [] templates: [] 95s
+2 h203 library: [] templates: [] 68s
+2 h204 library: ['sum(log,exp)', 'sum(slog,exp)'] templates: [] 90s
+3 satpower library: ['prod(sat,pow,pow)', 'prod(sat,pow,spow)', 'prod(sat,spow,pow)'] templates: [] 402s
+3 loglin library: [] templates: [] 237s
+3 leontief library: [] templates: [] 316s
+3 ces library: ['ces(pow,pow,pow)', 'ces(pow,pow,spow)', 'ces(pow,spow,pow)'] templates: ['ces'] 242s
+3 h301 library: [] templates: [] 287s
+3 h302 library: [] templates: [] 263s
+3 h303 library: ['ces(lin,lin,lin)', 'ces(lin,sat,lin)', 'ces(sat,lin,lin)'] templates: [] 271s

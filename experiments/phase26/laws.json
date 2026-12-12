@@ -1,0 +1,548 @@
+{
+ "random_seed": 20261211,
+ "out_seed": 20261212,
+ "laws": {
+  "1": [
+   {
+    "name": "log",
+    "group": "A",
+    "family": "semilog",
+    "expr": "1.0 + 2.0*log(x0)",
+    "kind": "log",
+    "origin": "fixed",
+    "contained": {
+     "library": [
+      "one0(log)",
+      "one0(slog)",
+      "sum(lin,log)",
+      "sum(lin,slog)",
+      "sum(pow,log)"
+     ],
+     "templates": [
+      "semilog",
+      "quadlog"
+     ]
+    },
+    "nodes": 6,
+    "constants": 2,
+    "sd_ref": 2.8269682233520683,
+    "min_ref": -11.820468178608927
+   },
+   {
+    "name": "power",
+    "group": "A",
+    "family": "power",
+    "expr": "2.0*x0**0.7",
+    "kind": "level",
+    "origin": "fixed",
+    "contained": {
+     "library": [
+      "one(pow)",
+      "prod(lin,pow)",
+      "one0(pow)",
+      "one(spow)",
+      "prod(lin,spow)"
+     ],
+     "templates": [
+      "power"
+     ]
+    },
+    "nodes": 5,
+    "constants": 2,
+    "sd_ref": 4.200883721212041,
+    "min_ref": 0.022505024536856197
+   },
+   {
+    "name": "saturation",
+    "group": "A",
+    "family": "saturation",
+    "expr": "3.0*x0/(1.0 + x0)",
+    "kind": "level",
+    "origin": "fixed",
+    "contained": {
+     "library": [
+      "one(sat)",
+      "one0(sat)",
+      "prod(lin,spow)",
+      "prod(pow,sat)",
+      "prod(sat,exp)"
+     ],
+     "templates": [
+      "saturation"
+     ]
+    },
+    "nodes": 8,
+    "constants": 2,
+    "sd_ref": 0.7842421321204375,
+    "min_ref": 0.004925817200129988
+   },
+   {
+    "name": "ghump",
+    "group": "B",
+    "family": "generalised hump",
+    "expr": "2.0*x0**0.6*exp(-0.3*x0**0.8)",
+    "kind": "level",
+    "origin": "fixed",
+    "contained": {
+     "library": [],
+     "templates": []
+    },
+    "nodes": 11,
+    "constants": 4,
+    "sd_ref": 0.481062601312803,
+    "min_ref": 2.38577777568327e-09
+   },
+   {
+    "name": "rand1",
+    "group": "B",
+    "family": "random",
+    "expr": "exp(0.344827586206897*x0*(2.8 - x0))",
+    "kind": "log",
+    "origin": "random",
+    "drawn": "exp((((2.8)) - (x0)) / (((2.9)) / (x0)))",
+    "draw": 76,
+    "contained": {
+     "library": [],
+     "templates": []
+    },
+    "nodes": 9,
+    "constants": 2,
+    "sd_ref": 0.6419328008656582,
+    "min_ref": 0.0
+   },
+   {
+    "name": "rand2",
+    "group": "B",
+    "family": "random",
+    "expr": "1.0465599393959*(x0 - 2.3)*(x0 + 1.6)/x0**x0",
+    "kind": "log",
+    "origin": "random",
+    "drawn": "(((x0) - ((2.3))) * (((1.6)) + (x0))) / (((x0) ** (x0)) * (log((2.6))))",
+    "draw": 599,
+    "contained": {
+     "library": [],
+     "templates": []
+    },
+    "nodes": 14,
+    "constants": 3,
+    "sd_ref": 2.4021798831690653,
+    "min_ref": -5.748714424923634
+   },
+   {
+    "name": "wave",
+    "group": "C",
+    "family": "wave",
+    "expr": "0.9226*(1.434*log(x0) + 1.117*sin(2.275*log(x0) + 2.108))",
+    "kind": "log",
+    "origin": "outside",
+    "raw_sd": 2.1677847020963696,
+    "contained": "outside the class: not tested",
+    "nodes": 14,
+    "constants": 4,
+    "sd_ref": 2.0060419558435445,
+    "min_ref": -8.387053026614366
+   },
+   {
+    "name": "step",
+    "group": "C",
+    "family": "step",
+    "expr": "0.8289*(0.849*log(x0) + 1.149*atan(3.168*(log(x0) - -0.560)))",
+    "kind": "log",
+    "origin": "outside",
+    "raw_sd": 2.4127339676457824,
+    "contained": "outside the class: not tested",
+    "nodes": 14,
+    "constants": 4,
+    "sd_ref": 1.998275106665454,
+    "min_ref": -5.955810682201056
+   },
+   {
+    "name": "bump",
+    "group": "C",
+    "family": "bump",
+    "expr": "1.2820*(1.042*log(x0) + -1.123*cos(3.450*log(x0) + 3.641)/(1 + (log(x0) - -0.426)**2))",
+    "kind": "log",
+    "origin": "outside",
+    "raw_sd": 1.5600935652935526,
+    "contained": "outside the class: not tested",
+    "nodes": 24,
+    "constants": 5,
+    "sd_ref": 2.00259634946597,
+    "min_ref": -8.599461481615846
+   }
+  ],
+  "2": [
+   {
+    "name": "cobb_douglas",
+    "group": "A",
+    "family": "Cobb-Douglas",
+    "expr": "1.5*x0**0.3*x1**0.5",
+    "kind": "level",
+    "origin": "fixed",
+    "contained": {
+     "library": [
+      "prod(pow,pow)",
+      "prod(pow,spow)",
+      "prod(spow,pow)",
+      "prod(spow,spow)"
+     ],
+     "templates": [
+      "cobb_douglas"
+     ]
+    },
+    "nodes": 8,
+    "constants": 3,
+    "sd_ref": 2.6247636891259947,
+    "min_ref": 0.03833678723379344
+   },
+   {
+    "name": "ces",
+    "group": "A",
+    "family": "CES",
+    "kind": "level",
+    "expr": "(0.6*x0**0.5 + 0.4*x1**0.5)**1.6",
+    "origin": "fixed",
+    "contained": {
+     "library": [
+      "ces(pow,pow)",
+      "ces(pow,spow)",
+      "ces(spow,pow)",
+      "ces(spow,spow)"
+     ],
+     "templates": [
+      "ces"
+     ]
+    },
+    "nodes": 13,
+    "constants": 5,
+    "sd_ref": 2.0530049556110153,
+    "min_ref": 0.02549651428143371
+   },
+   {
+    "name": "leontief",
+    "group": "A",
+    "family": "Leontief in logs",
+    "kind": "log",
+    "expr": "1.0 - 1.2*Max(-log(x0), -log(x1) - 0.4)",
+    "origin": "fixed",
+    "contained": {
+     "library": [
+      "min(log,log)",
+      "min(log,slog)",
+      "min(slog,log)",
+      "min(slog,slog)"
+     ],
+     "templates": []
+    },
+    "nodes": 15,
+    "constants": 3,
+    "sd_ref": 1.4969945658027328,
+    "min_ref": -6.579686053229356
+   },
+   {
+    "name": "loglin",
+    "group": "B",
+    "family": "log of a linear aggregate",
+    "kind": "level",
+    "expr": "2.0*log(1 + 1.5*x0 + 0.8*x1)",
+    "origin": "fixed",
+    "contained": {
+     "library": [],
+     "templates": []
+    },
+    "nodes": 11,
+    "constants": 3,
+    "sd_ref": 1.7127051760045378,
+    "min_ref": 0.0486279769460513
+   },
+   {
+    "name": "rand1",
+    "group": "B",
+    "family": "random",
+    "expr": "(5.52 - 2.3*x1)/(x0**2 + 3.45)",
+    "kind": "log",
+    "origin": "random",
+    "drawn": "((((2.4)) - (x1)) * (((0.6)) - ((-1.7)))) / ((((1.5)) * ((2.3))) + ((x0) * (x0)))",
+    "draw": 51,
+    "contained": {
+     "library": [],
+     "templates": []
+    },
+    "nodes": 13,
+    "constants": 3,
+    "sd_ref": 2.1193601794877033,
+    "min_ref": -60.80428280840563
+   },
+   {
+    "name": "rand2",
+    "group": "B",
+    "family": "random",
+    "expr": "(-x1 + log(x1) + 2.1)/(x0 + 4.86)",
+    "kind": "log",
+    "origin": "random",
+    "drawn": "((log(x1)) - (((-2.1)) + (x1))) / ((x0) - (((-2.7)) * ((1.8))))",
+    "draw": 201,
+    "contained": {
+     "library": [],
+     "templates": []
+    },
+    "nodes": 13,
+    "constants": 2,
+    "sd_ref": 0.7459699515269637,
+    "min_ref": -37.24551359607689
+   },
+   {
+    "name": "wave",
+    "group": "C",
+    "family": "wave",
+    "expr": "0.6472*(1.310*log(x0) + -0.575*sin(1.212*log(x0) + 3.464) + 1.097*log(x1) + 0.762*sin(1.676*log(x1) + 5.950))",
+    "kind": "log",
+    "origin": "outside",
+    "raw_sd": 3.090374766671753,
+    "contained": "outside the class: not tested",
+    "nodes": 27,
+    "constants": 8,
+    "sd_ref": 1.9788762828928153,
+    "min_ref": -7.386803375197171
+   },
+   {
+    "name": "step",
+    "group": "C",
+    "family": "step",
+    "expr": "0.7679*(0.554*log(x0) + 0.658*atan(4.560*(log(x0) - 1.279)) + 0.879*log(x1) + 0.764*atan(3.697*(log(x1) - -1.259)))",
+    "kind": "log",
+    "origin": "outside",
+    "raw_sd": 2.604524666665556,
+    "contained": "outside the class: not tested",
+    "nodes": 27,
+    "constants": 8,
+    "sd_ref": 1.9846177713183635,
+    "min_ref": -6.65285782423968
+   },
+   {
+    "name": "xstep",
+    "group": "C",
+    "family": "xstep",
+    "expr": "0.6809*(0.993*log(x0) + 0.650*log(x1) + -1.239*atan(3.414*(log(x0) - 0.985))*atan(2.991*(log(x1) - 0.027)))",
+    "kind": "log",
+    "origin": "outside",
+    "raw_sd": 2.9373106529349737,
+    "contained": "outside the class: not tested",
+    "nodes": 25,
+    "constants": 7,
+    "sd_ref": 1.976219389331264,
+    "min_ref": -7.192594201424611
+   }
+  ],
+  "3": [
+   {
+    "name": "cobb_douglas",
+    "group": "A",
+    "family": "Cobb-Douglas",
+    "expr": "1.5*x0**0.3*x1**0.5*x2**0.2",
+    "kind": "level",
+    "origin": "fixed",
+    "contained": {
+     "library": [
+      "prod(pow,pow,pow)",
+      "prod(pow,pow,spow)",
+      "prod(pow,spow,pow)",
+      "prod(spow,pow,pow)",
+      "prod(pow,spow,spow)"
+     ],
+     "templates": [
+      "cobb_douglas"
+     ]
+    },
+    "nodes": 11,
+    "constants": 4,
+    "sd_ref": 3.839959596945387,
+    "min_ref": 0.02231165291031161
+   },
+   {
+    "name": "ces",
+    "group": "A",
+    "family": "CES",
+    "kind": "level",
+    "expr": "(0.5*x0**0.5 + 0.3*x1**0.5 + 0.2*x2**0.5)**1.6",
+    "origin": "fixed",
+    "contained": {
+     "library": [
+      "ces(pow,pow,pow)",
+      "ces(pow,pow,spow)",
+      "ces(pow,spow,pow)",
+      "ces(spow,pow,pow)",
+      "ces(pow,spow,spow)"
+     ],
+     "templates": [
+      "ces"
+     ]
+    },
+    "nodes": 18,
+    "constants": 7,
+    "sd_ref": 1.820423414157729,
+    "min_ref": 0.043449192974488585
+   },
+   {
+    "name": "leontief",
+    "group": "A",
+    "family": "Leontief in logs",
+    "kind": "log",
+    "expr": "1.0 - 1.2*Max(-log(x0), -log(x1) - 0.4, -log(x2) - 0.2)",
+    "origin": "fixed",
+    "contained": {
+     "library": [
+      "min(log,log,log)",
+      "min(log,log,slog)",
+      "min(log,slog,log)",
+      "min(slog,log,log)",
+      "min(log,slog,slog)"
+     ],
+     "templates": []
+    },
+    "nodes": 21,
+    "constants": 4,
+    "sd_ref": 1.4181084729455136,
+    "min_ref": -5.883448464138886
+   },
+   {
+    "name": "loglin",
+    "group": "B",
+    "family": "log of a linear aggregate",
+    "kind": "level",
+    "expr": "2.0*log(1 + 1.5*x0 + 0.8*x1 + 0.5*x2)",
+    "origin": "fixed",
+    "contained": {
+     "library": [],
+     "templates": []
+    },
+    "nodes": 14,
+    "constants": 4,
+    "sd_ref": 1.710384491614391,
+    "min_ref": 0.11728237322630225
+   },
+   {
+    "name": "rand1",
+    "group": "B",
+    "family": "random",
+    "expr": "x2/(3.66929666761924*x0 + 3.66929666761924*x1)",
+    "kind": "log",
+    "origin": "random",
+    "drawn": "(x2) / (((x0) + (x1)) / (exp((-1.3))))",
+    "draw": 1463,
+    "contained": {
+     "library": [],
+     "templates": []
+    },
+    "nodes": 11,
+    "constants": 2,
+    "sd_ref": 0.7689972597829874,
+    "min_ref": 0.0001139635727538859
+   },
+   {
+    "name": "rand2",
+    "group": "B",
+    "family": "random",
+    "expr": "(x0 + 2.2)/(3.6*x1 + x2)",
+    "kind": "log",
+    "origin": "random",
+    "drawn": "((x0) + ((2.2))) / (((x2) + (x1)) + (((2.6)) * (x1)))",
+    "draw": 5632,
+    "contained": {
+     "library": [],
+     "templates": []
+    },
+    "nodes": 11,
+    "constants": 2,
+    "sd_ref": 2.2273225187497006,
+    "min_ref": 0.00877633628641913
+   },
+   {
+    "name": "wave",
+    "group": "C",
+    "family": "wave",
+    "expr": "0.5591*(0.717*log(x0) + 0.705*sin(1.516*log(x0) + 2.313) + 1.207*log(x1) + 0.796*sin(2.092*log(x1) + 3.615) + 1.462*log(x2) + 1.025*sin(2.021*log(x2) + 2.538))",
+    "kind": "log",
+    "origin": "outside",
+    "raw_sd": 3.5770411427074014,
+    "contained": "outside the class: not tested",
+    "nodes": 40,
+    "constants": 12,
+    "sd_ref": 2.0203699865446616,
+    "min_ref": -7.894431569753497
+   },
+   {
+    "name": "step",
+    "group": "C",
+    "family": "step",
+    "expr": "1.1964*(0.301*log(x0) + -1.087*atan(3.389*(log(x0) - -0.739)) + 0.520*log(x1) + 0.842*atan(2.608*(log(x1) - -0.663)) + 0.384*log(x2) + -0.463*atan(3.082*(log(x2) - 1.122)))",
+    "kind": "log",
+    "origin": "outside",
+    "raw_sd": 1.6717483787271066,
+    "contained": "outside the class: not tested",
+    "nodes": 40,
+    "constants": 12,
+    "sd_ref": 2.0045171584609127,
+    "min_ref": -5.886694590440284
+   },
+   {
+    "name": "xstep",
+    "group": "C",
+    "family": "xstep",
+    "expr": "0.7304*(0.911*log(x0) + 0.391*log(x1) + 0.902*log(x2) + 1.137*atan(1.561*(log(x0) - 0.940))*atan(3.171*(log(x1) - -0.736)))",
+    "kind": "log",
+    "origin": "outside",
+    "raw_sd": 2.7380853975150465,
+    "contained": "outside the class: not tested",
+    "nodes": 29,
+    "constants": 8,
+    "sd_ref": 2.010274693513783,
+    "min_ref": -6.550382601108755
+   }
+  ]
+ },
+ "random_draws": {
+  "1": {
+   "tested": 9,
+   "tried": 732,
+   "reasons": {
+    "constants": 391,
+    "not finite": 25,
+    "regressors": 211,
+    "kept": 12,
+    "scale": 79,
+    "affine": 8,
+    "size": 1,
+    "constants not identified": 3,
+    "template exponential": 1,
+    "template power": 1
+   }
+  },
+  "2": {
+   "tested": 3,
+   "tried": 1046,
+   "reasons": {
+    "constants": 165,
+    "scale": 45,
+    "regressors": 802,
+    "not finite": 20,
+    "kept": 6,
+    "constants not identified": 1,
+    "size": 7
+   }
+  },
+  "3": {
+   "tested": 2,
+   "tried": 12501,
+   "reasons": {
+    "regressors": 11710,
+    "scale": 164,
+    "constants": 529,
+    "size": 32,
+    "not finite": 58,
+    "kept": 6,
+    "affine": 2
+   }
+  }
+ }
+}

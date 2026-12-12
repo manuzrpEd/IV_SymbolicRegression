@@ -1,0 +1,4 @@
+{"name": "phase26 trial (trial seeds)",
+ "done": "experiments/phase26/trial/logs/chain_done.txt",
+ "match": "phase26.py --part*--trial",
+ "cmd": "jobs/phase26_trial_chain.cmd"}

@@ -1,0 +1,16 @@
+10:40:11  job rest: 18 units to do (0 done), 2 workers, stop submitting after 24.0 min
+[1] d=2 n= 1000 satpower      search  317s score   24s base    3s | p3 0.121 pen_add 0.362 identified    347s elapsed
+[2] d=3 n= 1000 satpower      search  311s score   29s base    4s | p3 0.164 pen_add 0.492 rejected    348s elapsed
+[3] d=1 n= 4000 log1p         search  101s score   37s base    2s | p3 0.025 pen_add 0.084 identified    487s elapsed
+[4] d=2 n= 4000 satpower      search  107s score   27s base    6s | p3 0.197 pen_add 0.352 rejected    488s elapsed
+[5] d=3 n= 4000 satpower      search   86s score   64s base   11s | p3 0.202 pen_add 0.448 rejected    648s elapsed
+[6] d=2 n= 1000 xstep_1       search  170s score    9s base    4s | p3 0.486 pen_add 0.956 rejected    671s elapsed
+[7] d=3 n= 4000 xstep_1       search   69s score   58s base   11s | p3 0.385 pen_add 0.573 rejected    808s elapsed
+[8] d=2 n= 4000 xstep_1       search   73s score   23s base    6s | p3 0.491 pen_add 0.972 rejected    911s elapsed
+[9] d=3 n= 1000 xstep_1       search  251s score   17s base    6s | p3 0.437 pen_add 0.564 weakly identified    923s elapsed
+[10] d=1 n= 4000 wave_1        search   77s score   16s base    3s | p3 0.189 pen_add 0.142 identified   1006s elapsed
+[11] d=2 n= 1000 cobb_douglas  search  300s score   17s base    3s | p3 0.026 pen_add 0.365 identified   1243s elapsed
+[12] d=3 n= 1000 cobb_douglas  search  289s score   35s base    6s | p3 0.014 pen_add 0.545 identified   1336s elapsed
+[13] d=1 n= 1000 log1p         search  205s score   15s base    1s | p3 0.064 pen_add 0.166 weakly identified   1464s elapsed
+[14] d=1 n= 4000 power         search  101s score   31s base    2s | p3 0.011 pen_add 0.275 identified   1470s elapsed
+11:04:41  job rest: stopped with 4 units left
