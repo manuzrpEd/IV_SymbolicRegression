@@ -1,0 +1,15 @@
+2026-12-11 08:25:05  3 samples in the trial
+9 searches and 3 scorings to do (0 scored)
+search  strong p18_g01        index=1990000 s1       189s  11 formulas
+search  strong p18_g01        index=1990000 s2        30s  10 formulas
+search  strong p18_g01        index=1990000 s3        25s  8 formulas
+[1/3] strong p18_g01        index=1990000 p3 identified        err 0.018  scoring 49s     299s elapsed
+search  het    p18_xwave_1    index=1990001 s1        36s  9 formulas
+search  het    p18_xwave_1    index=1990001 s2        37s  12 formulas
+search  het    p18_xwave_1    index=1990001 s3        33s  9 formulas
+[2/3] het    p18_xwave_1    index=1990001 p3 weakly identified err 0.785  scoring 89s     493s elapsed
+search  D9     p18_wave_025   index=1990002 s1        53s  6 formulas
+search  D9     p18_wave_025   index=1990002 s2        61s  8 formulas
+search  D9     p18_wave_025   index=1990002 s3        60s  7 formulas
+[3/3] D9     p18_wave_025   index=1990002 p3 identified        err 0.068  scoring 98s     766s elapsed
+2026-12-11 08:37:51  run done

@@ -16,14 +16,14 @@ if errorlevel 1 (
 set N=0
 :loop
 set /a N+=1
-%PY% -u experiments\phase26.py --part run --workers 3 >> %L%\run.log 2>&1
+%PY% -u experiments\phase26.py --part run --workers 4 >> %L%\run.log 2>&1
 if errorlevel 1 (
   echo run attempt %N% failed %date% %time% >> %L%\chain_start.txt
   if %N% lss 40 goto loop
   echo gave up after %N% attempts %date% %time% > %L%\chain_failed.txt
   exit /b 1
 )
-%PY% -u experiments\phase26.py --part analyse --workers 3 >> %L%\analyse.log 2>&1
+%PY% -u experiments\phase26.py --part analyse --workers 4 >> %L%\analyse.log 2>&1
 if errorlevel 1 (
   echo analyse failed %date% %time% > %L%\chain_failed.txt
   exit /b 1
