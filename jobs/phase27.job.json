@@ -1,0 +1,4 @@
+{"name": "phase27 curve over instrument strength",
+ "done": "experiments/phase27/logs/chain_done.txt",
+ "match": "phase27",
+ "cmd": "jobs/phase27_chain.cmd"}
