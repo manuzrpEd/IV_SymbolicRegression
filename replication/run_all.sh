@@ -11,9 +11,12 @@
 # 2,560 new searches on 512 samples), with the scoring of its fifteen expectations; Phase 19 audits the report
 # numerically on 216 runs of Phase 17 and studies the size and power of three statistics; Phase 20 is the
 # robustness of the applications (six new searches on ENIGH 2022); Phase 21 analyses the records of the five
-# earlier evaluations again; Phase 22, last, recomputes the reduced-form check with a stable version.
-# Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads.
-# The steps of Phases 18 to 22 were added after those phases were run, and the chain was not executed with them.
+# earlier evaluations again; Phase 22 recomputes the reduced-form check with a stable version; Phase 24, last,
+# repeats the sixth evaluation on samples that share no draws (3,456 new searches on 1,152 samples), with the
+# scoring of its six expectations.
+# Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
+# and those of Phase 24 come last. The steps of Phases 18 to 22 and 24 were added after those phases were run, and
+# the chain was not executed with them.
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
@@ -22,7 +25,8 @@
 # About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
 # about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15, about 4 for Phase 16, about 34 for Phase 17,
 # about 30 for Phase 18 with 3 workers, about 32 worker-hours for Phase 19, about 12 for Phase 20, about 6 for Phase 21
-# and under one for Phase 22 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+# under one for Phase 22 and about 37 for Phase 24 with 2 workers (REPLICATION.md, section 3.3). Phases 3 and 4 can
+# instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
 cd "$(dirname "$0")/.."
@@ -301,4 +305,18 @@ log "phase 21 done"
 step phase22-defect-a       experiments/phase22_checks/defect_a_cf_deviation.py --part run --budget 100000
 step phase22-stable-run     experiments/phase22_stable.py --part run --budget 100000
 step phase22-stable-report  experiments/phase22_stable.py --part report
-log "phase 22 done; all done"
+log "phase 22 done"
+
+# Phase 24, the replication of the sixth evaluation with independent draws. It reads phase18/laws.json and, through
+# the imports of phase18.py, the laws of Phases 12, 14 and 17, and no other record of an earlier phase. phase24-check
+# draws the 1,152 samples and their fresh samples from the derived seeds and fails if two seeds coincide or two
+# samples share an array. phase24-run makes 3,456 new searches on 1,152 samples and scores 5,040 candidate sets
+# (36.6 h with 2 workers as measured); phase24-analyse computes the five baselines, the errors, the elasticity and
+# the stable check and runs no search (34 min). phase24-expectations reads analysis.jsonl only.
+# phase24.py --part known is not a step: it prints the same scoring on the records of Phase 18.
+step phase24-check         experiments/phase24.py --part check
+step phase24-run           experiments/phase24.py --part run --workers 2
+step phase24-analyse       experiments/phase24.py --part analyse --workers 2
+step phase24-report        experiments/phase24.py --part report
+step phase24-expectations  experiments/phase24.py --part expectations
+log "phase 24 done; all done"

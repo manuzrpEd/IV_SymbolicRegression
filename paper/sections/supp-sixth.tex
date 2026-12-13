@@ -363,3 +363,210 @@ Name & Kind & Law \\
 \end{table}
 
 The laws outside the class were drawn once from a seeded generator and not screened. The eight random laws inside it were drawn by the generator and the admissibility screen of the second evaluation, the first four kept with two constants and the first four with three, a tree being set aside if it has the form of a law of an earlier evaluation, of a law already kept or of a template.
+
+\section{A replication of the sixth evaluation with independent draws}
+\label{sec:supp-sixth-replication}
+
+This section belongs to Section~\ref{sec:sixth-replication} of the main paper. The specification is the docstring of \code{experiments/phase24.py}, committed with the check of the draws before the first search (\commit{7276efb}); trial runs on seeds of 1{,}990{,}000 and above preceded it, are kept apart and are not read by the analysis. The records, the summary and the scoring of the expectations are in \code{experiments/phase24/}. The numbers of this section are taken from the summary and the scoring, which the script writes from the records, and its tables rearrange tables of the report that was fixed with the specification; the numbers of the sixth evaluation on its three cells at $n = 2{,}000$ are computed by the same script from the records of that evaluation. ``The final procedure'', ``closer'' and ``within 0.2'' are as in Section~\ref{sec:supp-sixth}.
+
+\subsection{Design}
+\label{sec:supp-rep-design}
+
+\emph{What is repeated.} The thirty-two laws of the sixth evaluation (Table~\ref{tab:sixth-laws} and the four textbook laws) are run in its three cells at $n = 2{,}000$, D1, D9 and D1 with the heteroskedastic error, under which condition~\eqref{eq:cf} fails, on twelve seeds, 700 to 711, that no earlier experiment used: $32 \times 3 \times 12 = 1{,}152$ samples, each searched three times. The search, the refit, the selection, the report and the check are those of the sixth evaluation, and so are five of its candidate sets: the final procedure, one search with the templates, the templates alone, the three searches without the templates and, for the laws inside the class, the final procedure with the true form inserted; the formula that the first search picks by its own rule is recorded beside them. The baselines are the cross-validated sieve, the penalized sieve, the tuned kernel IV, the RKHS minimax estimator and the control-function spline, and the two fallback rules are computed with the check as coded and with the stable check of Section~\ref{sec:supp-tm-check}. The cell at $n = 8{,}000$, the untuned kernel IV, the moment-loss search and the two searches on a fitted curve, the pool of six fronts, the rescaled data, the verdict over the whole accepted set, the Jacobian diagnostics, the agreement of single searches and the intervals that resample laws were left out. The errors are those of the sixth evaluation: in the sample, on a fresh sample, of the derivative with respect to $\log x$ on 200 points between the 5th and the 95th percentiles of $x$, and over the central 80\% of $x$.
+
+\emph{Independent draws.} The simulator is unchanged, but each sample is drawn with a seed derived for it: the SHA-256 digest of its labels (the name of the evaluation, the seed, the law and the cell) is the entropy of a NumPy \code{SeedSequence}, reduced to an integer between $10^{7}$ and $2^{31} - 1$. The fresh sample of a run has a seed derived from labels of its own, and each search is given a seed derived from the labels of its sample and its name, which is recorded; the searches run on several threads, as in every evaluation, and are not reproducible from their seeds. A check of the draws, run before the commit and again before the first search, found the 5{,}760 derived seeds (1{,}152 for the samples, 1{,}152 for the fresh samples and 3{,}456 for the searches) distinct, the smallest 10{,}593{,}658, above every seed of an earlier experiment (all below 2{,}000{,}000). Among the 2{,}304 samples, fresh ones included, no two share their regressor, their instrument, their first-stage shock or their structural error, and over the 662{,}976 pairs of the 1{,}152 samples the largest absolute correlation between the instruments of two samples is 0.113, and between their structural errors 0.113, below the bound of $6/\sqrt{n} = 0.134$ that the check sets. The same check confirms the property of the earlier designs that this one removes: drawn with the seed alone, two laws receive the same instrument. A seed has one run for each law and cell, 60 outside the class and 36 inside it, and the samples of a seed share nothing.
+
+\emph{The elasticity.} The specification adds the elasticity $d \log f / d \log x$, computed for the law and for every estimate as the central difference of $\log f$ in $\log x$ with step 0.01, at the three sample quartiles of $x$. A point is skipped for the law, and so for every estimate, where the law is not positive at $x e^{-0.01}$, $x$ or $x e^{0.01}$, or where $f_0(x) \le 0.1\,\mathrm{sd}(f_0)$ with the standard deviation over the sample, since the elasticity diverges at a zero of the law. Where the elasticity of the law is defined, an estimate is skipped where it is not finite or not positive at one of the three points, with no floor on its level. The error is $|\hat e - e_0|$, in units of elasticity, and a paired comparison uses the points at which both estimates are defined. There is no expectation on it.
+
+\emph{What was known.} The laws are not new, and the results of the sixth evaluation on them were known when the expectations were written: the expectations forecast that those results recur. The specification lists, for each, the corresponding numbers of the sixth evaluation, computed by the scoring function on its records, and notes that two held there with little to spare: the count of laws of R1 on the three cells (14 against a threshold of 14) and the last part of R6 (44.8\% against a lower end of 40\%).
+
+\subsection{The expectations}
+\label{sec:supp-rep-expect}
+
+\begin{table}[tbp]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{The replication: its six expectations and the dispersion that it reports (R7), quoted from the specification, with the numbers that decide each in the replication and the same numbers for the sixth evaluation on its three cells at $n = 2{,}000$ (240 runs outside the class, 144 inside it and 96 on the random laws). In the quotations \code{p3} is the final procedure, \code{b} the templates alone, \code{o} the final procedure with the true form inserted, \code{h\_pen} the fallback to the penalized sieve and \code{pen} the penalized sieve; the coded check is the check as coded when the sixth evaluation ran. In the specification R1 is followed by a restatement in counts, which is not repeated here. An expectation is met when each of its parts holds.}
+\label{tab:sixth-rep-expect}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{2.8cm}l@{}}
+\toprule
+& Expectation & Replication & \makecell[tl]{Sixth evaluation,\\three cells} & Result \\
+\midrule
+R1 & ``Outside the class, the final procedure \code{p3} is closer to the law than the templates alone (\code{b}) in more runs than it is farther (ties excluded) for at least 14 of the 20 laws, and has the lower median error over the 720 runs.'' & 15 of 20 laws; medians 0.302 and 0.522; \code{p3} closer in 433 of 720 runs, \code{b} in 156. & 14 of 20 laws; medians 0.300 and 0.515. & Met \\
+R2 & ``Outside the class, the share of amended positive verdicts of \code{p3} (coded check) whose selected function is within 0.2 is between 65\% and 85\% pooled over runs (both ends included); and the penalized sieve is closer than \code{p3} in at least 60\% of the 720 runs.'' & 88 of 109 (80.7\%); the penalized sieve closer in 412 of 720 (57.2\%). & 29 of 37 (78.4\%); 159 of 240 (66.2\%). & Not met \\
+R3 & ``Outside the class, the fallback rule \code{h\_pen} (the formula of \code{p3} where its amended verdict, coded check, is positive; the penalized sieve elsewhere) does NOT have a lower median error than the penalized sieve: \code{median(error h\_pen) >= median(error pen)}.'' & 0.295 against 0.291; the rule is the formula of \code{p3} in 109 runs. & 0.272 against 0.267. & Met \\
+R4 & ``Inside the class, \code{p3} is closer than the penalized sieve in at least 70\% of the 432 runs, and at least 95\% of the amended positive verdicts of \code{p3} (coded check) are within 0.2.'' & 330 of 432 (76.4\%); 176 of 181 (97.2\%). & 116 of 144 (80.6\%); 56 of 56. & Met \\
+R5 & ``Inside the class, the median derivative error of \code{p3} is below half that of the penalized sieve, and the derivative error of \code{p3} is the smaller of the two (by more than 1e-9) in at least 65\% of the runs.'' & 0.166 against 0.632 (ratio 0.262); 365 of 432 (84.5\%). & 0.100 against 0.569 (ratio 0.175); 123 of 144 (85.4\%). & Met \\
+R6 & ``Inside the class on the 8 random laws, the true form (\code{symiv.recovery.form\_recovered} without the bound on the number of constants: \code{exact} and \code{coverage\_exact} of the records) is selected by \code{p3} in fewer than 30\% of the runs and is among the candidates of \code{p3} in fewer than 45\%; with the true form inserted (set \code{o}) it is selected in between 40\% and 65\% of the runs (both ends included).'' & 52 of 288 (18.1\%); 73 of 288 (25.3\%); 139 of 288 (48.3\%). & 18 of 96 (18.8\%); 31 of 96 (32.3\%); 43 of 96 (44.8\%). & Met \\
+R7 & ``Dispersion. The standard deviation across the 12 seed indices (divisor 11) of the per-seed share of runs of \code{p3} within 0.2 outside the class (60 runs per seed index) is reported. No expectation.'' & 19, 20, 19, 23, 17, 18, 22, 18, 19, 18, 18 and 20 of 60; standard deviation 2.9 points; pooled 231 of 720 (32.1\%). & 20, 16, 17 and 21 of 60 over four seeds; 4.0 points. & Reported \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sixth-rep-expect} scores the expectations. Each is a function of the records, coded with the specification before the first search, and the script evaluates it; applied to the records of the sixth evaluation, the same function gives the numbers of the fourth column, which agree with those that the specification lists. Five of the six are met. The two that had little to spare on the sixth evaluation have more on the replication: 15 laws of 20 and 48.3\%.
+
+\emph{R1.} The five laws that do not count are the five that did not count in the sixth evaluation over its four cells: \code{wave\_025} (the procedure closer in 4 runs, the templates in 29), \code{bump\_2} (6 against 24), \code{bump\_3} (12 against 19), \code{bump\_4} (11 against 24) and \code{xwave\_1} (2 against 13, with 21 ties).
+
+\emph{R2.} The first part holds: 88 of the 109 amended positive verdicts are within 0.2, and with the stable check 89 of 110; over the 10 laws with a positive verdict the mean share is 68.9\%. Eighteen of the 21 wrong positive verdicts are on the local oscillation \code{bump\_4}, all 18 of whose positive verdicts are wrong, as all 11 were in the sixth evaluation; the other three are one each on \code{step\_4}, \code{level\_3} and \code{bump\_1}. The second part fails: the penalized sieve is closer than the procedure in 412 of the 720 runs, where 432 were needed. It is closer in 133, 148 and 131 of the 240 runs of D1, D9 and the heteroskedastic cell, so that D9 alone reaches 60\%, and in 29 to 41 of the 60 runs of a seed, at least 36 in 5 of the 12 seeds.
+
+\emph{R6.} The procedure has the true form among its candidates in 73 runs and selects it in 52 of them; with the form inserted it is selected in 139 of the 288 runs and passed over in 149. By the stricter test, with the bound on the number of constants, the true form is selected in 42 runs, is among the candidates in 52 and is selected in 138 when it is inserted.
+
+\subsection{Errors}
+\label{sec:supp-rep-errors}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{The replication: median errors and runs within 0.2, by cell and by family of laws. Errors in standard deviations of the law. ``One search'' is the selection from one search with the templates; ``true form'' is the final procedure with the true form inserted, for the laws inside the class; the fallback is the formula of the final procedure where its amended verdict is positive and the penalized sieve elsewhere. The control-function spline assumes condition~\eqref{eq:cf}, which fails under the heteroskedastic error.}
+\label{tab:sixth-rep-groups}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{10}{c}{Median error} & \multicolumn{3}{c}{Runs within 0.2} \\
+\cmidrule(lr){3-12}\cmidrule(l){13-15}
+Runs & $N$ & \makecell[r]{Final\\procedure} & \makecell[r]{One\\search} & \makecell[r]{Templates\\alone} & \makecell[r]{True\\form} & \makecell[r]{Pen.\\sieve} & \makecell[r]{CV\\sieve} & \makecell[r]{Kernel IV,\\tuned} & RKHS & \makecell[r]{CF\\spline} & Fallback & \makecell[r]{Final\\procedure} & \makecell[r]{Pen.\\sieve} & \makecell[r]{CF\\spline} \\
+\midrule
+\multicolumn{15}{@{}l}{\emph{Twenty laws outside the class}} \\
+All & 720 & 0.302 & 0.323 & 0.522 & -- & 0.291 & 0.356 & 0.312 & 0.311 & 0.198 & 0.295 & 231 & 238 & 367 \\
+\quad D1 & 240 & 0.304 & 0.326 & 0.520 & -- & 0.270 & 0.361 & 0.321 & 0.304 & 0.137 & 0.282 & 75 & 87 & 168 \\
+\quad D9, nonlinear confounding & 240 & 0.302 & 0.311 & 0.524 & -- & 0.251 & 0.338 & 0.298 & 0.316 & 0.132 & 0.264 & 80 & 92 & 162 \\
+\quad D1 with the heteroskedastic error & 240 & 0.297 & 0.331 & 0.520 & -- & 0.336 & 0.382 & 0.318 & 0.314 & 0.336 & 0.336 & 76 & 59 & 37 \\
+\addlinespace
+\quad Waves in $\log x$ & 144 & 0.129 & 0.131 & 0.177 & -- & 0.137 & 0.129 & 0.105 & 0.139 & 0.053 & 0.129 & 129 & 108 & 117 \\
+\quad Smooth steps in $\log x$ & 144 & 0.328 & 0.356 & 0.614 & -- & 0.227 & 0.362 & 0.302 & 0.282 & 0.150 & 0.224 & 48 & 55 & 101 \\
+\quad A step in $x$ & 144 & 0.341 & 0.396 & 0.852 & -- & 0.378 & 0.388 & 0.381 & 0.383 & 0.178 & 0.376 & 12 & 12 & 93 \\
+\quad A local oscillation & 144 & 0.278 & 0.271 & 0.286 & -- & 0.219 & 0.288 & 0.219 & 0.248 & 0.241 & 0.278 & 42 & 63 & 56 \\
+\quad A wave in $x$ & 144 & 0.592 & 0.598 & 0.614 & -- & 0.510 & 0.511 & 0.483 & 0.558 & 0.380 & 0.510 & 0 & 0 & 0 \\
+\addlinespace
+\multicolumn{15}{@{}l}{\emph{Twelve laws inside the class}} \\
+All & 432 & 0.116 & 0.122 & 0.122 & 0.060 & 0.245 & 0.178 & 0.265 & 0.169 & 0.083 & 0.130 & 288 & 174 & 330 \\
+\quad D1 & 144 & 0.111 & 0.127 & 0.122 & 0.063 & 0.233 & 0.194 & 0.235 & 0.171 & 0.061 & 0.128 & 99 & 58 & 136 \\
+\quad D9, nonlinear confounding & 144 & 0.124 & 0.124 & 0.118 & 0.068 & 0.237 & 0.160 & 0.266 & 0.168 & 0.060 & 0.125 & 97 & 61 & 138 \\
+\quad D1 with the heteroskedastic error & 144 & 0.099 & 0.107 & 0.130 & 0.054 & 0.266 & 0.183 & 0.301 & 0.167 & 0.258 & 0.152 & 92 & 55 & 56 \\
+\addlinespace
+\quad Textbook laws & 144 & 0.026 & 0.026 & 0.024 & 0.026 & 0.185 & 0.093 & 0.150 & 0.131 & 0.062 & 0.067 & 123 & 76 & 121 \\
+\quad Random laws of the grammar & 288 & 0.157 & 0.160 & 0.221 & 0.093 & 0.254 & 0.229 & 0.368 & 0.195 & 0.097 & 0.169 & 165 & 98 & 209 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{The replication: every estimate against the final procedure, run by run. ``Closer'' counts the runs in which the estimate of the row is closer to the law than the final procedure, ``farther'' those in which the final procedure is closer; the other runs are ties. The derivative is with respect to $\log x$. PySR's pick is the formula that the first search picks by its own rule, with no refit and no criterion; the fallback rules use the amended verdict with the check as coded.}
+\label{tab:sixth-rep-paired}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{6}{c}{Outside the class (720 runs)} & \multicolumn{6}{c}{Inside the class (432 runs)} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-13}
+& \multicolumn{3}{c}{Error} & \multicolumn{3}{c}{Derivative} & \multicolumn{3}{c}{Error} & \multicolumn{3}{c}{Derivative} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Estimate & Median & Closer & Farther & Median & Closer & Farther & Median & Closer & Farther & Median & Closer & Farther \\
+\midrule
+Final procedure & 0.302 & & & 0.794 & & & 0.116 & & & 0.166 & & \\
+One search and the templates & 0.323 & 112 & 155 & 0.831 & 127 & 136 & 0.122 & 24 & 62 & 0.202 & 22 & 63 \\
+Templates alone & 0.522 & 156 & 433 & 0.869 & 266 & 322 & 0.122 & 77 & 148 & 0.214 & 69 & 155 \\
+Three searches, no templates & 0.301 & 78 & 43 & 0.787 & 61 & 60 & 0.131 & 65 & 83 & 0.264 & 56 & 91 \\
+With the true form inserted & & & & & & & 0.060 & 102 & 9 & 0.063 & 104 & 12 \\
+PySR's pick & 0.503 & 41 & 665 & 0.745 & 248 & 458 & 0.399 & 12 & 420 & 0.525 & 45 & 387 \\
+Fallback to the penalized sieve & 0.295 & 367 & 244 & 0.683 & 358 & 253 & 0.130 & 94 & 157 & 0.280 & 61 & 190 \\
+Fallback to the control-function spline & 0.198 & 456 & 155 & 0.458 & 553 & 58 & 0.070 & 144 & 107 & 0.161 & 157 & 94 \\
+Cross-validated sieve & 0.356 & 369 & 351 & 0.708 & 429 & 291 & 0.178 & 117 & 315 & 0.332 & 131 & 301 \\
+Penalized sieve & 0.291 & 412 & 308 & 0.667 & 402 & 318 & 0.245 & 102 & 330 & 0.632 & 67 & 365 \\
+Kernel IV, tuned & 0.312 & 477 & 243 & 0.642 & 516 & 204 & 0.265 & 89 & 343 & 0.361 & 115 & 317 \\
+RKHS minimax & 0.311 & 376 & 344 & 0.665 & 418 & 302 & 0.169 & 111 & 321 & 0.374 & 101 & 331 \\
+Control-function spline & 0.198 & 551 & 169 & 0.443 & 660 & 60 & 0.083 & 189 & 243 & 0.193 & 185 & 247 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:sixth-rep-groups} splits the errors by cell and by family, and Table~\ref{tab:sixth-rep-paired} compares every estimate with the final procedure on the same runs. Outside the class the search adds to the templates (median errors of 0.302 and 0.522), one search with the templates gives most of it (0.323), and the three searches without the templates give the same error as with them in 599 of the 720 runs. Of the baselines, the penalized sieve, the tuned kernel IV and the control-function spline are closer than the procedure in most runs (412, 477 and 551 of 720), and the RKHS estimator and the cross-validated sieve in about half (376 and 369); in the sixth evaluation, on the same cells, the RKHS estimator was closer in 139 of 240 runs and the cross-validated sieve in 98. The families order as they did: the procedure is within 0.2 in 129 of the 144 runs on the waves in $\log x$ and in none on the wave in $x$, where no estimate of the table has a median error below 0.38. On a fresh sample the comparisons are nearly the same: outside the class the penalized sieve is again closer than the procedure in 412 runs, and inside the class the procedure is closer than it in 328.
+
+\emph{The condition of the control-function spline.} Where condition~\eqref{eq:cf} holds, in D1 and D9, the spline has a lower median error than the procedure and every other baseline in both classes (0.137 and 0.132 outside the class, 0.061 and 0.060 inside it) and is closer than the procedure in 237 and 234 of the 240 runs outside the class and in 86 and 93 of the 144 inside it. Under the heteroskedastic error, where the condition fails, the procedure has the lowest median error of the table outside the class (0.297, as have the three searches without the templates), against 0.314 for the RKHS estimator, 0.318 for the tuned kernel IV and 0.336 for the penalized sieve and the spline; it is closer than the spline in 160 of the 240 runs and than the penalized sieve in 109, and the tuned kernel IV is closer than it in 158. Inside the class under that error the procedure is closer than the spline in 134 of 144 runs (medians of 0.099 and 0.258).
+
+\emph{Inside the class.} The procedure is closer than each baseline but the spline in 315 to 343 of the 432 runs; the spline is closer than the procedure in 189 runs and the procedure than the spline in 243, with medians of 0.083 and 0.116. With the true form inserted the median error falls to 0.060; on the textbook laws, whose forms are templates, it is 0.026 with or without. Of the derivative, the procedure has a median error of 0.166 inside the class, against 0.193 for the spline and 0.332 to 0.632 for the other baselines; outside the class its median error, 0.794, is above that of every baseline (0.443 to 0.708), and the spline has the smaller derivative error in 660 of the 720 runs.
+
+\subsection{The verdict and the fallback rule}
+\label{sec:supp-rep-verdict}
+
+Outside the class the report alone is positive in 203 of the 720 runs and right in 129 (64\%); the check withholds 94 of these, and the amended verdict is right in 88 of its 109. By cell it is right in 37 of 48 positive verdicts in D1, 36 of 46 in D9 and 15 of 15 under the heteroskedastic error, and by family in 56 of 56 on the waves in $\log x$, 23 of 24 on the smooth steps, 0 of 1 on the steps in $x$ and 9 of 28 on the local oscillations; on the wave in $x$ the report is positive in 6 runs and the amended verdict in none. The verdict is withheld in 143 of the 231 runs within 0.2 (62\%; 65 of 108 in the sixth evaluation over its four cells). Inside the class the amended verdict is positive in 181 of 432 runs and right in 176; the five wrong ones are on three random laws (\code{g08} 3, \code{g02} and \code{g06} 1 each). With the stable check one verdict changes in each class: outside it a positive verdict is added on \code{step\_3}, within 0.2, and inside it the wrong one on \code{g02} is withheld.
+
+The fallback to the penalized sieve is the formula of the procedure in 109 runs outside the class and the sieve in the other 611. Its median error is 0.295, against 0.291 for the sieve and 0.302 for the procedure, and the same with the stable check. Inside the class it has 0.130, against 0.116 for the procedure: as in the sixth evaluation, a user who does not know whether the law is in the class loses accuracy by the rule where the formula is right and the verdict is withheld.
+
+\subsection{The elasticity}
+\label{sec:supp-rep-elasticity}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{The replication: the error of the elasticity $d \log f / d \log x$, in units of elasticity, at the median of $x$ and at the three quartiles of $x$ pooled. The elasticity of the law is defined inside the class in 313 of the 432 runs at the median of $x$ and at 887 of the 1{,}296 points pooled, with a median absolute value of 0.585 in both; outside the class in 496 of 720 and at 1{,}359 of 2{,}160, with median absolute values of 1.156 and 0.968. ``Skipped'' counts the points at which the elasticity of the law is defined and that of the estimate is not; ``within 0.1'' counts the points with an error of at most 0.1. A fallback rule is the estimate that it selects. There is no expectation on the elasticity.}
+\label{tab:sixth-rep-elasticity}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{6}{c}{Inside the class} & \multicolumn{4}{c}{Outside the class} \\
+\cmidrule(lr){2-7}\cmidrule(l){8-11}
+& \multicolumn{3}{c}{Median of $x$} & \multicolumn{3}{c}{Three quartiles} & \multicolumn{2}{c}{Median of $x$} & \multicolumn{2}{c}{Three quartiles} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Estimate & Skipped & \makecell[r]{Median\\error} & \makecell[r]{Within\\0.1} & Skipped & \makecell[r]{Median\\error} & \makecell[r]{Within\\0.1} & Skipped & \makecell[r]{Median\\error} & Skipped & \makecell[r]{Median\\error} \\
+\midrule
+Final procedure & 0 & 0.045 & 180 & 0 & 0.043 & 563 & 55 & 0.996 & 66 & 0.431 \\
+One search and the templates & 0 & 0.072 & 167 & 0 & 0.048 & 561 & 56 & 0.996 & 63 & 0.426 \\
+Templates alone & 0 & 0.093 & 161 & 0 & 0.063 & 558 & 29 & 1.162 & 29 & 0.542 \\
+With the true form inserted & 0 & 0.027 & 205 & 0 & 0.023 & 626 & & & & \\
+Fallback to the penalized sieve & 4 & 0.107 & 148 & 13 & 0.095 & 451 & 45 & 1.041 & 66 & 0.681 \\
+Penalized sieve & 18 & 0.511 & 50 & 47 & 0.393 & 176 & 30 & 1.085 & 51 & 0.742 \\
+Cross-validated sieve & 6 & 0.124 & 110 & 15 & 0.111 & 397 & 22 & 1.022 & 23 & 0.549 \\
+Kernel IV, tuned & 7 & 0.149 & 107 & 10 & 0.134 & 355 & 20 & 1.112 & 20 & 0.461 \\
+RKHS minimax & 4 & 0.158 & 97 & 7 & 0.141 & 334 & 22 & 0.948 & 33 & 0.573 \\
+Control-function spline & 1 & 0.079 & 182 & 1 & 0.083 & 491 & 33 & 0.717 & 33 & 0.400 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:sixth-rep-elasticity} gives the errors of the elasticity. The elasticity of the law is skipped at the median of $x$ in 119 of the 432 runs inside the class and in 224 of the 720 outside it, and at the lower quartile outside the class in 396. Inside the class the procedure has a median error of 0.045 at the median of $x$ and 0.043 over the three quartiles, against 0.079 and 0.083 for the spline and 0.511 and 0.393 for the penalized sieve, whose elasticity is skipped at 18 and 47 points; at the median of $x$ it is closer than the spline at 177 of the 312 points that both have and closer than the penalized sieve at 243 of 295, and over the quartiles closer than the spline at 539 of 886. With the true form inserted the median error is 0.027. Outside the class the median errors at the median of $x$ run from 0.717 for the spline to 1.162 for the templates alone, with 0.996 for the procedure, where the median absolute elasticity of the law is 1.156; over the three quartiles they are smaller (0.431 for the procedure, 0.400 for the spline), and so is the median absolute elasticity of the law (0.968, and 0.076 at the lower quartile).
+
+\subsection{By seed}
+\label{sec:supp-rep-seeds}
+
+\begin{table}[ht]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{The replication by seed: 60 runs outside the class and 36 inside it for each seed, one for each law and cell; the samples of a seed share nothing. The share within 0.2 outside the class is that of R7. ``Fallback'' is the fallback to the penalized sieve; amended positive verdicts are given with those within 0.2 in parentheses.}
+\label{tab:sixth-rep-seeds}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{8}{c}{Outside the class (60 runs for each seed)} & \multicolumn{2}{c}{Inside the class (36 runs)} \\
+\cmidrule(lr){2-9}\cmidrule(l){10-11}
+& & \multicolumn{4}{c}{Median error} & & & & & \\
+\cmidrule(lr){3-6}
+Seed & \makecell[r]{Procedure\\within 0.2} & \makecell[r]{Final\\procedure} & \makecell[r]{Templates\\alone} & \makecell[r]{Pen.\\sieve} & Fallback & \makecell[r]{Procedure\\closer than\\templates} & \makecell[r]{Pen. sieve\\closer than\\procedure} & \makecell[r]{Amended\\positive} & \makecell[r]{Procedure\\closer than\\pen. sieve} & \makecell[r]{Amended\\positive} \\
+\midrule
+700 & 19 & 0.297 & 0.520 & 0.311 & 0.311 & 35 & 35 & 10 (9) & 27 & 15 (15) \\
+701 & 20 & 0.303 & 0.499 & 0.240 & 0.242 & 41 & 37 & 10 (7) & 28 & 12 (12) \\
+702 & 19 & 0.300 & 0.522 & 0.292 & 0.298 & 36 & 36 & 11 (8) & 27 & 15 (15) \\
+703 & 23 & 0.296 & 0.515 & 0.328 & 0.328 & 32 & 38 & 6 (6) & 29 & 15 (15) \\
+704 & 17 & 0.342 & 0.520 & 0.321 & 0.303 & 35 & 29 & 9 (7) & 25 & 15 (15) \\
+705 & 18 & 0.295 & 0.510 & 0.282 & 0.282 & 32 & 41 & 8 (7) & 27 & 15 (14) \\
+706 & 22 & 0.292 & 0.541 & 0.302 & 0.298 & 41 & 31 & 10 (8) & 29 & 17 (16) \\
+707 & 18 & 0.302 & 0.552 & 0.301 & 0.305 & 37 & 35 & 9 (7) & 29 & 16 (16) \\
+708 & 19 & 0.316 & 0.502 & 0.336 & 0.334 & 39 & 30 & 10 (8) & 25 & 14 (14) \\
+709 & 18 & 0.305 & 0.499 & 0.293 & 0.293 & 37 & 31 & 7 (6) & 26 & 15 (14) \\
+710 & 18 & 0.308 & 0.523 & 0.274 & 0.298 & 37 & 33 & 10 (8) & 31 & 18 (17) \\
+711 & 20 & 0.302 & 0.525 & 0.241 & 0.267 & 31 & 36 & 9 (7) & 27 & 14 (13) \\
+\addlinespace
+All & 231 & 0.302 & 0.522 & 0.291 & 0.295 & 433 & 412 & 109 (88) & 330 & 181 (176) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:sixth-rep-seeds} gives the outcomes by seed. The share of runs within 0.2 outside the class, which R7 reports, ranges from 17 to 23 of 60, with a standard deviation of 2.9 points across the twelve seeds. The binomial standard deviation of a share of 60 independent runs at the pooled 32.1\% would be 6.0 points; runs on different laws are not exchangeable, and the specification gives that number as a reference and not as a test. The procedure is closer than the templates alone in 31 to 41 of the 60 runs of a seed, and the penalized sieve is closer than the procedure in 29 to 41. The median of the fallback rule is below that of the penalized sieve in three seeds, above it in five and equal to it to three decimals in four. The amended verdict outside the class is right in 70\% to 100\% of the positive verdicts of a seed, and inside the class in all of them but at most one.
+
+\subsection{Failures, values that are not finite, and times}
+\label{sec:supp-rep-records}
+
+All 3{,}456 searches finished without an error, and no scoring of a sample, candidate set, baseline, check or analysis raised an exception. A refit has no finite $J$ in 1 of 41{,}785 refits, and a two-step fit inside the report in 2 of 42{,}726. The $S$ statistic is not finite in 1{,}998 of 85{,}450 computations (2.3\%, guarded and unguarded). The pilot weight is of full rank in every sample. The check as coded has an infinite deviation for 1 of the 5{,}040 candidate sets, and so has the stable check. No estimate is non-finite on its sample; on the fresh sample the final procedure is not finite in 3 runs, one search with the templates in 2, the three searches without the templates in 5 and the set with the true form inserted in 1, and no expectation is stated on the fresh sample.
+
+A search took 43 to 45 seconds at the median, the refit and selection of the final procedure 35.8 seconds (110.2 at the 90th percentile), its report 11.9, the scoring of all the candidate sets of a sample 77.8 seconds (159.6 at the 90th percentile) and the analysis of a sample 3.5 seconds; the times in the records sum to 74.4 worker-hours. The searches and the scoring took 36.6 hours of wall time with two workers, on a machine that ran other jobs, and the analysis 34 minutes. The run was interrupted twice, the first time because a worker process terminated, and was resumed from its records each time; the records hold each search and each sample once.

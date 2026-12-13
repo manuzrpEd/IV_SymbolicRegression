@@ -11,9 +11,12 @@ rem Phase 18 is the sixth evaluation (three searches pooled with the templates a
 rem 2,560 new searches on 512 samples), with the scoring of its fifteen expectations; Phase 19 audits the report
 rem numerically on 216 runs of Phase 17 and studies the size and power of three statistics; Phase 20 is the
 rem robustness of the applications (six new searches on ENIGH 2022); Phase 21 analyses the records of the five
-rem earlier evaluations again; Phase 22, last, recomputes the reduced-form check with a stable version.
-rem Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads.
-rem The steps of Phases 18 to 22 were added after those phases were run, and the chain was not executed with them.
+rem earlier evaluations again; Phase 22 recomputes the reduced-form check with a stable version; Phase 24, last,
+rem repeats the sixth evaluation on samples that share no draws (3,456 new searches on 1,152 samples), with the
+rem scoring of its six expectations.
+rem Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
+rem and those of Phase 24 come last. The steps of Phases 18 to 22 and 24 were added after those phases were run, and
+rem the chain was not executed with them.
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
 rem From a terminal:                     replication\run_all.cmd
@@ -23,7 +26,8 @@ rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experime
 rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
 rem about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15, about 4 for Phase 16, about 34 for Phase 17,
 rem about 30 for Phase 18 with 3 workers, about 32 worker-hours for Phase 19, about 12 for Phase 20, about 6 for Phase 21
-rem and under one for Phase 22 (REPLICATION.md, section 3.3). Phases 3 and 4 can instead be run as two shards side by side
+rem under one for Phase 22 and about 37 for Phase 24 with 2 workers (REPLICATION.md, section 3.3). Phases 3 and 4 can
+rem instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
 set LOGS=experiments\phase4\logs
@@ -291,4 +295,18 @@ rem p17 appends to its file at each invocation (REPLICATION.md, section 5.4, ste
 %PY% -u experiments\phase22_checks\defect_a_cf_deviation.py --part run --budget 100000 >> %LOGS%\phase22-defect-a.out.log 2>> %LOGS%\phase22-defect-a.err.log
 %PY% -u experiments\phase22_stable.py --part run --budget 100000 >> %LOGS%\phase22-stable-run.out.log 2>> %LOGS%\phase22-stable-run.err.log
 %PY% -u experiments\phase22_stable.py --part report > %LOGS%\phase22-stable-report.out.log 2> %LOGS%\phase22-stable-report.err.log
-echo %date% %time% phase 22 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 22 done >> %LOGS%\run_all.out.log
+
+rem Phase 24, the replication of the sixth evaluation with independent draws. It reads phase18\laws.json and, through
+rem the imports of phase18.py, the laws of Phases 12, 14 and 17, and no other record of an earlier phase. phase24-check
+rem draws the 1,152 samples and their fresh samples from the derived seeds and fails if two seeds coincide or two
+rem samples share an array. phase24-run makes 3,456 new searches on 1,152 samples and scores 5,040 candidate sets
+rem (36.6 h with 2 workers as measured); phase24-analyse computes the five baselines, the errors, the elasticity and
+rem the stable check and runs no search (34 min). phase24-expectations reads analysis.jsonl only.
+rem phase24.py --part known is not a step: it prints the same scoring on the records of Phase 18.
+%PY% -u experiments\phase24.py --part check > %LOGS%\phase24-check.out.log 2> %LOGS%\phase24-check.err.log
+%PY% -u experiments\phase24.py --part run --workers 2 >> %LOGS%\phase24-run.out.log 2>> %LOGS%\phase24-run.err.log
+%PY% -u experiments\phase24.py --part analyse --workers 2 >> %LOGS%\phase24-analyse.out.log 2>> %LOGS%\phase24-analyse.err.log
+%PY% -u experiments\phase24.py --part report > %LOGS%\phase24-report.out.log 2> %LOGS%\phase24-report.err.log
+%PY% -u experiments\phase24.py --part expectations > %LOGS%\phase24-expectations.out.log 2> %LOGS%\phase24-expectations.err.log
+echo %date% %time% phase 24 done; all done >> %LOGS%\run_all.out.log

@@ -1,7 +1,7 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
-What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 50 pages) and
-a supplement (`supplement.pdf`, 147 pages, numbered with an S), which refer to each other by section, table and
+What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 51 pages) and
+a supplement (`supplement.pdf`, 150 pages, numbered with an S), which refer to each other by section, table and
 result number. Read `main.pdf` first: at least the abstract, the statements of the results (Section 3) and the
 tables of Sections 5 and 6 (the five earlier evaluations in one table, and the sixth evaluation). Then tag the release and post. Everything below is done
 by you in a browser; nothing is automated. Sections 2 to 4 describe a first posting; the first version was
@@ -26,7 +26,7 @@ posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6
 **Supplement.** Supplement to "Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity"
 (`supplement.pdf`): remarks on the results of the paper and further theory with its proofs, the five earlier
 evaluations in full with their further analyses, a re-analysis of their records, further results of the sixth
-evaluation, the experiments on which the method was developed, the four applications in full, and additional
+evaluation and its replication with independent draws, the experiments on which the method was developed, the four applications in full, and additional
 tables. The paper cites it by section and table number, so the two files
 belong together; how each platform takes a second file is noted in Section 6.
 
@@ -34,7 +34,7 @@ belong together; how each platform takes a second file is noted in Section 6.
 
 **Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Under endogeneity the form of a structural function cannot be chosen by fit. We choose it by instrumental-variable moment conditions: formulas from a symbolic-regression search and a list of textbook forms are fitted by GMM, one is selected by a model-selection criterion, and a verdict says whether the forms that a guarded Anderson-Rubin statistic does not reject agree. It does not discover functional forms: selection is consistent only if a true form is a candidate, which nothing here ensures. Six simulations were each specified in a public commit before their searches were run; counts are outcomes of the sixth unless the fifth is named. When the law is a short formula, the selected formula is closer to it than a penalized sieve IV estimate in 116 of 144 runs, and a positive verdict was right (within 0.2 standard deviations of the law) in 82 of 83. When no short formula represents the law, the penalized sieve is closer in 159 of 240 runs; the search improves on textbook forms alone for 15 of 20 laws; and the positive verdict, given in 56 of 320 runs, was right in 43, where 80% had been expected (fifth: 301 of 347; 90% expected). Two of three primary expectations of the sixth failed, and both of the fifth. The non-rejected set is a screen, not a confidence set. On a Mexican expenditure survey the non-rejected forms agree on the budget share of food at home at median expenditure, not on its elasticity or curvature.
+Under endogeneity the form of a structural function cannot be chosen by fit. We choose it by instrumental-variable moment conditions: formulas from a symbolic-regression search and a list of textbook forms are fitted by GMM, one is selected by a model-selection criterion, and a verdict says whether the forms that a guarded Anderson-Rubin statistic does not reject agree. It does not discover functional forms: selection is consistent only if a true form is a candidate, which nothing here ensures. Six simulations were each specified in a public commit before their searches ran; counts are outcomes of the sixth unless the fifth is named. When the law is a short formula, the selected formula is closer to it than a penalized sieve IV estimate in 116 of 144 runs, and a positive verdict was right (within 0.2 standard deviations of the law) in 82 of 83. When no short formula represents the law, the penalized sieve is closer in 159 of 240 runs (replication: 412 of 720); the search improves on textbook forms alone for 15 of 20 laws; and the positive verdict, given in 56 of 320 runs, was right in 43, where 80% had been expected (fifth: 301 of 347; 90% expected). Two of three primary expectations of the sixth failed, and both of the fifth. The non-rejected set is a screen, not a confidence set. On a Mexican expenditure survey the non-rejected forms agree on the food-at-home budget share at median expenditure, not on its elasticity or curvature.
 
 **Keywords.** symbolic regression; instrumental variables; nonparametric IV; GMM model selection; weak
 identification
@@ -114,7 +114,7 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 
 The author, keywords and JEL codes are unchanged. The title is new (Section 1); the title page of the paper gives
 the earlier title next to the date of the first version. The abstract is new: paste the one in Section 1 on every
-platform. The paper is now two files: `paper/main.pdf` has 50 pages and `paper/supplement.pdf` has 147. The results
+platform. The paper is now two files: `paper/main.pdf` has 51 pages and `paper/supplement.pdf` has 150. The results
 are numbered differently from the earlier versions, and those of the supplement carry an S (`REPLICATION.md`
 section 6.2 has the correspondence; section 6.1 has the tables and figures).
 
