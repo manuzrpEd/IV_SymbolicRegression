@@ -1,0 +1,4 @@
+{"name": "phase28 Engel curves with two regressors",
+ "done": "experiments/phase28/logs/chain_done.txt",
+ "match": "phase28",
+ "cmd": "jobs/phase28_chain.cmd"}
