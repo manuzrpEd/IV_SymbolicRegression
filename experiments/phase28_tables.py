@@ -195,7 +195,11 @@ def supp_functional_table(field: str, nd: int, label: str, title: str, scale: fl
             rng = []
             for s in SHARES:
                 sr = setr(ANA[(s, "full")])
-                rng.append(span(*(sc(v) for v in sr[field]), nd, "--") if sr["forms"] else "--")
+                if sr["forms"]:
+                    lo_hi = [sc(v) for v in sr[field]]
+                    rng.append(span(*lo_hi, nd, " to " if min(lo_hi) < 0 else "--"))
+                else:
+                    rng.append("--")
             lines.append(" & ".join([r"\quad forms not rejected"] + rng) + r" \\")
     lines.append(r"\addlinespace")
     lines.append(r"\multicolumn{9}{@{}l}{\emph{Mean over the interior households}} \\")
