@@ -1,0 +1,4 @@
+{"name": "phase30 selection rule S2 and verdict V2 on new samples",
+ "done": "experiments/phase30/logs/chain_done.txt",
+ "match": "phase30",
+ "cmd": "jobs/phase30_chain.cmd"}
