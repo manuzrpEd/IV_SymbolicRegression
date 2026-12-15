@@ -11,12 +11,17 @@ rem Phase 18 is the sixth evaluation (three searches pooled with the templates a
 rem 2,560 new searches on 512 samples), with the scoring of its fifteen expectations; Phase 19 audits the report
 rem numerically on 216 runs of Phase 17 and studies the size and power of three statistics; Phase 20 is the
 rem robustness of the applications (six new searches on ENIGH 2022); Phase 21 analyses the records of the five
-rem earlier evaluations again; Phase 22 recomputes the reduced-form check with a stable version; Phase 24, last,
+rem earlier evaluations again; Phase 22 recomputes the reduced-form check with a stable version; Phase 24
 rem repeats the sixth evaluation on samples that share no draws (3,456 new searches on 1,152 samples), with the
-rem scoring of its six expectations.
+rem scoring of its six expectations; Phase 26 is the evaluation over the number of regressors and the sample size
+rem (7,776 new searches on 1,944 samples), with the scoring of its eight expectations; Phase 27 the evaluation over
+rem the strength of the instruments at two regressors (1,296 new searches on 432 samples), with the scoring of its
+rem six expectations and the paper's tables of both; Phase 28, last, the Engel curves with two regressors on
+rem ENIGH 2022 (72 new searches), with the paper's tables and figure. Phase 23 (an exploratory diagnosis) and
+rem Phase 25 (development trials on trial seeds) are not steps.
 rem Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-rem and those of Phase 24 come last. The steps of Phases 18 to 22 and 24 were added after those phases were run, and
-rem the chain was not executed with them.
+rem and those of Phases 24 and 26 to 28 come last. The steps of Phases 18 to 22, 24 and 26 to 28 were added after those
+rem phases were specified, and the chain was not executed with them.
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
 rem From a terminal:                     replication\run_all.cmd
@@ -26,7 +31,10 @@ rem Progress: experiments\phase4\logs\run_all.out.log; each step writes experime
 rem About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
 rem about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15, about 4 for Phase 16, about 34 for Phase 17,
 rem about 30 for Phase 18 with 3 workers, about 32 worker-hours for Phase 19, about 12 for Phase 20, about 6 for Phase 21
-rem under one for Phase 22 and about 37 for Phase 24 with 2 workers (REPLICATION.md, section 3.3). Phases 3 and 4 can
+rem under one for Phase 22, about 37 for Phase 24 with 2 workers, about 1.2 for the laws of Phase 26 and then
+rem about 75 for its run and analysis (74.4 h for the run, of which the first 22.2 with 3 workers and the other 52.2
+rem with 4, and 41 minutes for the analysis), about 11.3 for Phase 27 with 4 workers (11.2 h and 8 minutes),
+rem and about 14.5 for Phase 28 with 1 worker (REPLICATION.md, section 3.3). Phases 3 and 4 can
 rem instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
@@ -309,4 +317,57 @@ rem phase24.py --part known is not a step: it prints the same scoring on the rec
 %PY% -u experiments\phase24.py --part analyse --workers 2 >> %LOGS%\phase24-analyse.out.log 2>> %LOGS%\phase24-analyse.err.log
 %PY% -u experiments\phase24.py --part report > %LOGS%\phase24-report.out.log 2> %LOGS%\phase24-report.err.log
 %PY% -u experiments\phase24.py --part expectations > %LOGS%\phase24-expectations.out.log 2> %LOGS%\phase24-expectations.err.log
-echo %date% %time% phase 24 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 24 done >> %LOGS%\run_all.out.log
+
+rem Phase 26, the evaluation over the number of regressors d and the sample size n. phase26-laws draws the nine laws of
+rem each d again into experiments\phase26\laws.json: the draw is seeded (20261211 for the random laws, 20261212 for the
+rem laws outside the class) and reads phase18\laws.json and phase25\trial\random_laws.json to skip forms already used
+rem (1 h 11 min as logged). That a new draw gives the committed file was not checked; to run on the committed laws,
+rem restore the file before this step (git checkout -- experiments/phase26/laws.json), and the step then stops with
+rem "the laws are drawn once" in its error log, and the chain goes on. phase26-check draws the 1,944 samples and their
+rem fresh samples from their hashed seeds and fails if two seeds coincide or two samples share an array (it writes
+rem phase26\draws_check.md). phase26-run makes 7,776 new searches on 1,944 samples and scores the candidate sets
+rem (74.4 h of wall time as logged in phase26\logs\run.log, the first 376 samples with 3 workers in 22.2 h and the other 1,568 with 4 in 52.2 h; 274.9 worker-hours summed over the records); each search front is saved in
+rem phase26\search_cache\ as it ends, so a resumed run repeats no finished search. phase26-analyse computes the
+rem baselines and the errors and runs no search; phase26-expectations reads analysis.jsonl only.
+%PY% -u experiments\phase26.py --part laws > %LOGS%\phase26-laws.out.log 2> %LOGS%\phase26-laws.err.log
+%PY% -u experiments\phase26.py --part check > %LOGS%\phase26-check.out.log 2> %LOGS%\phase26-check.err.log
+%PY% -u experiments\phase26.py --part run --workers 4 >> %LOGS%\phase26-run.out.log 2>> %LOGS%\phase26-run.err.log
+%PY% -u experiments\phase26.py --part analyse --workers 4 >> %LOGS%\phase26-analyse.out.log 2>> %LOGS%\phase26-analyse.err.log
+%PY% -u experiments\phase26.py --part report > %LOGS%\phase26-report.out.log 2> %LOGS%\phase26-report.err.log
+%PY% -u experiments\phase26.py --part figures > %LOGS%\phase26-figures.out.log 2> %LOGS%\phase26-figures.err.log
+%PY% -u experiments\phase26.py --part expectations > %LOGS%\phase26-expectations.out.log 2> %LOGS%\phase26-expectations.err.log
+echo %date% %time% phase 26 done >> %LOGS%\run_all.out.log
+
+rem Phase 27, the evaluation over the strength of the instruments at d = 2 and n = 1,000. It runs the code of
+rem phase26.py and reads phase26\laws.json (its laws) and phase26\analysis.jsonl (the point pi = 1 of its report and
+rem figures), so it comes after Phase 26. phase27-check draws the 432 samples and their fresh samples and fails if two
+rem seeds coincide or two samples share an array; phase27-run makes 1,296 new searches (11.2 h of wall time with
+rem 4 workers as logged in phase27\logs\run.log; 44.6 worker-hours summed over the records), and its second pass runs the samples whose run raised twice in the first, as
+rem the job chain of the phase does (it does nothing when every sample is done). phase26-tables writes the paper's
+rem tables of Phases 26 and 27 (paper\tables\curves_*.tex, curve_pi.tex, supp_curves_*.tex) from their analysis records.
+%PY% -u experiments\phase27.py --part check > %LOGS%\phase27-check.out.log 2> %LOGS%\phase27-check.err.log
+%PY% -u experiments\phase27.py --part run --workers 4 >> %LOGS%\phase27-run.out.log 2>> %LOGS%\phase27-run.err.log
+%PY% -u experiments\phase27.py --part run --workers 4 >> %LOGS%\phase27-run.out.log 2>> %LOGS%\phase27-run.err.log
+%PY% -u experiments\phase27.py --part analyse --workers 4 >> %LOGS%\phase27-analyse.out.log 2>> %LOGS%\phase27-analyse.err.log
+%PY% -u experiments\phase27.py --part report > %LOGS%\phase27-report.out.log 2> %LOGS%\phase27-report.err.log
+%PY% -u experiments\phase27.py --part figures > %LOGS%\phase27-figures.out.log 2> %LOGS%\phase27-figures.err.log
+%PY% -u experiments\phase27.py --part expectations > %LOGS%\phase27-expectations.out.log 2> %LOGS%\phase27-expectations.err.log
+%PY% -u experiments\phase26_tables.py > %LOGS%\phase26-tables.out.log 2> %LOGS%\phase26-tables.err.log
+echo %date% %time% phase 27 done >> %LOGS%\run_all.out.log
+
+rem Phase 28, the Engel curves with two regressors on ENIGH 2022 (data\enigh2022.csv, fetched above). It runs the code
+rem of phase26.py at d = 2 (library, searches, refits, baselines) and reads no record of another phase. phase28-count
+rem prints the design and writes nothing; phase28-run makes 72 new searches, three on each of 24 units (eight shares on
+rem all households and on each half of the sampling units), with the identification report on the eight whole-sample
+rem units (14.4 h with 1 worker as measured); each front is saved in phase28\search_cache\ as it ends. phase28-analyse
+rem computes the baselines, the functionals and the hold-out and runs no search (9 min). phase28-tables writes the
+rem paper's tables (paper\tables\enigh2_main.tex, supp_enigh2_*.tex) and phase28-figure the figure, which was not fixed
+rem in advance (paper\figures\enigh2_food.pdf, phase28\enigh2_food.png, phase28\figure.json); both read the records only.
+%PY% -u experiments\phase28_enigh2.py --part count > %LOGS%\phase28-count.out.log 2> %LOGS%\phase28-count.err.log
+%PY% -u experiments\phase28_enigh2.py --part run --workers 1 >> %LOGS%\phase28-run.out.log 2>> %LOGS%\phase28-run.err.log
+%PY% -u experiments\phase28_enigh2.py --part analyse --workers 1 >> %LOGS%\phase28-analyse.out.log 2>> %LOGS%\phase28-analyse.err.log
+%PY% -u experiments\phase28_enigh2.py --part report > %LOGS%\phase28-report.out.log 2> %LOGS%\phase28-report.err.log
+%PY% -u experiments\phase28_tables.py > %LOGS%\phase28-tables.out.log 2> %LOGS%\phase28-tables.err.log
+%PY% -u experiments\phase28_figure.py > %LOGS%\phase28-figure.out.log 2> %LOGS%\phase28-figure.err.log
+echo %date% %time% phase 28 done; all done >> %LOGS%\run_all.out.log

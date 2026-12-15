@@ -11,12 +11,17 @@
 # 2,560 new searches on 512 samples), with the scoring of its fifteen expectations; Phase 19 audits the report
 # numerically on 216 runs of Phase 17 and studies the size and power of three statistics; Phase 20 is the
 # robustness of the applications (six new searches on ENIGH 2022); Phase 21 analyses the records of the five
-# earlier evaluations again; Phase 22 recomputes the reduced-form check with a stable version; Phase 24, last,
+# earlier evaluations again; Phase 22 recomputes the reduced-form check with a stable version; Phase 24
 # repeats the sixth evaluation on samples that share no draws (3,456 new searches on 1,152 samples), with the
-# scoring of its six expectations.
+# scoring of its six expectations; Phase 26 is the evaluation over the number of regressors and the sample size
+# (7,776 new searches on 1,944 samples), with the scoring of its eight expectations; Phase 27 the evaluation over
+# the strength of the instruments at two regressors (1,296 new searches on 432 samples), with the scoring of its
+# six expectations and the paper's tables of both; Phase 28, last, the Engel curves with two regressors on
+# ENIGH 2022 (72 new searches), with the paper's tables and figure. Phase 23 (an exploratory diagnosis) and
+# Phase 25 (development trials on trial seeds) are not steps.
 # Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-# and those of Phase 24 come last. The steps of Phases 18 to 22 and 24 were added after those phases were run, and
-# the chain was not executed with them.
+# and those of Phases 24 and 26 to 28 come last. The steps of Phases 18 to 22, 24 and 26 to 28 were added after those
+# phases were specified, and the chain was not executed with them.
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
@@ -25,7 +30,10 @@
 # About 62 hours on a 4-core laptop for Phases 2 to 10, one process per step, up to about 95 more for Phase 11,
 # about 28 more for Phase 12 and about 11 more for Phase 13, then about 7 for Phase 14, about 4 for Phase 15, about 4 for Phase 16, about 34 for Phase 17,
 # about 30 for Phase 18 with 3 workers, about 32 worker-hours for Phase 19, about 12 for Phase 20, about 6 for Phase 21
-# under one for Phase 22 and about 37 for Phase 24 with 2 workers (REPLICATION.md, section 3.3). Phases 3 and 4 can
+# under one for Phase 22, about 37 for Phase 24 with 2 workers, about 1.2 for the laws of Phase 26 and then
+# about 75 for its run and analysis (74.4 h for the run, of which the first 22.2 with 3 workers and the other 52.2
+# with 4, and 41 minutes for the analysis), about 11.3 for Phase 27 with 4 workers (11.2 h and 8 minutes),
+# and about 14.5 for Phase 28 with 1 worker (REPLICATION.md, section 3.3). Phases 3 and 4 can
 # instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
@@ -319,4 +327,57 @@ step phase24-run           experiments/phase24.py --part run --workers 2
 step phase24-analyse       experiments/phase24.py --part analyse --workers 2
 step phase24-report        experiments/phase24.py --part report
 step phase24-expectations  experiments/phase24.py --part expectations
-log "phase 24 done; all done"
+log "phase 24 done"
+
+# Phase 26, the evaluation over the number of regressors d and the sample size n. phase26-laws draws the nine laws of
+# each d again into experiments/phase26/laws.json: the draw is seeded (20261211 for the random laws, 20261212 for the
+# laws outside the class) and reads phase18/laws.json and phase25/trial/random_laws.json to skip forms already used
+# (1 h 11 min as logged). That a new draw gives the committed file was not checked; to run on the committed laws,
+# restore the file before this step (git checkout -- experiments/phase26/laws.json), and the step then stops with
+# "the laws are drawn once", which is recorded as a failure of the step, and the chain goes on. phase26-check draws
+# the 1,944 samples and their fresh samples from their hashed seeds and fails if two seeds coincide or two samples
+# share an array (it writes phase26/draws_check.md). phase26-run makes 7,776 new searches on 1,944 samples and
+# scores the candidate sets (74.4 h of wall time as logged in phase26/logs/run.log, the first 376 samples with 3 workers in 22.2 h and the other 1,568 with 4 in 52.2 h; 274.9 worker-hours summed over the records); each search
+# front is saved in phase26/search_cache/ as it ends, so a resumed run repeats no finished search. phase26-analyse
+# computes the baselines and the errors and runs no search; phase26-expectations reads analysis.jsonl only.
+step phase26-laws          experiments/phase26.py --part laws
+step phase26-check         experiments/phase26.py --part check
+step phase26-run           experiments/phase26.py --part run --workers 4
+step phase26-analyse       experiments/phase26.py --part analyse --workers 4
+step phase26-report        experiments/phase26.py --part report
+step phase26-figures       experiments/phase26.py --part figures
+step phase26-expectations  experiments/phase26.py --part expectations
+log "phase 26 done"
+
+# Phase 27, the evaluation over the strength of the instruments at d = 2 and n = 1,000. It runs the code of
+# phase26.py and reads phase26/laws.json (its laws) and phase26/analysis.jsonl (the point pi = 1 of its report and
+# figures), so it comes after Phase 26. phase27-check draws the 432 samples and their fresh samples and fails if two
+# seeds coincide or two samples share an array; phase27-run makes 1,296 new searches (11.2 h of wall time with
+# 4 workers as logged in phase27/logs/run.log; 44.6 worker-hours summed over the records), and its second pass runs the samples whose run raised twice in the first, as
+# the job chain of the phase does (it does nothing when every sample is done). phase26-tables writes the paper's
+# tables of Phases 26 and 27 (paper/tables/curves_*.tex, curve_pi.tex, supp_curves_*.tex) from their analysis records.
+step phase27-check         experiments/phase27.py --part check
+step phase27-run           experiments/phase27.py --part run --workers 4
+step phase27-run           experiments/phase27.py --part run --workers 4
+step phase27-analyse       experiments/phase27.py --part analyse --workers 4
+step phase27-report        experiments/phase27.py --part report
+step phase27-figures       experiments/phase27.py --part figures
+step phase27-expectations  experiments/phase27.py --part expectations
+step phase26-tables        experiments/phase26_tables.py
+log "phase 27 done"
+
+# Phase 28, the Engel curves with two regressors on ENIGH 2022 (data/enigh2022.csv, fetched above). It runs the code
+# of phase26.py at d = 2 (library, searches, refits, baselines) and reads no record of another phase. phase28-count
+# prints the design and writes nothing; phase28-run makes 72 new searches, three on each of 24 units (eight shares on
+# all households and on each half of the sampling units), with the identification report on the eight whole-sample
+# units (14.4 h with 1 worker as measured); each front is saved in phase28/search_cache/ as it ends. phase28-analyse
+# computes the baselines, the functionals and the hold-out and runs no search (9 min). phase28-tables writes the
+# paper's tables (paper/tables/enigh2_main.tex, supp_enigh2_*.tex) and phase28-figure the figure, which was not fixed
+# in advance (paper/figures/enigh2_food.pdf, phase28/enigh2_food.png, phase28/figure.json); both read the records only.
+step phase28-count         experiments/phase28_enigh2.py --part count
+step phase28-run           experiments/phase28_enigh2.py --part run --workers 1
+step phase28-analyse       experiments/phase28_enigh2.py --part analyse --workers 1
+step phase28-report        experiments/phase28_enigh2.py --part report
+step phase28-tables        experiments/phase28_tables.py
+step phase28-figure        experiments/phase28_figure.py
+log "phase 28 done; all done"
