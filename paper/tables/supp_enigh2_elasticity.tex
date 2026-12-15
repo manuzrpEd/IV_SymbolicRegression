@@ -1,0 +1,37 @@
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Engel curves with two regressors on ENIGH 2022: the expenditure elasticity at fixed household size, by estimator. At the median household (per-capita expenditure 9{,}268 pesos a quarter, four members), and averaged over the 28{,}458 households whose per-capita expenditure and size are both between their 5th and 95th percentiles. ``Forms not rejected'': the range over the forms that their S tests do not reject, each at the constants that minimize its S statistic (no range is defined over the interior). P's selection is a rejected point estimate for all shares but the first two (Table~\ref{tab:enigh2-P}). The mean of the elasticity leaves out the interior households at which the fitted share is not above 5\% of the standard deviation of the share: at most 4\% of them.}
+\label{tab:enigh2-elast}
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+ & \makecell{Food at\\home} & \makecell{Food\\away} & Clothing & Energy & \makecell{Public\\transport} & \makecell{Vehicle\\fuel} & \makecell{Commu-\\nications} & Leisure \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{At the median household}} \\
+P & 0.45 & 2.00 & 1.18 & 1.00 & 0.63 & 2.04 & 1.00 & 1.80 \\
+\quad forms not rejected & 0.39--0.46 & 1.94--2.00 & 1.17--1.18 & -- & -- & -- & -- & 1.94 \\
+T: templates & 0.51 & 1.73 & 1.18 & 0.94 & 0.55 & 1.67 & 1.26 & 1.62 \\
+LT: library, templates & 0.43 & 1.94 & 1.18 & 1.00 & 1.00 & 1.93 & 1.26 & 1.80 \\
+ST: searches, templates & 0.45 & 2.00 & 1.18 & 1.00 & 0.63 & 2.04 & 1.00 & 2.13 \\
+Sieve (CV) & 0.37 & 1.72 & 1.50 & 0.93 & 0.19 & 2.24 & 1.28 & 1.87 \\
+Penalized sieve & 0.41 & 1.74 & 1.29 & 0.91 & 0.40 & 2.20 & 1.24 & 1.99 \\
+Kernel IV & 0.56 & 1.92 & 1.18 & 0.91 & 0.53 & 1.46 & 1.02 & 1.99 \\
+RKHS minimax & 0.43 & 1.73 & 0.82 & 0.98 & 1.59 & 1.83 & 1.30 & 2.15 \\
+Control function & 0.45 & 1.78 & 1.18 & 0.88 & 0.47 & 2.06 & 1.20 & 1.89 \\
+Working--Leser, 2SLS & 0.50 & 1.76 & 1.17 & 0.86 & 0.46 & 1.74 & 1.21 & 1.77 \\
+Translog, 2SLS & 0.50 & 1.72 & 1.14 & 0.94 & 0.63 & 1.71 & 1.27 & 1.73 \\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Mean over the interior households}} \\
+P & 0.45 & 1.88 & 1.19 & 0.87 & 0.21 & 2.45 & 1.42 & 1.79 \\
+T: templates & 0.49 & 1.90 & 1.19 & 0.92 & 0.46 & 2.15 & 1.35 & 1.62 \\
+LT: library, templates & 0.43 & 1.87 & 1.19 & 0.91 & 0.13 & 2.16 & 1.35 & 1.79 \\
+ST: searches, templates & 0.45 & 1.88 & 1.19 & 0.87 & 0.21 & 2.45 & 1.42 & 1.64 \\
+Sieve (CV) & 0.43 & 1.88 & 1.28 & 0.91 & 0.34 & 2.24 & 1.42 & 1.79 \\
+Penalized sieve & 0.43 & 1.92 & 1.20 & 0.89 & 0.27 & 2.29 & 1.41 & 1.83 \\
+Kernel IV & 0.60 & 1.89 & 1.16 & 0.89 & 0.35 & 1.43 & 1.02 & 1.81 \\
+RKHS minimax & 0.43 & 1.87 & 1.42 & 0.85 & 0.13 & 2.27 & 1.38 & 1.82 \\
+Control function & 0.44 & 1.93 & 1.23 & 0.89 & 0.35 & 2.41 & 1.36 & 1.75 \\
+Working--Leser, 2SLS & 0.48 & 1.91 & 1.18 & 0.86 & 0.44 & 1.96 & 1.21 & 1.95 \\
+Translog, 2SLS & 0.48 & 1.96 & 1.16 & 0.91 & 0.52 & 2.22 & 1.37 & 1.86 \\
+\bottomrule
+\end{tabular}
+\end{table}

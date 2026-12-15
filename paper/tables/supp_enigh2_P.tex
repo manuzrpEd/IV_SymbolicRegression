@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Engel curves with two regressors on ENIGH 2022: P on all households. Under each share, the selected formula written as code ($x0$ is per-capita quarterly expenditure in tens of thousands of pesos, $x1$ household size), with the source of the candidate; $p$ is its number of constants; S its guarded statistic (critical value 51.0); C concordant, D discordant, R rejected. Candidates: all, and in brackets those with a finite score after the refit. Not rejected: the forms that their S tests do not reject, and in brackets the distinct functions among them (forms whose fits are within 0.01 standard deviations of the share are one function). Farthest: the largest distance from the selection of a form not rejected, by the report's distance, in standard deviations of the selected function. Bound: the refitted candidates with a constant at the bound $|c| = 10$, and the forms not rejected with one at their S minimizer.}
+\label{tab:enigh2-P}
+\begin{tabular}{@{}lrrcrrrrr@{}}
+\toprule
+Share & $p$ & S & Verdict & Candidates & Not rejected & Farthest & \makecell[r]{Bound,\\refits} & \makecell[r]{Bound,\\not rejected} \\
+\midrule
+Food at home & 3 & 32.0 & D & 78 (77) & 38 (18) & 0.085 & 14/78 & 12/38 \\
+\multicolumn{9}{@{}l}{\quad \code{max(0.476, x1\^{}(-0.395))/(x0 + x1\^{}(-0.207))} (search 3)} \\[2pt]
+Food away from home & 2 & 49.8 & C & 81 (81) & 37 (11) & 0.096 & 15/81 & 17/37 \\
+\multicolumn{9}{@{}l}{\quad \code{0.139 x0/max(2.77, x0 + log(x1))} (search 2)} \\[2pt]
+Clothing & 2 & 58.4 & R & 76 (76) & 3 (1) & 0.054 & 7/76 & 0/3 \\
+\multicolumn{9}{@{}l}{\quad \code{0.053 - 0.0914/(x1 + x1\^{}x0)} (search 2)} \\[2pt]
+Energy & 2 & 68.7 & R & 76 (71) & 0 & -- & 5/76 & -- \\
+\multicolumn{9}{@{}l}{\quad \code{0.0556/max(x0, log(x1))\^{}0.374} (search 2)} \\[2pt]
+Public transport & 2 & 100.3 & R & 76 (76) & 0 & -- & 12/76 & -- \\
+\multicolumn{9}{@{}l}{\quad \code{0.431/(x0\^{}x0 x1 + 4.94)} (search 1)} \\[2pt]
+Vehicle fuel & 3 & 88.8 & R & 72 (72) & 0 & -- & 14/72 & -- \\
+\multicolumn{9}{@{}l}{\quad \code{0.125 exp(-7.09/(x0 x1 (x1 + 1.31)\^{}x0))} (search 3)} \\[2pt]
+Communications & 3 & 78.2 & R & 73 (69) & 0 & -- & 10/73 & -- \\
+\multicolumn{9}{@{}l}{\quad \code{0.113/max(exp(max(0.617, 1/(x0 x1\^{}0.434))), log(x0 x1))} (search 2)} \\[2pt]
+Leisure & 4 & 55.6 & R & 69 (69) & 1 (1) & 0.162 & 1/69 & 0/1 \\
+\multicolumn{9}{@{}l}{\quad \code{0.000802 x1 + 0.0449 - 0.0473 exp(-0.342 x0)} (library)} \\[2pt]
+\bottomrule
+\end{tabular}
+\end{table}

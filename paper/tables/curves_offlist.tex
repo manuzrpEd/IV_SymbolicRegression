@@ -1,0 +1,35 @@
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Laws on no list: median function error of P, of LT (library and templates, no search), of ST (searches and templates, no library), of the control-function spline (CF, the first step of P) and of the best nonparametric baseline, with the number of samples in which P is closer than CF and than the best baseline. B: inside the formula class; C: outside it. 36 samples per row.}
+\label{tab:curves-offlist}
+\fittable{\begin{tabular}{@{}lrr rrrr lrr@{}}
+\toprule
+Group & $d$ & $n$ & P & LT & ST & CF & best NP & P closer than CF & P closer than best \\
+\midrule
+B & 1 & 250 & 0.417 & 0.547 & 0.417 & 0.209 & 0.209 (CF) & 2/36 & 2/36 \\
+B & 1 & 1{,}000 & 0.223 & 0.436 & 0.203 & 0.128 & 0.128 (CF) & 8/36 & 8/36 \\
+B & 1 & 4{,}000 & 0.113 & 0.270 & 0.106 & 0.078 & 0.078 (CF) & 12/36 & 12/36 \\
+\addlinespace
+B & 2 & 250 & 0.247 & 0.398 & 0.247 & 0.252 & 0.252 (CF) & 10/36 & 10/36 \\
+B & 2 & 1{,}000 & 0.177 & 0.405 & 0.177 & 0.212 & 0.212 (CF) & 17/36 & 17/36 \\
+B & 2 & 4{,}000 & 0.102 & 0.488 & 0.102 & 0.246 & 0.220 (RKHS) & 20/36 & 31/36 \\
+\addlinespace
+B & 3 & 250 & 0.245 & 0.313 & 0.245 & 0.252 & 0.252 (CF) & 15/36 & 15/36 \\
+B & 3 & 1{,}000 & 0.085 & 0.262 & 0.085 & 0.211 & 0.211 (CF) & 25/36 & 25/36 \\
+B & 3 & 4{,}000 & 0.037 & 0.244 & 0.037 & 0.272 & 0.258 (RKHS) & 24/36 & 36/36 \\
+\addlinespace
+C & 1 & 250 & 0.323 & 0.323 & 0.323 & 0.130 & 0.130 (CF) & 1/36 & 1/36 \\
+C & 1 & 1{,}000 & 0.316 & 0.316 & 0.314 & 0.134 & 0.134 (CF) & 2/36 & 2/36 \\
+C & 1 & 4{,}000 & 0.308 & 0.308 & 0.308 & 0.170 & 0.165 (RKHS) & 0/36 & 7/36 \\
+\addlinespace
+C & 2 & 250 & 0.239 & 0.234 & 0.239 & 0.116 & 0.116 (CF) & 2/36 & 2/36 \\
+C & 2 & 1{,}000 & 0.211 & 0.208 & 0.211 & 0.075 & 0.075 (CF) & 2/36 & 2/36 \\
+C & 2 & 4{,}000 & 0.177 & 0.163 & 0.204 & 0.062 & 0.062 (CF) & 0/36 & 0/36 \\
+\addlinespace
+C & 3 & 250 & 0.351 & 0.397 & 0.351 & 0.159 & 0.159 (CF) & 0/36 & 0/36 \\
+C & 3 & 1{,}000 & 0.298 & 0.281 & 0.303 & 0.109 & 0.109 (CF) & 0/36 & 0/36 \\
+C & 3 & 4{,}000 & 0.289 & 0.286 & 0.291 & 0.093 & 0.093 (CF) & 0/36 & 0/36 \\
+\bottomrule
+\end{tabular}}
+\end{table}

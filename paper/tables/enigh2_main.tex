@@ -1,0 +1,22 @@
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{Engel curves with two regressors on ENIGH 2022: 32{,}007 households in 9{,}003 sampling units, $K = 36$, specified before the run. The budget share is a function of per-capita expenditure $e$ (endogenous) and household size $h$ (exogenous). Verdict of P's selection on all households, with its S statistic (critical value 51.0): C concordant, D discordant, R rejected. Forms: the candidates that their S tests do not reject, and in brackets the distinct functions among them. The expenditure elasticity $1 + (\partial w/\partial \log e)/w$ and the effect of household size $\partial w/\partial \log h$, in percentage points of the share, are at the median household ($e$ = 9{,}268 pesos a quarter, $h = 4$): P's selection, in brackets the range over the forms not rejected (each at the constants that minimize its S statistic), and the range over the seven other estimators (the cross-validated and penalized sieves, kernel IV, RKHS minimax, the control-function spline, and the Working--Leser and translog forms by 2SLS). Hold-out: the Anderson--Rubin statistic of the selection fitted on one half of the sampling units and tested on the other, both ways (critical value 45.0; bold if rejected); every estimator's is in Table~\ref{tab:enigh2-holdout} of the supplement.}
+\label{tab:enigh2}
+\fittable{%
+\begin{tabular}{@{}l@{\ \ }c@{\ \ }c@{\ \ }l@{\ \ }c@{\ \ }l@{\ \ }c@{\ \ }c@{}}
+\toprule
+& & & \multicolumn{2}{c}{Elasticity} & \multicolumn{2}{c}{$\partial w/\partial \log h$, points} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Share & \makecell{Verdict\\(S)} & Forms & \makecell[l]{Method\\{[forms]}} & Others & \makecell[l]{Method\\{[forms]}} & Others & \makecell{Hold-out,\\method} \\
+\midrule
+Food at home & D (32.0) & 38 (18) & 0.45 [0.39, 0.46] & 0.37 to 0.56 & $-$10.4 [$-$11.0, $-$9.3] & $-$15.8 to $-$6.4 & 33.1/\textbf{45.5} \\
+Food away & C (49.8) & 37 (11) & 2.00 [1.94, 2.00] & 1.72 to 1.92 & 0.0 [0.0] & $-$0.7 to 0.3 & \textbf{48.4}/39.3 \\
+Clothing & R (58.4) & 3 (1) & 1.18 [1.17, 1.18] & 0.82 to 1.50 & 1.2 [1.1, 1.2] & $-$14.2 to 2.7 & \textbf{52.7}/43.3 \\
+Energy & R (68.7) & 0 & 1.00 & 0.86 to 0.98 & $-$1.3 & $-$1.6 to $-$0.1 & \textbf{48.8}/\textbf{61.0} \\
+Public transport & R (100.3) & 0 & 0.63 & 0.19 to 1.59 & $-$2.1 & $-$2.7 to 6.7 & \textbf{49.2}/\textbf{67.4} \\
+Vehicle fuel & R (88.8) & 0 & 2.04 & 1.46 to 2.24 & 5.8 & 1.7 to 9.8 & \textbf{94.8}/\textbf{78.5} \\
+Communications & R (78.2) & 0 & 1.00 & 1.02 to 1.30 & 0.0 & $-$0.1 to 0.8 & \textbf{108.7}/\textbf{75.5} \\
+Leisure & R (55.6) & 1 (1) & 1.80 [1.94] & 1.73 to 2.15 & 0.3 [0.3] & $-$0.5 to 0.5 & 44.2/\textbf{69.0} \\
+\bottomrule
+\end{tabular}}
+\end{table}

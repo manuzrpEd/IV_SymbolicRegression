@@ -1,0 +1,26 @@
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The expectations of the two evaluations, shortened (the supplement quotes them in full), with the outcome that the code of each specification computes from its records and, for an expectation not met, the parts that fail, as that code states them. E1--E8: the evaluation over $d$ and $n$; W1--W6: the evaluation over the strength of the instruments, without its point $\pi = 1$.}
+\label{tab:curves-expectations}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.6cm}l>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+ & Expectation & Outcome & Parts that fail \\
+\midrule
+E1 & Listed laws, $d \ge 2$, all $n$: P closer than each of sieve, pen, KIV, RKHS, CF, CD and TL 2SLS in at least 70\% & \textbf{not met} & P closer than cf in $\ge$ 70\%: 171/360 (48\%) \\
+E2 & Listed laws, pooled over $n$: P's median derivative error below half the best NP's at $d = 2$ and 3, and below it at $d = 1$ & \textbf{not met} & d = 2: median derivative error of P 0.182 below half the best NP (cf, 0.157); d = 3: median derivative error of P 0.247 below half the best NP (cf, 0.229) \\
+E3 & Listed laws, $d \ge 2$: P's median elasticity error below that of each of sieve, pen, KIV, RKHS, CF and TL 2SLS in at least 9 of the 10 cells & met &  \\
+E4 & Listed laws: P's median function error at $n = 4{,}000$ at most half that at $n = 250$, for every $d$; at $d = 3$, P at $n = 250$ below the best NP at $n = 4{,}000$ & \textbf{not met} & d = 3: median of P at n = 250 (0.226) below the best NP at n = 4,000 (cf, 0.081) \\
+E5 & Listed laws, $n = 1{,}000$: (best NP)/P larger at $d = 2$ and at $d = 3$ than at $d = 1$; P's median at most O's, in groups A and B & \textbf{not met} & ratio larger at d = 2 than at d = 1; ratio larger at d = 3 than at d = 1; group A, n = 1,000, pooled over d: median of P (0.091) at most that of O (0.067), 108 samples \\
+E6 & Off the lists, an expected failure: CF closer than P in at least 60\% in group B and 75\% in group C at $n = 4{,}000$; P selects the true form in under 25\% of group B & \textbf{not met} & (a) group B: cf closer than P in $\ge$ 60\%: 311/540 (58\%) \\
+E7 & Heteroskedastic cell, listed laws: P closer than CF in at least 60\%, and at $d \ge 2$ than each of sieve, pen, KIV and RKHS in at least 70\% & met &  \\
+E8 & At least 90\% of the samples with a positive verdict within 0.2; P positive in at least 50\% of the listed-law samples at $n \ge 2{,}000$ & \textbf{not met} & (a) positive samples within 0.2 in $\ge$ 90\%: 469/609 (77\%) \\
+\midrule
+W1 & Listed laws: P closer than each of the seven baselines of E1 in at least 70\% over the four levels, and than each NP in at least 60\% at $\pi = 0.15$ & \textbf{not met} & group A, pooled over the four levels: P closer than pen in $\ge$ 70\%: 99/144 (69\%); group A, pooled over the four levels: P closer than rkhs in $\ge$ 70\%: 98/144 (68\%); group A, pooled over the four levels: P closer than cf in $\ge$ 70\%: 14/144 (10\%); group A, $\pi$ = 0.15: P closer than sieve in $\ge$ 60\%: 20/36 (56\%); group A, $\pi$ = 0.15: P closer than pen in $\ge$ 60\%: 19/36 (53\%); group A, $\pi$ = 0.15: P closer than cf in $\ge$ 60\%: 5/36 (14\%) \\
+W2 & Listed laws, at each level: P's median derivative error below half the best NP's & \textbf{not met} & $\pi$ = 0.15: median derivative error of P 0.608 below half the best NP (cf, 0.457); $\pi$ = 0.25: median derivative error of P 0.401 below half the best NP (cf, 0.299); $\pi$ = 0.4: median derivative error of P 0.364 below half the best NP (cf, 0.180); $\pi$ = 0.6: median derivative error of P 0.305 below half the best NP (cf, 0.158) \\
+W3 & Listed laws, at each level: P's median elasticity error below that of each of sieve, pen, KIV, RKHS, CF and TL 2SLS & \textbf{not met} & $\pi$ = 0.15: median elasticity error of P 0.653 below sieve 0.963, pen 1.078, kiv 0.658, rkhs 1.087, cf 0.460, translog 0.893 \\
+W4 & Listed laws: P's median function error at $\pi = 0.6$ at most half that at 0.15; (best NP)/P larger at 0.6 than at 0.15 & \textbf{not met} & (b) ratio best NP / P larger at $\pi$ = 0.6 (cf 0.098 / 0.174 = 0.562) than at $\pi$ = 0.15 (cf 0.314 / 0.505 = 0.621) \\
+W5 & Listed laws: P positive in fewer samples at $\pi = 0.15$ than at 0.6; over all samples, at least 90\% of the positive ones within 0.2 & met &  \\
+W6 & At $\pi = 0.15$, off the lists: P closer than CF in at least 50\% & \textbf{not met} & $\pi$ = 0.15, groups B and C: P closer than cf in $\ge$ 50\%: 14/72 (19\%) \\
+\bottomrule
+\end{tabular}
+\end{table}

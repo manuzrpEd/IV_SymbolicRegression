@@ -58,6 +58,10 @@ P\bigl(\sqrt n\norm{\hat\theta_{\hat s} - \theta_{0\hat s}} > M\bigr) \le \sum_{
 which is small for $M$ and then $n$ large. The function bound follows from the Lipschitz property.
 \end{proof}
 
+\begin{proof}[Proof of \res{Corollary}{1.2}]
+When $s$ is true, $f_s(\cdot;\theta) = f_0$ for every $\theta \in \Theta_s^0$, so on the event $\{\hat s \in \Sc_0^{\min}\}$, whose probability tends to one, $\phi(\hat f) - \phi(f_0) = \phi_{\hat s}(\hat\theta_{\hat s}) - \phi_{\hat s}(\theta_{0\hat s})$ with $\phi_s(\theta) := \phi(f_s(\cdot;\theta))$. Fix $s \in \Sc_0^{\min}$. Around each of the finitely many points of $\Theta_s^0$ take a closed ball on which $\phi_s$ is continuously differentiable, and let $c_s$ be the largest norm of $\partial_\theta\phi_s$ on these balls. By the proof of \res{Corollary}{1.1}, $\hat\theta_s$ lies in the ball around $\theta_{0s}$ with probability tending to one and $\sqrt n\norm{\hat\theta_s - \theta_{0s}} = O_p(1)$; by the mean value theorem applied to each coordinate of $\phi_s$, $\norm{\phi_s(\hat\theta_s) - \phi_s(\theta_{0s})} \le \sqrt m\,c_s\norm{\hat\theta_s - \theta_{0s}}$ there. The union bound of the proof of \res{Corollary}{1.1} passes to the selected tree. For the examples: at a fixed interior point $x^*$, $\theta \mapsto f_s(x^*;\theta)$ and $\theta \mapsto x^*_j\,\partial_{x_j}f_s(x^*;\theta)$ are continuously differentiable near $\Theta_s^0$ when $f_s$ is twice continuously differentiable in $(x, \theta)$ there; the elasticity, their ratio, is continuously differentiable where $f_s(x^*;\theta) \ne 0$, which holds near $\Theta_s^0$ when $f_0(x^*) \ne 0$, by continuity; and sums and finite averages of continuously differentiable maps are continuously differentiable. For a form with a \code{max} or a \code{min} the rate of $\hat\theta_s$ is that of \res{Proposition}{NS}, and at a point $x^*$ where no two branches tie at $\theta_{0s}$ the same branches are active at $x^*$ for every $\theta$ near $\theta_{0s}$, so the argument applies to them.
+\end{proof}
+
 \begin{proof}[Proof of \res{Proposition}{1.3}]
 \emph{Setup.} Write $g(s,\theta) := \E[b(Z)(f_0 - f_s(\cdot;\theta))(X)]$ and $D_n := \max_{s \in \Sc_L}\sup_{\theta \in \Theta_s}\norm{\hat g(s,\theta) - g(s,\theta)}$. The uniform law in the proof of \res{Lemma}{2}(a), with $\E[bu] = 0$, gives $D_n \to_p 0$. The map $g(s,\cdot)$ is continuous on $\Theta_s$ (proof of \res{Lemma}{2}(a), (C1)); by (A2$_K$) it vanishes exactly on $\Theta_s^0$ when $s$ is true, and $\delta_s^g := \min_\theta\norm{g(s,\theta)}^2 > 0$ when $s$ is wrong. Let $\hat\lambda_{\max}$ and $\hat\lambda_{\min}$ be the extreme eigenvalues of $\hat\Omega$. By assumption $\hat\lambda_{\max} = O_p(1)$ and $1/\hat\lambda_{\min} = O_p(1)$; in particular $\hat\Omega$ is nonsingular with probability tending to one, and the rest of the proof is on that event.
 
@@ -124,29 +128,3 @@ The left-hand side is at least $\sqrt{2k - n}\,D_{2k-n}(a, c)$ and the right-han
 \end{proof}
 
 \medskip\noindent\emph{The guarantee~\eqref{eq:trimmed-guarantee}.} Apply the first inequality of the lemma to the vectors of values of $f_0$, of $f_{s_0}(\cdot;\tilde\theta_{s_0})$ and of $\hat f$ at the sample points, all divided by the same scale $\hat c$. On the event that $s_0 \in \Cc_\alpha$ and the candidates agree in the trimmed distance, $d_n^{2k-n}(f_0, \hat f) \le c_k\bigl(d_n^k(f_0, f_{s_0}(\cdot;\tilde\theta_{s_0})) + \tau\bigr)$, and by the second inequality $d_n^k(f_0, f_{s_0}(\cdot;\tilde\theta_{s_0})) \le d_n(f_0, f_{s_0}(\cdot;\tilde\theta_{s_0})) \to_p 0$, as shown in the proof of (d). The scale $\hat c$ is at least a tenth of the sample standard deviation of $y$, which is bounded away from zero in probability. The case $\hat s = s_0$ is as in (d), since $d_n^{2k-n} \le d_n$ by the second inequality. The rest is as in (d).
-
-\subsection{\res{Proposition}{ND}}
-\label{app:nd}
-
-\begin{proof}
-Write $\bar u := n^{-1}\sum_ib_iu_i$, $g_n(s,\theta) := \E[b(Z)(f_{0n} - f_s(\cdot;\theta))(X)]$ and $\bar g(s,\theta) := \E[b(Z)(\bar f - f_s(\cdot;\theta))(X)]$, so that $\hat g(s,\theta) = \bar u + n^{-1}\sum_ib_i(f_{0n} - f_s(\cdot;\theta))(X_i)$.
-
-\emph{The drift.} By the differentiability of $f_{s^*}$ at $\theta^*$ and the domination condition, $\sqrt n\,\E[b(Z)(f_{0n} - \bar f)(X)] \to G_{s^*}c$ and $n\,\E[\norm{b}^2(f_{0n} - \bar f)^2] = O(1)$. Hence $\sup_\theta\norm{g_n(s,\theta) - \bar g(s,\theta)} = O(n^{-1/2})$ for both trees, and $n^{-1/2}\sum_ib_i(f_{0n} - \bar f)(X_i) = G_{s^*}c + o_p(1)$, its variance being $O(n^{-1})$.
-
-\emph{Consistency.} By (A3), the envelope $2\norm{b}F$ of $b(\bar f - f_s(\cdot;\theta))$, integrable because $\E[\norm{b}^2F^2] < \infty$, and the uniform law of large numbers, $\sup_\theta\norm{\hat g(s,\theta) - \bar g(s,\theta)} \to_p 0$. Let $\hat\theta_s$ minimize $\hat g'\hat\Omega^{-1}\hat g$ over $\Theta_s$. Since $\hat g(s,\bar\theta_s) = \bar u + n^{-1}\sum_ib_i(f_{0n} - \bar f)(X_i) = O_p(n^{-1/2})$ and the eigenvalues of $\hat\Omega$ are bounded and bounded away from zero with probability tending to one, $\norm{\hat g(s,\hat\theta_s)} = O_p(n^{-1/2})$, so $\bar g(s,\hat\theta_s) \to_p 0$. The map $\bar g(s,\cdot)$ is continuous on the compact $\Theta_s$ and vanishes only at $\bar\theta_s$, so $\hat\theta_s \to_p \bar\theta_s$.
-
-\emph{Expansion.} For $\theta$ in a neighbourhood of $\bar\theta_s$, the mean value theorem and the uniform law for the derivative, which the domination condition gives, yield
-\[
-\hat g(s,\theta) = \hat g(s,\bar\theta_s) - \bigl(G_s + r_n(\theta)\bigr)(\theta - \bar\theta_s), \qquad \sup_{\norm{\theta - \bar\theta_s} \le \eta_n}\norm{r_n(\theta)} \to_p 0 \text{ for every } \eta_n \to 0.
-\]
-With the full column rank of $G_s$ and $\norm{\hat g(s,\hat\theta_s)} = O_p(n^{-1/2})$ this gives $\sqrt n\,(\hat\theta_s - \bar\theta_s) = O_p(1)$, and the criterion on $\{\theta = \bar\theta_s + t/\sqrt n\}$ converges, uniformly over $t$ in compact sets, to a quadratic in $t$. Minimizing it is a linear projection \citep[as in][Section 9]{neweymcfadden1994}:
-\[
-J_n(s) = \bignorm{M_s\,\hat\Omega^{-1/2}\sqrt n\,\hat g(s,\bar\theta_s)}^2 + o_p(1) = \bignorm{M_s\,\Omega^{-1/2}\sqrt n\,\hat g(s,\bar\theta_s)}^2 + o_p(1).
-\]
-
-\emph{The limit.} For both trees $f_s(\cdot;\bar\theta_s) = \bar f$, so $\sqrt n\,\hat g(s,\bar\theta_s) = \sqrt n\,\bar u + G_{s^*}c + o_p(1)$, the same vector for $s^*$ and $s'$. By the central limit theorem $\Omega^{-1/2}\sqrt n\,\bar u \to_d \xi \sim N(0, I_K)$, and the continuous mapping theorem gives the joint limit $(\norm{M_{s^*}(\xi + A_{s^*}c)}^2, \norm{M_{s'}(\xi + A_{s^*}c)}^2)$, in which $M_{s^*}A_{s^*} = 0$.
-
-\emph{(i).} With $p' = p^*$ the terms in $\kappa_n$ cancel and $\crit_n(s') - \crit_n(s^*) \to_d D + w(\ell_{s'} - \ell_{s^*})\log m$ with $D := \norm{M_{s'}(\xi + A_{s^*}c)}^2 - \norm{M_{s^*}\xi}^2 = \xi'(M_{s'} - M_{s^*})\xi + 2v'\xi + \norm{v}^2$, $v := M_{s'}A_{s^*}c$. The matrix $M_{s'} - M_{s^*}$ is symmetric with trace $(K - p') - (K - p^*) = 0$, and it is not zero when the two column spaces differ; it therefore has a positive and a negative eigenvalue, and the quadratic polynomial $D$ is unbounded above and below on $\R^K$. For any constant $d$, the sets $\{D < d\}$ and $\{D > d\}$ are then non-empty and open, so each has positive probability under the Gaussian law of $\xi$, and $\{D = d\}$ is the zero set of a non-constant polynomial and has probability zero. Hence the limit of $P(\crit_n(s') < \crit_n(s^*))$ exists, equals $\pi$, and lies strictly between zero and one. If the two column spaces coincide, $M_{s'} = M_{s^*}$, $v = 0$ and $D = 0$; the difference of the criteria then converges in probability to $w(\ell_{s'} - \ell_{s^*})\log m$, which decides the comparison when it is not zero.
-
-\emph{(ii) and (iii).} The two statistics are $O_p(1)$ and $\crit_n(s') - \crit_n(s^*) = J_n(s') - J_n(s^*) + (p' - p^*)\kappa_n + w(\ell_{s'} - \ell_{s^*})\log m$, which tends to $-\infty$ in probability when $p' < p^*$ and to $+\infty$ when $p' > p^*$.
-\end{proof}

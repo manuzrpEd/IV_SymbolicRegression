@@ -1,0 +1,123 @@
+\section{The evaluations over the number of regressors, the sample size and the strength of the instruments}
+\label{sec:supp-curves}
+
+% Sources of truth: as for Section sec:library of the main paper (the specification scripts of the two
+% evaluations, their laws file and the modules they import).
+
+Section~\ref{sec:library} of the main paper describes the procedure and summarizes the design of the evaluation over the number of regressors $d$ and the sample size $n$; Section~\ref{sec:curves} of the main paper has the results. This section gives the design in full.
+
+\subsection{Design of the evaluation over $d$ and $n$}
+\label{sec:supp-curves-design}
+
+The model, the cells and the expectations are those of Section~\ref{sec:lib-design} of the main paper. The components of P and its constants in Table~\ref{tab:constants} were chosen in development runs on trial draws (seed indices of 1{,}990{,}000 and above, a few samples per cell), which were not specified in advance and are not evidence: they measured the cost of each component, compared sources of candidates (the searches on $y$ of the earlier procedure, searches on a first-step fit, the library, and pools of them) and alternative selection rules, and checked the penalized sieves; their records are in \code{experiments/phase25/trial/} of the repository. The laws of groups B and C were drawn afterwards with new seeds (\emph{Laws} below).
+
+\emph{Instruments.} With $K_1 = \max(8, \mathrm{round}(n^{1/3}))$, the basis has cubic B-splines with quantile knots in each instrument, $K_1$ columns for $d = 1$ and $\max(4, \mathrm{round}(K_1/\sqrt d))$ each for $d > 1$; the products $z_iz_j$, $i < j$, of the standardized instruments; and, from $n = 1{,}000$, every monomial of degree three in at least two of them ($z_i^2z_j$, $z_iz_jz_l$), orthonormalized on the sample. The number of moments $K$ is 8, 8, 10, 13 and 16 at $n = 250$, 500, 1{,}000, 2{,}000 and 4{,}000 for $d = 1$; 12, 12, 16, 20 and 24 for $d = 2$; and 16, 16, 26, 32 and 35 for $d = 3$.
+
+\emph{The library.} The placeholder constants of the code ($b = 0.5$ in a power, $0.1$ in an exponential, $c = 1.5$, and $0.3$ to $1.5$ in an aggregator) are the starting values of the fits; they also decide which forms are dropped as duplicates (Section~\ref{sec:lib-library} of the main paper). For $d \le 2$ every form gets the fit of Section~\ref{sec:lib-library} of the main paper. For $d = 3$ it costs about three worker-minutes per sample even in the two-stage version of the library code, and took a sample of the procedure above ten worker-minutes at $n = 1{,}000$ on trial draws; the evaluation uses instead a fixed faster rule: a first stage fits every form from one start with 12 function evaluations on 150 rows drawn at random and ranks the forms by~\eqref{eq:lib-ic} on those rows, and the 100 best get the full fit, started also at the constants of the first stage. That the rule keeps a form reproducing the target is tested, with noise added to the target, on listed laws of $d = 3$.
+
+\emph{The first step.} The control-function spline regresses $y$ on an intercept, a basis in the standardized $t$, and for each regressor a cubic spline, centred, in the residual $V_j$ of $t_j$ on the instruments. The basis in $t$ has, per regressor, cubic B-splines with quantile knots and $J - 1$ columns ($t_j$ itself for $J = 1$), and interactions of order $q$: the products $t_i^at_j^b$, $1 \le a, b \le q$, for each pair $i < j$, and $t_it_jt_l$ for each triple. $(J, q) \in \{1, 4, 6, 8\} \times \{0, 1, 2\}$ ($q = 0$ for $d = 1$), with at most $n/4$ columns in all, is chosen by the squared prediction error on five held-out folds.
+
+\emph{Draws.} Each of the nine laws of a given $d$ is run on 12 seed indices in each of the six cells of that $d$: 1{,}944 samples, 36 per law group and cell. Each sample, and a fresh sample of the same size on which the error is also measured, has its own generator, seeded with the first eight bytes of the SHA-256 hash of a text naming the evaluation, the law, the cell, $d$, $n$, the seed index and the purpose, so that every sample is an independent draw; the refits, folds and splits of a sample use a seed derived in the same way. A check draws every sample and verifies that the 3{,}888 hashed seeds and the 13{,}608 derived seeds are distinct, that no two of the 3{,}888 samples and fresh samples share their regressors, instruments, first-stage shocks or errors, and that at each $n$ the largest absolute correlation between the first instruments of two samples, and between their errors, is below $6/\sqrt n$. It passed.
+% CHECK: the pilot weight is computed with the default seed 0 of symiv.gmm.pilot_weight (the folds of its
+% sieve), not with the derived seed of the sample, although the specification says that the folds of a sample
+% use that seed.
+
+\emph{Laws.} Table~\ref{tab:lib-laws} lists the 27 laws, nine for each $d$ in three groups of three. Group A is \emph{listed}: a form of the library or a template, refitted to the law, reproduces it to within $10^{-4}$ of its standard deviation; these are the semilog, power and saturation laws for $d = 1$, and the Cobb--Douglas, the CES and the Leontief technology in logs for $d \ge 2$. Group B is \emph{inside the class and on no list}, by the same test applied to the templates and to the five library forms that fit the law best: one economic form chosen by hand, a generalised hump for $d = 1$ and the log of a linear aggregate for $d \ge 2$, and the first two laws of the random-law generator of the formula class, run with a new seed, that the lists do not reproduce and that do not have the form of a random law of the sixth evaluation or of the development trials. That check did not cover the earlier evaluations: the first random law of $d = 1$, $\exp\{x(2.8 - x)/2.9\}$, has the form of a random law of the first evaluation, $\exp(-0.357x(x - 2.4))$ (Table~\ref{tab:conf-laws}). Group C is \emph{outside the class}, with $t_j = \log x_j$: an additive wave, $\sum_j\{a_jt_j + b_j\sin(\omega_jt_j + \varphi_j)\}$; an additive step, $\sum_j\{a_jt_j + b_j\arctan(s_j(t_j - c_j))\}$; and for $d = 1$ a local oscillation, $at + b\cos(\omega t + \varphi)/\{1 + (t - c)^2\}$, a family of the fifth evaluation (Section~\ref{sec:fifth-design}), or for $d \ge 2$ a linear term in the $t_j$ plus a product of two arctangent steps, a new family. The wave and the step are simpler than the families of the fifth evaluation, which have three sines and two arctangents; the parameters of all are drawn with a new seed from the ranges of those families, and each law is scaled to a standard deviation of 2 on a reference sample. The laws were drawn once, before the specification was committed.
+
+\begin{table}[t]
+\centering
+\caption{The 27 laws of the evaluation over $d$ and $n$; $t_j = \log x_j$. Listed: the lists that reproduce the law (L, the library; T, the templates). Kind: the elasticity used, $\partial\log f/\partial\log x_j$ for ``level'' and $\partial f/\partial\log x_j$, the elasticity of $e^{f}$, for ``log''.}
+\label{tab:lib-laws}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\fittable{%
+\begin{tabular}{@{}c l l >{\raggedright\arraybackslash$}p{10.4cm}<{$} l@{}}
+\toprule
+$d$ & Group & Law & \text{Formula} & Kind \\
+\midrule
+1 & A (L, T) & semilog & 1 + 2t & log \\
+1 & A (L, T) & power & 2x^{0.7} & level \\
+1 & A (L, T) & saturation & 3x/(1 + x) & level \\
+1 & B & generalised hump & 2x^{0.6}\exp(-0.3x^{0.8}) & level \\
+1 & B & random 1 & \exp\{x(2.8 - x)/2.9\} & log \\
+1 & B & random 2 & (x - 2.3)(x + 1.6)/(x^{x}\log 2.6) & log \\
+1 & C & wave & 0.9226\,\{1.434t + 1.117\sin(2.275t + 2.108)\} & log \\
+1 & C & step & 0.8289\,\{0.849t + 1.149\arctan(3.168(t + 0.560))\} & log \\
+1 & C & bump & 1.2820\,\{1.042t - 1.123\cos(3.450t + 3.641)/(1 + (t + 0.426)^2)\} & log \\
+\midrule
+2 & A (L, T) & Cobb--Douglas & 1.5x_1^{0.3}x_2^{0.5} & level \\
+2 & A (L, T) & CES & (0.6x_1^{0.5} + 0.4x_2^{0.5})^{1.6} & level \\
+2 & A (L) & Leontief in logs & 1 + 1.2\min(t_1,\ t_2 + 0.4) & log \\
+2 & B & log of a linear aggregate & 2\log(1 + 1.5x_1 + 0.8x_2) & level \\
+2 & B & random 1 & (5.52 - 2.3x_2)/(x_1^2 + 3.45) & log \\
+2 & B & random 2 & (2.1 + t_2 - x_2)/(x_1 + 4.86) & log \\
+2 & C & wave & 0.6472\,\{1.310t_1 - 0.575\sin(1.212t_1 + 3.464) + 1.097t_2 + 0.762\sin(1.676t_2 + 5.950)\} & log \\
+2 & C & step & 0.7679\,\{0.554t_1 + 0.658\arctan(4.560(t_1 - 1.279)) + 0.879t_2 + 0.764\arctan(3.697(t_2 + 1.259))\} & log \\
+2 & C & product of steps & 0.6809\,\{0.993t_1 + 0.650t_2 - 1.239\arctan(3.414(t_1 - 0.985))\arctan(2.991(t_2 - 0.027))\} & log \\
+\midrule
+3 & A (L, T) & Cobb--Douglas & 1.5x_1^{0.3}x_2^{0.5}x_3^{0.2} & level \\
+3 & A (L, T) & CES & (0.5x_1^{0.5} + 0.3x_2^{0.5} + 0.2x_3^{0.5})^{1.6} & level \\
+3 & A (L) & Leontief in logs & 1 + 1.2\min(t_1,\ t_2 + 0.4,\ t_3 + 0.2) & log \\
+3 & B & log of a linear aggregate & 2\log(1 + 1.5x_1 + 0.8x_2 + 0.5x_3) & level \\
+3 & B & random 1 & e^{-1.3}x_3/(x_1 + x_2) & log \\
+3 & B & random 2 & (x_1 + 2.2)/(3.6x_2 + x_3) & log \\
+3 & C & wave & 0.5591\,\{0.717t_1 + 0.705\sin(1.516t_1 + 2.313) + 1.207t_2 + 0.796\sin(2.092t_2 + 3.615) + 1.462t_3 + 1.025\sin(2.021t_3 + 2.538)\} & log \\
+3 & C & step & 1.1964\,\{0.301t_1 - 1.087\arctan(3.389(t_1 + 0.739)) + 0.520t_2 + 0.842\arctan(2.608(t_2 + 0.663)) + 0.384t_3 - 0.463\arctan(3.082(t_3 - 1.122))\} & log \\
+3 & C & product of steps & 0.7304\,\{0.911t_1 + 0.391t_2 + 0.902t_3 + 1.137\arctan(1.561(t_1 - 0.940))\arctan(3.171(t_2 + 0.736))\} & log \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\emph{Baselines.} Each has its own tuning rule, a function of the sample alone and the same at every $(d, n)$. All work in the standardized $t$, and the sieves use the instrument basis of the formulas, $A$ its orthonormal matrix. \emph{Sieve}: sieve 2SLS, $\argmin_\beta\norm{A'(y - \Psi\beta)}^2$; additive, with $J \in \{1, 4, \dots, 8\}$ B-spline terms per regressor, and for $d \ge 2$ tensor, with the interactions of the first step of order $q \in \{1, 2\}$; $J$ or $(J, q)$ chosen by the moment criterion on five held-out folds among the bases with no more columns than moments. The curves use the tensor sieve for $d \ge 2$ and the additive one for $d = 1$, where they coincide. \emph{Penalized sieve}: a P-spline per regressor with equally spaced knots and $\min(10, \max(4, 1 + \lfloor(K - 1)/d\rfloor))$ terms, plus the interactions of order two, penalized by the squared second differences of the spline coefficients and the squared interaction coefficients, with a weight from $10^{-6}$ to $10^{6}$ in half decades chosen by the same rule; for $d = 1$ the penalized sieve of the earlier evaluations is computed as well. \emph{Kernel IV} \citep{singh2019} and \emph{RKHS minimax} \citep{zhang2023}: the tuned estimators of the sixth evaluation (Section~\ref{sec:sixth} of the main paper) on the $d$ columns of $t$, with 300 Nystr\"om landmarks for $d = 1$ and 500 for $d > 1$. \emph{Control function}: the first step of P. \emph{Cobb--Douglas and translog 2SLS}: 2SLS of $y$ on $(1, t_j)$ and on $(1, t_j, t_it_j\ \text{for}\ i \le j)$, the regressions of applied work when $y$ is the log of output. The \emph{nonparametric} (NP) baselines are the sieve, the penalized sieve, kernel IV, RKHS minimax and the control function, and for $d = 1$ also the penalized sieve of the earlier evaluations; the \emph{best NP} in a set of samples is the one with the smallest median error there.
+
+\emph{Errors.} Every estimate is measured through its values, so that a formula, a spline and a kernel fit are measured alike. With $g_j = \partial f/\partial\log x_j$ by central differences, and the \emph{interior} points those at which every regressor is between its 5th and 95th sample percentiles, the errors are: the \emph{function error} $\mathrm{RMS}(\hat f - f_0)/\mathrm{sd}(f_0)$ over the sample, and over the fresh sample; the \emph{derivative error} $\bigl(\sum_j\overline{(\hat g_j - g_{0j})^2}\big/\sum_j\overline{g_{0j}^2}\bigr)^{1/2}$, means over the interior points, and the same per regressor; the \emph{elasticity error}, in absolute units, as the root mean square over the interior points and the regressors and as the mean absolute error over the regressors at the point of sample medians, the elasticity being $g_j/f$ for a law of kind level (where $f_0$ and the estimate exceed 5\% of the standard deviation of $f_0$) and $g_j$ for a law of kind log; and, for $d \ge 2$, the error in returns to scale, the sum of the elasticities, at the median point. Also recorded are the share of samples with a function error of at most 0.2; for laws inside the class, whether the true form is among the candidates of an arm and whether it is selected (refitted to the law from three starts on at most 1{,}000 rows, it reproduces the law to within $10^{-4}$ of its standard deviation); the verdict rates; and the worker-seconds of every arm and baseline. The tables give medians by $d$ at $n = 1{,}000$ and by $n$ for each $d$, per law group, with the paired count of samples in which P is closer to the law than each baseline (``P closer''); a difference within $10^{-9}$ is a tie and counts against P.
+
+\subsection{Results of the evaluation over $d$ and $n$ by cell}
+\label{sec:supp-curves-results}
+
+Tables~\ref{tab:supp-curves-error-A} to~\ref{tab:supp-curves-elastrms-C} give the median of every arm and baseline in every cell, for the function error, the derivative error and the elasticity error, by law group; Figures~\ref{fig:supp-curves-n-deriv} and~\ref{fig:supp-curves-d-deriv} show the derivative error against $n$ and $d$. They are written from the analysis records by \code{experiments/phase26\_tables.py}; the report of the evaluation (\code{experiments/phase26/summary.md}) has the same medians with the errors on the fresh samples, the elasticity at the median point, returns to scale, the verdicts and the running times.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/curve_n_deriv.pdf}
+\caption{Median derivative error against the sample size, by law group and number of regressors, homoskedastic cells; 36 samples per point.}
+\label{fig:supp-curves-n-deriv}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/curve_d_deriv.pdf}
+\caption{Median derivative error against the number of regressors at $n = 1{,}000$, homoskedastic cells, by law group.}
+\label{fig:supp-curves-d-deriv}
+\end{figure}
+
+\input{tables/supp_curves_error_A}
+\input{tables/supp_curves_error_B}
+\input{tables/supp_curves_error_C}
+\input{tables/supp_curves_deriv_A}
+\input{tables/supp_curves_deriv_B}
+\input{tables/supp_curves_deriv_C}
+\input{tables/supp_curves_elast_rms_A}
+\input{tables/supp_curves_elast_rms_B}
+\input{tables/supp_curves_elast_rms_C}
+\clearpage
+
+\subsection{Design of the evaluation over the strength of the instruments}
+\label{sec:supp-curves-strength}
+
+The specification is the docstring of \code{experiments/phase27.py}, committed with the check of its draws before any search or estimate on a sample of the design; trial runs on seed indices of 1{,}990{,}500 and above are written apart and are not read by the analysis. The script imports the script of the evaluation over $d$ and $n$ and calls its functions for the run and the analysis of a sample unchanged; it replaces only the functions that say which samples exist and how they are drawn, and adds the level $\pi$ to every record. P, the arms T, LT and ST, the oracle, the baselines and the errors are therefore those of Section~\ref{sec:supp-curves-design}; the arm O is not run.
+
+\emph{Design and draws.} $d = 2$, $n = 1{,}000$, the homoskedastic cell, and $\pi \in \{0.15, 0.25, 0.4, 0.6\}$, every other parameter as in the evaluation over $d$ and $n$. The first-stage $R^2$ of each regressor on its own instrument is $\pi^2/(\pi^2 + 1)$, 0.022, 0.059, 0.138 and 0.265 (0.5 at $\pi = 1$), and the variance of $\log x_j$ is $\pi^2 + 1$, so that the regressors have a narrower range at the weaker levels; the errors are relative to the standard deviation of the law on each sample. The nine laws of $d = 2$ (Table~\ref{tab:lib-laws}) are run on seed indices 0 to 11 at each level: 432 samples and 1{,}296 searches. Each sample and its fresh sample have their own generator, seeded by the SHA-256 hash of a text naming the evaluation, the level, the law, the cell, $d$, $n$, the seed index and the purpose, and the refits, folds, splits and searches have seeds derived in the same way. The check of the draws, run before the commit, found the 864 hashed seeds of this evaluation and the 216 of the point $\pi = 1$ distinct, and the 1{,}728 derived seeds distinct; no two of the 1{,}080 samples and fresh samples, those of $\pi = 1$ included, share their regressors, instruments, first-stage shocks or errors; the largest absolute correlation between the first instruments of two samples is 0.149 and between their errors 0.141, below $6/\sqrt n = 0.190$; and the mean first-stage $R^2$ of $\log x_1$ over the 216 draws of each level is 0.024, 0.059, 0.141, 0.266 and 0.501.
+
+\emph{The point $\pi = 1$.} It is the homoskedastic cell of the evaluation over $d$ and $n$ at $d = 2$ and $n = 1{,}000$: the same procedure, baselines and laws on other draws. The report and the figures show it as the fifth point of the curve; no expectation uses it.
+
+\emph{The expectations}, quoted from the specification, with ``NP'' the baselines sieve (the tensor sieve), pen, kiv, rkhs and cf, ``the best NP'' the one with the smallest median in a set of samples, ``P closer than b'' the paired count (ties within $10^{-9}$ count against P), ``positive'' the concordant verdict of P, and 36 samples of group A at each level:
+\begin{itemize}
+\item[W1] ``In group A, pooled over the four levels (144 samples), P is closer than each of sieve, pen, kiv, rkhs, cf, loglin and translog in at least 70\% of the samples; and at pi = 0.15 (36 samples) P is closer than each of sieve, pen, kiv, rkhs and cf in at least 60\%.''
+\item[W2] ``In group A, at each of the four levels, the median derivative error of P is below half the median of the best NP.''
+\item[W3] ``In group A, at each of the four levels, the median elasticity error of P (RMS over the interior points) is below the median of each of sieve, pen, kiv, rkhs, cf and translog.''
+\item[W4] ``In group A: (a) the median function error of P at pi = 0.6 is at most half its median at pi = 0.15; (b) the ratio (median of the best NP) / (median of P) is larger at pi = 0.6 than at pi = 0.15 -- the relative advantage of P shrinks as the instruments weaken, because P's error is close to zero when the parameters are well identified and the error of a regularized nonparametric fit is bounded by that of a constant.''
+\item[W5] ``(a) In group A, P is positive in fewer samples at pi = 0.15 than at pi = 0.6; (b) pooled over every group and level, at least 90\% of the samples in which P is positive have function error at most 0.2.''
+\item[W6] ``At pi = 0.15, in groups B and C pooled (72 samples), P is closer than cf in at least 50\% -- the opposite of what Phase 26 expects at pi = 1 (its E6), because the control-function first step degrades as the instruments weaken and a misspecified parametric form does not.''
+\end{itemize}
+Here \code{loglin} is the Cobb--Douglas 2SLS and ``Phase 26'' the evaluation over $d$ and $n$. Each expectation is a function of the analysis records, coded in the script with the specification; a part with no samples makes its expectation undecidable.

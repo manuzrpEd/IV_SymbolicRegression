@@ -1,0 +1,36 @@
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Engel curves with two regressors on ENIGH 2022: the hold-out. The sampling units are split at random into two halves (16{,}087 and 15{,}920 households); each estimator is fitted on one half and its moment conditions are tested on the other by the Anderson--Rubin statistic, clustered by sampling unit, with $K = 31$ in each half (critical value 45.0), in bold when rejected. For P and the arms, the formula selected on the fitting half with its constants from there. The estimation error of the fitted function is not allowed for, so the test rejects somewhat too often and passing it is the conservative outcome.}
+\label{tab:enigh2-holdout}
+\begin{tabular}{@{}l*{8}{r}@{}}
+\toprule
+ & \makecell{Food at\\home} & \makecell{Food\\away} & Clothing & Energy & \makecell{Public\\transport} & \makecell{Vehicle\\fuel} & \makecell{Commu-\\nications} & Leisure \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Fitted on the first half, tested on the second}} \\
+P & 33.1 & \textbf{48.4} & \textbf{52.7} & \textbf{48.8} & \textbf{49.2} & \textbf{94.8} & \textbf{108.7} & 44.2 \\
+T: templates & \textbf{59.7} & \textbf{53.5} & \textbf{61.8} & \textbf{57.7} & \textbf{85.6} & \textbf{90.7} & \textbf{84.6} & \textbf{52.1} \\
+LT: library, templates & 32.2 & \textbf{48.1} & \textbf{61.8} & \textbf{56.1} & \textbf{79.1} & \textbf{93.7} & \textbf{111.0} & 42.8 \\
+ST: searches, templates & 33.1 & \textbf{48.4} & \textbf{52.7} & \textbf{48.8} & \textbf{49.2} & \textbf{94.8} & \textbf{108.7} & 44.2 \\
+Sieve (CV) & \textbf{48.4} & \textbf{55.0} & \textbf{73.5} & \textbf{58.1} & 42.2 & 38.5 & \textbf{45.9} & \textbf{47.7} \\
+Penalized sieve & \textbf{52.7} & \textbf{59.0} & \textbf{64.3} & \textbf{54.9} & 42.0 & 39.1 & \textbf{47.6} & 40.0 \\
+Kernel IV & \textbf{211.4} & \textbf{63.6} & \textbf{69.9} & \textbf{53.7} & \textbf{58.6} & \textbf{286.4} & \textbf{357.0} & 38.9 \\
+RKHS minimax & \textbf{64.4} & 38.1 & 41.0 & \textbf{58.9} & \textbf{74.5} & \textbf{51.6} & \textbf{49.9} & 44.7 \\
+Control function & \textbf{58.0} & 41.0 & \textbf{50.0} & 43.6 & \textbf{68.3} & \textbf{65.3} & \textbf{61.1} & \textbf{46.0} \\
+Working--Leser, 2SLS & \textbf{61.6} & \textbf{84.8} & \textbf{64.2} & \textbf{100.3} & \textbf{163.1} & \textbf{103.4} & \textbf{252.4} & \textbf{49.5} \\
+Translog, 2SLS & \textbf{57.0} & \textbf{54.8} & \textbf{69.2} & \textbf{62.3} & \textbf{88.2} & \textbf{83.0} & \textbf{57.3} & \textbf{50.9} \\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Fitted on the second half, tested on the first}} \\
+P & \textbf{45.5} & 39.3 & 43.3 & \textbf{61.0} & \textbf{67.4} & \textbf{78.5} & \textbf{75.5} & \textbf{69.0} \\
+T: templates & \textbf{91.8} & 33.5 & 42.5 & \textbf{76.7} & \textbf{78.5} & \textbf{94.9} & 34.8 & \textbf{66.1} \\
+LT: library, templates & \textbf{59.6} & 32.6 & 42.5 & \textbf{50.7} & \textbf{78.5} & \textbf{94.9} & 34.8 & \textbf{66.1} \\
+ST: searches, templates & \textbf{45.5} & 39.3 & 43.3 & \textbf{61.0} & \textbf{67.4} & \textbf{78.5} & \textbf{75.5} & \textbf{69.0} \\
+Sieve (CV) & \textbf{59.9} & 33.3 & 31.2 & \textbf{51.2} & 43.0 & \textbf{49.2} & 24.8 & \textbf{56.1} \\
+Penalized sieve & \textbf{61.0} & 39.3 & 27.2 & \textbf{55.5} & 34.6 & \textbf{57.4} & 28.7 & \textbf{54.1} \\
+Kernel IV & \textbf{275.5} & 34.2 & 40.3 & \textbf{93.5} & \textbf{50.3} & \textbf{358.6} & \textbf{361.4} & \textbf{56.0} \\
+RKHS minimax & \textbf{82.7} & 36.7 & 32.1 & \textbf{49.6} & 25.2 & \textbf{56.7} & 29.5 & \textbf{58.7} \\
+Control function & \textbf{53.8} & 34.0 & 33.6 & \textbf{69.6} & \textbf{64.6} & \textbf{58.0} & 36.7 & \textbf{59.9} \\
+Working--Leser, 2SLS & \textbf{76.5} & \textbf{70.8} & 42.4 & \textbf{153.5} & \textbf{140.1} & \textbf{106.8} & \textbf{237.0} & \textbf{85.4} \\
+Translog, 2SLS & \textbf{76.0} & 44.0 & 42.9 & 44.6 & \textbf{69.8} & \textbf{81.9} & 35.5 & \textbf{60.1} \\
+\bottomrule
+\end{tabular}
+\end{table}

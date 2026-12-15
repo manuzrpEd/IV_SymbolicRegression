@@ -1,0 +1,37 @@
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Listed laws (group A): median errors of P, of the oracle (the true form with estimated constants) and of the best nonparametric baseline of each cell (its name in brackets), with the number of samples in which P is closer than that baseline. Function: RMS error in standard deviations of the law; derivative: relative RMS error of $\partial f/\partial\log x_j$ over the interior points; elasticity: RMS error in absolute units over the interior points. 36 samples per row; het: the heteroskedastic cell.}
+\label{tab:curves-listed}
+\fittable{\begin{tabular}{@{}rr rrlr rlr rlr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Function} & \multicolumn{3}{c}{Derivative} & \multicolumn{3}{c}{Elasticity} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+$d$ & $n$ & P & oracle & best NP & P closer & P & best NP & P closer & P & best NP & P closer \\
+\midrule
+1 & 250 & 0.065 & 0.056 & 0.045 (CF) & 13/36 & 0.040 & 0.075 (CF) & 17/36 & 0.070 & 0.147 (CF) & 20/36 \\
+1 & 500 & 0.029 & 0.027 & 0.030 (CF) & 14/36 & 0.023 & 0.056 (CF) & 18/36 & 0.031 & 0.114 (CF) & 21/36 \\
+1 & 1{,}000 & 0.023 & 0.023 & 0.028 (CF) & 18/36 & 0.018 & 0.049 (CF) & 22/36 & 0.020 & 0.077 (CF) & 22/36 \\
+1 & 2{,}000 & 0.018 & 0.015 & 0.025 (CF) & 21/36 & 0.013 & 0.042 (CF) & 22/36 & 0.012 & 0.047 (CF) & 23/36 \\
+1 & 4{,}000 & 0.013 & 0.013 & 0.026 (CF) & 27/36 & 0.009 & 0.047 (CF) & 26/36 & 0.009 & 0.040 (CF) & 27/36 \\
+\addlinespace
+2 & 250 & 0.190 & 0.097 & 0.130 (CF) & 9/36 & 0.299 & 0.221 (CF) & 12/36 & 0.138 & 0.311 (CF) & 26/36 \\
+2 & 500 & 0.127 & 0.064 & 0.078 (CF) & 13/36 & 0.192 & 0.152 (CF) & 14/36 & 0.099 & 0.223 (CF) & 28/36 \\
+2 & 1{,}000 & 0.102 & 0.041 & 0.064 (CF) & 22/36 & 0.166 & 0.158 (CF) & 23/36 & 0.085 & 0.173 (CF) & 30/36 \\
+2 & 2{,}000 & 0.072 & 0.037 & 0.057 (CF) & 23/36 & 0.145 & 0.132 (CF) & 20/36 & 0.084 & 0.118 (CF) & 27/36 \\
+2 & 4{,}000 & 0.037 & 0.020 & 0.053 (CF) & 25/36 & 0.116 & 0.117 (CF) & 28/36 & 0.062 & 0.087 (CF) & 31/36 \\
+\addlinespace
+3 & 250 & 0.226 & 0.118 & 0.154 (CF) & 3/36 & 0.382 & 0.346 (CF) & 13/36 & 0.135 & 0.290 (CF) & 23/36 \\
+3 & 500 & 0.191 & 0.097 & 0.130 (CF) & 6/36 & 0.285 & 0.290 (CF) & 12/36 & 0.106 & 0.206 (CF) & 23/36 \\
+3 & 1{,}000 & 0.124 & 0.066 & 0.084 (CF) & 19/36 & 0.229 & 0.202 (CF) & 22/36 & 0.115 & 0.192 (CF) & 30/36 \\
+3 & 2{,}000 & 0.061 & 0.040 & 0.078 (CF) & 24/36 & 0.192 & 0.186 (CF) & 26/36 & 0.074 & 0.149 (CF) & 34/36 \\
+3 & 4{,}000 & 0.036 & 0.028 & 0.081 (CF) & 27/36 & 0.063 & 0.180 (CF) & 31/36 & 0.022 & 0.162 (CF) & 31/36 \\
+\addlinespace
+1 & 1{,}000 het & 0.022 & 0.022 & 0.091 (sieve) & 31/36 & 0.017 & 0.139 (CF) & 36/36 & 0.012 & 0.153 (KIV) & 32/36 \\
+\addlinespace
+2 & 1{,}000 het & 0.106 & 0.047 & 0.158 (RKHS) & 28/36 & 0.211 & 0.234 (CF) & 26/36 & 0.080 & 0.238 (CF) & 32/36 \\
+\addlinespace
+3 & 1{,}000 het & 0.105 & 0.053 & 0.192 (CF) & 26/36 & 0.275 & 0.273 (CF) & 28/36 & 0.095 & 0.186 (CF) & 36/36 \\
+\bottomrule
+\end{tabular}}
+\end{table}

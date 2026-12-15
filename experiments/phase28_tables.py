@@ -27,7 +27,7 @@ HEAD = {"food_home": r"\makecell{Food at\\home}", "food_away": r"\makecell{Food\
         "communications": r"\makecell{Commu-\\nications}", "leisure": "Leisure"}
 OTHERS = ("sieve_tensor", "pen", "kiv", "rkhs", "cf", "loglin", "translog")
 EST = ("P", "T", "LT", "ST") + OTHERS
-EST_NAME = {"P": "The method (P)", "T": "T: templates", "LT": "LT: library, templates",
+EST_NAME = {"P": "P", "T": "T: templates", "LT": "LT: library, templates",
             "ST": "ST: searches, templates", "sieve_tensor": "Sieve (CV)", "pen": "Penalized sieve",
             "kiv": "Kernel IV", "rkhs": "RKHS minimax", "cf": "Control function",
             "loglin": "Working--Leser, 2SLS", "translog": "Translog, 2SLS"}
@@ -131,9 +131,9 @@ def main_table() -> None:
             SHORT_NAME.get(s, NAME[s]), f"{VERDICT[P['verdict']]} ({P['S_selected']:.1f})", forms, el,
             span(min(oe), max(oe), 2), sz, span(min(osz), max(osz), 1), ar_pair(s, "P")]) + r" \\")
     k = RUNS[("food_home", "full")]["K"]
-    text = r"""\begin{table}[ht]
+    text = r"""\begin{table}[tbp]
 \centering\scriptsize
-\caption{Engel curves with two regressors on ENIGH 2022: 32{,}007 households in 9{,}003 sampling units, $K = %d$, specified before the run. The budget share is a function of per-capita expenditure $e$ (endogenous) and household size $h$ (exogenous). Verdict of the method's selection on all households, with its S statistic (critical value %.1f): C concordant, D discordant, R rejected. Forms: the candidates that their S tests do not reject, and in brackets the distinct functions among them. The expenditure elasticity $1 + (\partial w/\partial \log e)/w$ and the effect of household size $\partial w/\partial \log h$, in percentage points of the share, are at the median household ($e$ = %s pesos a quarter, $h = %d$): the method's selection, in brackets the range over the forms not rejected (each at the constants that minimize its S statistic), and the range over the seven other estimators (the cross-validated and penalized sieves, kernel IV, RKHS minimax, the control-function spline, and the Working--Leser and translog forms by 2SLS). Hold-out: the Anderson--Rubin statistic of the selection fitted on one half of the sampling units and tested on the other, both ways (critical value %.1f; bold if rejected); every estimator's is in Table~\ref{tab:enigh2-holdout} of the supplement.}
+\caption{Engel curves with two regressors on ENIGH 2022: 32{,}007 households in 9{,}003 sampling units, $K = %d$, specified before the run. The budget share is a function of per-capita expenditure $e$ (endogenous) and household size $h$ (exogenous). Verdict of P's selection on all households, with its S statistic (critical value %.1f): C concordant, D discordant, R rejected. Forms: the candidates that their S tests do not reject, and in brackets the distinct functions among them. The expenditure elasticity $1 + (\partial w/\partial \log e)/w$ and the effect of household size $\partial w/\partial \log h$, in percentage points of the share, are at the median household ($e$ = %s pesos a quarter, $h = %d$): P's selection, in brackets the range over the forms not rejected (each at the constants that minimize its S statistic), and the range over the seven other estimators (the cross-validated and penalized sieves, kernel IV, RKHS minimax, the control-function spline, and the Working--Leser and translog forms by 2SLS). Hold-out: the Anderson--Rubin statistic of the selection fitted on one half of the sampling units and tested on the other, both ways (critical value %.1f; bold if rejected); every estimator's is in Table~\ref{tab:enigh2-holdout} of the supplement.}
 \label{tab:enigh2}
 \fittable{%%
 \begin{tabular}{@{}l@{\ \ }c@{\ \ }c@{\ \ }l@{\ \ }c@{\ \ }l@{\ \ }c@{\ \ }c@{}}
@@ -169,7 +169,7 @@ def supp_selection_table() -> None:
         rows.append(r"\multicolumn{9}{@{}l}{\quad " + code(P["expr"]) + f" ({src})" + r"} \\[2pt]")
     text = r"""\begin{table}[ht]
 \centering\scriptsize
-\caption{Engel curves with two regressors on ENIGH 2022: the method on all households. Under each share, the selected formula written as code ($x0$ is per-capita quarterly expenditure in tens of thousands of pesos, $x1$ household size), with the source of the candidate; $p$ is its number of constants; S its guarded statistic (critical value %.1f); C concordant, D discordant, R rejected. Candidates: all, and in brackets those with a finite score after the refit. Not rejected: the forms that their S tests do not reject, and in brackets the distinct functions among them (forms whose fits are within 0.01 standard deviations of the share are one function). Farthest: the largest distance from the selection of a form not rejected, by the report's distance, in standard deviations of the selected function. Bound: the refitted candidates with a constant at the bound $|c| = 10$, and the forms not rejected with one at their S minimizer.}
+\caption{Engel curves with two regressors on ENIGH 2022: P on all households. Under each share, the selected formula written as code ($x0$ is per-capita quarterly expenditure in tens of thousands of pesos, $x1$ household size), with the source of the candidate; $p$ is its number of constants; S its guarded statistic (critical value %.1f); C concordant, D discordant, R rejected. Candidates: all, and in brackets those with a finite score after the refit. Not rejected: the forms that their S tests do not reject, and in brackets the distinct functions among them (forms whose fits are within 0.01 standard deviations of the share are one function). Farthest: the largest distance from the selection of a form not rejected, by the report's distance, in standard deviations of the selected function. Bound: the refitted candidates with a constant at the bound $|c| = 10$, and the forms not rejected with one at their S minimizer.}
 \label{tab:enigh2-P}
 \begin{tabular}{@{}lrrcrrrrr@{}}
 \toprule
@@ -213,7 +213,7 @@ def supp_functional_table(field: str, nd: int, label: str, title: str, scale: fl
                 r" 5\%% of the standard deviation of the share: at most %.0f\%% of them." % (math.ceil(100 * left)))
     text = r"""\begin{table}[ht]
 \centering\scriptsize
-\caption{Engel curves with two regressors on ENIGH 2022: %s, by estimator. At the median household (per-capita expenditure %s pesos a quarter, four members), and averaged over the %s households whose per-capita expenditure and size are both between their 5th and 95th percentiles. ``Forms not rejected'': the range over the forms that their S tests do not reject, each at the constants that minimize its S statistic (no range is defined over the interior). The method's selection is a rejected point estimate for all shares but the first two (Table~\ref{tab:enigh2-P}).%s}
+\caption{Engel curves with two regressors on ENIGH 2022: %s, by estimator. At the median household (per-capita expenditure %s pesos a quarter, four members), and averaged over the %s households whose per-capita expenditure and size are both between their 5th and 95th percentiles. ``Forms not rejected'': the range over the forms that their S tests do not reject, each at the constants that minimize its S statistic (no range is defined over the interior). P's selection is a rejected point estimate for all shares but the first two (Table~\ref{tab:enigh2-P}).%s}
 \label{%s}
 \begin{tabular}{@{}l*{8}{r}@{}}
 \toprule
@@ -247,7 +247,7 @@ def supp_holdout_table() -> None:
     d0 = holdout("food_home")[0]
     text = r"""\begin{table}[ht]
 \centering\scriptsize
-\caption{Engel curves with two regressors on ENIGH 2022: the hold-out. The sampling units are split at random into two halves (%s and %s households); each estimator is fitted on one half and its moment conditions are tested on the other by the Anderson--Rubin statistic, clustered by sampling unit, with $K = %d$ in each half (critical value %.1f), in bold when rejected. For the method and the arms, the formula selected on the fitting half with its constants from there. The estimation error of the fitted function is not allowed for, so the test rejects somewhat too often and passing it is the conservative outcome.}
+\caption{Engel curves with two regressors on ENIGH 2022: the hold-out. The sampling units are split at random into two halves (%s and %s households); each estimator is fitted on one half and its moment conditions are tested on the other by the Anderson--Rubin statistic, clustered by sampling unit, with $K = %d$ in each half (critical value %.1f), in bold when rejected. For P and the arms, the formula selected on the fitting half with its constants from there. The estimation error of the fitted function is not allowed for, so the test rejects somewhat too often and passing it is the conservative outcome.}
 \label{tab:enigh2-holdout}
 \begin{tabular}{@{}l*{8}{r}@{}}
 \toprule
@@ -281,7 +281,7 @@ def supp_food_forms_table() -> None:
                                  num(m["share"], 3), num(m["elasticity"], 3), num(PP * m["d_logsize"], 2)]) + r" \\")
     text = r"""\begin{table}[ht]
 \centering\scriptsize
-\caption{Food at home, two regressors, all households: the %d distinct functions among the %d forms that their S tests do not reject (critical value %.1f), in increasing order of S, each at the constants that minimize its S statistic ($x0$ is per-capita expenditure in tens of thousands of pesos, $x1$ household size; the asterisk marks the method's selection). Distance: from the selection, by the report's distance, in standard deviations of the selected function. Forms: how many of the forms not rejected are this function (their fits within 0.01 standard deviations of the share). At the median household: the share, the expenditure elasticity and $\partial w/\partial \log h$ in percentage points of the share.}
+\caption{Food at home, two regressors, all households: the %d distinct functions among the %d forms that their S tests do not reject (critical value %.1f), in increasing order of S, each at the constants that minimize its S statistic ($x0$ is per-capita expenditure in tens of thousands of pesos, $x1$ household size; the asterisk marks P's selection). Distance: from the selection, by the report's distance, in standard deviations of the selected function. Forms: how many of the forms not rejected are this function (their fits within 0.01 standard deviations of the share). At the median household: the share, the expenditure elasticity and $\partial w/\partial \log h$ in percentage points of the share.}
 \label{tab:enigh2-food}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.8cm}rrrrrr@{}}
 \toprule

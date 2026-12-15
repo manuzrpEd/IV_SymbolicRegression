@@ -1,12 +1,14 @@
-\section{Sixth evaluation: the final procedure against its simpler competitors}
-\label{sec:sixth}
+\section{The sixth evaluation in full}
+\label{sec:sixth-full}
 
-Every evaluation so far ran one search per sample, although the use case of Section~\ref{sec:limits} has the search repeated and pooled, and none compared the selected formula with the eleven templates alone or with tuned machine-learning estimators. A sixth evaluation does both. Two of its three primary expectations failed.
+Section~\ref{sec:sixth} of the paper summarizes this evaluation; this section gives its design and results in full, Section~\ref{sec:supp-sixth} further results, and Section~\ref{sec:supp-sixth-replication} its replication with independent draws.
+
+In every evaluation so far the formula was selected from one search per sample (the fifth searched 160 of its samples a second time, only to measure how far two searches agree), although the use case of Section~\ref{sec:limits} of the main paper has the search repeated and pooled; none had an expectation on the error of the selected formula against that of the eleven templates alone (the first compared their recovery of the form, and the second and fifth reported their errors without an expectation), and none compared the formula with tuned machine-learning estimators. A sixth evaluation selects from three searches pooled with the templates and has both comparisons. Two of its three primary expectations failed.
 
 \subsection{What was fixed in advance}
 \label{sec:sixth-design}
 
-The design, the tables of the report and fifteen expectations were committed before the first search (\commit{fe06032}; trial runs on other seeds preceded it), and nothing was changed afterwards. The final procedure pools the fronts of three squared-error searches with the eleven templates and applies the refit, the selection, the report and the check of Section~\ref{sec:impl-report} unchanged; its verdict is the amended verdict on that pool. There are thirty-two laws (supplement, Table~\ref{tab:sixth-laws}): twenty outside the class, four new draws from each of the four families of the fifth evaluation (Section~\ref{sec:fifth-design} of the supplement) and four from a new family, $a\sqrt{x} + b \sin(\omega x + \varphi)$; and twelve inside it, the four textbook laws and eight random laws of the grammar. Each is run on four new seeds in four cells: D1, D9 and D1 with the heteroskedastic error at $n = 2{,}000$, and D1 at $n = 8{,}000$; condition~\eqref{eq:cf} of the supplement, the control-function condition of Section~\ref{sec:impl-report}, fails in the third. That is 512 samples and 2{,}560 searches, some of them for other candidate sets. The baselines are those of the fifth evaluation (Section~\ref{sec:earlier}) and two added for this evaluation, tuned on trial samples only: a tuned kernel IV \citep{singh2019} and the RKHS minimax estimator of \citet{zhang2023}, of the family of \citet{dikkala2020}. Three expectations are primary and twelve secondary.
+The design, the tables of the report and fifteen expectations were committed before the first search (\commit{fe06032}; trial runs on other seeds preceded it), and nothing was changed afterwards. The final procedure, so called in the specification and the arm O of Section~\ref{sec:lib-procedure} of the main paper, pools the fronts of three squared-error searches with the eleven templates and applies the refit, the selection, the report and the check of Section~\ref{sec:impl-report} unchanged; its verdict is the amended verdict on that pool. There are thirty-two laws (supplement, Table~\ref{tab:sixth-laws}): twenty outside the class, four new draws from each of the four families of the fifth evaluation (Section~\ref{sec:fifth-design} of the supplement) and four from a new family, $a\sqrt{x} + b \sin(\omega x + \varphi)$; and twelve inside it, the four textbook laws and eight random laws of the grammar. Each is run on four new seeds in four cells: D1, D9 and D1 with the heteroskedastic error at $n = 2{,}000$, and D1 at $n = 8{,}000$; condition~\eqref{eq:cf} of the supplement, the control-function condition of Section~\ref{sec:impl-report}, fails in the third. That is 512 samples and 2{,}560 searches, some of them for other candidate sets. The baselines are those of the fifth evaluation (Section~\ref{sec:earlier}) and two added for this evaluation, tuned on trial samples only: a tuned kernel IV \citep{singh2019} and the RKHS minimax estimator of \citet{zhang2023}, of the family of \citet{dikkala2020}. Three expectations are primary and twelve secondary.
 
 \subsection{The primary expectations}
 \label{sec:sixth-primary}
@@ -101,47 +103,6 @@ The one that failed matters. It said that where recovery fails the search fails 
 \label{sec:sixth-seeds}
 
 The simulator seeds its generator with the seed alone. The 512 samples therefore contain 8 distinct arrays of regressor and instruments, one for each seed and sample size, and 16 distinct arrays of structural errors: within a cell and a seed every law is run on the same draws. A count over runs rests on four replications per cell, and the intervals that resample laws do not capture this. By seed, the count of laws of the first primary expectation is 12, 16, 14 and 16 of 20; the amended verdict outside the class is right in 10 of 14, 9 of 12, 11 of 14 and 13 of 16 positive verdicts; and the median error of the fallback rule is below that of the penalized sieve in no seed. The first expectation holds in each seed. The 80\% of the second fails in three seeds and holds in the fourth, and its part on the mean over laws holds in each. The fallback rule does not beat the penalized sieve in any seed: its median is above that of the sieve in three and equal to it in one (0.245), and in one seed it is also above that of the formula (0.294 against 0.277). The magnitudes rest on four draws (supplement, Table~\ref{tab:sixth-seeds}). Section~\ref{sec:sixth-replication} repeats the evaluation on samples that share no draws.
-
-\subsection{A replication with independent draws}
-\label{sec:sixth-replication}
-
-The sixth evaluation was repeated on samples that share no draws: its thirty-two laws and its three cells at $n = 2{,}000$, on twelve new seeds, 1{,}152 samples and 3{,}456 searches. Each sample has a seed of its own, derived from a hash of the seed, the law and the cell, and a check run before the searches found no two samples, fresh samples included, that share an array of regressor, instrument or shock. The procedure, the simpler candidate sets and the baselines are unchanged; the cell at $n = 8{,}000$, the untuned kernel IV and several secondary analyses were left out. The design and six expectations, each coded as a function of the records, were committed before the first search (\commit{7276efb}). The laws are not new and the expectations were written from the records of the sixth evaluation, so the replication tests its draws and its seeds, not new laws (supplement, Section~\ref{sec:supp-sixth-replication}).
-
-\begin{table}[ht]
-\centering\scriptsize
-\setlength{\tabcolsep}{4pt}
-\caption{The replication against the sixth evaluation on the three cells that both have: the quantities of the six expectations of the replication, numbered as in the supplement, with what was expected in parentheses. The sixth evaluation has 240 runs outside the class, 144 inside it and 96 on the eight random laws, on four seeds whose samples share their draws; the replication has 720, 432 and 288, on samples that share none. An expectation is met when each of its parts holds.}
-\label{tab:sixth-replication}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{7.1cm}rrl@{}}
-\toprule
-& & \makecell[r]{Sixth\\evaluation} & Replication & Part \\
-\midrule
-\multicolumn{5}{@{}l}{\emph{Outside the class}} \\
-R1 & Laws with the procedure closer than the templates alone in more runs than farther (at least 14 of 20) & 14 & 15 & holds \\
-& Median errors of the procedure and of the templates alone (the first lower) & 0.300, 0.515 & 0.302, 0.522 & holds \\
-R2 & Amended positive verdicts within 0.2 (65\% to 85\%) & 29 of 37 (78.4\%) & 88 of 109 (80.7\%) & holds \\
-& Runs with the penalized sieve closer than the procedure (at least 60\%) & 159 (66.2\%) & 412 (57.2\%) & fails \\
-R3 & Median errors of the fallback rule and of the penalized sieve (the first not lower) & 0.272, 0.267 & 0.295, 0.291 & holds \\
-\addlinespace
-\multicolumn{5}{@{}l}{\emph{Inside the class}} \\
-R4 & Runs with the procedure closer than the penalized sieve (at least 70\%) & 116 (80.6\%) & 330 (76.4\%) & holds \\
-& Amended positive verdicts within 0.2 (at least 95\%) & 56 of 56 (100\%) & 176 of 181 (97.2\%) & holds \\
-R5 & Median derivative errors of the procedure and of the penalized sieve (ratio below 0.5) & 0.100, 0.569 & 0.166, 0.632 & holds \\
-& Runs with the derivative error of the procedure the smaller (at least 65\%) & 123 (85.4\%) & 365 (84.5\%) & holds \\
-\addlinespace
-\multicolumn{5}{@{}l}{\emph{The eight random laws}} \\
-R6 & Runs with the true form selected (below 30\%) & 18 (18.8\%) & 52 (18.1\%) & holds \\
-& Runs with the true form among the candidates (below 45\%) & 31 (32.3\%) & 73 (25.3\%) & holds \\
-& Runs with the true form selected when it is inserted among them (40\% to 65\%) & 43 (44.8\%) & 139 (48.3\%) & holds \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Five of the six expectations were met (Table~\ref{tab:sixth-replication}). Outside the class the search adds accuracy to the templates, the amended verdict is right in 88 of its 109 positive verdicts (80.7\%; 76.8\% in the sixth evaluation, where 80\% had been expected), and the fallback rule does not beat the penalized sieve. Inside the class the procedure is ahead of the penalized sieve in level and in derivative, and its positive verdict is right in 176 of 181 runs. Given the true form among the candidates of the random laws, the selection passes over it in about half the runs.
-
-The expectation not met is that the penalized sieve would be closer to the law than the procedure in at least 60\% of the runs outside the class: it is closer in 412 of 720 (57.2\%), against 159 of 240 (66.2\%) on the same cells in the sixth evaluation. The advantage of the nonparametric estimators outside the class is smaller than first counted, and it differs among them: the tuned kernel IV and the control-function spline are closer than the procedure in 477 and 551 of the 720 runs, the RKHS estimator and the cross-validated sieve in about half (376 and 369). In the two cells where condition~\eqref{eq:cf} of the supplement holds, the spline has a lower median error than the procedure and every other baseline, inside the class and outside it, and is closer than the procedure in 471 of 480 runs outside the class and in 179 of 288 inside it; under the heteroskedastic error, where the condition fails, the procedure is closer than the spline in 160 of 240 runs outside the class and in 134 of 144 inside it.
-
-The replication also computed the elasticity $d \log f / d \log x$ at the quartiles of $x$, with no expectation on it. At the median of $x$ inside the class the median absolute error of the procedure is 0.045, against 0.079 for the spline and 0.511 for the penalized sieve; outside the class every estimate has a median error of at least 0.7 there, where the median absolute elasticity of the law is 1.16. Across the twelve seeds the procedure is within 0.2 of the law in 17 to 23 of the 60 runs outside the class.
 
 \subsection{What the sixth evaluation changes}
 \label{sec:sixth-summary}

@@ -1,0 +1,19 @@
+\begin{table}[tbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{The curve over instrument strength ($d = 2$, $n = 1{,}000$): first-stage $R^2 = \pi^2/(1 + \pi^2)$ of each regressor on its instrument. Group A: median errors of P and of the best nonparametric baseline, the number of samples in which P is closer, and the verdict (positive samples, and of those the samples within 0.2). Groups B and C: median function error of P and of the control function, and the number of samples in which P is closer. $\pi = 1$ is the cell of the evaluation over $d$ and $n$; 36 samples per group and level.}
+\label{tab:curve-pi}
+\fittable{\begin{tabular}{@{}rr rlr rl rl rr rrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{A: function} & \multicolumn{2}{c}{A: derivative} & \multicolumn{2}{c}{A: elasticity} & \multicolumn{2}{c}{A: verdict} & \multicolumn{3}{c}{B and C: function} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-14}
+$\pi$ & $R^2$ & P & best NP & P closer & P & best NP & P & best NP & positive & within 0.2 & P & CF & P closer \\
+\midrule
+0.15 & 0.022 & 0.505 & 0.314 (CF) & 5/36 & 0.608 & 0.457 (CF) & 0.653 & 0.460 (CF) & 0/36 & -- & 0.504 & 0.313 & 14/72 \\
+0.25 & 0.059 & 0.335 & 0.197 (CF) & 1/36 & 0.401 & 0.299 (CF) & 0.149 & 0.363 (CF) & 0/36 & -- & 0.334 & 0.220 & 8/72 \\
+0.4 & 0.138 & 0.238 & 0.123 (CF) & 2/36 & 0.364 & 0.180 (CF) & 0.150 & 0.163 (CF) & 0/36 & -- & 0.300 & 0.190 & 2/72 \\
+0.6 & 0.265 & 0.174 & 0.098 (CF) & 6/36 & 0.305 & 0.158 (CF) & 0.146 & 0.158 (CF) & 3/36 & 3/3 & 0.246 & 0.159 & 11/72 \\
+1 & 0.500 & 0.102 & 0.064 (CF) & 22/36 & 0.166 & 0.158 (CF) & 0.085 & 0.173 (CF) & 22/36 & 21/22 & 0.210 & 0.136 & 19/72 \\
+\bottomrule
+\end{tabular}}
+\end{table}

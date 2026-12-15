@@ -1,0 +1,29 @@
+\begin{table}[ht]
+\centering\scriptsize
+\caption{Food at home, two regressors, all households: the 18 distinct functions among the 38 forms that their S tests do not reject (critical value 51.0), in increasing order of S, each at the constants that minimize its S statistic ($x0$ is per-capita expenditure in tens of thousands of pesos, $x1$ household size; the asterisk marks P's selection). Distance: from the selection, by the report's distance, in standard deviations of the selected function. Forms: how many of the forms not rejected are this function (their fits within 0.01 standard deviations of the share). At the median household: the share, the expenditure elasticity and $\partial w/\partial \log h$ in percentage points of the share.}
+\label{tab:enigh2-food}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.8cm}rrrrrr@{}}
+\toprule
+Formula & S & Distance & Forms & Share & Elasticity & $\partial w/\partial \log h$ \\
+\midrule
+\code{(4.43/(x0 + 2.66)\^{}1.9 + 0.277 exp(-0.314 x1))\^{}1.39} & 22.5 & 0.045 & 2 & 0.349 & 0.430 & $-$10.26 \\
+\code{(0.385/x1\^{}0.312 + 10/(x0 + 3.65)\^{}2.17)\^{}2.19} & 24.9 & 0.039 & 1 & 0.348 & 0.427 & $-$9.60 \\
+\code{(0.474/(x1 + 0.822)\^{}0.531 + 0.572 exp(-0.631 x0))\^{}1.62} & 26.1 & 0.064 & 2 & 0.352 & 0.424 & $-$9.82 \\
+\code{(-0.74 x0/(x0 + 1.56) + 0.973/x1\^{}0.104)\^{}1.86} & 27.5 & 0.028 & 1 & 0.347 & 0.432 & $-$9.97 \\
+\code{(0.282 exp(-0.298 x1) + 0.591 exp(-0.711 x0))\^{}1.11} & 29.3 & 0.080 & 7 & 0.354 & 0.431 & $-$10.23 \\
+\code{10/(x0 + 2.96)\^{}2.51 - 0.0671 + 0.276 exp(-0.289 x1)} & 30.5 & 0.063 & 6 & 0.351 & 0.436 & $-$10.05 \\
+\code{1/(x1\^{}0.423 max(x0 + x1\^{}(-0.27), x1\^{}(-0.624) + 0.552))} & 31.2 & 0.031 & 1 & 0.345 & 0.426 & $-$10.61 \\
+\code{max(0.474, x1\^{}(-0.398))/(x0 + x1\^{}(-0.213))}$^{\ast}$ & 32.0 & -- & 1 & 0.345 & 0.446 & $-$10.45 \\
+\code{1/((log(x1)\^{}(-0.581) + max(0.278, x0))\^{}1.1 log(x1 + 0.766))} & 32.5 & 0.042 & 1 & 0.345 & 0.418 & $-$11.04 \\
+\code{1/(x1\^{}0.424 (x1\^{}(-0.27) + max(0.257, x0)))} & 35.0 & 0.030 & 1 & 0.344 & 0.426 & $-$10.62 \\
+\code{0.836/log(2.61 max(1.89, (x1 + 0.903)\^{}x0))} & 36.7 & 0.076 & 1 & 0.344 & 0.394 & $-$10.69 \\
+\code{1/(x1\^{}0.408 (x0 + x1\^{}(-0.234)))} & 38.0 & 0.012 & 3 & 0.344 & 0.438 & $-$10.51 \\
+\code{1/((x0 + log(x1)\^{}(-0.553))\^{}1.08 log(x1 + 0.833))} & 38.2 & 0.027 & 1 & 0.344 & 0.431 & $-$11.05 \\
+\code{-0.777 x0/(x0 + 1.03) + 0.622 + 0.277 exp(-0.268 x1)} & 38.2 & 0.049 & 6 & 0.349 & 0.445 & $-$10.17 \\
+\code{1/(x1\^{}0.435 (x0 + (x0 + x1 - 0.946)\^{}(-0.3)))} & 41.7 & 0.025 & 1 & 0.345 & 0.445 & $-$10.67 \\
+\code{1/(x1\^{}0.376 (0.945\^{}x1 + max(-0.406\^{}x1, x0)))} & 43.5 & 0.026 & 1 & 0.345 & 0.462 & $-$9.33 \\
+\code{0.691/((x0 + 0.663)\^{}0.949 (x1 - 0.766)\^{}0.219)} & 43.9 & 0.021 & 1 & 0.344 & 0.447 & $-$9.32 \\
+\code{0.753/(x1\^{}0.288 (x0 + 0.596)\^{}0.912)} & 48.7 & 0.026 & 1 & 0.344 & 0.445 & $-$9.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
