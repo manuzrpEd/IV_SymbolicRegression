@@ -1,0 +1,4 @@
+{"name": "phase29 candidates of P in the runs of phases 26 and 27",
+ "done": "experiments/phase29/logs/chain_done.txt",
+ "match": "phase29",
+ "cmd": "jobs/phase29_chain.cmd"}
