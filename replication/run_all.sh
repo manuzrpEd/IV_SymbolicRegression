@@ -16,11 +16,14 @@
 # scoring of its six expectations; Phase 26 is the evaluation over the number of regressors and the sample size
 # (7,776 new searches on 1,944 samples), with the scoring of its eight expectations; Phase 27 the evaluation over
 # the strength of the instruments at two regressors (1,296 new searches on 432 samples), with the scoring of its
-# six expectations and the paper's tables of both; Phase 28, last, the Engel curves with two regressors on
-# ENIGH 2022 (72 new searches), with the paper's tables and figure. Phase 23 (an exploratory diagnosis) and
-# Phase 25 (development trials on trial seeds) are not steps.
+# six expectations and the paper's tables of both; Phase 28 the Engel curves with two regressors on
+# ENIGH 2022 (72 new searches), with the paper's tables and figure; Phase 29 the records of every candidate of
+# Phases 26 and 27 with its error and the exploration of selection rules on them (no search; not specified in
+# advance); Phase 30, last, the test on new samples of the selection rule and the verdict that use the distance from
+# the first step (2,376 new searches on 792 samples), with the scoring of its seven expectations. Phase 23 (an
+# exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 # Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-# and those of Phases 24 and 26 to 28 come last. The steps of Phases 18 to 22, 24 and 26 to 28 were added after those
+# and those of Phases 24 and 26 to 30 come last. The steps of Phases 18 to 22, 24 and 26 to 30 were added after those
 # phases were specified, and the chain was not executed with them.
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
@@ -33,7 +36,8 @@
 # under one for Phase 22, about 37 for Phase 24 with 2 workers, about 1.2 for the laws of Phase 26 and then
 # about 75 for its run and analysis (74.4 h for the run, of which the first 22.2 with 3 workers and the other 52.2
 # with 4, and 41 minutes for the analysis), about 11.3 for Phase 27 with 4 workers (11.2 h and 8 minutes),
-# and about 14.5 for Phase 28 with 1 worker (REPLICATION.md, section 3.3). Phases 3 and 4 can
+# about 14.5 for Phase 28 with 1 worker, about 1.7 for Phase 29 with 3 workers and about 21.8 for Phase 30 with
+# 3 workers (REPLICATION.md, section 3.3). Phases 3 and 4 can
 # instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
 set -u
@@ -380,4 +384,37 @@ step phase28-analyse       experiments/phase28_enigh2.py --part analyse --worker
 step phase28-report        experiments/phase28_enigh2.py --part report
 step phase28-tables        experiments/phase28_tables.py
 step phase28-figure        experiments/phase28_figure.py
-log "phase 28 done; all done"
+log "phase 28 done"
+
+# Phase 29, the candidate records of Phases 26 and 27 and the exploration of selection rules on them; not specified
+# in advance and not evidence. No step runs a search or needs Julia. phase29-records reads phase26/runs.jsonl,
+# analysis.jsonl and laws.json and phase27/runs.jsonl and analysis.jsonl, draws each of the 2,376 samples again
+# and writes phase29/candidates.jsonl, one line per sample with every candidate of P, its errors and its distance
+# from the first step (1.7 h with 3 workers as measured; a file that git ignores: the repository holds its gzip
+# copy, candidates.jsonl.gz, which this chain does not rewrite). phase29-verify refits the candidates of 12 samples
+# from the fronts in phase26/search_cache and phase27/search_cache and compares them with the run records
+# (5 min). phase29-rules prints the tables of the exploration to its log and writes no file.
+step phase29-records       experiments/phase29_candidates.py --part records --workers 3
+step phase29-verify        experiments/phase29_candidates.py --part verify --limit 12
+step phase29-rules         experiments/phase29_rules.py
+log "phase 29 done"
+
+# Phase 30, the test of the distance rule (src/symiv/selection2.py) on new samples. It runs the code of phase26.py
+# and of phase29_candidates.py, reads phase26/laws.json (its laws) and, for phase30-exploratory, the plain file
+# phase29/candidates.jsonl of the step above, so it comes after Phases 26 and 29. phase30-exploratory writes the
+# tables of the rule on the samples it was chosen on (phase30/exploratory.md; not evidence; a report without
+# samples if phase29/candidates.jsonl is missing). phase30-check draws the 792 samples and their fresh samples and
+# fails if two seeds coincide or if two samples, or one of them and a sample of Phases 26 and 27, share an array (it
+# writes phase30/draws_check.md). phase30-run makes 2,376 new searches on 792 samples and, for each sample, the
+# scoring and report of Phase 26, its analysis and the candidate record of Phase 29 (21.8 h of wall time with
+# 3 workers as logged in phase30/logs/run.log; 62.7 worker-hours summed over the run records); each front is saved
+# in phase30/search_cache as it ends, and a resumed run skips the samples that have a candidate record. The second
+# phase30-run does nothing when every sample is done; the job chain of the phase repeats the run in the same way.
+# phase30-analysis computes the selections, the verdicts and the seven expectations from candidates.jsonl
+# (summary.md, expectations.md). The two tables of the paper (Section 7) are set by hand from those two files.
+step phase30-exploratory   experiments/phase30.py --part exploratory
+step phase30-check         experiments/phase30.py --part check
+step phase30-run           experiments/phase30.py --part run --workers 3
+step phase30-run           experiments/phase30.py --part run --workers 3
+step phase30-analysis      experiments/phase30.py --part analysis
+log "phase 30 done; all done"

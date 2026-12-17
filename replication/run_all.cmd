@@ -16,11 +16,14 @@ rem repeats the sixth evaluation on samples that share no draws (3,456 new searc
 rem scoring of its six expectations; Phase 26 is the evaluation over the number of regressors and the sample size
 rem (7,776 new searches on 1,944 samples), with the scoring of its eight expectations; Phase 27 the evaluation over
 rem the strength of the instruments at two regressors (1,296 new searches on 432 samples), with the scoring of its
-rem six expectations and the paper's tables of both; Phase 28, last, the Engel curves with two regressors on
-rem ENIGH 2022 (72 new searches), with the paper's tables and figure. Phase 23 (an exploratory diagnosis) and
-rem Phase 25 (development trials on trial seeds) are not steps.
+rem six expectations and the paper's tables of both; Phase 28 the Engel curves with two regressors on
+rem ENIGH 2022 (72 new searches), with the paper's tables and figure; Phase 29 the records of every candidate of
+rem Phases 26 and 27 with its error and the exploration of selection rules on them (no search; not specified in
+rem advance); Phase 30, last, the test on new samples of the selection rule and the verdict that use the distance from
+rem the first step (2,376 new searches on 792 samples), with the scoring of its seven expectations. Phase 23 (an
+rem exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 rem Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-rem and those of Phases 24 and 26 to 28 come last. The steps of Phases 18 to 22, 24 and 26 to 28 were added after those
+rem and those of Phases 24 and 26 to 30 come last. The steps of Phases 18 to 22, 24 and 26 to 30 were added after those
 rem phases were specified, and the chain was not executed with them.
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
@@ -34,7 +37,8 @@ rem about 30 for Phase 18 with 3 workers, about 32 worker-hours for Phase 19, ab
 rem under one for Phase 22, about 37 for Phase 24 with 2 workers, about 1.2 for the laws of Phase 26 and then
 rem about 75 for its run and analysis (74.4 h for the run, of which the first 22.2 with 3 workers and the other 52.2
 rem with 4, and 41 minutes for the analysis), about 11.3 for Phase 27 with 4 workers (11.2 h and 8 minutes),
-rem and about 14.5 for Phase 28 with 1 worker (REPLICATION.md, section 3.3). Phases 3 and 4 can
+rem about 14.5 for Phase 28 with 1 worker, about 1.7 for Phase 29 with 3 workers and about 21.8 for Phase 30 with
+rem 3 workers (REPLICATION.md, section 3.3). Phases 3 and 4 can
 rem instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
 cd /d "%~dp0.."
@@ -370,4 +374,37 @@ rem in advance (paper\figures\enigh2_food.pdf, phase28\enigh2_food.png, phase28\
 %PY% -u experiments\phase28_enigh2.py --part report > %LOGS%\phase28-report.out.log 2> %LOGS%\phase28-report.err.log
 %PY% -u experiments\phase28_tables.py > %LOGS%\phase28-tables.out.log 2> %LOGS%\phase28-tables.err.log
 %PY% -u experiments\phase28_figure.py > %LOGS%\phase28-figure.out.log 2> %LOGS%\phase28-figure.err.log
-echo %date% %time% phase 28 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 28 done >> %LOGS%\run_all.out.log
+
+rem Phase 29, the candidate records of Phases 26 and 27 and the exploration of selection rules on them; not specified
+rem in advance and not evidence. No step runs a search or needs Julia. phase29-records reads phase26\runs.jsonl,
+rem analysis.jsonl and laws.json and phase27\runs.jsonl and analysis.jsonl, draws each of the 2,376 samples again
+rem and writes phase29\candidates.jsonl, one line per sample with every candidate of P, its errors and its distance
+rem from the first step (1.7 h with 3 workers as measured; a file that git ignores: the repository holds its gzip
+rem copy, candidates.jsonl.gz, which this chain does not rewrite). phase29-verify refits the candidates of 12 samples
+rem from the fronts in phase26\search_cache and phase27\search_cache and compares them with the run records
+rem (5 min). phase29-rules prints the tables of the exploration to its log and writes no file.
+%PY% -u experiments\phase29_candidates.py --part records --workers 3 >> %LOGS%\phase29-records.out.log 2>> %LOGS%\phase29-records.err.log
+%PY% -u experiments\phase29_candidates.py --part verify --limit 12 >> %LOGS%\phase29-verify.out.log 2>> %LOGS%\phase29-verify.err.log
+%PY% -u experiments\phase29_rules.py > %LOGS%\phase29-rules.out.log 2> %LOGS%\phase29-rules.err.log
+echo %date% %time% phase 29 done >> %LOGS%\run_all.out.log
+
+rem Phase 30, the test of the distance rule (src\symiv\selection2.py) on new samples. It runs the code of phase26.py
+rem and of phase29_candidates.py, reads phase26\laws.json (its laws) and, for phase30-exploratory, the plain file
+rem phase29\candidates.jsonl of the step above, so it comes after Phases 26 and 29. phase30-exploratory writes the
+rem tables of the rule on the samples it was chosen on (phase30\exploratory.md; not evidence; a report without
+rem samples if phase29\candidates.jsonl is missing). phase30-check draws the 792 samples and their fresh samples and
+rem fails if two seeds coincide or if two samples, or one of them and a sample of Phases 26 and 27, share an array (it
+rem writes phase30\draws_check.md). phase30-run makes 2,376 new searches on 792 samples and, for each sample, the
+rem scoring and report of Phase 26, its analysis and the candidate record of Phase 29 (21.8 h of wall time with
+rem 3 workers as logged in phase30\logs\run.log; 62.7 worker-hours summed over the run records); each front is saved
+rem in phase30\search_cache as it ends, and a resumed run skips the samples that have a candidate record. The second
+rem phase30-run does nothing when every sample is done; the job chain of the phase repeats the run in the same way.
+rem phase30-analysis computes the selections, the verdicts and the seven expectations from candidates.jsonl
+rem (summary.md, expectations.md). The two tables of the paper (Section 7) are set by hand from those two files.
+%PY% -u experiments\phase30.py --part exploratory > %LOGS%\phase30-exploratory.out.log 2> %LOGS%\phase30-exploratory.err.log
+%PY% -u experiments\phase30.py --part check > %LOGS%\phase30-check.out.log 2> %LOGS%\phase30-check.err.log
+%PY% -u experiments\phase30.py --part run --workers 3 >> %LOGS%\phase30-run.out.log 2>> %LOGS%\phase30-run.err.log
+%PY% -u experiments\phase30.py --part run --workers 3 >> %LOGS%\phase30-run.out.log 2>> %LOGS%\phase30-run.err.log
+%PY% -u experiments\phase30.py --part analysis > %LOGS%\phase30-analysis.out.log 2> %LOGS%\phase30-analysis.err.log
+echo %date% %time% phase 30 done; all done >> %LOGS%\run_all.out.log
