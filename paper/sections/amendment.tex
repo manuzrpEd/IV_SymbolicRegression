@@ -1,0 +1,91 @@
+\section{A selection and a verdict that use the first step, tested on new samples}
+\label{sec:amendment}
+
+% Sources of truth: experiments/phase30.py (the specification), experiments/phase30/expectations.md and summary.md;
+% experiments/phase29_rules.py and experiments/phase30/exploratory.md for the samples on which the rule was chosen;
+% the heteroskedastic counts are symiv.selection2 applied to experiments/phase29/candidates.jsonl.
+
+The two evaluations of Section~\ref{sec:curves} leave two failures that have one cause. On listed laws the true form is among the candidates and is not selected, because the criterion $J + p\ln n$ separates the candidates little and a search formula with fewer constants wins; and outside the formula class the verdict is positive for formulas that are far from the law, because agreement among the candidates is evidence about the candidates only. In both cases the selected formula is also far from the control-function spline that is the first step of P, an estimate that does not depend on the candidate set. This section reports a rule that uses that distance, and a test of it on samples drawn after the rule was fixed.
+
+\subsection{The rule and how it was chosen}
+\label{sec:amend-rule}
+
+For a candidate with fitted function $\hat f$, let $\delta$ be the root-mean-square distance between $\hat f$ and the first-step spline over the sample, in standard deviations of the spline fit. The procedure with the distance rule differs from P in three places.
+\begin{itemize}
+\item \emph{Selection.} The candidate that minimizes $J + p\ln n + \tfrac12\,\ell\ln(9 + d) + 50\,\delta^2\ln n$ is selected: the criterion of P with a term for the distance from the first step.
+\item \emph{Verdict.} The verdict is positive when the $J$ test of the selected formula does not reject at the 5\% level and $\delta \le 0.1$. It does not use the screened set of the report.
+\item \emph{Estimate.} Where the verdict is positive the selected formula is reported; elsewhere the first-step spline is reported, with the selected formula beside it as a description and without a claim.
+\end{itemize}
+The rule was chosen after the results of Section~\ref{sec:curves} had been read, on the samples of those two evaluations: every candidate of P in every sample was scored against the true law, several penalties and thresholds were compared, and the constants 50 and 0.1 were taken from that comparison. Nothing measured on those samples is therefore evidence for the rule, and we do not report it as such. The rule, its constants, a design of 792 samples and seven expectations with their thresholds were then committed to the public repository before any sample of the design was drawn, and the expectations were scored by the code of that commit.
+
+\emph{Design.} The laws, the data-generating process, the candidate sources and the baselines are those of Section~\ref{sec:lib-design}; the samples are new, drawn under a seed label that no earlier run used, and a check before the run found no array in common with the 4{,}752 samples and fresh samples of the two evaluations. The main cells are $d \in \{1, 2, 3\}$ by $n \in \{500, 1{,}000, 2{,}000\}$, homoskedastic, nine laws per $d$ (three in each group) and eight samples per law and cell: 648 samples. The weak cells are $d = 2$, $n = 1{,}000$ with $\pi = 0.4$ and $0.6$ (Section~\ref{sec:lib-strength}): 144 samples. There is no heteroskedastic cell and no cell at $n = 250$ or $4{,}000$.
+
+\subsection{Results}
+\label{sec:amend-results}
+
+All seven expectations were met (Table~\ref{tab:amend-expectations}).
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The seven expectations of the test on new samples, as scored by the code committed before the samples were drawn. Main cells: 648 samples; weak cells: 144. ``Within 0.2'': function error of the selected formula at most 0.2. Group A: listed laws; B: laws of the formula class on no list; C: laws outside the class.}
+\label{tab:amend-expectations}
+\begin{tabular}{@{}l p{0.50\textwidth} l l@{}}
+\toprule
+ & Expectation & Outcome & \\
+\midrule
+C1 & Positive verdicts within 0.2: at least 90\% in the main cells, at least 95\% in groups A and B & 168/171 (98\%); 157/158 (99\%) & met \\
+C2 & Group C, $d \ge 2$: positive in at most 5\% of samples & 0/144 & met \\
+C3 & Group A, $d \ge 2$, verdict positive: formula closer than the spline in at least 70\%; its median error at most 0.6 of the spline's & 39/54 (72\%); 0.037 against 0.064 & met \\
+C4 & Group A: positive in at least 25\% at $d \ge 2$ and at least 75\% at $d = 1$ & 54/144 (38\%); 60/72 (83\%) & met \\
+C5 & Distance selection closer than that of P in at least twice as many samples as farther; lower median in group A, $d \ge 2$ & 191 against 34; 0.090 against 0.101 & met \\
+C6 & Weak cells: lower median than the selection of P in groups A and B at both $\pi$; positives within 0.2 in at least 90\% & four of four; 23/23 & met \\
+C7 & The reported estimate no farther from the law than the spline in at least 85\% of the main cells & 578/648 (89\%) & met \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The verdict.} In the main cells the distance verdict is positive in 171 of 648 samples and the selected formula is within 0.2 of the law in 168 of them, against 77\% for the verdict of P in Section~\ref{sec:curves-verdict}. By group: 114 of 114 on listed laws, 43 of 44 for laws of the class on no list, and 11 of 13 outside the class. Outside the class with two or three regressors, where the verdict of P was positive in 81 of 360 homoskedastic samples and right in 29, the distance verdict is positive in none of 144. With one regressor it is positive in 13 of 72 samples outside the class, and two of the three errors of the main cells are there; all three errors are at $d = 1$ and $n = 500$, on the two laws with a local bump. In the weak cells it is positive in 23 of 144 samples, all within 0.2, where the verdict of P was positive in 3 of 432.
+
+\emph{What a positive verdict is worth.} Table~\ref{tab:amend-positive} sets the formula beside the spline in the samples with a positive verdict. On listed laws with two or three regressors the formula is closer in function in 39 of 54 samples, by a moderate margin in medians, and far closer in derivatives and elasticities: the median elasticity error is 0.013 against 0.138. For laws of the class on no list the two are level in every measure, and outside the class with one regressor the spline is closer in 11 of 13. A positive verdict therefore says that the formula is as good a description of the function as the spline; that it improves on the spline holds on listed laws, and there mostly for derivatives and elasticities.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Samples of the main cells with a positive distance verdict: the selected formula beside the first-step spline. Medians over the samples of each row; derivative and elasticity errors as defined in Section~\ref{sec:lib-design}. Not expectations, except the first two columns of the fourth row (C3).}
+\label{tab:amend-positive}
+\begin{tabular}{@{}l r r rr rr rr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Function} & \multicolumn{2}{c}{Derivative} & \multicolumn{2}{c}{Elasticity} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Samples & positive & formula closer & formula & spline & formula & spline & formula & spline \\
+\midrule
+A, $d = 1$ & 60/72 & 38 & 0.022 & 0.026 & 0.014 & 0.049 & 0.017 & 0.070 \\
+A, $d = 2$ & 34/72 & 21 & 0.044 & 0.055 & 0.040 & 0.111 & 0.016 & 0.126 \\
+A, $d = 3$ & 20/72 & 18 & 0.027 & 0.073 & 0.027 & 0.158 & 0.007 & 0.157 \\
+A, $d \ge 2$ & 54/144 & 39 & 0.037 & 0.064 & 0.036 & 0.135 & 0.013 & 0.138 \\
+\addlinespace
+B, $d = 1$ & 18/72 & 7 & 0.084 & 0.062 & 0.201 & 0.201 & 0.506 & 0.523 \\
+B, $d = 2$ & 23/72 & 14 & 0.059 & 0.058 & 0.077 & 0.085 & 0.051 & 0.047 \\
+B, $d = 3$ & 3/72 & 1 & 0.081 & 0.074 & 0.071 & 0.112 & 0.076 & 0.033 \\
+\addlinespace
+C, $d = 1$ & 13/72 & 2 & 0.105 & 0.065 & 0.373 & 0.251 & 0.620 & 0.419 \\
+C, $d \ge 2$ & 0/144 & -- & -- & -- & -- & -- & -- & -- \\
+\addlinespace
+All main cells & 171/648 & 101 & 0.046 & 0.058 & 0.050 & 0.104 & 0.029 & 0.090 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{The selection.} The distance selection is closer to the law than that of P in 191 of the 648 main-cell samples and farther in 34; the two select the same candidate in 338 of the 792 samples. On listed laws it returns the form of the law in 139 of 216 samples against 115, and its median error is below that of P at each $d$ (0.023, 0.091 and 0.089 against 0.029, 0.099 and 0.115). In the weak cells it is closer in 90 of 144 samples and farther in 2, and on listed laws it returns the form of the law in 14 of 48 samples against 5. The gain is not uniform: for laws of the class on no list with three regressors, where the searches of P recover two random laws (Section~\ref{sec:curves-offlist}), the distance selection returns the form of the law in 25 of 72 samples against 31 and has the higher median error (0.109 against 0.098), because the distance term draws the selection toward a spline that is far from those laws (median error 0.224).
+
+\emph{The reported estimate.} The formula where the verdict is positive and the spline elsewhere is no farther from the law than the spline in 578 of 648 samples, closer in 101 and farther in 70. Its median error over the main cells is 0.105, against 0.101 for the spline alone and 0.142 for the selected formula in every sample: as an estimate of the function it is level with the spline, and what the procedure adds to the spline is a formula with a verdict that held in 98\% of the samples where it was given.
+
+\subsection{What the test does not cover}
+\label{sec:amend-limits}
+
+\emph{The verdict is positive in a minority of samples.} On listed laws with two and three regressors it is positive in 34 and 20 of 72 samples; the form of the law is selected in 72 of those 144 samples and gets a positive verdict in fewer, since the true form at a few hundred observations is often farther than 0.1 from a noisy spline. For laws of the class on no list with three regressors it is positive in 3 of 72.
+
+\emph{The rule rests on the control-function condition.} The distance is from an estimate that is consistent only if the confounding is a function of the first-stage shocks, and the new samples have no cell where that fails. On the heteroskedastic samples of the first evaluation, which are not new and on which we state no expectation, the distance verdict is positive in 22 of 108 samples on listed laws and in none of the 216 others, with no positive verdict beyond 0.2; but the distance selection is there farther from the law than the selection of P more often than it is closer (63 samples against 34 in groups A and B), and for laws of the class on no list its median error is 0.162 against 0.121 at $d \ge 2$ and 0.520 against 0.312 at $d = 1$. Where the first step is biased, the distance term pulls the selection toward the bias, and the selection of P, which uses the moment condition alone, is the better one; the verdict withholds itself. A reader who doubts the control-function condition should use the selection of P.
+
+\emph{One regressor outside the class.} The verdict is positive in 13 of 72 samples and the spline is closer than the formula in 11 of them; the earlier one-regressor evaluations (Section~\ref{sec:evaluations-d1}) remain the larger record for this case, and the distance rule was not run on them.
+
+\emph{Scope.} The test has three sample sizes, three laws per group and $d$, two levels of instrument strength below the strongest and normal errors. The constants 50 and 0.1 were chosen on simulated samples of the same design and are not derived; nothing here says how they behave on data. The applications of Section~\ref{sec:apps-main} were specified and run with P and are not rerun with the distance rule.
