@@ -4,7 +4,8 @@
 % Sources of truth: experiments/phase30.py (the specification), experiments/phase30/expectations.md and summary.md;
 % experiments/phase29_rules.py and experiments/phase30/exploratory.md for the samples on which the rule was chosen;
 % the heteroskedastic test: experiments/phase31.py (the specification), experiments/phase31/expectations.md and summary.md;
-% the heteroskedastic counts on earlier samples are experiments/phase31/exploratory.md.
+% the heteroskedastic counts on earlier samples are experiments/phase31/exploratory.md;
+% the application after the fact: experiments/phase32_enigh2_distance.py and experiments/phase32/summary.md.
 
 The two evaluations of Section~\ref{sec:curves} leave two failures that have one cause. On listed laws the true form is among the candidates and is not selected, because the criterion $J + p\ln n$ separates the candidates little and a search formula with fewer constants wins; and outside the formula class the verdict is positive for formulas that are far from the law, because agreement among the candidates is evidence about the candidates only. In both cases the selected formula is also far from the control-function spline that is the first step of P, an estimate that does not depend on the candidate set. This section reports a rule that uses that distance, and two tests of it on samples drawn after the rule was fixed: one where the condition of the first step holds, and one where it fails.
 
@@ -110,6 +111,17 @@ H5 & Group A: selection of P closer than the spline in at least 70\% of samples 
 
 \emph{What the rule gives up here.} Where the verdict is not positive the rule reports the spline, and in this cell the spline is the worse estimate on listed laws: the selection of P is closer to the law than the spline in 62 of 72 samples, with a median error of 0.067 against 0.177, and the rule reports the spline in 61 of the 72. Where the control-function condition fails, the distance verdict therefore protects against a wrong formula outside the class at the cost of withholding a right one inside it. A reader who doubts the control-function condition and believes the law to be on a list should use the selection of P; the verdict of P does not tell the two cases apart.
 
+\subsection{The rule on the Engel curves, after the fact}
+\label{sec:amend-app}
+
+The application of Section~\ref{sec:apps-main} was specified and run with P. We applied the distance rule to its saved candidates afterwards, with no new search; nothing in this subsection was fixed before the data were analysed, the constants 50 and 0.1 were chosen on simulated samples of at most 2{,}000 observations with independent errors, and the application has 32{,}007 households in clusters. It is a description, not a test.
+
+On all households the distance verdict is positive for one budget share of eight, food at home. The rule selects there the three-constant formula that P selected; its $J$ test does not reject ($p = 0.51$) and it is 0.076 from the first-step spline. Formula and spline agree on the expenditure elasticity at the median household (0.447 and 0.453) and differ on the effect of household size ($-0.104$ and $-0.064$). The verdict does not hold on the halves of the sample: on each half both rules select a two-constant form, which is within 0.1 of the spline (0.090 and 0.064) and is rejected by its $J$ test ($p = 0.047$ and $0.004$), so that the rule reports the spline on both, and in all 16 half-sample runs.
+
+For food away from home, the one share for which the report of P was positive, the distance rule selects the same formula and withholds the verdict: the formula is 0.159 from the spline, and none of the 81 candidates is within 0.1. The elasticity at the median household is 2.00 by the formula and 1.78 by the spline. For the other six shares no candidate both passes its $J$ test and is within 0.1 of the spline; the two rules select the same function for five shares of eight.
+
+The estimate that the rule reports for seven shares is therefore the spline, and the application gives no ground to prefer it: on the hold-out halves the spline is rejected in 11 of 16 runs, the formula of P in 12 and the formula of the distance selection in 11, and the spline's effect of household size at the median household changes sign between the halves for five shares of eight. On these data the rule narrows the claim of the paper to one formula on the whole sample and does not supply a stable estimate where it withholds one.
+
 \subsection{What the tests do not cover}
 \label{sec:amend-limits}
 
@@ -119,4 +131,4 @@ H5 & Group A: selection of P closer than the spline in at least 70\% of samples 
 
 \emph{One regressor outside the class.} The verdict is positive in 13 of 72 samples and the spline is closer than the formula in 11 of them; the earlier one-regressor evaluations (Section~\ref{sec:evaluations-d1}) remain the larger record for this case, and the distance rule was not run on them.
 
-\emph{Scope.} The first test has three sample sizes, three laws per group and $d$, two levels of instrument strength below the strongest and normal errors. The two weakest levels of Section~\ref{sec:lib-strength} are not in the test: on the earlier samples at those levels, which are not new, the distance verdict is positive in 16 of 216 samples and the formula is within 0.2 in 7 of them, where the verdict of P was positive in none. The constants 50 and 0.1 were chosen on simulated samples of the same design and are not derived; nothing here says how they behave on data. The applications of Section~\ref{sec:apps-main} were specified and run with P and are not rerun with the distance rule.
+\emph{Scope.} The first test has three sample sizes, three laws per group and $d$, two levels of instrument strength below the strongest and normal errors. The two weakest levels of Section~\ref{sec:lib-strength} are not in the test: on the earlier samples at those levels, which are not new, the distance verdict is positive in 16 of 216 samples and the formula is within 0.2 in 7 of them, where the verdict of P was positive in none. The constants 50 and 0.1 were chosen on simulated samples of the same design and are not derived; nothing here says how they behave on data. The applications were specified and run with P; the rule was applied to the Engel curves with two regressors after the fact only (Section~\ref{sec:amend-app}), and to no other application.
