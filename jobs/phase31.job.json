@@ -1,0 +1,4 @@
+{"name": "phase31 distance rule on new samples of the heteroskedastic cell",
+ "done": "experiments/phase31/logs/chain_done.txt",
+ "match": "phase31",
+ "cmd": "jobs/phase31_chain.cmd"}
