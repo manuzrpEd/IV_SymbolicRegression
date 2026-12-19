@@ -2,7 +2,7 @@ r"""Writes the sources of the anonymous review copies from the paper and the sup
 
     python paper/make_review_copies.py     # -> paper/review-anon.tex, paper/review-anon-supp.tex
 
-The copies differ from main.tex and supplement.tex in the author, the date line (which names the earlier title), the
+The copies differ from main.tex and supplement.tex in the author, the date line (which names an earlier title), the
 address of the repository, the commit hashes (the macro \commit of preamble.tex prints "commit <hash>" in the paper
 and "a public commit" in the copies), and one clause of the acknowledgements, which says that the proofs were read
 by fresh-context instances before and after the first draft. Nothing else is changed; the sections are the same files.
@@ -19,7 +19,8 @@ from pathlib import Path
 HERE = Path(__file__).parent
 URL = r"\url{https://github.com/manuzrpEd/IV_SymbolicRegression}"
 IDENTIFYING = ("sanchez", "manuzrp", "orcid", "github.com")  # compared without case
-EARLIER_TITLE = "Discovering Structural Equations"  # compared with case: the introduction uses the words in a sentence
+EARLIER_TITLES = ("Discovering Structural Equations",  # compared with case: the introduction uses the words in a sentence
+                  "Selecting Formulas for Structural Functions")
 ACK_PUBLIC = ("; two fresh-context instances read the proofs as referees before the first draft, and later rounds of "
               "fresh-context instances re-reviewed them, with their deterministic steps machine-checked in Lean.")
 ACK_REVIEW = "; the deterministic steps of the proofs are machine-checked in Lean."
@@ -53,7 +54,7 @@ if __name__ == "__main__":
     tables = {"tables/" + p.name: p.read_text(encoding="utf-8") for p in (HERE / "tables").glob("*.tex")}
     everything = {**texts, **sections, **tables}
     bad = [(n, w) for n, t in everything.items() for w in IDENTIFYING if w in t.lower()]
-    bad += [(n, EARLIER_TITLE) for n, t in everything.items() if EARLIER_TITLE in t]
+    bad += [(n, w) for n, t in everything.items() for w in EARLIER_TITLES if w in t]
     hashes = [(n, h) for n, t in everything.items() if n != "preamble.tex" for h in re.findall(r"\\code\{([0-9a-f]{7,40})\}", t)]
     review = [(n, m.group(0)) for n, t in everything.items() for m in REVIEW_WORDS.finditer(t)]
     placeholders = [n for n, t in everything.items() if PLACEHOLDER in t]

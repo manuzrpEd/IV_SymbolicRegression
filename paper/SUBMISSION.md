@@ -19,11 +19,11 @@ posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6
 
 ## 1. Metadata to paste (identical on every platform)
 
-**Title.** Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity
+**Title.** Symbolic IV: Selecting Economic Functional Forms under Endogeneity
 
-**Earlier title** (the first version, 11 October 2026). Symbolic IV: Discovering Structural Equations under Endogeneity
+**Earlier titles.** The first version, 11 October 2026, posted on SSRN and archived on Zenodo: Symbolic IV: Discovering Structural Equations under Endogeneity. Drafts of 6 to 19 December 2026, in the repository only: Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity
 
-**Supplement.** Supplement to "Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity"
+**Supplement.** Supplement to "Symbolic IV: Selecting Economic Functional Forms under Endogeneity"
 (`supplement.pdf`): remarks on the results of the paper and further theory with its proofs, the five earlier
 evaluations in full with their further analyses, a re-analysis of their records, further results of the sixth
 evaluation and its replication with independent draws, the experiments on which the method was developed, the four applications in full, and additional
@@ -32,17 +32,17 @@ belong together; how each platform takes a second file is noted in Section 6.
 
 **Author.** Manuel Sanchez, Independent researcher, manuzrp@gmail.com
 
-**Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
+**Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Under endogeneity the form of a structural function cannot be chosen by fit. We choose it by instrumental-variable moment conditions: formulas from a symbolic-regression search and a list of textbook forms are fitted by GMM, one is selected by a model-selection criterion, and a verdict says whether the forms that a guarded Anderson-Rubin statistic does not reject agree. It does not discover functional forms: selection is consistent only if a true form is a candidate, which nothing here ensures. Six simulations were each specified in a public commit before their searches ran; counts are outcomes of the sixth unless the fifth is named. When the law is a short formula, the selected formula is closer to it than a penalized sieve IV estimate in 116 of 144 runs, and a positive verdict was right (within 0.2 standard deviations of the law) in 82 of 83. When no short formula represents the law, the penalized sieve is closer in 159 of 240 runs (replication: 412 of 720); the search improves on textbook forms alone for 15 of 20 laws; and the positive verdict, given in 56 of 320 runs, was right in 43, where 80% had been expected (fifth: 301 of 347; 90% expected). Two of three primary expectations of the sixth failed, and both of the fifth. The non-rejected set is a screen, not a confidence set. On a Mexican expenditure survey the non-rejected forms agree on the food-at-home budget share at median expenditure, not on its elasticity or curvature.
+Under endogeneity the form of a structural function cannot be chosen by fit. We fit formulas from a library of economic forms, symbolic-regression searches and textbook templates by GMM under instrumental-variable moment conditions, select one by a model-selection criterion, and report whether the forms not rejected by a guarded Anderson–Rubin statistic agree; they are a screen, not a confidence set. If a true form is among the candidates, selection is consistent and elasticities converge at the parametric rate for any number of regressors; nothing ensures that one is. Two simulation studies, specified in public commits before their samples were analysed, vary the number of regressors, the sample size and the strength of the instruments. On laws that the lists contain, the selected formula is closer than sieve, kernel and minimax IV estimates at one to three regressors and nearly every sample size, and its elasticities are the most accurate throughout; a control-function spline, the procedure's first step, is closer in function below about 1,000 observations. Outside the formula class it fails and its positive verdict is uninformative. With weaker instruments the spline is closer throughout and the verdict is almost never positive. Eleven of fourteen expectations were not met. A rule chosen afterwards on those samples, which penalizes a formula's distance from the spline and gives a positive verdict only within 0.1 of it, was then tested on 792 new samples against seven expectations fixed in advance, and all were met: 168 of 171 positive verdicts went with a function within 0.2 standard deviations of the law, none was given outside the formula class with two or three regressors, and on listed laws there the verdict was positive in 38% of samples; the estimate it reports is no closer to the law than the spline. On 216 further samples where the spline's own condition fails, four of five expectations were met: all 11 positive verdicts were right and none was given outside the class, but on listed laws the verdict was positive in 15% of samples. For that case a spline extended with products of first-stage residuals and instruments, reported where a test rejects the spline's condition, met its thirteen expectations on 3,888 new samples, one of them a shortfall stated in advance: at the strength of that cell it was closer to the law than the spline in 211 of 216 samples and at half of it in 165, and on listed laws it was farther than the formula more often than closer. Six earlier one-regressor evaluations found the selected formula closer to the law than a penalized sieve IV estimate in 116 of 144 runs on short formulas and farther in 159 of 240 on other laws, where its positive verdict was right in 43 of 56 runs against at least 80% expected. In pre-specified two-regressor Engel curves on Mexican survey data, a three-constant formula passes for food at home where every textbook form fails, and the forms that pass, each at one fit, put the median household's expenditure elasticity between 0.39 and 0.46; for six of eight budget shares the selection fails its own test.
 
-**Keywords.** symbolic regression; instrumental variables; nonparametric IV; GMM model selection; weak
-identification
+**Keywords.** functional form; symbolic regression; instrumental variables; nonparametric IV; GMM model
+selection; weak identification; Engel curves
 
 **JEL codes.** C14 (semiparametric and nonparametric methods), C26 (instrumental variables), C52 (model
 evaluation, validation and selection)
 
-**Date.** This version 9 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
+**Date.** This version 19 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
 says the same date); first version 11 October 2026. **Status.** Working paper, preliminary draft.
 
 **Code and data statement.** Code, run records and replication guide at
