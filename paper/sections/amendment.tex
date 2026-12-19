@@ -5,9 +5,11 @@
 % experiments/phase29_rules.py and experiments/phase30/exploratory.md for the samples on which the rule was chosen;
 % the heteroskedastic test: experiments/phase31.py (the specification), experiments/phase31/expectations.md and summary.md;
 % the heteroskedastic counts on earlier samples are experiments/phase31/exploratory.md;
+% the extended first step: src/symiv/extcf.py, experiments/phase33/exploratory.md (exploration, used samples),
+% experiments/phase34.py (the specification), experiments/phase34/expectations.md and summary.md;
 % the application after the fact: experiments/phase32_enigh2_distance.py and experiments/phase32/summary.md.
 
-The two evaluations of Section~\ref{sec:curves} leave two failures that have one cause. On listed laws the true form is among the candidates and is not selected, because the criterion $J + p\ln n$ separates the candidates little and a search formula with fewer constants wins; and outside the formula class the verdict is positive for formulas that are far from the law, because agreement among the candidates is evidence about the candidates only. In both cases the selected formula is also far from the control-function spline that is the first step of P, an estimate that does not depend on the candidate set. This section reports a rule that uses that distance, and two tests of it on samples drawn after the rule was fixed: one where the condition of the first step holds, and one where it fails.
+The two evaluations of Section~\ref{sec:curves} leave two failures that have one cause. On listed laws the true form is among the candidates and is not selected, because the criterion $J + p\ln n$ separates the candidates little and a search formula with fewer constants wins; and outside the formula class the verdict is positive for formulas that are far from the law, because agreement among the candidates is evidence about the candidates only. In both cases the selected formula is also far from the control-function spline that is the first step of P, an estimate that does not depend on the candidate set. This section reports a rule that uses that distance, and two tests of it on samples drawn after the rule was fixed: one where the condition of the first step holds, and one where it fails. A third test concerns what to report where the verdict is withheld and that condition is rejected.
 
 \subsection{The rule and how it was chosen}
 \label{sec:amend-rule}
@@ -109,7 +111,52 @@ H5 & Group A: selection of P closer than the spline in at least 70\% of samples 
 
 \emph{The selection is level with that of P.} We expected the distance term to pull the selection toward a biased first step and to make it worse. It is closer than the selection of P in 33 samples of groups A and B and farther in 32, so the expectation is not met, and the outcome is no evidence of a gain either: on listed laws the distance selection is closer in 11 samples and farther in 14, returns the form of the law in 35 of 72 samples against 39, and has a median error of 0.078 against 0.067; for laws of the class on no list it is closer in 22 and farther in 18, with a median error of 0.241 against 0.189.
 
-\emph{What the rule gives up here.} Where the verdict is not positive the rule reports the spline, and in this cell the spline is the worse estimate on listed laws: the selection of P is closer to the law than the spline in 62 of 72 samples, with a median error of 0.067 against 0.177, and the rule reports the spline in 61 of the 72. Where the control-function condition fails, the distance verdict therefore protects against a wrong formula outside the class at the cost of withholding a right one inside it. A reader who doubts the control-function condition and believes the law to be on a list should use the selection of P; the verdict of P does not tell the two cases apart.
+\emph{What the rule gives up here.} Where the verdict is not positive the rule reports the spline, and in this cell the spline is the worse estimate on listed laws: the selection of P is closer to the law than the spline in 62 of 72 samples, with a median error of 0.067 against 0.177, and the rule reports the spline in 61 of the 72. Where the control-function condition fails, the distance verdict therefore protects against a wrong formula outside the class at the cost of withholding a right one inside it. A reader who doubts the control-function condition and believes the law to be on a list should use the selection of P; the verdict of P does not tell the two cases apart. Section~\ref{sec:amend-ext} tests an estimate to report in the place of the spline.
+
+\subsection{What to report where the verdict is withheld: an extended first step behind a test}
+\label{sec:amend-ext}
+
+\emph{The rule.} The first step regresses $y$ on a basis in the regressors and on a spline in each first-stage residual $v_j$. Let $z_k$ be the standardised instruments. The \emph{extended} first step adds to that regression the products $v_j z_k$ and $v_j (z_k^2 - 1)$, which lets the confounding depend on the instruments through terms linear and quadratic in them. The test of the control-function condition is the LM statistic of those products in the original regression, $n R^2$ of its residual on the products with the regression's design partialled out, referred to a chi-square distribution; it rejects below a $p$-value of $10^{-4}$. Where the distance verdict is positive the formula is reported, as before. Where it is not, the extended first step is reported if the test rejects, and the spline if it does not. No formula is reported that the distance verdict does not report.
+
+\emph{How it was chosen.} After the second test we searched, on the 3{,}384 samples of all the earlier runs with constants chosen on half of them and scored on the other half, for a rule that chooses what to report among the formula of P, the distance selection, the spline and the sieve. None of the rules tried was at once level with the spline in homoskedastic samples, close to the formula on listed laws under heteroskedasticity, and free of far-off formulas outside the class: outside the class the formula of P follows the sieve, so that agreement with a nonparametric estimate does not screen it. The extended first step is a different estimate, and it has the form by which the heteroskedastic cell breaks the control-function condition, an error that multiplies the first-stage shocks by a function of the instruments. It was found after the results of that cell had been read. The test below therefore includes two forms of failure for which it was not built, and nothing measured on the earlier samples is given as evidence.
+
+\emph{Design.} The rule, a design and thirteen expectations with their thresholds were committed before any sample was drawn. \emph{First-step samples}, with no search and no formula: five forms of the error, homoskedastic, heteroskedastic at half the strength of Section~\ref{sec:lib-design} and at that strength, a variance that is even in the instruments, and confounding whose sign changes with the instruments, by $n \in \{500, 1{,}000, 2{,}000\}$, $d \in \{1, 2, 3\}$, 27 laws and eight samples: 3{,}240 samples. \emph{Full samples}, with P, its searches on the unextended first step, and the distance rule: $n = 1{,}000$, nine laws per $d$ and eight samples in each of three cells, the two heteroskedastic strengths and the homoskedastic one: 648 samples. In the first-step samples the estimate scored is the extended first step where the test rejects and the spline elsewhere.
+
+All thirteen expectations were met (Table~\ref{tab:amend-ext}); one of them states a shortfall of the rule, which occurred.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The thirteen expectations of the test of the extended first step, as scored by the code committed before the samples were drawn. N: first-step samples (648 per form of the error); F: full samples at $n = 1{,}000$ (216 per cell, 72 per cell and group). ``Estimate'': in N the extended first step where the test rejects and the spline elsewhere; in F the estimate that the rule reports. Strong and half: heteroskedasticity at the strength of Section~\ref{sec:lib-design} and at half of it. Medians are of the function error. F5 is about a variant that is recorded and not proposed. F6 states a shortfall that we expected.}
+\label{tab:amend-ext}
+\begin{tabular}{@{}l p{0.52\textwidth} p{0.27\textwidth} l@{}}
+\toprule
+ & Expectation & Outcome & \\
+\midrule
+N1 & Homoskedastic: the test rejects in at most 6\% & 21/648 (3\%) & met \\
+N2 & Strong, $n \ge 1{,}000$: rejects in at least 95\% and estimate closer than the spline in at least 90\%; $n = 500$: rejects in at least 75\%; median at most 0.8 of the spline's & 432/432 and 430/432; 210/216; 0.143 against 0.219 & met \\
+N3 & Half, $n \ge 1{,}000$: rejects in at least 75\%; estimate closer in at least 70\% & 400/432; 375/432 & met \\
+N4 & Homoskedastic: estimate no farther than the spline in at least 94\% & 628/648 & met \\
+N5 & Even variance: median at most the spline's & 0.153 against 0.173 & met \\
+N6 & Sign change: estimate closer in at least 90\% & 648/648 & met \\
+\addlinespace
+F1 & Strong: estimate closer than the spline in at least 90\% & 211/216 & met \\
+F2 & Strong, group A: median at most 0.75 of the spline's; at least half of the gap between the spline and the formula of P recovered & 0.090 against 0.178; formula of P 0.090 & met \\
+F3 & Strong, group C: a formula beyond 0.2 reported in at most 5\%; median at most the spline's & 0/72; 0.139 against 0.200 & met \\
+F4 & Homoskedastic: rejects in at most 8\%; median at most that of the rule without the test plus 0.005, and at most the spline's plus 0.02 & 4/216; 0.102, 0.102 and 0.098 & met \\
+F5 & Strong, variant with the distance rule on the extended first step: its formulas within 0.2 in at least 90\% & 35/36 & met \\
+F6 & Strong, group A: estimate farther than the formula of P at least as often as closer & farther in 42, closer in 23 & occurred \\
+F7 & Half, group A: median at most the spline's & 0.086 against 0.106 & met \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Where the condition fails, the estimate is closer than the spline.} At the strength of the second test the reported estimate is closer to the law than the spline in 211 of 216 full samples, with a median error of 0.142 against 0.214. On listed laws its median equals that of the formula of P (0.090 against 0.178 for the spline); outside the class it is 0.139 against 0.200 for the spline and 0.288 for the formula of P, and no formula beyond 0.2 is reported. The distance verdict behaves as in the second test: positive in 11 of 72 samples on listed laws and nowhere else, and right in all 11; the verdict of P is positive in 15 of 72 samples outside the class and right in 2 (counts not fixed in advance). At half that strength the estimate is closer than the spline in 165 of 216 full samples and farther in 23, with medians of 0.125 against 0.140.
+
+\emph{Where the condition holds, the cost is small.} In the homoskedastic first-step samples the test rejects in 21 of 648, and in 20 of those the extended first step is the farther estimate; in the homoskedastic full samples it rejects in 4 of 216 and the median of the reported estimate is unchanged at 0.102, against 0.098 for the spline. Without the test the extended first step is farther than the spline in 587 of the 648 homoskedastic samples, so the test is needed.
+
+\emph{Forms it was not built for.} With confounding that changes sign with the instruments the spline is far from the law (median 0.381) and the estimate is closer in all 648 samples (0.157). With a variance that is even in the instruments the gain is thin: the estimate is closer in 496 samples and farther in 133, and at $n = 500$ with three regressors it is farther in 34 samples and closer in 27.
+
+\emph{What it does not do.} The estimate does not reach the formula of P where the law is in the formula class: on listed laws at the strong level it is farther than that formula in 42 samples and closer in 23, as we had expected, and for laws of the class on no list its median is 0.228 against 0.139 for the formula. It replaces a biased nonparametric estimate with a less biased one and returns no formula. At half strength and $n = 500$ the test rejects in 103 of 216 first-step samples and the estimate is closer than the spline in 71 and farther in 32; a weaker dependence was not in the design, and on exploratory draws at a fifth of the strong level the test rejected in 14 of 108 samples and the estimate was farther in 12 of them. The report follows a pre-test, and we give no account of inference after it. The variant that also applies the distance rule to the extended first step gave 35 of 36 formulas within 0.2 at the strong level and is recorded only.
 
 \subsection{The rule on the Engel curves, after the fact}
 \label{sec:amend-app}
@@ -127,7 +174,7 @@ The estimate that the rule reports for seven shares is therefore the spline, and
 
 \emph{The verdict is positive in a minority of samples.} On listed laws with two and three regressors it is positive in 34 and 20 of 72 samples; the form of the law is selected in 72 of those 144 samples and gets a positive verdict in fewer, since the true form at a few hundred observations is often farther than 0.1 from a noisy spline. For laws of the class on no list with three regressors it is positive in 3 of 72.
 
-\emph{The rule rests on the control-function condition.} The second test has one form of failure of that condition, an error whose scale depends on the instruments, at one strength and one sample size. There the verdict was right and rare, and the estimate that the rule reports was the spline in most samples, which on listed laws is farther from the law than the formula it sets aside (Section~\ref{sec:amend-het}). Other failures of the condition are not tested.
+\emph{The rule rests on the control-function condition.} Where that condition fails through an error whose scale depends on the instruments, the verdict was right and rare (Section~\ref{sec:amend-het}), and the extended first step of Section~\ref{sec:amend-ext} was a closer estimate than the spline to report beside it. That extension covers confounding that is a function of the first-stage shocks times a linear or quadratic function of the instruments; it was found on this design, tested on three such forms and on no other, and with full samples at two strengths of one form and one sample size. A failure of another kind, such as an instrument that enters the outcome directly, is outside what it was built and tested for. The extended first step was not applied to the Engel curves.
 
 \emph{One regressor outside the class.} The verdict is positive in 13 of 72 samples and the spline is closer than the formula in 11 of them; the earlier one-regressor evaluations (Section~\ref{sec:evaluations-d1}) remain the larger record for this case, and the distance rule was not run on them.
 
