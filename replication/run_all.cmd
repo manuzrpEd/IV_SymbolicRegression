@@ -25,14 +25,16 @@ rem the test of the same rule on new samples of the heteroskedastic cell, where 
 rem fails (648 new searches on 216 samples), with the scoring of its five expectations; Phase 32 the same
 rem rule applied after the fact to the saved candidates of Phase 28 (no search; not specified in advance); Phase 33
 rem an exploration on used samples of which estimate to report where the verdict of that rule is not positive (no
-rem search; not specified in advance; not evidence); Phase 34, last, the test on new samples of what it led to, the
+rem search; not specified in advance; not evidence); Phase 34 the test on new samples of what it led to, the
 rem control-function regression extended with products of first-stage residuals and instruments and reported behind
 rem a test of the control-function condition (3,240 first-step samples without search and 1,944 new searches on 648
-rem samples), with the scoring of its thirteen expectations. Phase 23 (an
+rem samples), with the scoring of its thirteen expectations; Phase 35, last, that extended first step applied
+rem after the fact, in an adapted form, to the Engel curves of Phase 28, with a calibration of its test on the
+rem design of the application (no search; not specified in advance; not a test). Phase 23 (an
 rem exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 rem Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-rem and those of Phases 24 and 26 to 34 come last. The steps of Phases 18 to 22, 24 and 26 to 34 were added after those
-rem phases were specified (after they were written, for Phases 32 and 33), and the chain was not executed with them.
+rem and those of Phases 24 and 26 to 35 come last. The steps of Phases 18 to 22, 24 and 26 to 35 were added after those
+rem phases were specified (after they were written, for Phases 32, 33 and 35), and the chain was not executed with them.
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
 rem From a terminal:                     replication\run_all.cmd
@@ -46,8 +48,9 @@ rem under one for Phase 22, about 37 for Phase 24 with 2 workers, about 1.2 for 
 rem about 75 for its run and analysis (74.4 h for the run, of which the first 22.2 with 3 workers and the other 52.2
 rem with 4, and 41 minutes for the analysis), about 11.3 for Phase 27 with 4 workers (11.2 h and 8 minutes),
 rem about 14.5 for Phase 28 with 1 worker, about 1.7 for Phase 29 with 3 workers, about 21.8 for Phase 30 with
-rem 3 workers, about 8.7 for Phase 31 with 3 workers, 95 seconds for Phase 32, about 1.0 for Phase 33 with 2 workers
-rem and about 25.2 for Phase 34 with 3 workers (REPLICATION.md, section 3.3).
+rem 3 workers, about 8.7 for Phase 31 with 3 workers, 95 seconds for Phase 32, about 1.0 for Phase 33 with 2 workers,
+rem about 25.2 for Phase 34 with 3 workers and about 25 minutes for Phase 35 with 2 workers (REPLICATION.md,
+rem section 3.3).
 rem Phases 3 and 4 can
 rem instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
@@ -494,4 +497,31 @@ rem expectations.md.
 %PY% -u experiments\phase34.py --part run --workers 3 >> %LOGS%\phase34-run.out.log 2>> %LOGS%\phase34-run.err.log
 %PY% -u experiments\phase34.py --part run --workers 3 >> %LOGS%\phase34-run.out.log 2>> %LOGS%\phase34-run.err.log
 %PY% -u experiments\phase34.py --part analysis > %LOGS%\phase34-analysis.out.log 2> %LOGS%\phase34-analysis.err.log
-echo %date% %time% phase 34 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 34 done >> %LOGS%\run_all.out.log
+
+rem Phase 35, the extended first step of Phase 34 on the Engel curves with two regressors (Phase 28), after the
+rem fact and in an adapted form. POST HOC: nothing in it was specified before the data were analysed, and it is a
+rem description, not a test. No step runs a search and none needs Julia. It reads the ENIGH file of Phase 28,
+rem phase28\runs.jsonl and phase32\records.jsonl, so it comes after Phases 28 and 32; it imports
+rem phase32_enigh2_distance.py (and through it phase28_enigh2.py and phase25_common.py), phase29_candidates.py,
+rem src\symiv\extcf.py and selection2.py, and its toy design the generator of tests\test_multi_exog.py.
+rem phase35-check writes, for each of the 24 runs, whether the rule of Phase 34 can be applied as it is (it cannot:
+rem household size is exogenous and its first-stage residual is rounding noise) and no value of the test
+rem (phase35\check.jsonl; not timed). phase35-null is the calibration of the adapted test where the
+rem control-function condition holds: 1,200 draws on the regressors, instruments and sampling units of the
+rem application, with outcomes generated from the first-step fit of each run (phase35\null.jsonl and null.md,
+rem which states the rule by which the application is read; 3,010 s summed over the draws, about 25 minutes with 2
+rem workers; the wall time was not recorded). phase35-toy runs 320 samples of a toy design in which the condition
+rem holds exactly and writes null.md again (phase35\toy.jsonl; not timed). phase35-records applies the adapted
+rem test and estimate to the 24 runs (phase35\records.jsonl; 52 s as summed over the records); the script
+rem refuses this part without --adapted. The four skip what has a record. phase35-report, which comes after
+rem phase35-null because it reads the rate of rejections of the calibration, writes phase35\summary.md. In the
+rem committed history the first three steps and their records were committed before the fourth was run; a rerun
+rem cannot reproduce that order. The paragraphs of the paper (Sections 7.4 to 7.6) are set by hand from summary.md
+rem and null.md.
+%PY% -u experiments\phase35_enigh2_extcf.py --part check >> %LOGS%\phase35-check.out.log 2>> %LOGS%\phase35-check.err.log
+%PY% -u experiments\phase35_enigh2_extcf.py --part null --workers 2 >> %LOGS%\phase35-null.out.log 2>> %LOGS%\phase35-null.err.log
+%PY% -u experiments\phase35_enigh2_extcf.py --part toy >> %LOGS%\phase35-toy.out.log 2>> %LOGS%\phase35-toy.err.log
+%PY% -u experiments\phase35_enigh2_extcf.py --part records --adapted >> %LOGS%\phase35-records.out.log 2>> %LOGS%\phase35-records.err.log
+%PY% -u experiments\phase35_enigh2_extcf.py --part report > %LOGS%\phase35-report.out.log 2> %LOGS%\phase35-report.err.log
+echo %date% %time% phase 35 done; all done >> %LOGS%\run_all.out.log
