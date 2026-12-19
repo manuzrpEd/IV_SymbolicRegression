@@ -22,12 +22,17 @@
 # advance); Phase 30 the test on new samples of the selection rule and the verdict that use the distance from
 # the first step (2,376 new searches on 792 samples), with the scoring of its seven expectations; Phase 31
 # the test of the same rule on new samples of the heteroskedastic cell, where the control-function condition
-# fails (648 new searches on 216 samples), with the scoring of its five expectations; Phase 32, last, the same
-# rule applied after the fact to the saved candidates of Phase 28 (no search; not specified in advance). Phase 23 (an
+# fails (648 new searches on 216 samples), with the scoring of its five expectations; Phase 32 the same
+# rule applied after the fact to the saved candidates of Phase 28 (no search; not specified in advance); Phase 33
+# an exploration on used samples of which estimate to report where the verdict of that rule is not positive (no
+# search; not specified in advance; not evidence); Phase 34, last, the test on new samples of what it led to, the
+# control-function regression extended with products of first-stage residuals and instruments and reported behind
+# a test of the control-function condition (3,240 first-step samples without search and 1,944 new searches on 648
+# samples), with the scoring of its thirteen expectations. Phase 23 (an
 # exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 # Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-# and those of Phases 24 and 26 to 32 come last. The steps of Phases 18 to 22, 24 and 26 to 32 were added after those
-# phases were specified, and the chain was not executed with them.
+# and those of Phases 24 and 26 to 34 come last. The steps of Phases 18 to 22, 24 and 26 to 34 were added after those
+# phases were specified (after they were written, for Phases 32 and 33), and the chain was not executed with them.
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
@@ -40,7 +45,8 @@
 # about 75 for its run and analysis (74.4 h for the run, of which the first 22.2 with 3 workers and the other 52.2
 # with 4, and 41 minutes for the analysis), about 11.3 for Phase 27 with 4 workers (11.2 h and 8 minutes),
 # about 14.5 for Phase 28 with 1 worker, about 1.7 for Phase 29 with 3 workers, about 21.8 for Phase 30 with
-# 3 workers, about 8.7 for Phase 31 with 3 workers and 95 seconds for Phase 32 (REPLICATION.md, section 3.3).
+# 3 workers, about 8.7 for Phase 31 with 3 workers, 95 seconds for Phase 32, about 1.0 for Phase 33 with 2 workers
+# and about 25.2 for Phase 34 with 3 workers (REPLICATION.md, section 3.3).
 # Phases 3 and 4 can
 # instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
@@ -454,4 +460,48 @@ log "phase 31 done"
 # phase32-report writes phase32/summary.md from those records only.
 step phase32-records       experiments/phase32_enigh2_distance.py --part records
 step phase32-report        experiments/phase32_enigh2_distance.py --part report
-log "phase 32 done; all done"
+log "phase 32 done"
+
+# Phase 33, which estimate to report where the distance verdict is not positive. EXPLORATORY: nothing in it was
+# specified in advance, its samples are the used ones of Phases 26, 27, 30 and 31, and nothing it writes is
+# evidence. No step runs a search. It reads phase26/laws.json and the candidate records of Phases 29, 30 and 31
+# (phase29/candidates.jsonl or its gzip copy), so it comes after them. phase33-diag draws each of the 3,384
+# samples again from its seed, refits the first step and the sieve, checks them against the candidate record and
+# writes the diagnostics and the extended control functions to phase33/diag.jsonl (about 50 minutes with 2
+# workers); phase33-lm2 adds the statistic LM2 (phase33/lm2.jsonl; about 12 minutes); phase33-nonpar draws 756
+# exploratory samples of its own, first step only (phase33/nonpar.jsonl; not timed). The three skip the samples
+# that have a record. phase33-rules, which must come last, chooses the constants of 21 rules on the samples of
+# even seed index, scores them on the odd ones and writes every rule tried to phase33/exploratory.md (not timed).
+step phase33-diag          experiments/phase33_explore.py --part diag --workers 2
+step phase33-lm2           experiments/phase33_explore.py --part lm2 --workers 2
+step phase33-nonpar        experiments/phase33_explore.py --part nonpar --workers 2
+step phase33-rules         experiments/phase33_explore.py --part rules
+log "phase 33 done"
+
+# Phase 34, the test on new samples of the extended control function reported behind the test LM2 (the rule R3 of
+# src/symiv/extcf.py, which the exploration of Phase 33 led to). Its specification is the docstring of
+# phase34.py, which imports phase31.py (and through it phase30.py, phase26.py, phase27.py and
+# phase29_candidates.py) and phase33_explore.py; it reads phase26/laws.json and, for phase34-exploratory, the
+# candidate records of Phases 29, 30 and 31 and phase33/diag.jsonl and lm2.jsonl, so it comes after Phase 33.
+# phase34-exploratory draws 810 exploratory samples (first step only) and writes the expectation functions on
+# them and on the used candidate records (phase34/exploratory.md, exploratory_N.jsonl; not evidence).
+# phase34-check draws the 4,536 samples and fresh samples of the design and fails if two share an array, if one
+# shares an array with a sample of Phases 26, 27, 30 or 31 or with an exploratory draw of Phases 33 and 34, or if
+# the error of a form is not what the form says (it writes phase34/draws_check.md; about 57 s). phase34-runN is
+# Part N: 3,240 first-step samples under five forms of the error, no formula and no search (488 s with 3 workers;
+# a sample with a record is skipped). phase34-run is Part F: 1,944 new searches on 648 samples in three cells and,
+# for each sample, the scoring and report of Phase 26, its analysis, the candidate record of Phase 29 and its
+# extension with LM2 and the extended control function, in one worker (25.0 h of wall time in one pass with 3
+# workers as logged in phase34/logs/run.log; 72.5 worker-hours summed over the run records); each front is
+# saved in phase34/search_cache as it ends, and a resumed run skips the samples that have a candidate record.
+# The second phase34-run does nothing when every sample is done; the job chain of the phase repeats the run in
+# the same way. phase34-analysis computes the reported estimates and the thirteen expectations from partN.jsonl
+# and candidates.jsonl (summary.md, expectations.md). The table of the paper (Section 7.4) is set by hand from
+# expectations.md.
+step phase34-exploratory   experiments/phase34.py --part exploratory
+step phase34-check         experiments/phase34.py --part check
+step phase34-runN          experiments/phase34.py --part runN --workers 3
+step phase34-run           experiments/phase34.py --part run --workers 3
+step phase34-run           experiments/phase34.py --part run --workers 3
+step phase34-analysis      experiments/phase34.py --part analysis
+log "phase 34 done; all done"
