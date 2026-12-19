@@ -1,0 +1,3 @@
+tables: 6443 lines -> C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\experiments\phase36\listfirst\exploratory.md; 213 s
+best list-first (cf): TL-JD(a,t) at a=0.01, t=0.15
+best list-first (r3): LF-JDx>Q4(a,t) at a=0.9, t=0.2
