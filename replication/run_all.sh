@@ -381,6 +381,7 @@ step phase27-report        experiments/phase27.py --part report
 step phase27-figures       experiments/phase27.py --part figures
 step phase27-expectations  experiments/phase27.py --part expectations
 step phase26-tables        experiments/phase26_tables.py
+step phase36-arms-table    experiments/phase36_arms_table.py
 log "phase 27 done"
 
 # Phase 28, the Engel curves with two regressors on ENIGH 2022 (data/enigh2022.csv, fetched above). It runs the code

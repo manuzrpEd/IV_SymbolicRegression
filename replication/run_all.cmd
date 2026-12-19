@@ -371,6 +371,7 @@ rem tables of Phases 26 and 27 (paper\tables\curves_*.tex, curve_pi.tex, supp_cu
 %PY% -u experiments\phase27.py --part figures > %LOGS%\phase27-figures.out.log 2> %LOGS%\phase27-figures.err.log
 %PY% -u experiments\phase27.py --part expectations > %LOGS%\phase27-expectations.out.log 2> %LOGS%\phase27-expectations.err.log
 %PY% -u experiments\phase26_tables.py > %LOGS%\phase26-tables.out.log 2> %LOGS%\phase26-tables.err.log
+%PY% -u experiments\phase36_arms_table.py > %LOGS%\phase36-arms-table.out.log 2> %LOGS%\phase36-arms-table.err.log
 echo %date% %time% phase 27 done >> %LOGS%\run_all.out.log
 
 rem Phase 28, the Engel curves with two regressors on ENIGH 2022 (data\enigh2022.csv, fetched above). It runs the code
