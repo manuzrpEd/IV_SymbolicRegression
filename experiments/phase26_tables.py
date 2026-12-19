@@ -275,7 +275,8 @@ def table_expectations(trial: bool, out: Path) -> None:
     word = {"MET": "met", "NOT MET": r"\textbf{not met}", "no verdict": "no verdict"}
     L = [r"\begin{table}[tbp]", r"\centering\footnotesize",
          r"\caption{The expectations of the two evaluations, shortened (the supplement quotes them in full), with the outcome that the code "
-         r"of each specification computes from its records and, for an expectation not met, the parts that fail, as that code states them. "
+         r"of each specification computes from its records and, for an expectation not met, the parts that fail, as that code states them: "
+         r"each is printed as the condition that was expected, followed by the values found, which do not satisfy it. "
          r"E1--E8: the evaluation over $d$ and $n$; W1--W6: the evaluation over the strength of the instruments, without its point $\pi = 1$.}",
          r"\label{tab:curves-expectations}",
          r"\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{8.6cm}l>{\raggedright\arraybackslash}p{4.4cm}@{}}", r"\toprule",
