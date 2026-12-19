@@ -1,0 +1,4 @@
+{"name": "phase36 split-sample intervals on used samples (exploratory), blocks 1 to 5",
+ "done": "experiments/phase36/inference/logs/chain_done.txt",
+ "match": "phase36_inference.py --part run",
+ "cmd": "jobs/phase36_inference_chain.cmd"}
