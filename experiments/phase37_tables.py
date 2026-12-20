@@ -1,13 +1,14 @@
 """The tables of the paper on Phase 37, from its records: paper/tables/new_*.tex. Written before any sample of the design was
 drawn; it uses the functions of `experiments/phase37.py` and adds no statistic of its own.
 
-    python experiments/phase37_tables.py [--trial]     # --trial writes to paper/tables/trial/, a test of the code
+    python experiments/phase37_tables.py [--trial | --laws]     # --trial writes to paper/tables/trial/, a test of the code
 
   new_main           by group and cell: formulas reported, of which within 0.2 and of the true form; median function error of
                      the procedure, the spline and the true form; samples in which it is closer / farther than the spline
   new_rivals         median function and elasticity error of every estimator by group and number of regressors
   new_coverage       coverage and length of the two intervals over the reported formulas, and the rejections of the true form
   new_expectations   the ten expectations with their parts and outcomes
+  supp_new_laws      the 54 laws, and the draws rejected with the reasons (from phase37/laws_d*.json; `--laws` writes this one only)
 """
 from __future__ import annotations
 
@@ -18,6 +19,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import phase37 as P  # noqa: E402  (first: it sets the thread variables)
 
 import argparse  # noqa: E402
+import json  # noqa: E402
+import re  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import numpy as np  # noqa: E402
@@ -111,10 +114,57 @@ def expectations_table(R) -> str:
                  ["& Statement and result & Part & Outcome \\\\"], body, "\\footnotesize")
 
 
+def code(expr: str) -> str:
+    """A law as code, constants of more than three decimals rounded to three, with places to break the line."""
+    e = re.sub(r"\d+\.\d{4,}", lambda m: f"{float(m.group()):.3f}", expr).replace("+ -", "- ").replace("**", "^")
+    e = re.sub(r"\b(\d+\.\d*?[1-9])0+\b", r"\1", e)
+    return "\\code{" + e.replace("_", "\\_").replace("^", "\\^{}") + "}"
+
+
+def laws_table(parts: dict[int, dict]) -> str:
+    """`parts`: {d: the contents of phase37/laws_d{d}.json}."""
+    body = []
+    for d, p in parts.items():
+        body += (["\\addlinespace"] if body else []) + [f"\\multicolumn{{3}}{{@{{}}l}}{{\\emph{{$d = {d}$}}}} \\\\"]
+        for l in p["laws"]:
+            origin = l["form"].replace("template:", "template, ").replace("_", "\\_") if l["group"] == "A" else "random formula" if l["group"] == "B" else l["family"]
+            body.append(f"\\code{{{l['name']}}} & {origin} & {code(l['expr'])} \\\\")
+    return table("new-laws", "The 54 laws of the evaluation, as code. a: listed, with the library form or the template from which the law was drawn; b: random formulas on no list; c: outside the class, with the kind of irregularity. "
+                 "Constants are rounded to three decimals for display.", "@{}ll>{\\raggedright\\arraybackslash}p{11.5cm}@{}", ["Name & Origin & Law \\\\"], body, "\\scriptsize")
+
+
+def rejected_table(parts: dict[int, dict]) -> str:
+    """The draws that the generator tested for groups A and B, by outcome."""
+    label = {"form of an earlier law": "form of an earlier law", "on a list": "a listed form reproduces it", "scale": "standard deviation out of range", "tail": "heavy tail", "affine": "nearly linear",
+             "constants not identified": "constants not locally identified", "not finite": "not finite", "a regressor does not matter": "a regressor does not matter", "regressors": "not all regressors appear", "kept": "kept"}
+    cols = [(g, d, {k: v for k, v in p["reasons"][g].items() if k != "generator"}) for g in ("A", "B") for d, p in parts.items()]
+    unknown = {k for *_, r in cols for k in r} - set(label)
+    if unknown:
+        raise SystemExit(f"outcomes without a label: {unknown}")
+    body = [f"{t} & " + " & ".join(str(r.get(k, 0)) for *_, r in cols) + " \\\\" for k, t in label.items() if any(k in r for *_, r in cols)]
+    body += ["\\midrule", "Draws tested & " + " & ".join(str(sum(r.values())) for *_, r in cols) + " \\\\"]
+    n = len(parts)
+    head = [f"& \\multicolumn{{{n}}}{{c}}{{Listed laws}} & \\multicolumn{{{n}}}{{c}}{{Random formulas}} \\\\", f"\\cmidrule(lr){{2-{n + 1}}}\\cmidrule(lr){{{n + 2}-{2 * n + 1}}}", "Outcome of the draw & " + " & ".join(f"$d = {d}$" for _, d, _ in cols) + " \\\\"]
+    return table("new-draws", "The draws of the generator of the laws, by outcome. The random formulas had first passed the screens of the generator of an earlier evaluation.", "@{}l" + "r" * (2 * n) + "@{}", head, body)
+
+
+def write_laws(trial: bool) -> None:
+    parts = {d: json.loads(f.read_text(encoding="utf-8")) for d in P.DS if (f := Path(__file__).parent / "phase37" / f"laws_d{d}.json").exists()}
+    if len(parts) < len(P.DS) and not trial:
+        raise SystemExit("not all laws are drawn")
+    out = Path(__file__).parents[1] / "paper" / "tables" / ("trial" if trial else "") / "supp_new_laws.tex"
+    out.write_text("% Written by experiments/phase37_tables.py\n" + laws_table(parts) + "\n" + rejected_table(parts), encoding="utf-8")
+    print(out)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--trial", action="store_true")
+    ap.add_argument("--laws", action="store_true", help="the tables of the laws only")
     a = ap.parse_args()
+    write_laws(a.trial)
+    if a.laws:
+        raise SystemExit
     P.configure()
     R = P.load(a.trial)
     if not a.trial and len(R) != len(P.units()):

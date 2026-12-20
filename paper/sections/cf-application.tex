@@ -1,0 +1,25 @@
+\section{Application: Engel curves with expenditure and household size}
+\label{sec:cf-app}
+
+An Engel curve gives the share of a good in a household's budget as a function of its expenditure. Two derivatives matter: the expenditure elasticity, and the effect of household size at fixed expenditure per head, which measures economies of scale in consumption \citep{deatonpaxson1998}. Total expenditure is endogenous, because it is chosen together with its composition, and the standard instrument is income \citep{bck2007}. We take the procedure to Mexico's household survey of 2022 \citep{enigh2022}.
+
+\paragraph{Data.} The sample is the 32{,}007 nuclear households with a head aged 25 to 55, wage income and monetary expenditure. The outcomes are the shares of eight categories in quarterly monetary expenditure. The regressors are expenditure per head $e$, in tens of thousands of pesos, endogenous, and household size $h$, exogenous; the instruments are wages per head and $h$, whose eleven values enter as dummies ($K = 36$). Tests and intervals are clustered by the 9{,}003 primary sampling units. The control function has a spline for $e$ only.
+
+This application is \emph{post hoc}. The sample, the variables, the instruments and the searches were fixed in advance for an earlier version of the procedure, and the results of that version had been read when the present one was built, on simulated data. Nothing below tests the procedure; it shows what it returns on survey data.
+
+\paragraph{One share of eight has a formula.} Table~\ref{tab:app-main} gives the selected formulas and the two tests. For food away from home neither test rejects ($p = 0.11$ and $0.13$), and the formula is
+\begin{equation}
+w = \frac{0.139}{\max\{\max(2.734,\ e + \log h)/e,\ \log h\}}.
+\label{eq:app-away}
+\end{equation}
+It has two constants. At low expenditure the share is proportional to expenditure per head, so the elasticity is exactly 2 and household size has no effect. In a household of four this holds up to 13{,}500 pesos per head, where the share is 7\% of the budget; it then rises more slowly, to a ceiling of 10\%. The median household, with 9{,}300 pesos per head and four members, is on the first part. Every textbook form is rejected by both tests, and the best of them, the Working--Leser form with an interaction, has a BIC larger by 124. Because the formula has a kink, its elasticity at a point is the elasticity of one branch: the first step, which is smooth, gives 1.78 at the median household. Averaged over the interior they are closer, 1.88 and 1.93. The share is zero for 55\% of the households, so the curve describes a mean over those who eat out and those who do not. \textbf{[INTERVALS: TO BE WRITTEN]}
+
+\paragraph{Seven have none.} For the other seven shares both tests reject the selected formula, and the procedure reports the spline. Two readings are possible. With 32{,}007 households a test finds differences that do not matter: \textbf{[SIZE OF THE MISFIT: TO BE WRITTEN]}. But the second test does not use the spline. It says that the formula violates the moment conditions of the instruments, as would happen if wages had an effect of their own on the composition of spending, through meals, clothing or transport that go with work. And three of these shares, public transport, vehicle fuel and leisure, are zero for 39 to 59\% of the households, so that a single function with an additive error need not exist.
+
+\paragraph{Food at home.} The largest share shows what is lost and what is not. The selected formula,
+\[
+w = \frac{h^{-0.455}}{e + (e + h - 0.875)^{-0.338}},
+\]
+has three constants and a BIC smaller by 81 than that of the best textbook form, the translog with six, and by 130 than that of the Working--Leser form. Both tests reject it ($p < 0.001$ and $p = 0.02$), so it is not reported. Its elasticity at the median household is 0.43 and that of the first step 0.45; averaged over the interior they are 0.445 and 0.440. Food at home is a necessity with an elasticity a little below one half, whichever estimate is used. \textbf{[EFFECT OF ONE MORE MEMBER: TO BE WRITTEN]}
+
+\paragraph{Half samples.} The procedure was also run on each of two random halves of the sampling units. With half the data three of the sixteen formulas are reported, for food away from home, clothing and energy, each on the same half. The formula for food away from home on that half is the one in~\eqref{eq:app-away}. The Anderson--Rubin test of an estimate from one half on the moments of the other rejects 13 of the 16 formulas, 11 of the 16 splines and all three of the formulas that are reported, though two of these only narrowly (46.5 and 46.0 against a critical value of 45.0). Most estimates of these curves, with a form or without one, therefore do not satisfy the moment conditions in new data, which points to the instrument and not to the choice of a form.
