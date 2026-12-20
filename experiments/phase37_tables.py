@@ -8,6 +8,7 @@ drawn; it uses the functions of `experiments/phase37.py` and adds no statistic o
   new_rivals         median function and elasticity error of every estimator by group and number of regressors
   new_coverage       coverage and length of the two intervals over the reported formulas, and the rejections of the true form
   new_expectations   the ten expectations with their parts and outcomes
+  supp_new_bylaw     the same for each law, over the five cells where the control-function condition holds, and the formulas reported where it fails
   supp_new_laws      the 54 laws, and the draws rejected with the reasons (from phase37/laws_d*.json; `--laws` writes this one only)
 """
 from __future__ import annotations
@@ -114,6 +115,24 @@ def expectations_table(R) -> str:
                  ["& Statement and result & Part & Outcome \\\\"], body, "\\footnotesize")
 
 
+def bylaw_table(R) -> str:
+    by: dict = {}
+    for r in R:
+        by.setdefault((r["d"], r["law"], r["group"]), []).append(r)
+    body = []
+    for d in P.DS:
+        body += (["\\addlinespace"] if body else []) + [f"\\multicolumn{{10}}{{@{{}}l}}{{\\emph{{$d = {d}$}}}} \\\\"]
+        for (_, law, g), v in sorted((k, v) for k, v in by.items() if k[0] == d):
+            h, f = P.sub(v), P.sub(v, cells=("hfs",))
+            rep, bad = [r for r in h if r["reported"]], [r for r in f if r["reported"]]
+            within = lambda x: sum(r["E"]["sel"]["error"] <= P.WITHIN for r in x)  # noqa: E731
+            a, b, _ = P.closer(h, "F", "cf")
+            body.append(f"\\code{{{law}}} & {len(h)} & {sum(bool(r['exact']) for r in h) if g != 'C' else '--'} & {len(rep)} & {within(rep)} & {num(P.med(h, 'F'))} & {num(P.med(h, 'cf'))} & {a} / {b} & {len(bad)} of {len(f)} & {within(bad)} \\\\")
+    head = ["& \\multicolumn{7}{c}{Condition holds (five designs)} & \\multicolumn{2}{c}{Condition fails} \\\\", "\\cmidrule(lr){2-8}\\cmidrule(lr){9-10}",
+            "Law & Samples & \\makecell{True form\\\\selected} & \\makecell{Formula\\\\reported} & \\makecell{Within\\\\0.2} & \\makecell{Error,\\\\procedure} & \\makecell{Error,\\\\spline} & \\makecell{Closer /\\\\farther} & \\makecell{Formula\\\\reported} & \\makecell{Within\\\\0.2} \\\\"]
+    return table("new-bylaw", "The procedure by law. Errors: medians of the function error. Closer / farther: samples in which the procedure is closer to the law than the spline, and farther.", "@{}lrrrrrrrrr@{}", head, body, "\\scriptsize")
+
+
 def code(expr: str) -> str:
     """A law as code, constants of more than three decimals rounded to three, with places to break the line."""
     e = re.sub(r"\d+\.\d{4,}", lambda m: f"{float(m.group()):.3f}", expr).replace("+ -", "- ").replace("**", "^")
@@ -171,6 +190,6 @@ if __name__ == "__main__":
         raise SystemExit(f"{len(R)} of {len(P.units())} samples have their records: no table is written from an incomplete run")
     out = Path(__file__).parents[1] / "paper" / "tables" / ("trial" if a.trial else "")
     out.mkdir(exist_ok=True)
-    for name, make in (("new_main", main_table), ("new_rivals", rivals_table), ("new_coverage", coverage_table), ("new_expectations", expectations_table)):
+    for name, make in (("new_main", main_table), ("new_rivals", rivals_table), ("new_coverage", coverage_table), ("new_expectations", expectations_table), ("supp_new_bylaw", bylaw_table)):
         (out / f"{name}.tex").write_text(f"% Written by experiments/phase37_tables.py{' --trial: TRIAL SEEDS, NOT EVIDENCE' if a.trial else ''}\n" + make(R), encoding="utf-8")
         print(out / f"{name}.tex")
