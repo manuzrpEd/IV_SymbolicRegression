@@ -28,13 +28,15 @@ rem an exploration on used samples of which estimate to report where the verdict
 rem search; not specified in advance; not evidence); Phase 34 the test on new samples of what it led to, the
 rem control-function regression extended with products of first-stage residuals and instruments and reported behind
 rem a test of the control-function condition (3,240 first-step samples without search and 1,944 new searches on 648
-rem samples), with the scoring of its thirteen expectations; Phase 35, last, that extended first step applied
+rem samples), with the scoring of its thirteen expectations; Phase 35 that extended first step applied
 rem after the fact, in an adapted form, to the Engel curves of Phase 28, with a calibration of its test on the
-rem design of the application (no search; not specified in advance; not a test). Phase 23 (an
+rem design of the application (no search; not specified in advance; not a test); Phase 36, last, explorations on
+rem used samples of rules that try the listed forms first, of the strength of the instruments in conventional
+rem units and of intervals after the selection (no search; not specified in advance; not evidence). Phase 23 (an
 rem exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 rem Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-rem and those of Phases 24 and 26 to 35 come last. The steps of Phases 18 to 22, 24 and 26 to 35 were added after those
-rem phases were specified (after they were written, for Phases 32, 33 and 35), and the chain was not executed with them.
+rem and those of Phases 24 and 26 to 36 come last. The steps of Phases 18 to 22, 24 and 26 to 36 were added after those
+rem phases were specified (after they were written, for Phases 32, 33, 35 and 36), and the chain was not executed with them.
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
 rem From a terminal:                     replication\run_all.cmd
@@ -49,7 +51,8 @@ rem about 75 for its run and analysis (74.4 h for the run, of which the first 22
 rem with 4, and 41 minutes for the analysis), about 11.3 for Phase 27 with 4 workers (11.2 h and 8 minutes),
 rem about 14.5 for Phase 28 with 1 worker, about 1.7 for Phase 29 with 3 workers, about 21.8 for Phase 30 with
 rem 3 workers, about 8.7 for Phase 31 with 3 workers, 95 seconds for Phase 32, about 1.0 for Phase 33 with 2 workers,
-rem about 25.2 for Phase 34 with 3 workers and about 25 minutes for Phase 35 with 2 workers (REPLICATION.md,
+rem about 25.2 for Phase 34 with 3 workers, about 25 minutes for Phase 35 with 2 workers, and 7,450 seconds with 2
+rem workers and 1,402 with one for the two long steps of Phase 36 (REPLICATION.md,
 rem section 3.3).
 rem Phases 3 and 4 can
 rem instead be run as two shards side by side
@@ -525,4 +528,41 @@ rem and null.md.
 %PY% -u experiments\phase35_enigh2_extcf.py --part toy >> %LOGS%\phase35-toy.out.log 2>> %LOGS%\phase35-toy.err.log
 %PY% -u experiments\phase35_enigh2_extcf.py --part records --adapted >> %LOGS%\phase35-records.out.log 2>> %LOGS%\phase35-records.err.log
 %PY% -u experiments\phase35_enigh2_extcf.py --part report > %LOGS%\phase35-report.out.log 2> %LOGS%\phase35-report.err.log
-echo %date% %time% phase 35 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 35 done >> %LOGS%\run_all.out.log
+
+rem Phase 36, explorations on used samples: the strength of the instruments in conventional units, rules that try the
+rem listed forms before the searches, and intervals for an elasticity after the selection of a form. EXPLORATORY: every
+rem sample of the evaluations used here had been read before, nothing was specified in advance and nothing these steps
+rem write is evidence. No step runs a search and none needs Julia. They read the candidate records of Phases 29, 30, 31
+rem and 34, the analysis records of Phases 26, 27, 30, 31 and 34, the diagnostics of Phase 33 and, for phase36-onereg,
+rem arms.jsonl and analysis.jsonl of Phases 17, 18 and 24, so they come after all of those; phase36-enigh reads the
+rem ENIGH file of Phase 28. The records are in the subfolders listfirst, strength and inference of experiments\phase36:
+rem clear_results.py does not see them and they have no checksum, so move them aside by hand to start from scratch.
+rem phase36-strength-run draws the 4,032 samples again from their seeds and computes their first-stage statistics
+rem (not timed); phase36-enigh does it for the application; phase36-strength-report writes strength.md and cells.jsonl,
+rem and phase36-strength-table the supplement's Table S101 (paper\tables\supp_strength.tex). phase36-load reads the
+rem candidate records into listfirst\cache.pkl, a derived file that git ignores and that has to be deleted when those
+rem records change; phase36-pairs compares the formulas of the pooled and of the listed selection (77 s);
+rem phase36-onereg applies the distance rule to the saved candidates of Phases 17, 18 and 24 (1,402 s); phase36-tables
+rem writes rules.jsonl and exploratory.md (213 s). phase36-verify checks the standard errors of the intervals on 200
+rem new draws of each of five configurations (127 s; the script's own default is 300); phase36-inference-run selects a
+rem form on one half of each of 168 samples and estimates it on the other (7,450 s with 2 workers) and reads the plain
+rem file phase29\candidates.jsonl of phase29-records; phase36-pseudo computes where the wrong forms converge (172 s),
+rem phase36-boot a bootstrap of the spline on nine samples (296 s), phase36-flags checks the true-form flags again, and
+rem phase36-inference-report writes results.md. The paper's Table 2, the arms of Phase 26, is written with the tables of
+rem Phases 26 and 27 above. The steps that write one line per sample skip what has a record.
+%PY% -u experiments\phase36_strength.py --part run >> %LOGS%\phase36-strength-run.out.log 2>> %LOGS%\phase36-strength-run.err.log
+%PY% -u experiments\phase36_strength.py --part enigh >> %LOGS%\phase36-enigh.out.log 2>> %LOGS%\phase36-enigh.err.log
+%PY% -u experiments\phase36_strength.py --part report > %LOGS%\phase36-strength-report.out.log 2> %LOGS%\phase36-strength-report.err.log
+%PY% -u experiments\phase36_strength_table.py > %LOGS%\phase36-strength-table.out.log 2> %LOGS%\phase36-strength-table.err.log
+%PY% -u experiments\phase36_listfirst.py --part load > %LOGS%\phase36-load.out.log 2> %LOGS%\phase36-load.err.log
+%PY% -u experiments\phase36_listfirst.py --part pairs >> %LOGS%\phase36-pairs.out.log 2>> %LOGS%\phase36-pairs.err.log
+%PY% -u experiments\phase36_listfirst.py --part onereg >> %LOGS%\phase36-onereg.out.log 2>> %LOGS%\phase36-onereg.err.log
+%PY% -u experiments\phase36_listfirst.py --part tables > %LOGS%\phase36-tables.out.log 2> %LOGS%\phase36-tables.err.log
+%PY% -u experiments\phase36_inference.py --part verify --reps 200 >> %LOGS%\phase36-verify.out.log 2>> %LOGS%\phase36-verify.err.log
+%PY% -u experiments\phase36_inference.py --part run --workers 2 --blocks 5 >> %LOGS%\phase36-inference-run.out.log 2>> %LOGS%\phase36-inference-run.err.log
+%PY% -u experiments\phase36_inference.py --part pseudo >> %LOGS%\phase36-pseudo.out.log 2>> %LOGS%\phase36-pseudo.err.log
+%PY% -u experiments\phase36_inference.py --part boot >> %LOGS%\phase36-boot.out.log 2>> %LOGS%\phase36-boot.err.log
+%PY% -u experiments\phase36_inference.py --part flags >> %LOGS%\phase36-flags.out.log 2>> %LOGS%\phase36-flags.err.log
+%PY% -u experiments\phase36_inference.py --part report > %LOGS%\phase36-inference-report.out.log 2> %LOGS%\phase36-inference-report.err.log
+echo %date% %time% phase 36 done; all done >> %LOGS%\run_all.out.log

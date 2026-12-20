@@ -28,13 +28,15 @@
 # search; not specified in advance; not evidence); Phase 34 the test on new samples of what it led to, the
 # control-function regression extended with products of first-stage residuals and instruments and reported behind
 # a test of the control-function condition (3,240 first-step samples without search and 1,944 new searches on 648
-# samples), with the scoring of its thirteen expectations; Phase 35, last, that extended first step applied
+# samples), with the scoring of its thirteen expectations; Phase 35 that extended first step applied
 # after the fact, in an adapted form, to the Engel curves of Phase 28, with a calibration of its test on the
-# design of the application (no search; not specified in advance; not a test). Phase 23 (an
+# design of the application (no search; not specified in advance; not a test); Phase 36, last, explorations on
+# used samples of rules that try the listed forms first, of the strength of the instruments in conventional
+# units and of intervals after the selection (no search; not specified in advance; not evidence). Phase 23 (an
 # exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 # Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-# and those of Phases 24 and 26 to 35 come last. The steps of Phases 18 to 22, 24 and 26 to 35 were added after those
-# phases were specified (after they were written, for Phases 32, 33 and 35), and the chain was not executed with them.
+# and those of Phases 24 and 26 to 36 come last. The steps of Phases 18 to 22, 24 and 26 to 36 were added after those
+# phases were specified (after they were written, for Phases 32, 33, 35 and 36), and the chain was not executed with them.
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
 # From a terminal:                     bash replication/run_all.sh
@@ -48,7 +50,8 @@
 # with 4, and 41 minutes for the analysis), about 11.3 for Phase 27 with 4 workers (11.2 h and 8 minutes),
 # about 14.5 for Phase 28 with 1 worker, about 1.7 for Phase 29 with 3 workers, about 21.8 for Phase 30 with
 # 3 workers, about 8.7 for Phase 31 with 3 workers, 95 seconds for Phase 32, about 1.0 for Phase 33 with 2 workers,
-# about 25.2 for Phase 34 with 3 workers and about 25 minutes for Phase 35 with 2 workers (REPLICATION.md,
+# about 25.2 for Phase 34 with 3 workers, about 25 minutes for Phase 35 with 2 workers, and 7,450 seconds with 2
+# workers and 1,402 with one for the two long steps of Phase 36 (REPLICATION.md,
 # section 3.3).
 # Phases 3 and 4 can
 # instead be run as two shards side by side
@@ -535,4 +538,41 @@ step phase35-null          experiments/phase35_enigh2_extcf.py --part null --wor
 step phase35-toy           experiments/phase35_enigh2_extcf.py --part toy
 step phase35-records       experiments/phase35_enigh2_extcf.py --part records --adapted
 step phase35-report        experiments/phase35_enigh2_extcf.py --part report
-log "phase 35 done; all done"
+log "phase 35 done"
+
+# Phase 36, explorations on used samples: the strength of the instruments in conventional units, rules that try the
+# listed forms before the searches, and intervals for an elasticity after the selection of a form. EXPLORATORY: every
+# sample of the evaluations used here had been read before, nothing was specified in advance and nothing these steps
+# write is evidence. No step runs a search and none needs Julia. They read the candidate records of Phases 29, 30, 31
+# and 34, the analysis records of Phases 26, 27, 30, 31 and 34, the diagnostics of Phase 33 and, for phase36-onereg,
+# arms.jsonl and analysis.jsonl of Phases 17, 18 and 24, so they come after all of those; phase36-enigh reads the
+# ENIGH file of Phase 28. The records are in the subfolders listfirst, strength and inference of experiments/phase36:
+# clear_results.py does not see them and they have no checksum, so move them aside by hand to start from scratch.
+# phase36-strength-run draws the 4,032 samples again from their seeds and computes their first-stage statistics
+# (not timed); phase36-enigh does it for the application; phase36-strength-report writes strength.md and cells.jsonl,
+# and phase36-strength-table the supplement's Table S101 (paper/tables/supp_strength.tex). phase36-load reads the
+# candidate records into listfirst/cache.pkl, a derived file that git ignores and that has to be deleted when those
+# records change; phase36-pairs compares the formulas of the pooled and of the listed selection (77 s);
+# phase36-onereg applies the distance rule to the saved candidates of Phases 17, 18 and 24 (1,402 s); phase36-tables
+# writes rules.jsonl and exploratory.md (213 s). phase36-verify checks the standard errors of the intervals on 200
+# new draws of each of five configurations (127 s; the script's own default is 300); phase36-inference-run selects a
+# form on one half of each of 168 samples and estimates it on the other (7,450 s with 2 workers) and reads the plain
+# file phase29/candidates.jsonl of phase29-records; phase36-pseudo computes where the wrong forms converge (172 s),
+# phase36-boot a bootstrap of the spline on nine samples (296 s), phase36-flags checks the true-form flags again, and
+# phase36-inference-report writes results.md. The paper's Table 2, the arms of Phase 26, is written with the tables of
+# Phases 26 and 27 above. The steps that write one line per sample skip what has a record.
+step phase36-strength-run       experiments/phase36_strength.py --part run
+step phase36-enigh              experiments/phase36_strength.py --part enigh
+step phase36-strength-report    experiments/phase36_strength.py --part report
+step phase36-strength-table     experiments/phase36_strength_table.py
+step phase36-load               experiments/phase36_listfirst.py --part load
+step phase36-pairs              experiments/phase36_listfirst.py --part pairs
+step phase36-onereg             experiments/phase36_listfirst.py --part onereg
+step phase36-tables             experiments/phase36_listfirst.py --part tables
+step phase36-verify             experiments/phase36_inference.py --part verify --reps 200
+step phase36-inference-run      experiments/phase36_inference.py --part run --workers 2 --blocks 5
+step phase36-pseudo             experiments/phase36_inference.py --part pseudo
+step phase36-boot               experiments/phase36_inference.py --part boot
+step phase36-flags              experiments/phase36_inference.py --part flags
+step phase36-inference-report   experiments/phase36_inference.py --part report
+log "phase 36 done; all done"
