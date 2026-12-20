@@ -1,0 +1,4 @@
+{"name": "phase36 ENIGH: bootstrap intervals and the size of the misfit (post hoc)",
+ "done": "jobs/phase36_enigh_boot_done.txt",
+ "match": "phase36_enigh_boot",
+ "cmd": "jobs/phase36_enigh_boot_chain.cmd"}
