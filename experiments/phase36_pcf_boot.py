@@ -494,16 +494,16 @@ def report() -> None:
             L += [f"Vp: chi2.sf(J_pcf, K) ≥ 0.05 and dist_cf ≤ 0.1. Positive in {sum(r['vp'] for r in recs)} of {len(recs)} samples (group A main {sum(r['vp'] for r in G['A'])}/{len(G['A'])}, "
                   f"B {sum(r['vp'] for r in G['B'])}/{len(G['B'])}, C {sum(r['vp'] for r in G['C'])}/{len(G['C'])}, weaker instruments {sum(r['vp'] for r in weak)}/{len(weak)}, heteroskedastic {sum(r['vp'] for r in het)}/{len(het)}).", ""]
         for kind, kname in KINDS:
-            L += [f"**{kname}; selected forms without max or min**", ""] + table(blocks(), cache, kind, "samples", lambda r: cond(r) and smooth(r))
+            L += [f"**{kname}; selected forms without max or min**", ""] + table(blocks(), cache, kind, "samples of", lambda r: cond(r) and smooth(r))
             L += [f"**{kname}; selected forms with max or min**", ""] + table(blocks()[:1] + [(nm, rs) for nm, rs in blocks()[1:] if nm.startswith("**") or nm == "main cells"], cache, kind,
-                                                                             "samples", lambda r: cond(r) and kink(r))
+                                                                             "samples of", lambda r: cond(r) and kink(r))
         if sec == 1:
             for kind, kname in KINDS:
-                L += [f"**{kname}; by d and n, every form**", ""] + table([x for g in "ABC" for x in by_cells(G[g], f"{g}, ")], cache, kind, "samples")
+                L += [f"**{kname}; by d and n, every form**", ""] + table([x for g in "ABC" for x in by_cells(G[g], f"{g}, ")], cache, kind, "samples of")
         else:
             for kind, kname in KINDS:
                 L += [f"**{kname}; Vp NOT positive, every form**", ""] + table([(nm, rs) for nm, rs in blocks() if nm.startswith("**") or nm in ("all samples", "main cells")], cache, kind,
-                                                                             "samples", lambda r: not r["vp"])
+                                                                             "samples of", lambda r: not r["vp"])
 
     L += ["## 3. By whether the selected form is the true form (laws of the class, groups A and B)", ""]
     inc = [r for r in recs if r["group"] in "AB"]
@@ -517,7 +517,7 @@ def report() -> None:
             if nm == "all":
                 rows.append((f"{nm} | {lab}, Vp positive", [r for r in rs if f(r) and r["vp"]]))
     for kind, kname in KINDS:
-        L += [f"**{kname}**", ""] + table(rows, cache, kind, "samples | selected form")
+        L += [f"**{kname}**", ""] + table(rows, cache, kind, "samples of | selected form")
 
     L += ["## 4. By law", ""]
     for kind, kname in KINDS:
@@ -558,7 +558,8 @@ def report() -> None:
                 L.append(f"| {nm} | {kind} | " + " | ".join(cells) + " |")
     L.append("")
 
-    L += ["## 6. Conditions that a user can observe", "",
+    L += ["## 6. Conditions that a user can observe", ""] + (PREREG.strip().split("\n") + [""] if len(recs) == SUMMARY_SAMPLES else [])
+    L += [
           "Groups A, B and C together unless stated (in an application the group is not known). \"same ≥ x\": the share of the 199 resamples in which the form with the lowest BIC is that of the "
           "full sample; \"LF\": the lack-of-fit test of the selected form against the spline (`phase36_pcf_lf.py`) does not reject at 5% (a test without degrees of freedom counts as not "
           f"rejected; {sum(1 for r in recs if r['lf_df'] is None)} samples have no record and count as failing).", ""]
@@ -603,7 +604,7 @@ def report() -> None:
 
     L += ["## 7. How often the selection changes in a resample", "",
           "Share of the 199 resamples whose lowest BIC among the 5 forms is not the full sample's form.", "",
-          "| samples | samples | mean share | median | samples with 0 | samples above 0.5 | mean share, true form selected | mean share, other |", "|" + "---|" * 8]
+          "| samples of | samples | mean share | median | samples with 0 | samples above 0.5 | mean share, true form selected | mean share, other |", "|" + "---|" * 8]
     for nm, rs in [("all samples", recs)] + [(f"{g}, {a}", [r for r in G[g] if f(r)]) for g in "ABC" for a, f in
                                              [("main cells", lambda r: True)] + [(f"d = {d}", lambda r, d=d: r["d"] == d) for d in (1, 2, 3)] + [(f"n = {n:,}", lambda r, n=n: r["n"] == n) for n in (1000, 2000, 4000)]] \
             + [("weaker instruments", weak), ("heteroskedastic", het), ("Vp positive, main cells", [r for r in main if r["vp"]])]:
@@ -644,8 +645,24 @@ def report() -> None:
     print(f"wrote {REPORT} ({len(recs)} samples)")
 
 
-SUMMARY_SAMPLES = 0  # the reading below was written for this many samples; it is printed only for them
-SUMMARY = ""
+SUMMARY_SAMPLES = 456  # the reading below was written for this many samples; it is printed only for them
+SUMMARY = """## 0. What the tables say (written for the 456 samples of seed indices 0, 3, 6 and 9; exploratory)
+
+Pairs of figures are the elasticity at the median point, then the average elasticity. Main cells unless stated.
+
+1. **Not without a condition.** At nominal 95% the interval that repeats the selection (BS) covers the law in 69 (2.5)% and 83 (1.7)% of the main cells: 97% and 96% on listed laws (group A), 79% and 84% on laws of the class on no list (B), 29% and 68% outside the class (C). With the form held fixed (BF): 57% and 73%.
+2. **With Vp positive, BS covers 92 (2.2)% and 93 (1.9)%** at nominal 95%, 85 (2.9)% and 87% at nominal 90% (129 samples, 226 intervals, 14 laws); BF covers 78% and 84%. Repeating the selection is what helps where the selected form is not the true one: with Vp positive and a wrong form without max or min (all cells pooled), BS covers 93 (3.4)% at the median point, BF 67 (5.0)%.
+3. **True form selected, no max or min** (all cells pooled, median point): BS 95 (1.9)%, BF percentile 90 (2.5)%, BF normal 92 (2.3)%, **the sandwich 70 (3.6)%**. The sandwich is not usable: its standard error is 0.62 of the bootstrap standard deviation (median, main cells), and the estimates of the true form are spread over 1.9 of its standard errors against 1.13 bootstrap standard deviations. It leaves out the estimation of the first stage. The bootstrap with the form fixed is itself slightly short.
+4. **Adding the lack-of-fit test (LF) to Vp** brings BS to 96 (2.1)% and 96 (2.1)% at nominal 95% and to 89% and 90% at nominal 90% (87 samples, 146 intervals, 12 laws, 2 samples of group C left). BF stays at 85% and 88%. This condition was picked after looking at 17 conditions on these samples, so the figures are optimistic.
+5. **The stability of the selection is not a useful condition.** The selection changes in a third of the resamples on average, as often when the true form is selected (0.34) as when it is not (0.33), and least outside the class (0.19). Asking for a share of at least 0.8 on top of Vp does not raise coverage (89% and 91%, no max or min).
+6. **Weaker instruments** (d = 2, n = 1,000): BS 81 (3.7)% and 80 (3.7)%; with Vp positive 93 (3.7)% and 89 (4.6)%, on three laws, with 22 of 66 intervals undefined. **Heteroskedastic errors**, where the control-function condition fails: BS 64 (6.2)% and 68 (6.2)%, with Vp positive 67 (11.5)% and 63 (11.0)% (12 samples): Vp does not protect there.
+7. **Against the spline** (tuning fixed at the full-sample choice), on the same elasticities with Vp positive: at the median point BS is 0.70 as long and covers 90% against 71%; for the average elasticity it is 0.82 as long and covers 91% against 95%. So the gain at the median point is in both length and coverage, while for the average elasticity the spline's interval is a little longer and at least as reliable. The spline's is undefined more often (159 of 912 intervals against 44 for BS, 28 for BF), because the fitted spline is not positive at some point for laws in levels.
+8. **Max or min** (the Leontief law and search formulas): at the median point the interval often has length zero (88 of 912 for BF, 62 for BS). On the Leontief law this is right, as the elasticity is constant on each side of the kink (BS 96% and 100% at d = 2 and 3), but outside the class BS covers 32% at the median point where the selected form has a max or min.
+"""
+PREREG = """**What I would pre-register.** The percentile interval that repeats the selection (BS, nominal 95%), reported only when Vp is positive and the lack-of-fit test does not reject at 5%, on new laws in the main design (homoskedastic, strong instruments, n from 1,000 to 4,000). Expectation: pooled coverage of at least **90%** for each of the two functionals. The value here is 96% for both; its standard error with the laws as clusters is 1.9 and 1.7 points on 12 laws, and the condition was chosen on these samples, so the threshold is set about three such standard errors below. I would not set 95% as the threshold, nor claim nominal coverage. With Vp alone the figures are 92% and 93% (standard errors over laws 2.7 and 2.1) and support a threshold of 85%. No threshold near nominal is supported for the interval with the form fixed or for the sandwich.
+
+**Where it will fail.** (a) Heteroskedastic errors that depend on the instruments: the control-function condition is false and neither check detects it reliably. (b) Instruments with π below 0.4: 75 (14)% on 8 defined intervals for both functionals, and 12 of 20 undefined. (c) Laws outside the class that pass both checks: 2 of 108 samples here, both of the one-regressor step law, so the rate for other such laws is unknown. (d) Laws of the class for which no near-true form is among the candidates: the median-point elasticity of `rand2` (d = 1) is covered in 7 of 10 samples with Vp positive, and `rand1` and `rand2` at d = 2 are covered in 38% and 71% without a verdict and never have Vp positive, so nothing is known about them under the condition. (e) The candidate set is held fixed in the resamples, so the variability of the searches and of the library pre-screen is not in the interval. (f) Coverage under the condition rests mostly on listed laws (63 of the 87 samples); only 22 samples, from 4 laws, are of group B (all 35 of their intervals covered, at both functionals).
+"""
 
 
 if __name__ == "__main__":

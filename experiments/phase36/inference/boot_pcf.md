@@ -1,6 +1,6 @@
 # EXPLORATORY — Phase 36 (pcf): bootstrap intervals for the elasticities of the formula selected by the parametric control function
 
-**Exploratory, on used samples** (Phases 26 and 27, regenerated from their seeds). Nothing here is evidence; it decides what a pre-registered test on new samples should test. Definitions: the docstring of `experiments/phase36_pcf_boot.py`. Written 2026-12-20 03:04.
+**Exploratory, on used samples** (Phases 26 and 27, regenerated from their seeds). Nothing here is evidence; it decides what a pre-registered test on new samples should test. Definitions: the docstring of `experiments/phase36_pcf_boot.py`. Written 2026-12-20 03:06.
 
 Samples: 456. Seed indices: [0, 3, 6, 9]. Main cells (Phase 26, homoskedastic, n = 1,000, 2,000, 4,000): group A 108, B 108, C 108; weaker instruments (Phase 27, d = 2, n = 1,000) 96; heteroskedastic (Phase 26, n = 1,000, group A) 36.
 
@@ -8,11 +8,24 @@ Reading the tables. An interval is for one regressor's elasticity; a sample with
 
 Monte Carlo error of B = 199: the end points are the 5th and 195th (10th and 190th) ordered draws, so the mass of the bootstrap distribution between them is Beta(190, 10) (Beta(180, 20)): mean 95% (90%), standard deviation 1.5 (2.1) points; an end point of the 95% interval has a simulation error of about 0.19 bootstrap standard deviations (normal approximation). The simulation error does not bias the average coverage.
 
+## 0. What the tables say (written for the 456 samples of seed indices 0, 3, 6 and 9; exploratory)
+
+Pairs of figures are the elasticity at the median point, then the average elasticity. Main cells unless stated.
+
+1. **Not without a condition.** At nominal 95% the interval that repeats the selection (BS) covers the law in 69 (2.5)% and 83 (1.7)% of the main cells: 97% and 96% on listed laws (group A), 79% and 84% on laws of the class on no list (B), 29% and 68% outside the class (C). With the form held fixed (BF): 57% and 73%.
+2. **With Vp positive, BS covers 92 (2.2)% and 93 (1.9)%** at nominal 95%, 85 (2.9)% and 87% at nominal 90% (129 samples, 226 intervals, 14 laws); BF covers 78% and 84%. Repeating the selection is what helps where the selected form is not the true one: with Vp positive and a wrong form without max or min (all cells pooled), BS covers 93 (3.4)% at the median point, BF 67 (5.0)%.
+3. **True form selected, no max or min** (all cells pooled, median point): BS 95 (1.9)%, BF percentile 90 (2.5)%, BF normal 92 (2.3)%, **the sandwich 70 (3.6)%**. The sandwich is not usable: its standard error is 0.62 of the bootstrap standard deviation (median, main cells), and the estimates of the true form are spread over 1.9 of its standard errors against 1.13 bootstrap standard deviations. It leaves out the estimation of the first stage. The bootstrap with the form fixed is itself slightly short.
+4. **Adding the lack-of-fit test (LF) to Vp** brings BS to 96 (2.1)% and 96 (2.1)% at nominal 95% and to 89% and 90% at nominal 90% (87 samples, 146 intervals, 12 laws, 2 samples of group C left). BF stays at 85% and 88%. This condition was picked after looking at 17 conditions on these samples, so the figures are optimistic.
+5. **The stability of the selection is not a useful condition.** The selection changes in a third of the resamples on average, as often when the true form is selected (0.34) as when it is not (0.33), and least outside the class (0.19). Asking for a share of at least 0.8 on top of Vp does not raise coverage (89% and 91%, no max or min).
+6. **Weaker instruments** (d = 2, n = 1,000): BS 81 (3.7)% and 80 (3.7)%; with Vp positive 93 (3.7)% and 89 (4.6)%, on three laws, with 22 of 66 intervals undefined. **Heteroskedastic errors**, where the control-function condition fails: BS 64 (6.2)% and 68 (6.2)%, with Vp positive 67 (11.5)% and 63 (11.0)% (12 samples): Vp does not protect there.
+7. **Against the spline** (tuning fixed at the full-sample choice), on the same elasticities with Vp positive: at the median point BS is 0.70 as long and covers 90% against 71%; for the average elasticity it is 0.82 as long and covers 91% against 95%. So the gain at the median point is in both length and coverage, while for the average elasticity the spline's interval is a little longer and at least as reliable. The spline's is undefined more often (159 of 912 intervals against 44 for BS, 28 for BF), because the fitted spline is not positive at some point for laws in levels.
+8. **Max or min** (the Leontief law and search formulas): at the median point the interval often has length zero (88 of 912 for BF, 62 for BS). On the Leontief law this is right, as the elasticity is constant on each side of the kink (BS 96% and 100% at d = 2 and 3), but outside the class BS covers 32% at the median point where the selected form has a max or min.
+
 ## 1. All samples
 
 **the elasticity at the median point; selected forms without max or min**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all samples | 291 | 602 | 20, 30, 19, 126 | 60 (2.7) | 61 (2.7) | 72 (2.6) | 48 (2.5) | 69 (2.3) | 54 (2.7) | 56 (2.6) | 66 (2.7) | 43 (2.5) | 61 (2.5) | 0.063 | 0.080 | 0.041 | 0.239 |
 | main cells | 223 | 469 | 0, 0, 3, 81 | 61 (3.0) | 62 (3.1) | 70 (3.0) | 48 (2.9) | 65 (2.6) | 55 (3.0) | 56 (3.0) | 65 (3.0) | 43 (2.9) | 56 (2.8) | 0.055 | 0.069 | 0.033 | 0.226 |
@@ -54,7 +67,7 @@ Monte Carlo error of B = 199: the end points are the 5th and 195th (10th and 190
 
 **the elasticity at the median point; selected forms with max or min**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all samples | 165 | 310 | 8, 14, 8, 33 | 51 (3.7) | 53 (3.7) | 68 (3.2) | 40 (3.6) | 35 (3.6) | 44 (3.6) | 49 (3.6) | 61 (3.3) | 36 (3.5) | 30 (3.5) | 0.072 | 0.124 | 0.038 | 0.252 |
 | main cells | 101 | 179 | 0, 0, 2, 7 | 49 (5.1) | 49 (5.0) | 65 (4.5) | 39 (5.1) | 26 (4.3) | 45 (5.1) | 46 (4.9) | 61 (4.6) | 37 (5.1) | 23 (4.1) | 0.061 | 0.097 | 0.030 | 0.233 |
@@ -67,7 +80,7 @@ Monte Carlo error of B = 199: the end points are the 5th and 195th (10th and 190
 
 **the average elasticity over the interior points; selected forms without max or min**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all samples | 291 | 602 | 20, 30, 19, 126 | 72 (2.3) | 73 (2.3) | 83 (1.8) | 55 (2.4) | 90 (1.5) | 65 (2.3) | 66 (2.3) | 77 (2.0) | 49 (2.3) | 84 (1.8) | 0.056 | 0.073 | 0.036 | 0.101 |
 | main cells | 223 | 469 | 0, 0, 3, 81 | 75 (2.5) | 75 (2.4) | 84 (2.0) | 56 (2.6) | 92 (1.4) | 68 (2.5) | 69 (2.6) | 78 (2.2) | 50 (2.6) | 88 (1.9) | 0.047 | 0.062 | 0.029 | 0.092 |
@@ -109,7 +122,7 @@ Monte Carlo error of B = 199: the end points are the 5th and 195th (10th and 190
 
 **the average elasticity over the interior points; selected forms with max or min**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all samples | 165 | 310 | 8, 14, 8, 33 | 66 (3.2) | 66 (3.2) | 78 (2.6) | 61 (3.1) | 86 (2.3) | 57 (3.2) | 60 (3.3) | 72 (2.8) | 57 (3.3) | 75 (2.7) | 0.072 | 0.089 | 0.061 | 0.122 |
 | main cells | 101 | 179 | 0, 0, 2, 7 | 68 (4.2) | 70 (4.2) | 80 (3.3) | 61 (4.2) | 92 (2.1) | 61 (4.3) | 64 (4.3) | 76 (3.4) | 58 (4.3) | 82 (3.0) | 0.059 | 0.069 | 0.045 | 0.095 |
@@ -122,7 +135,7 @@ Monte Carlo error of B = 199: the end points are the 5th and 195th (10th and 190
 
 **the elasticity at the median point; by d and n, every form**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | A, d = 1, n = 1,000 | 12 | 12 | 0 | 83 (11.2) | 92 (8.3) | 100 (0.0) | 50 (15.1) | 100 (0.0) | 75 (13.1) | 92 (8.3) | 92 (8.3) | 42 (14.9) | 92 (8.3) | 0.095 | 0.104 | 0.057 | 0.137 |
 | A, d = 1, n = 2,000 | 12 | 12 | 0 | 92 (8.3) | 92 (8.3) | 100 (0.0) | 50 (15.1) | 75 (13.1) | 75 (13.1) | 92 (8.3) | 83 (11.2) | 50 (15.1) | 75 (13.1) | 0.072 | 0.080 | 0.042 | 0.108 |
@@ -154,7 +167,7 @@ Monte Carlo error of B = 199: the end points are the 5th and 195th (10th and 190
 
 **the average elasticity over the interior points; by d and n, every form**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | A, d = 1, n = 1,000 | 12 | 12 | 0 | 83 (11.2) | 92 (8.3) | 100 (0.0) | 42 (14.9) | 100 (0.0) | 75 (13.1) | 92 (8.3) | 100 (0.0) | 42 (14.9) | 100 (0.0) | 0.073 | 0.122 | 0.045 | 0.143 |
 | A, d = 1, n = 2,000 | 12 | 12 | 0 | 83 (11.2) | 92 (8.3) | 100 (0.0) | 50 (15.1) | 100 (0.0) | 75 (13.1) | 92 (8.3) | 83 (11.2) | 50 (15.1) | 100 (0.0) | 0.069 | 0.088 | 0.037 | 0.098 |
@@ -190,7 +203,7 @@ Vp: chi2.sf(J_pcf, K) ≥ 0.05 and dist_cf ≤ 0.1. Positive in 174 of 456 sampl
 
 **the elasticity at the median point; selected forms without max or min**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all samples | 135 | 254 | 8, 16, 4, 95 | 81 (2.9) | 82 (2.8) | 94 (2.0) | 63 (3.4) | 82 (3.2) | 73 (3.4) | 75 (3.1) | 86 (2.7) | 58 (3.5) | 77 (3.6) | 0.047 | 0.061 | 0.030 | 0.133 |
 | main cells | 106 | 195 | 0, 0, 0, 73 | 83 (3.2) | 86 (3.0) | 94 (2.3) | 65 (3.9) | 78 (3.9) | 76 (3.7) | 77 (3.4) | 86 (3.1) | 61 (4.0) | 71 (4.4) | 0.041 | 0.056 | 0.025 | 0.096 |
@@ -227,7 +240,7 @@ Vp: chi2.sf(J_pcf, K) ≥ 0.05 and dist_cf ≤ 0.1. Positive in 174 of 456 sampl
 
 **the elasticity at the median point; selected forms with max or min**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all samples | 39 | 65 | 6, 6, 4, 25 | 42 (7.5) | 46 (7.2) | 73 (6.8) | 28 (7.2) | 55 (9.3) | 31 (7.0) | 41 (7.5) | 68 (7.5) | 23 (6.7) | 52 (9.2) | 0.046 | 0.123 | 0.029 | 0.252 |
 | main cells | 23 | 31 | 0, 0, 2, 7 | 48 (10.9) | 48 (10.4) | 81 (7.8) | 38 (11.7) | 33 (13.4) | 39 (11.2) | 48 (10.4) | 81 (7.8) | 34 (11.8) | 33 (13.4) | 0.028 | 0.106 | 0.019 | 0.288 |
@@ -240,7 +253,7 @@ Vp: chi2.sf(J_pcf, K) ≥ 0.05 and dist_cf ≤ 0.1. Positive in 174 of 456 sampl
 
 **the average elasticity over the interior points; selected forms without max or min**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all samples | 135 | 254 | 8, 16, 4, 95 | 83 (2.8) | 86 (2.5) | 93 (1.8) | 64 (3.3) | 96 (1.6) | 77 (3.1) | 80 (2.8) | 88 (2.3) | 59 (3.2) | 92 (2.1) | 0.046 | 0.062 | 0.028 | 0.093 |
 | main cells | 106 | 195 | 0, 0, 0, 73 | 87 (2.7) | 90 (2.4) | 94 (1.9) | 67 (3.6) | 96 (1.8) | 82 (3.2) | 84 (2.9) | 88 (2.6) | 62 (3.5) | 94 (2.1) | 0.037 | 0.054 | 0.022 | 0.077 |
@@ -277,7 +290,7 @@ Vp: chi2.sf(J_pcf, K) ≥ 0.05 and dist_cf ≤ 0.1. Positive in 174 of 456 sampl
 
 **the average elasticity over the interior points; selected forms with max or min**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all samples | 39 | 65 | 6, 6, 4, 25 | 53 (7.3) | 59 (6.8) | 76 (6.1) | 59 (6.5) | 82 (6.6) | 47 (7.5) | 54 (7.6) | 68 (6.6) | 52 (6.9) | 72 (8.1) | 0.054 | 0.079 | 0.045 | 0.104 |
 | main cells | 23 | 31 | 0, 0, 2, 7 | 65 (10.8) | 77 (8.2) | 87 (6.4) | 69 (9.2) | 92 (5.9) | 61 (11.5) | 74 (10.2) | 81 (7.8) | 66 (11.1) | 83 (8.1) | 0.052 | 0.062 | 0.034 | 0.086 |
@@ -290,7 +303,7 @@ Vp: chi2.sf(J_pcf, K) ≥ 0.05 and dist_cf ≤ 0.1. Positive in 174 of 456 sampl
 
 **the elasticity at the median point; Vp NOT positive, every form**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all samples | 282 | 593 | 14, 22, 19, 39 | 48 (2.7) | 50 (2.7) | 60 (2.7) | 39 (2.6) | 49 (2.6) | 43 (2.6) | 46 (2.7) | 55 (2.7) | 36 (2.5) | 42 (2.5) | 0.077 | 0.112 | 0.049 | 0.280 |
 | main cells | 195 | 422 | 0, 0, 3, 8 | 46 (3.3) | 46 (3.3) | 56 (3.3) | 37 (3.1) | 47 (2.9) | 42 (3.3) | 43 (3.2) | 52 (3.3) | 33 (3.1) | 39 (2.8) | 0.072 | 0.092 | 0.046 | 0.265 |
@@ -303,7 +316,7 @@ Vp: chi2.sf(J_pcf, K) ≥ 0.05 and dist_cf ≤ 0.1. Positive in 174 of 456 sampl
 
 **the average elasticity over the interior points; Vp NOT positive, every form**
 
-| samples | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all samples | 282 | 593 | 14, 22, 19, 39 | 66 (2.4) | 65 (2.4) | 77 (2.0) | 53 (2.4) | 87 (1.5) | 58 (2.3) | 59 (2.4) | 71 (2.1) | 48 (2.5) | 79 (1.8) | 0.071 | 0.086 | 0.050 | 0.114 |
 | main cells | 195 | 422 | 0, 0, 3, 8 | 67 (2.8) | 66 (2.8) | 77 (2.3) | 52 (2.8) | 91 (1.5) | 59 (2.8) | 59 (2.9) | 72 (2.5) | 47 (2.9) | 84 (2.0) | 0.063 | 0.072 | 0.044 | 0.096 |
@@ -318,7 +331,7 @@ Vp: chi2.sf(J_pcf, K) ≥ 0.05 and dist_cf ≤ 0.1. Positive in 174 of 456 sampl
 
 **the elasticity at the median point**
 
-| samples | selected form | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | selected form | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all | true, smooth | 125 | 243 | 6, 8, 4, 90 | 90 (2.5) | 92 (2.3) | 95 (1.9) | 70 (3.6) | 75 (3.9) | 83 (3.2) | 85 (2.9) | 90 (2.5) | 65 (3.7) | 68 (4.4) | 0.037 | 0.048 | 0.022 | 0.194 |
 | all | true, smooth, Vp positive | 83 | 155 | 6, 8, 4, 80 | 91 (2.8) | 93 (2.2) | 96 (2.1) | 72 (4.1) | 87 (3.7) | 85 (3.6) | 85 (3.3) | 89 (3.2) | 67 (4.3) | 81 (4.9) | 0.047 | 0.058 | 0.029 | 0.159 |
@@ -371,7 +384,7 @@ Vp: chi2.sf(J_pcf, K) ≥ 0.05 and dist_cf ≤ 0.1. Positive in 174 of 456 sampl
 
 **the average elasticity over the interior points**
 
-| samples | selected form | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
+| samples of | selected form | samples | intervals | undefined (BF, BS, SW, CF) | 95%: BF perc. | BF normal | BS | SW | spline | 90%: BF perc. | BF normal | BS | SW | spline | length 95%: BF perc. | BS | SW | spline |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | all | true, smooth | 125 | 243 | 6, 8, 4, 90 | 89 (2.7) | 90 (2.5) | 94 (2.0) | 70 (3.6) | 94 (1.8) | 83 (3.1) | 86 (2.9) | 90 (2.4) | 65 (3.6) | 90 (2.7) | 0.032 | 0.050 | 0.019 | 0.101 |
 | all | true, smooth, Vp positive | 83 | 155 | 6, 8, 4, 80 | 89 (3.1) | 91 (2.6) | 95 (2.2) | 71 (4.2) | 97 (1.9) | 84 (3.7) | 86 (3.3) | 90 (2.9) | 65 (4.2) | 96 (2.3) | 0.041 | 0.063 | 0.025 | 0.115 |
@@ -570,6 +583,10 @@ Pairs: the intervals for the same elasticity in the same sample where both exist
 | heteroskedastic | avg | 63 | 0.68 | 60 | 62 (7.0) | 71 (6.1) | 63 | 0.75 | 57 | 65 (6.8) | 71 (6.1) |
 
 ## 6. Conditions that a user can observe
+
+**What I would pre-register.** The percentile interval that repeats the selection (BS, nominal 95%), reported only when Vp is positive and the lack-of-fit test does not reject at 5%, on new laws in the main design (homoskedastic, strong instruments, n from 1,000 to 4,000). Expectation: pooled coverage of at least **90%** for each of the two functionals. The value here is 96% for both; its standard error with the laws as clusters is 1.9 and 1.7 points on 12 laws, and the condition was chosen on these samples, so the threshold is set about three such standard errors below. I would not set 95% as the threshold, nor claim nominal coverage. With Vp alone the figures are 92% and 93% (standard errors over laws 2.7 and 2.1) and support a threshold of 85%. No threshold near nominal is supported for the interval with the form fixed or for the sandwich.
+
+**Where it will fail.** (a) Heteroskedastic errors that depend on the instruments: the control-function condition is false and neither check detects it reliably. (b) Instruments with π below 0.4: 75 (14)% on 8 defined intervals for both functionals, and 12 of 20 undefined. (c) Laws outside the class that pass both checks: 2 of 108 samples here, both of the one-regressor step law, so the rate for other such laws is unknown. (d) Laws of the class for which no near-true form is among the candidates: the median-point elasticity of `rand2` (d = 1) is covered in 7 of 10 samples with Vp positive, and `rand1` and `rand2` at d = 2 are covered in 38% and 71% without a verdict and never have Vp positive, so nothing is known about them under the condition. (e) The candidate set is held fixed in the resamples, so the variability of the searches and of the library pre-screen is not in the interval. (f) Coverage under the condition rests mostly on listed laws (63 of the 87 samples); only 22 samples, from 4 laws, are of group B (all 35 of their intervals covered, at both functionals).
 
 Groups A, B and C together unless stated (in an application the group is not known). "same ≥ x": the share of the 199 resamples in which the form with the lowest BIC is that of the full sample; "LF": the lack-of-fit test of the selected form against the spline (`phase36_pcf_lf.py`) does not reject at 5% (a test without degrees of freedom counts as not rejected; 0 samples have no record and count as failing).
 
@@ -962,7 +979,7 @@ Groups A, B and C together unless stated (in an application the group is not kno
 
 Share of the 199 resamples whose lowest BIC among the 5 forms is not the full sample's form.
 
-| samples | samples | mean share | median | samples with 0 | samples above 0.5 | mean share, true form selected | mean share, other |
+| samples of | samples | mean share | median | samples with 0 | samples above 0.5 | mean share, true form selected | mean share, other |
 |---|---|---|---|---|---|---|---|
 | all samples | 456 | 0.33 | 0.32 | 36 | 129 | 0.34 (174) | 0.33 (282) |
 | A, main cells | 108 | 0.31 | 0.29 | 6 | 25 | 0.31 (104) | 0.33 (4) |
