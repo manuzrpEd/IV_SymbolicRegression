@@ -575,4 +575,23 @@ step phase36-pseudo             experiments/phase36_inference.py --part pseudo
 step phase36-boot               experiments/phase36_inference.py --part boot
 step phase36-flags              experiments/phase36_inference.py --part flags
 step phase36-inference-report   experiments/phase36_inference.py --part report
+# The one procedure (README 12.33), in this order: every candidate fitted with the control function (5.8 worker-hours), two
+# tests of the selected formula, the procedure on 864 used samples, bootstrap intervals on 456 (4.2 worker-hours), and, post
+# hoc, the Engel curves of Phase 28. No search; the fronts are those saved by the earlier phases.
+step phase36-pcf-run            experiments/phase36_pcf.py --part run --workers 2 --max-priority 3
+step phase36-pcf-report         experiments/phase36_pcf.py --part report
+step phase36-lf-run             experiments/phase36_pcf_lf.py --part run --workers 2
+step phase36-lf-report          experiments/phase36_pcf_lf.py --part report
+step phase36-lfg-run            experiments/phase36_pcf_lfg.py --part run --workers 2
+step phase36-lfg-size           experiments/phase36_pcf_lfg.py --part size
+step phase36-formula-run        experiments/phase36_formula.py --part run --workers 2 --indices 4
+step phase36-formula-report     experiments/phase36_formula.py --part report
+step phase36-pcf-boot-run       experiments/phase36_pcf_boot.py --part run --workers 2 --indices 4
+step phase36-pcf-boot-report    experiments/phase36_pcf_boot.py --part report
+step phase36-enigh-formula-run  experiments/phase36_enigh_formula.py --part run --workers 1
+step phase36-enigh-formula-report experiments/phase36_enigh_formula.py --part report
+step phase36-enigh-boot-run     experiments/phase36_enigh_boot.py --part run
+step phase36-enigh-boot-report  experiments/phase36_enigh_boot.py --part report
+step phase36-enigh-size-run     experiments/phase36_enigh_size.py --part run
+step phase36-enigh-size-report  experiments/phase36_enigh_size.py --part report
 log "phase 36 done; all done"

@@ -565,4 +565,23 @@ rem Phases 26 and 27 above. The steps that write one line per sample skip what h
 %PY% -u experiments\phase36_inference.py --part boot >> %LOGS%\phase36-boot.out.log 2>> %LOGS%\phase36-boot.err.log
 %PY% -u experiments\phase36_inference.py --part flags >> %LOGS%\phase36-flags.out.log 2>> %LOGS%\phase36-flags.err.log
 %PY% -u experiments\phase36_inference.py --part report > %LOGS%\phase36-inference-report.out.log 2> %LOGS%\phase36-inference-report.err.log
+rem The one procedure (README 12.33), in this order: every candidate fitted with the control function (5.8 worker-hours), two
+rem tests of the selected formula, the procedure on 864 used samples, bootstrap intervals on 456 (4.2 worker-hours), and, post
+rem hoc, the Engel curves of Phase 28. No search; the fronts are those saved by the earlier phases.
+%PY% -u experiments\phase36_pcf.py --part run --workers 2 --max-priority 3 >> %LOGS%\phase36-pcf-run.out.log 2>> %LOGS%\phase36-pcf-run.err.log
+%PY% -u experiments\phase36_pcf.py --part report > %LOGS%\phase36-pcf-report.out.log 2> %LOGS%\phase36-pcf-report.err.log
+%PY% -u experiments\phase36_pcf_lf.py --part run --workers 2 >> %LOGS%\phase36-lf-run.out.log 2>> %LOGS%\phase36-lf-run.err.log
+%PY% -u experiments\phase36_pcf_lf.py --part report > %LOGS%\phase36-lf-report.out.log 2> %LOGS%\phase36-lf-report.err.log
+%PY% -u experiments\phase36_pcf_lfg.py --part run --workers 2 >> %LOGS%\phase36-lfg-run.out.log 2>> %LOGS%\phase36-lfg-run.err.log
+%PY% -u experiments\phase36_pcf_lfg.py --part size > %LOGS%\phase36-lfg-size.out.log 2> %LOGS%\phase36-lfg-size.err.log
+%PY% -u experiments\phase36_formula.py --part run --workers 2 --indices 4 >> %LOGS%\phase36-formula-run.out.log 2>> %LOGS%\phase36-formula-run.err.log
+%PY% -u experiments\phase36_formula.py --part report > %LOGS%\phase36-formula-report.out.log 2> %LOGS%\phase36-formula-report.err.log
+%PY% -u experiments\phase36_pcf_boot.py --part run --workers 2 --indices 4 >> %LOGS%\phase36-pcf-boot-run.out.log 2>> %LOGS%\phase36-pcf-boot-run.err.log
+%PY% -u experiments\phase36_pcf_boot.py --part report > %LOGS%\phase36-pcf-boot-report.out.log 2> %LOGS%\phase36-pcf-boot-report.err.log
+%PY% -u experiments\phase36_enigh_formula.py --part run --workers 1 >> %LOGS%\phase36-enigh-formula-run.out.log 2>> %LOGS%\phase36-enigh-formula-run.err.log
+%PY% -u experiments\phase36_enigh_formula.py --part report > %LOGS%\phase36-enigh-formula-report.out.log 2> %LOGS%\phase36-enigh-formula-report.err.log
+%PY% -u experiments\phase36_enigh_boot.py --part run >> %LOGS%\phase36-enigh-boot-run.out.log 2>> %LOGS%\phase36-enigh-boot-run.err.log
+%PY% -u experiments\phase36_enigh_boot.py --part report > %LOGS%\phase36-enigh-boot-report.out.log 2> %LOGS%\phase36-enigh-boot-report.err.log
+%PY% -u experiments\phase36_enigh_size.py --part run >> %LOGS%\phase36-enigh-size-run.out.log 2>> %LOGS%\phase36-enigh-size-run.err.log
+%PY% -u experiments\phase36_enigh_size.py --part report > %LOGS%\phase36-enigh-size-report.out.log 2> %LOGS%\phase36-enigh-size-report.err.log
 echo %date% %time% phase 36 done; all done >> %LOGS%\run_all.out.log

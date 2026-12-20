@@ -373,7 +373,7 @@ in 3 of 16 runs, and on all three samples for communications only; for food at h
 
 Phase 36 is exploratory: nothing in it was specified in advance, it runs no search and refits no recorded candidate,
 and every sample of the evaluations that it uses had been read before, so nothing in it is evidence for a rule or an
-interval. It has four parts. (1) The arms of Phase 26 on listed laws (`phase36_arms_table.py`, the paper's Table 2;
+interval. It has five parts. (1) The arms of Phase 26 on listed laws (`phase36_arms_table.py`, the paper's Table 2;
 commit `aea18f0`). (2) Rules that try the listed forms first (`phase36_listfirst.py`, `phase36/listfirst/`): on the
 4,032 candidate records of Phases 26, 27, 30, 31 and 34, why the searches displace the true form on listed laws, 34
 families of rules with constants chosen on the samples of even seed index and scored on the odd ones, the J test of the
@@ -384,6 +384,12 @@ by `phase36_strength_table.py`), which is descriptive. Parts 2 and 3 are in comm
 elasticity with the form selected on one half of a sample and estimated on the other (`phase36_inference.py`,
 `phase36/inference/`; commit `ec53be8`), on 168 samples of Phases 26 and 27 (README §12.33; the paper's Sections 6.1,
 6.4, 7.1, 7.2 and 7.6).
+(5) One procedure built on the control function, `symiv.formula_cf.fit_formula` (README §12.33): a formula estimated
+by least squares beside the spline of the first-stage residuals (`phase36_pcf.py`, `phase36/pcf/`), two tests of it
+(`phase36_pcf_lf.py`, `phase36_pcf_lfg.py`), its rehearsal on 864 samples (`phase36_formula.py`, `phase36/formula/`),
+intervals that repeat the selection (`phase36_pcf_boot.py`, `phase36/inference/boot_pcf.*`) and, post hoc, the Engel
+curves of Phase 28 (`phase36_enigh_formula.py`, `phase36_enigh_boot.py`, `phase36_enigh_size.py`, `phase36/enigh/`).
+These programs fit the recorded candidates again by another criterion; they change no record of an earlier phase.
 
 The replication is the full rerun; a shorter recomputation checks it:
 
@@ -738,6 +744,11 @@ logs; wall times are from the log timestamps. "Shards" means two processes run s
 | Phase 36, `phase36_inference.py --part pseudo` | exploratory; the value to which each selected wrong form converges, 699 fits on noise-free samples of 60,000 draws | 172 s | one process |
 | Phase 36, `phase36_inference.py --part boot` | exploratory; 60 resamples of the control-function spline on each of nine samples | 296 s (the sum of the `secs` of its nine records) | one process |
 | Phase 36, `phase36_inference.py --part flags`, `--part report` | the flags of the true form checked again on the 168 records; `results.md` | not recorded | one process |
+| Phase 36, `phase36_pcf.py --part run --workers 2 --max-priority 3` | exploratory; every recorded candidate of 3,024 used samples fitted with the control function | 5.8 worker-hours summed over the records; the last pass, 2,410 of the samples, 8,038 s of wall time | 2 workers |
+| Phase 36, `phase36_pcf_lf.py --part run`, `phase36_pcf_lfg.py --part run` | exploratory; two tests of the selected and of the true form on the same samples | 1,876 and 1,764 worker-seconds summed over the records | 2 workers and 1 |
+| Phase 36, `phase36_formula.py --part run --workers 1 --indices 4` | exploratory; the one procedure on 864 used samples with saved search fronts | 3,375 worker-seconds summed over the records | 1 worker |
+| Phase 36, `phase36_pcf_boot.py --part run --workers 2 --indices 4` | exploratory; 199 resamples of 456 used samples | 4.2 worker-hours summed over the records | 2 workers |
+| Phase 36, `phase36_enigh_formula.py --part run --workers 1` | post hoc; 24 units of the application with the saved fronts | 635 s summed over the records, at most 60 a unit | 1 worker |
 | Phases 9 and 11 again with the corrected recovery check: `phase9.py --part analyze`, `phase11_arms.py --part compute` | the 180 runs of the two held-out laws whose count of constants changed, in each | about 4 h of wall time for the two steps together, from the log timestamps | 2 workers each, one after the other, while the Phase 12 searches ran |
 | Every report script, `phase12_tables.py` | | seconds | |
 | `pytest` / `pytest -m julia` / `smoke_pysr.py` | 213 / 3 / 1 | about a minute for the 130 tests that predate Phase 24 (49 s and 64 s in two runs); 10.6 min for 187 of them in one run while another job used every core, so an upper bound; 6.4 min (387 s) for all 213 in one run on 19 December (`213 passed, 10 deselected`; what else the machine ran was not recorded) / about 1 min for the two tests of `test_search.py`, the third (`test_procedure.py`) not timed / about 6 min (two searches of about 2.5 min each plus Julia's start-up) | |
@@ -2198,6 +2209,22 @@ This is the replication: every search and every analysis, from an empty results 
    python experiments/phase36_inference.py --part boot                         # the bootstrap of the spline on nine samples -> phase36/inference/boot.jsonl; 296 s
    python experiments/phase36_inference.py --part flags                        # the true-form flags checked again -> phase36/inference/flags.jsonl
    python experiments/phase36_inference.py --part report                       # writes phase36/inference/results.md
+   python experiments/phase36_pcf.py --part run --workers 2 --max-priority 3   # exploratory; 3,024 samples -> phase36/pcf/pcf.jsonl; 5.8 worker-hours
+   python experiments/phase36_pcf.py --part report                             # writes phase36/pcf/exploratory.md
+   python experiments/phase36_pcf_lf.py --part run --workers 2                 # exploratory -> phase36/pcf/lf.jsonl
+   python experiments/phase36_pcf_lf.py --part report                          # writes phase36/pcf/lf.md
+   python experiments/phase36_pcf_lfg.py --part run --workers 2                # exploratory; the corrected tests -> phase36/pcf/lfg.jsonl
+   python experiments/phase36_pcf_lfg.py --part size                           # prints the table kept as phase36/pcf/lfg_size.txt
+   python experiments/phase36_formula.py --part run --workers 2 --indices 4    # exploratory; 864 samples -> phase36/formula/formula.jsonl
+   python experiments/phase36_formula.py --part report                         # writes phase36/formula/exploratory.md
+   python experiments/phase36_pcf_boot.py --part run --workers 2 --indices 4   # exploratory; 456 samples -> phase36/inference/boot_pcf.jsonl; 4.2 worker-hours
+   python experiments/phase36_pcf_boot.py --part report                        # writes phase36/inference/boot_pcf.md
+   python experiments/phase36_enigh_formula.py --part run --workers 1          # post hoc; 24 units -> phase36/enigh/runs.jsonl
+   python experiments/phase36_enigh_formula.py --part report                   # writes phase36/enigh/summary.md
+   python experiments/phase36_enigh_boot.py --part run                         # post hoc; eight shares -> phase36/enigh/boot.jsonl
+   python experiments/phase36_enigh_boot.py --part report                      # writes phase36/enigh/boot.md
+   python experiments/phase36_enigh_size.py --part run                         # post hoc; eight shares -> phase36/enigh/size.jsonl
+   python experiments/phase36_enigh_size.py --part report                      # writes phase36/enigh/size.md
    ```
 
    `phase36_inference.py` reads the plain file `phase29/candidates.jsonl`, which step 23 writes; on the committed runs
@@ -2208,6 +2235,13 @@ This is the replication: every search and every analysis, from an empty results 
    by the job `jobs/phase36_inference.job.json` (chain `jobs/phase36_inference_chain.cmd`: `--part run`, repeated at
    most 3 times), in one pass; the other parts were run by hand. Both `--part run`, `pairs`, `onereg`, `verify`, `pseudo`, `boot`
    and `flags` skip what has a record. `cache.pkl` is read where it exists: delete it when the candidate records change.
+
+   The programs from `phase36_pcf.py` on need the records in that order. Two defaults are not those of the committed
+   runs: without `--max-priority 3` the first also fits the 792 samples of Phase 30, and without `--indices 4` the
+   bootstrap takes all its twelve seed indices. `pcf.jsonl` (63 MB) and `boot_pcf.jsonl` (10 MB) are committed as
+   `.gz` files, which every program reads where the plain file is missing. A run that adds samples writes them to the
+   plain file, and from then on only that one is read, so unpack the copy before adding any. The three programs on the application read `data/enigh2022.csv`, the
+   run records of step 22 and the search fronts saved by it.
 
    Every part is a function of the records of the steps above and of seeds (§3.4). On the committed records the files
    should come out as committed up to rounding, the order of the rows written by two workers and the times, which was
@@ -2463,6 +2497,22 @@ python experiments/phase36_inference.py --part pseudo                       # 17
 python experiments/phase36_inference.py --part boot                         # 296 s
 python experiments/phase36_inference.py --part flags
 python experiments/phase36_inference.py --part report
+python experiments/phase36_pcf.py --part run --workers 2 --max-priority 3   # 5.8 worker-hours; no search
+python experiments/phase36_pcf.py --part report
+python experiments/phase36_pcf_lf.py --part run --workers 2
+python experiments/phase36_pcf_lf.py --part report
+python experiments/phase36_pcf_lfg.py --part run --workers 2
+python experiments/phase36_pcf_lfg.py --part size
+python experiments/phase36_formula.py --part run --workers 2 --indices 4
+python experiments/phase36_formula.py --part report
+python experiments/phase36_pcf_boot.py --part run --workers 2 --indices 4   # 4.2 worker-hours
+python experiments/phase36_pcf_boot.py --part report
+python experiments/phase36_enigh_formula.py --part run --workers 1          # post hoc
+python experiments/phase36_enigh_formula.py --part report
+python experiments/phase36_enigh_boot.py --part run
+python experiments/phase36_enigh_boot.py --part report
+python experiments/phase36_enigh_size.py --part run
+python experiments/phase36_enigh_size.py --part report
 ```
 
 The saved fronts of Phase 30 are in `phase30/search_cache/` (commit `448c1dc`); with them its run step repeats the
@@ -3539,6 +3589,13 @@ count of 261 is that of Phases 2 to 24 and 28 (129 for Phases 2 to 14, the 9 fil
 | `phase36/inference/boot.jsonl` | 9 (5 KB) | exploratory: the bootstrap of the control-function spline (60 resamples) on nine samples of group A at n = 2,000; written by `--part boot` |
 | `phase36/inference/flags.jsonl` | 168 (43 KB) | the flags of the true form of each sample checked again; written by `--part flags` |
 | `phase36/inference/results.md` | | exploratory: the report of the five files above (669 lines); written by `--part report` |
+| `phase36/pcf/pcf.jsonl.gz` | 3,024 (20 MB packed) | exploratory, on used samples: one line per sample with every candidate fitted beside the control spline (constants, RSS, errors, J), the selections and the true form; written by `phase36_pcf.py --part run --workers 2 --max-priority 3`. 0 records with an error |
+| `phase36/pcf/lf.jsonl`, `phase36/pcf/lfg.jsonl` | 3,024 each (3.7 and 4.8 MB) | exploratory: the tests of the selected, the listed and the true form with the first-stage residuals taken as data, and with their estimation in the variance; written by `phase36_pcf_lf.py` and `phase36_pcf_lfg.py` |
+| `phase36/pcf/exploratory.md`, `lf.md`, `lfg_size.txt` |  | exploratory: the reports of the three files above |
+| `phase36/formula/formula.jsonl` | 864 (1.4 MB) | exploratory, on used samples: the one procedure with saved fronts, its formula, tests, delta-method intervals and errors; written by `phase36_formula.py`; `exploratory.md` is its report and `trial_full_library.jsonl` a test of the code |
+| `phase36/inference/boot_pcf.jsonl.gz` | 456 (3.6 MB packed) | exploratory, on used samples: the intervals of 199 resamples with the form fixed and with the selection repeated; written by `phase36_pcf_boot.py --part run --indices 4`; `boot_pcf.md` is its report |
+| `phase36/enigh/runs.jsonl` | 24 (0.2 MB) | post hoc: one line per share and sample with the selected formula, the tests of it, of the templates and of the five best candidates, the functionals and the hold-out; written by `phase36_enigh_formula.py`; `summary.md` is its report |
+| `phase36/enigh/boot.jsonl`, `phase36/enigh/size.jsonl` | 8 each | post hoc: clustered bootstrap intervals with the distance of the formula from the first step, and the change of the share with one more member; written by `phase36_enigh_boot.py` and `phase36_enigh_size.py`; `boot.md` and `size.md` are their reports |
 | `phase28/smoke/`, `phase28/smoke2/` | 3 runs and 2 analysis rows each | the two smoke tests on 3,000 households for food at home (`--rows 3000`), with their summaries and fronts (3 files each); the first with per-capita expenditure in hundreds of pesos, by an earlier version of the script whose records have no `theta`; tests of the code, not evidence, and not read by the analysis |
 
 **The names of the verdicts in the records.** The run records of Phases 12 to 17 (`diagnostic.verdict` in
