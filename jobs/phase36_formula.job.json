@@ -1,0 +1,4 @@
+{"name": "phase36 formula: the corrected tests and the one-call procedure on used samples (exploratory)",
+ "done": "jobs/phase36_formula_done.txt",
+ "match": "phase36_formula",
+ "cmd": "jobs/phase36_formula_chain.cmd"}

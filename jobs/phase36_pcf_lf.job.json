@@ -1,0 +1,4 @@
+{"name": "phase36 pcf lf: the lack-of-fit test of the parametric control-function forms on used samples (exploratory)",
+ "done": "experiments/phase36/pcf/logs/lf_chain_done.txt",
+ "match": "phase36_pcf_lf",
+ "cmd": "jobs/phase36_pcf_lf_chain.cmd"}

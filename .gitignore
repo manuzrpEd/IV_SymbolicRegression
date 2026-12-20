@@ -44,3 +44,6 @@ experiments/phase17/trial/
 
 # Phase 29 candidate records: the gzip copy is committed (the plain file is above the 100 MB limit of the host)
 experiments/phase29/candidates.jsonl
+
+# Phase 36 records of the parametric control-function arm: the gzip copy is committed
+experiments/phase36/pcf/pcf.jsonl

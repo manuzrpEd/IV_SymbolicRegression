@@ -1,0 +1,4 @@
+{"name": "phase36 pcf: the parametric control-function arm on used samples (exploratory)",
+ "done": "experiments/phase36/pcf/logs/chain_done.txt",
+ "match": "phase36_pcf",
+ "cmd": "jobs/phase36_pcf_chain.cmd"}
