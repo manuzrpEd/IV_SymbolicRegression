@@ -1,0 +1,23 @@
+% Written by experiments/phase36_enigh_table.py
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{Engel curves on ENIGH 2022, 32{,}007 households: the formula with the smallest BIC for each budget share, the $p$-values of the two tests, and what the procedure reports. $e$: expenditure per head in tens of thousands of pesos; $h$: household size. Elasticity: the expenditure elasticity averaged over the interior households, with the 95\% interval of the procedure (199 resamples of the sampling units, the selection repeated); for a share whose formula is rejected it describes a formula that is not reported. Distance: root mean square difference between formula and spline over the interior households, centred, in points of the budget. Post hoc.}
+\label{tab:app-main}
+\fittable{%
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{5.2cm}rrlrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{$p$-value} & & \multicolumn{2}{c}{Elasticity} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}
+Share & Formula & \makecell{Lack\\of fit} & $J$ & Reported & Formula & Spline & Distance \\
+\midrule
+Food at home & \code{1/(h\^{}0.455*(e + (e + h - 0.875)\^{}(-0.337)))} & $<$0.001 & 0.024 & spline & 0.44 [0.42, 0.46] & 0.44 & 0.37 \\
+Food away from home & \code{0.139/max(max(2.73, e + log(h))/e, log(h))} & 0.111 & 0.126 & formula & 1.88 [1.85, 1.91] & 1.93 & 0.26 \\
+Clothing & \code{max(0.0523 - 0.0847/(h + h\^{}e), 0.146 - e)} & $<$0.001 & 0.003 & spline & 1.17 [1.15, 1.23] & 1.23 & 0.17 \\
+Energy & \code{0.091/(e*(h + log(e)) + exp(0.649/e))\^{}0.339} & 0.016 & $<$0.001 & spline & 0.88 [0.85, 0.91] & 0.89 & 0.08 \\
+Public transport & \code{0.101*exp(e/h - max(0.758, e))} & 0.036 & $<$0.001 & spline & 0.46 [0.36, 0.50] & 0.35 & 0.22 \\
+Vehicle fuel & \code{-0.00358*e + 0.145 - 0.233/(h + 0.529)\^{}e} & $<$0.001 & $<$0.001 & spline & 2.39 [1.98, 2.89] & 2.41 & 0.28 \\
+Communications & \code{0.0587 - 0.162*(0.155/(h*max(h, h\^{}e)))\^{}e} & $<$0.001 & $<$0.001 & spline & 1.39 [1.34, 1.47] & 1.36 & 0.14 \\
+Leisure & \code{0.000882*h + 0.0484 - 0.0511*exp(-0.311*e)} & $<$0.001 & 0.011 & spline & 1.80 [1.64, 1.89] & 1.75 & 0.07 \\
+\bottomrule
+\end{tabular}}
+\end{table}
