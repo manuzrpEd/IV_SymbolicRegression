@@ -594,4 +594,17 @@ step phase36-enigh-boot-run     experiments/phase36_enigh_boot.py --part run
 step phase36-enigh-boot-report  experiments/phase36_enigh_boot.py --part report
 step phase36-enigh-size-run     experiments/phase36_enigh_size.py --part run
 step phase36-enigh-size-report  experiments/phase36_enigh_size.py --part report
-log "phase 36 done; all done"
+step phase36-enigh-table        experiments/phase36_enigh_table.py
+log "phase 36 done"
+
+# Phase 37, the evaluation of the one procedure on 54 new laws and six designs, 972 samples, specified before any of them
+# was drawn (commit d68748e). It runs three searches a sample, so it needs Julia. The laws are the committed files
+# experiments/phase37/laws*.json: the program that drew them (phase37_laws.py) refuses to overwrite them, so it is not a
+# step here. The run skips the samples that have a record; move experiments/phase37/*.jsonl and search_cache aside to start
+# from scratch (clear_results.py does not see them). Run it again if it ends with samples not done.
+step phase37-count              experiments/phase37.py --part count
+step phase37-check              experiments/phase37.py --part check
+step phase37-run                experiments/phase37.py --part run --workers 3
+step phase37-analysis           experiments/phase37.py --part analysis
+step phase37-tables             experiments/phase37_tables.py
+log "phase 37 done; all done"

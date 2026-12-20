@@ -584,4 +584,17 @@ rem hoc, the Engel curves of Phase 28. No search; the fronts are those saved by 
 %PY% -u experiments\phase36_enigh_boot.py --part report > %LOGS%\phase36-enigh-boot-report.out.log 2> %LOGS%\phase36-enigh-boot-report.err.log
 %PY% -u experiments\phase36_enigh_size.py --part run >> %LOGS%\phase36-enigh-size-run.out.log 2>> %LOGS%\phase36-enigh-size-run.err.log
 %PY% -u experiments\phase36_enigh_size.py --part report > %LOGS%\phase36-enigh-size-report.out.log 2> %LOGS%\phase36-enigh-size-report.err.log
-echo %date% %time% phase 36 done; all done >> %LOGS%\run_all.out.log
+%PY% -u experiments\phase36_enigh_table.py > %LOGS%\phase36-enigh-table.out.log 2> %LOGS%\phase36-enigh-table.err.log
+echo %date% %time% phase 36 done >> %LOGS%\run_all.out.log
+
+rem Phase 37, the evaluation of the one procedure on 54 new laws and six designs, 972 samples, specified before any of them
+rem was drawn (commit d68748e). It runs three searches a sample, so it needs Julia. The laws are the committed files
+rem experiments\phase37\laws*.json: the program that drew them (phase37_laws.py) refuses to overwrite them, so it is not a
+rem step here. The run skips the samples that have a record; move experiments\phase37\*.jsonl and search_cache aside to start
+rem from scratch (clear_results.py does not see them). Run it again if it ends with samples not done.
+%PY% -u experiments\phase37.py --part count > %LOGS%\phase37-count.out.log 2> %LOGS%\phase37-count.err.log
+%PY% -u experiments\phase37.py --part check > %LOGS%\phase37-check.out.log 2> %LOGS%\phase37-check.err.log
+%PY% -u experiments\phase37.py --part run --workers 3 >> %LOGS%\phase37-run.out.log 2>> %LOGS%\phase37-run.err.log
+%PY% -u experiments\phase37.py --part analysis > %LOGS%\phase37-analysis.out.log 2> %LOGS%\phase37-analysis.err.log
+%PY% -u experiments\phase37_tables.py > %LOGS%\phase37-tables.out.log 2> %LOGS%\phase37-tables.err.log
+echo %date% %time% phase 37 done; all done >> %LOGS%\run_all.out.log

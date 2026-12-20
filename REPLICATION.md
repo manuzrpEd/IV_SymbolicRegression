@@ -2225,6 +2225,7 @@ This is the replication: every search and every analysis, from an empty results 
    python experiments/phase36_enigh_boot.py --part report                      # writes phase36/enigh/boot.md
    python experiments/phase36_enigh_size.py --part run                         # post hoc; eight shares -> phase36/enigh/size.jsonl
    python experiments/phase36_enigh_size.py --part report                      # writes phase36/enigh/size.md
+   python experiments/phase36_enigh_table.py                                   # writes paper/tables/app_main.tex and supp_app.tex
    ```
 
    `phase36_inference.py` reads the plain file `phase29/candidates.jsonl`, which step 23 writes; on the committed runs
@@ -2252,7 +2253,32 @@ This is the replication: every search and every analysis, from an empty results 
    fixed text in the scripts, written from the committed records: they do not follow a rerun. No script writes the
    paragraphs of the paper that use these records, apart from Tables 2 and S101; their numbers were set by hand (§6.1).
 
-31. Compare with the committed results: `git diff --stat`, then `git diff experiments/phase4/summary.md` and the
+31. Phase 37, the evaluation of the one procedure of step 30 (`symiv.formula_cf.fit_formula`, with the intervals of
+   `symiv.formula_boot`) on laws and designs not used before. The specification is the docstring of
+   `experiments/phase37.py`: 54 laws, six designs, three seed indices, 972 samples, and ten expectations with their
+   thresholds, committed and pushed before any sample of the design was drawn (commit `d68748e`; the thresholds are
+   those of commit `874937d`). It runs three searches a sample and needs Julia; it reads no record of an earlier phase.
+
+   ```
+   python experiments/phase37.py --part count               # the design and its seeds; draws nothing
+   python experiments/phase37.py --part check               # draws the samples and checks them -> phase37/draws_check.md
+   python experiments/phase37.py --part run --workers 3     # resumable -> phase37/runs.jsonl, analysis.jsonl, candidates.jsonl, formula.jsonl
+   python experiments/phase37.py --part analysis            # writes phase37/expectations.md and summary.md
+   python experiments/phase37_tables.py                     # the tables paper/tables/new_*.tex, supp_new_bylaw.tex and supp_new_laws.tex
+   ```
+
+   The laws are data of this step, not results: `phase37/laws_d1.json`, `laws_d2.json` and `laws_d3.json` were drawn
+   once by `experiments/phase37_laws.py --part draw --d 1` (and 2, 3), committed before it ran, and put together by
+   `--part merge`; the program refuses to overwrite them. `phase37_tables.py --laws` writes their table alone. The
+   pilot of the two designs that no earlier phase has (`experiments/phase37_designs.py --part run --workers 1`, then
+   `--part report`; 144 samples on laws of Phase 26, no search) is exploratory and was read before the expectations
+   were written; its records are in `phase37/pilot/`. `--trial` with `--part run` and `--part analysis` is a test of
+   the code on 12 samples of a seed index that the design does not have, in `phase37/trial/`; the analysis never reads
+   it. `--part run` ends with an error if a sample failed, and the same command then repeats only the samples without a
+   record; `phase37_tables.py` refuses an incomplete run. The job is `jobs/phase37.job.json` (chain
+   `jobs/phase37_chain.cmd`: the check, the run, the analysis), which continues from the records after an interruption.
+
+32. Compare with the committed results: `git diff --stat`, then `git diff experiments/phase4/summary.md` and the
    other summaries. §5.7 says what to expect.
 
 ### 5.5 A check: recompute from the saved searches
@@ -2513,6 +2539,7 @@ python experiments/phase36_enigh_boot.py --part run
 python experiments/phase36_enigh_boot.py --part report
 python experiments/phase36_enigh_size.py --part run
 python experiments/phase36_enigh_size.py --part report
+python experiments/phase36_enigh_table.py
 ```
 
 The saved fronts of Phase 30 are in `phase30/search_cache/` (commit `448c1dc`); with them its run step repeats the
