@@ -1,0 +1,52 @@
+\section{Proofs for the procedure}
+\label{app:cf-proofs}
+
+Sums are over $i = 1, \dots, n$; $M = \E[aa']$ and $\hat M = n^{-1}\sum_ia_ia_i'$. Write $\hat c_i = b(\hat v_i) - n^{-1}\sum_lb(\hat v_l)$.
+
+\subsection{\res{Lemma}{CFid}}
+
+Let $O$ be the open set. By continuity $h(t) = k(v)$ on the support, hence on $O$. Around every point of $O$ there is an open rectangle $T \times V \subseteq O$; for $t, t' \in T$ and $v \in V$, $h(t) = k(v) = h(t')$, so $h(t)$ and $k(v)$ are constant on the rectangle. The function $(t, v) \mapsto h(t)$ is therefore locally constant on the connected set $O$, so constant there and, by continuity, on the support; $k(v)$ equals the same constant almost surely, and $\E[k(v)] = 0$ makes it zero. For (B4) take $h = f_s(\cdot;\theta) - f_0$ as a function of $t$ and $k = c'\delta$, which has mean zero; $h = 0$ on the support of $X$. \qed
+
+\subsection{Two facts about the estimated controls}
+
+\emph{First}, $\hat v_{ij} - v_{ij} = -a_i'\hat M^{-1}n^{-1}\sum_la_lv_{lj}$, and $n^{-1}\sum_la_lv_{lj} = O_p(n^{-1/2})$ because $\E[av_j] = 0$. So $\abs{\hat v_{ij} - v_{ij}} \le \norm{a_i}R_n$ with $R_n = O_p(n^{-1/2})$ not depending on $i$, and since $b$ is Lipschitz,
+\begin{equation}
+\frac1n\sum_i\norm{\hat c_i - c_i}^2 = O_p(n^{-1}).
+\label{eq:cfp-c}
+\end{equation}
+\emph{Second}, for $\delta_0$ of (B2), a Taylor expansion with the Lipschitz derivative gives
+\begin{equation}
+g(v_i) - \hat c_i'\delta_0 = \eta_i - \bar\eta + \bar g + \rho_i - \bar\rho, \qquad
+\eta_i = \sum_jg_j'(v_{ij})\,a_i'\hat M^{-1}\frac1n\sum_la_lv_{lj}, \qquad \abs{\rho_i} \le L\norm{a_i}^2R_n^2,
+\label{eq:cfp-g}
+\end{equation}
+where bars are sample means and $\bar g = n^{-1}\sum_ig(v_i)$: indeed $b(v_i)'\delta_0 - b(\hat v_i)'\delta_0 = \eta_i + \rho_i$, the centring subtracts its mean, and $b(v_i)'\delta_0$ centred in the sample is $g(v_i) - \bar g$.
+
+\subsection{\res{Proposition}{CF}}
+
+Let $Q_s(\theta) = \min_\delta\E[(y - f_s(X;\theta) - c'\delta)^2]$. By (B1), (B3) and the uniform law of large numbers on the compact $\Theta_s$, the second moments of $(y, f_s(X;\theta), c)$ converge uniformly in $\theta$, and by~\eqref{eq:cfp-c} they do so with $\hat c$ in place of $c$. Since $\E[cc']$ is nonsingular, $\sup_\theta\abs{n^{-1}\min_\delta\mathrm{RSS}_s(\theta, \delta) - Q_s(\theta)} \to_p 0$, so $n^{-1}\mathrm{RSS}_s \to_p \min_\theta Q_s(\theta)$. By (B2), $Q_s(\theta) = \E[e^2] + \min_\delta\E[(f_0(X) - f_s(X;\theta) + c'(\delta_0 - \delta))^2]$, because $e$ has mean zero given $(X, Z)$ and $v$ is a function of $(X, Z)$. The second term is zero only if $f_s(X;\theta) - f_0(X)$ is almost surely of the form $c'\delta$, that is, by (B4), only if $f_s(\cdot;\theta) = f_0$. As $Q_s$ is continuous on a compact set, $\min_\theta Q_s > \E[e^2]$ for every wrong form. For such a form $\mathrm{BIC}_s - \mathrm{BIC}_{s_0} = n\{\ln(\min Q_s/\E[e^2]) + o_p(1)\} + (p_s - p_{s_0})\ln n \to \infty$. For a true form with more constants, (B5) gives $n\ln(\mathrm{RSS}_s/\mathrm{RSS}_{s_0}) = O_p(1)$, and $(p_s - p_{s_0})\ln n \to \infty$. The list is finite, which gives the first claim. For the second, on the event that $\hat s$ is a given minimal form, the uniform convergence of the criterion puts $\hat\theta$ within any neighbourhood of the set $\{f_s(\cdot;\theta) = f_0\}$ with probability tending to one, and $\theta \mapsto \E[(f_s(X;\theta) - f_0(X))^2]$ is continuous. \qed
+
+\subsection{\res{Theorem}{CF}}
+
+\res{Proposition}{CF} and the uniqueness in (B6) allow us to take $\hat s = s_0$. Let $h = h(X, Z)$ be a vector of functions with finite fourth moments, $\tilde h = h - \E[hc']\E[cc']^{-1}c$, and $\hat h_i$ the residual of $h_i$ on the $\hat c_i$ in the sample.
+
+\emph{Step 1: for every such $h$,}
+\begin{equation}
+n^{-1/2}\sum_i\hat h_i\bigl(y_i - f_0(X_i)\bigr) = n^{-1/2}\sum_iq_i(\tilde h) + o_p(1).
+\label{eq:cfp-lin}
+\end{equation}
+Since $\sum_i\hat h_i\hat c_i' = 0$, the left side is $n^{-1/2}\sum_i\hat h_i\{e_i + g(v_i) - \hat c_i'\delta_0\}$. For the part in $e_i$: $\hat h_i$ is a function of the regressors and instruments of the sample only, so given these $n^{-1/2}\sum_i(\hat h_i - \tilde h_i)e_i$ has mean zero and a variance of at most a constant times $n^{-1}\sum_i\norm{\hat h_i - \tilde h_i}^2$, which is $o_p(1)$ by~\eqref{eq:cfp-c} and the law of large numbers. For the rest use~\eqref{eq:cfp-g}. The remainder contributes at most $2Ln^{-1/2}R_n^2\sum_i(\norm{\hat h_i} + n^{-1}\sum_l\norm{\hat h_l})\norm{a_i}^2 = O_p(n^{-1/2})$. The term in $\eta$ is
+\[
+\sum_j\Bigl\{\frac1n\sum_i\Bigl(\hat h_i - \frac1n\sum_l\hat h_l\Bigr)g_j'(v_{ij})a_i'\Bigr\}\hat M^{-1}n^{-1/2}\sum_la_lv_{lj},
+\]
+whose first factor converges to $\E[(\tilde h - \E\tilde h)g_j'(v_j)a']$ and second to $M^{-1}$. The term in $\bar g$ is $(n^{-1}\sum_i\hat h_i)\,n^{-1/2}\sum_ig(v_i)$, and $n^{-1}\sum_i\hat h_i \to_p \E[\tilde h]$. This is~\eqref{eq:cfp-lin}. The summands $q_i(\tilde h)$ are i.i.d.\ with mean zero, because $\E[e \mid X, Z] = 0$, $\E[av_j] = 0$ and $\E[g(v)] = 0$, and have finite second moments.
+
+\emph{Step 2: the constants.} The interior minimizer satisfies $\sum_i\tilde G_i(\hat\theta)(y_i - f_{s_0}(X_i;\hat\theta)) = 0$, with $\tilde G_i(\theta)$ the residual of $G_{s_0}(X_i;\theta)$ on the $\hat c_i$. An expansion of $f_{s_0}$ around $\theta_0$, with the envelopes of (B3) and $n^{-1}\sum_i\tilde G_i(\hat\theta)G_{s_0}(X_i;\bar\theta)' \to_p H$ for $\bar\theta \to_p \theta_0$, gives $\sqrt n(\hat\theta - \theta_0) = (H + o_p(1))^{-1}n^{-1/2}\sum_i\tilde G_i(\hat\theta)(y_i - f_0(X_i))$. Replacing $\hat\theta$ by $\theta_0$ in $\tilde G_i$ changes the sum by $(\hat\theta - \theta_0)$ times $n^{-1/2}\sum_i\partial\tilde G_i(y_i - f_0(X_i))$, which is $O_p(1)$ uniformly near $\theta_0$ along the first-order term and $o_p(\sqrt n\norm{\hat\theta - \theta_0})$ in the remainder, since $n^{-1}\sum_i\partial\tilde G_i(\theta)(y_i - f_0(X_i)) \to_p 0$ uniformly: the limit is $\E[\partial\tilde G(\theta)(e + g(v))]$, where $\partial\tilde G(\theta)$, a function of $(X, Z)$, is orthogonal to $c$ and so to $g$. Step 1 with $h = G$ gives the expansion in (a), and the central limit theorem the limit.
+
+\emph{Step 3: the scores of the tests.} For the lack of fit, $\hat U$ is orthogonal in the sample to $\hat G = G(\hat\theta)$ and to $\hat C$, so $n^{-1/2}\sum_i\hat U_i\hat e_i = n^{-1/2}\sum_i\hat U_i(y_i - f_{s_0}(X_i;\hat\theta))$. The expansion of $f_{s_0}$ around $\hat\theta$ has no first-order term, because $\sum_i\hat U_iG_i(\hat\theta)' = 0$, and its remainder is $O_p(n^{-1/2})$; this leaves $n^{-1/2}\sum_i\hat U_i(y_i - f_0(X_i))$. $\hat U_i$ is the residual on $\hat c_i$ of $B(t_i) - \hat\Gamma G_i(\hat\theta)$ with $\hat\Gamma$ converging in probability, and replacing $(\hat\Gamma, \hat\theta)$ by their limits changes the score by $o_p(1)$ by the argument of Step 2. Step 1 then gives $n^{-1/2}\sum_iq_i(\tilde U) + o_p(1)$. For $J$, $n^{-1/2}\sum_ia_i(y_i - f_{s_0}(X_i;\hat\theta)) = n^{-1/2}\sum_ia_iu_i - \E[aG']\sqrt n(\hat\theta - \theta_0) + o_p(1)$, and (a) gives the summand in the statement, with mean zero because $\E[au] = 0$.
+
+\emph{Step 4: the variances.} The summands $\hat q_i$ and $\hat m_i$ replace $e_i$, $g(v_i)$, $g_j'(v_{ij})$, $v_{ij}$ and the moments in~\eqref{eq:cf-q} by estimates. Each differs from its target by a term whose mean square over the sample tends to zero in probability, by~\eqref{eq:cfp-c}, the consistency of $\hat\theta$ and $\hat\delta$, the Lipschitz derivative of $b$ and the envelopes; with the fourth moments of (B1) and (B3) the averages of the outer products converge to the variances of the limits. A quadratic form $S_n'\hat\Sigma^-S_n$ with $S_n \to_d N(0, \Sigma)$ and $\hat\Sigma \to_p \Sigma$ converges to a chi-squared variable with $\mathrm{rank}(\Sigma)$ degrees of freedom when $\hat\Sigma$ has the rank of $\Sigma$ with probability tending to one, because the generalized inverse is then continuous along the sequence. The statistics do not change under a nonsingular linear transformation of $B$ or of $a$, so the orthonormal columns that the implementation uses give the same values. \qed
+
+\subsection{\res{Corollary}{CF}}
+
+The first part follows from (b) and (c) with the bound $\Pr(\text{one of two tests rejects}) \le 2\alpha + o(1)$, and from (a) with the delta method. For the second, write $W_n = n^{-1}\sum_i\hat q_i(\hat U)\hat q_i(\hat U)'$. The estimated summands add up to the score, $\sum_i\hat q_i(\hat U) = \hat S_U$, because the first-stage residuals are orthogonal to the $a_i$ and the fitted control function has mean zero in the sample. So $\hat S_U$ is in the range of $W_n$ and, by the Cauchy--Schwarz inequality, $\mathrm{LF} = n\,(\hat S_U/n)'W_n^-(\hat S_U/n) \geq n\,(\lambda'\hat S_U/n)^2/(\lambda'W_n\lambda)$ for every $\lambda$ with $\lambda'W_n\lambda > 0$. Take $\lambda = \E[\tilde U_*(y - f_{s_*}(X;\theta_*))]$. By the law of large numbers $\lambda'\hat S_U/n \to_p \norm{\lambda}^2 > 0$, and $\lambda'W_n\lambda$ is bounded in probability, so LF grows at least at the rate $n$. \qed

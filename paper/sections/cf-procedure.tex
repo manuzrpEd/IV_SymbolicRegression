@@ -1,0 +1,115 @@
+\section{A procedure that returns a formula or a spline}
+\label{sec:cf}
+
+\subsection{Model}
+\label{sec:cf-model}
+
+The observations $(y_i, X_i, Z_i)$ are i.i.d., the $d$ regressors are positive and $t_j = \log x_j$. The model is
+\begin{equation}
+y = f_0(X) + u, \qquad \E[u \mid Z] = 0, \qquad t_j = a(Z)'\pi_j + v_j, \qquad \E[a(Z)v_j] = 0,
+\label{eq:cf-model}
+\end{equation}
+with $a(Z) \in \R^K$ a vector of known functions of the instruments that contains the constant. The procedure maintains a condition on the errors that is stronger than the validity of the instruments, the \emph{control-function condition}
+\begin{equation}
+\E[u \mid X, Z] = g(v) = \sum_{j=1}^dg_j(v_j), \qquad \E[g(v)] = 0
+\label{eq:cf-condition}
+\end{equation}
+\citep{neweypowellvella1999,blundellpowell2003,wooldridge2015}. It says that the regressors are endogenous only through the first-stage residuals, additively. It holds when $(u, v)$ is independent of $Z$ and $\E[u \mid v]$ is additive; it fails, for example, when the first stage is heteroskedastic and $u$ moves with the standardized shock. Given~\eqref{eq:cf-condition}, $y$ is a regression on $X$ and $v$ with the error $e = y - f_0(X) - g(v)$, $\E[e \mid X, Z] = 0$. Nonparametric estimation of $f_0$ is then not an ill-posed problem, and formulas can be compared by least squares. What the condition buys is therefore large, and Section~\ref{sec:cf-tests} tests what can be tested of it.
+
+\subsection{The steps}
+\label{sec:cf-steps}
+
+\begin{enumerate}
+\item \textbf{First step.} Compute the residuals $\hat v_j$ of $t_j$ on $a(Z)$. Regress $y$ on a basis $B(t)$ and, for each regressor, a spline with four columns in $\hat v_j$, centred in the sample; write $\hat C$ for these columns. $B$ is an additive cubic spline with interactions whose size is chosen by cross-validation. The part in $t$ is the nonparametric estimate $\hat h$.
+\item \textbf{Candidates.} The forty forms of the library (Section~\ref{sec:lib-library}) closest to $\hat h$ in least squares; the textbook templates; and every formula on the Pareto fronts of three symbolic searches on the fitted values $\hat h(X_i)$.
+\item \textbf{Estimation.} For every candidate $f_s(x;\theta)$, nonlinear least squares of $y$ on the formula and the same control columns,
+\begin{equation}
+(\hat\theta_s, \hat\delta_s) \in \argmin_{\theta \in \Theta_s,\, \delta}\ \mathrm{RSS}_s(\theta, \delta), \qquad \mathrm{RSS}_s(\theta, \delta) = \sum_i\bigl(y_i - f_s(X_i;\theta) - \hat c_i'\delta\bigr)^2,
+\label{eq:cf-nls}
+\end{equation}
+where $\hat c_i$ is row $i$ of $\hat C$. The formula replaces $B(t)$; everything else is the first step.
+\item \textbf{Selection.} The candidate $\hat s$ with the smallest $\mathrm{BIC}_s = n\ln(\mathrm{RSS}_s/n) + p_s\ln n$, with $p_s$ the number of constants of the formula. The control columns are the same for all candidates and are not counted.
+\item \textbf{Two tests} of the selected formula, each at 5\%: its lack of fit against the first step, and a $J$ test of the moments of the instruments (Section~\ref{sec:cf-tests}).
+\item \textbf{Report.} If neither test rejects, the formula with its constants, and intervals for the elasticities or any other smooth functional. If one rejects, the first-step estimate $\hat h$ and no formula.
+\end{enumerate}
+
+There is one estimate in every sample, and the rule has no constant to tune beyond the level of the tests. The moments of the instruments are used in the $J$ test only.
+
+\subsection{The two tests and the intervals}
+\label{sec:cf-tests}
+
+Let $\hat e$ be the residual of the fit~\eqref{eq:cf-nls} of the selected formula and $\hat G$ the matrix of its derivatives in $\theta$. The \emph{lack-of-fit} test asks whether the basis of the first step explains anything that the formula leaves: with $\hat U$ the residual of $B(t)$ on $[\hat G, \hat C]$, the score is $\hat U'\hat e$. The \emph{$J$} test asks whether the formula satisfies $\E[a(Z)(y - f(X))] = 0$, which a true formula does whether or not~\eqref{eq:cf-condition} holds: the score is $A'(y - f_{\hat s}(X;\hat\theta))$, with $A$ the matrix of the $a(Z_i)$.
+
+Neither score can be compared with the usual variance, because $\hat C$ is built from estimated residuals. With a true formula, $\hat e$ contains $g(v_i) - \hat c_i'\delta \approx \sum_jg_j'(v_{ij})(v_{ij} - \hat v_{ij})$, and $v_{ij} - \hat v_{ij}$ is the projection of the first-stage error on the instruments, a smooth function of $Z_i$ that the basis in $t$ picks up. A test that ignores this rejects true formulas: on the samples used to develop the procedure, in 19 to 24\% of the cases at a nominal 5\%. Let
+\begin{equation}
+q_i(h) = h_ie_i + \sum_{j=1}^d\E\bigl[(h - \E h)\,g_j'(v_j)\,a'\bigr]\E[aa']^{-1}a_iv_{ij} + \E[h]\,g(v_i)
+\label{eq:cf-q}
+\end{equation}
+for a function $h$ of $(X, Z)$. The three terms are the regression error, the estimation of the first stage, and the centring of the control columns. \res{Theorem}{CF} shows that the score of any $h$ that is orthogonal to the control columns behaves like $\sum_iq_i(h)$. Both tests are quadratic forms in their score with the sample variance of these summands,
+\begin{equation}
+\begin{gathered}
+\mathrm{LF} = \hat S_U'\Bigl(\sum_i\hat q_i(\hat U)\hat q_i(\hat U)'\Bigr)^{-}\hat S_U, \qquad
+J = \hat S_A'\Bigl(\sum_i\hat m_i\hat m_i'\Bigr)^{-}\hat S_A, \\
+\hat m_i = a_i\hat u_i - A'\hat G(\tilde G'\tilde G)^{-1}\hat q_i(\tilde G),
+\end{gathered}
+\label{eq:cf-stats}
+\end{equation}
+with $\hat S_U = \hat U'\hat e$, $\hat S_A = A'\hat u$, $\hat u = y - f_{\hat s}(X;\hat\theta)$, $\tilde G$ the residual of $\hat G$ on $\hat C$ and $\hat q_i$ the summand~\eqref{eq:cf-q} at the estimates ($\hat g_j'$ is the derivative of the fitted control spline). They are compared with the chi-squared distribution with as many degrees of freedom as the rank of the matrix. The constants have the variance estimate
+\begin{equation}
+\hat V = (\tilde G'\tilde G)^{-1}\Bigl(\sum_i\hat q_i(\tilde G)\hat q_i(\tilde G)'\Bigr)(\tilde G'\tilde G)^{-1},
+\label{eq:cf-var}
+\end{equation}
+from which the delta method gives the interval of a functional. All three allow heteroskedasticity.
+
+A rejection by the first test has two readings: the formula is wrong, or the condition~\eqref{eq:cf-condition} fails and biases the formula and the spline in different directions. A rejection by the second says that the formula, with constants estimated under~\eqref{eq:cf-condition}, violates the moments that hold without it. In both cases the procedure reports the first step, which is itself valid only under~\eqref{eq:cf-condition}. A formula that passes has not been shown to be true: the tests have no power against a formula that differs from $f_0$ in directions that neither $B(t)$ nor $a(Z)$ sees.
+
+\subsection{Theory}
+\label{sec:cf-theory}
+
+The results are for candidates drawn from a finite list of forms (there are finitely many formulas of bounded size once their constants are parameters), a fixed number $K$ of instrument functions and a fixed basis for the controls, and they are pointwise in the distribution of the data. Let $c(v) = b(v) - \E[b(v)]$ with $b$ the vector of the control functions, and for a form $s$ let $G_s(x;\theta) = \partial f_s/\partial\theta$.
+
+\begin{itemize}
+\item[(B1)] The data are i.i.d.\ and satisfy~\eqref{eq:cf-model}; $\E[aa']$ and $\E[cc']$ are nonsingular; $y$, $v$, $a$, $\norm{a}^2$ and the functions below have finite fourth moments.
+\item[(B2)] The condition~\eqref{eq:cf-condition} holds with $g(v) = c(v)'\delta_0$; $b$ is differentiable with bounded and Lipschitz derivatives; $\E[e^2 \mid X, Z]$ is bounded.
+\item[(B3)] For every candidate, $\Theta_s$ is compact and $f_s(x;\theta)$ is twice continuously differentiable in $\theta$, with the function and both derivatives bounded by an envelope with a finite fourth moment.
+\item[(B4)] For every candidate, $f_s(X;\theta) - f_0(X) = c(v)'\delta$ almost surely for some $(\theta, \delta)$ only if $f_s(\cdot;\theta) = f_0$.
+\end{itemize}
+
+(B4) is the identification condition. It holds under a condition on the support that does not involve the forms.
+
+\begin{lemma}\label{res:LemmaCFid}
+Let the support of $(t, v)$ be the closure of a connected open subset of $\R^{2d}$. If $h$ and $k$ are continuous, $h(t) = k(v)$ almost surely and $\E[k(v)] = 0$, then $h(t) = 0$ almost surely. In particular (B4) holds for candidates that are continuous in $x$ when $f_0$ is.
+\end{lemma}
+
+The support condition needs as many continuous instruments as endogenous regressors, so that $t$ can move with $v$ held fixed. It fails with one binary instrument; a formula can then still be identified by its form, and (B4) is the weaker requirement.
+
+A candidate is \emph{true} if $f_s(\cdot;\theta) = f_0$ for some $\theta \in \Theta_s$, and \emph{minimal} if it is true and no true candidate has fewer constants. A form with more constants than needed can have constants that are not identified, so the next result uses a high-level condition, which holds when the larger form is regular at $f_0$ in the sense of (B6) below.
+\begin{itemize}
+\item[(B5)] For a minimal $s_0$ and every true $s$ with $p_s > p_{s_0}$, $\mathrm{RSS}_{s_0} - \mathrm{RSS}_s = O_p(1)$.
+\end{itemize}
+
+\begin{proposition}\label{res:PropositionCF}
+Let (B1)--(B5) hold and let the candidate set contain a minimal true form with probability tending to one. Then the selected form is a minimal true form with probability tending to one, and $\E_X[(f_{\hat s}(X;\hat\theta) - f_0(X))^2] \to_p 0$.
+\end{proposition}
+
+For the distributions, let $s_0$ be the minimal true form.
+\begin{itemize}
+\item[(B6)] The minimal true form is unique up to a change of parameters; $f_{s_0}(\cdot;\theta) = f_0$ at one point $\theta_0$, interior to $\Theta_{s_0}$; and $H = \E[\tilde G\tilde G']$ is nonsingular, where $G = G_{s_0}(X;\theta_0)$ and $\tilde G = G - \E[Gc']\E[cc']^{-1}c$.
+\item[(B7)] The matrices in~\eqref{eq:cf-stats}, divided by $n$, have the rank of their limits with probability tending to one.
+\end{itemize}
+Let $\tilde U$ be the residual of the population projection of $B(t)$ on $(G, c)$, for a given basis $B$.
+
+\begin{theorem}\label{res:TheoremCF}
+Let (B1)--(B7) hold, with the candidate set as in \res{Proposition}{CF}. Then, for the selected formula,
+\begin{enumerate}[label=(\alph*)]
+\item $\sqrt n(\hat\theta - \theta_0) = H^{-1}n^{-1/2}\sum_iq_i(\tilde G) + o_p(1) \to_d N\bigl(0, H^{-1}\E[q(\tilde G)q(\tilde G)']H^{-1}\bigr)$, and $n\hat V$ is consistent for this variance;
+\item $\mathrm{LF} \to_d \chi^2_r$, with $r$ the rank of $\E[q(\tilde U)q(\tilde U)']$;
+\item $J \to_d \chi^2_{r'}$, with $r'$ the rank of the variance of $a\,u - \E[aG']H^{-1}q(\tilde G)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{res:CorollaryCF}
+Under the conditions of \res{Theorem}{CF} the formula is reported with a limiting probability of at least $1 - 2\alpha$ for tests of level $\alpha$, and the delta-method interval of a functional that is differentiable at $\theta_0$ with a nonzero gradient has its nominal coverage in the limit. If instead no candidate is true, the selected form is some $s_*$ with probability tending to one, $\hat\theta \to_p \theta_*$, and $\E[\tilde U_*(y - f_{s_*}(X;\theta_*))] \neq 0$, with $\tilde U_*$ the residual of $B(t)$ on $(G_{s_*}(X;\theta_*), c)$, then the probability that a formula is reported tends to zero.
+\end{corollary}
+
+The limits are those of a form chosen in advance because the selection is consistent. They say nothing about samples in which several forms fit about equally well, where the form is chosen with the same data and the intervals are too short \citep{leebpotscher2005}: Section~\ref{sec:new-results} measures the coverage with the selection in it. Two further gaps between the theorem and the procedure are the basis $B$, which the theorem takes as given and the procedure chooses by cross-validation, and the spline for $g$, which the theorem takes as correct.

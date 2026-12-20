@@ -23,6 +23,8 @@ because the columns are centred in the sample. So for any fixed matrix H with M_
 
 V is the sum of the outer products of the summands at the estimates (it allows heteroskedasticity); directions in which it
 is zero to rounding (the constant, when the formula has an intercept) are dropped from V and from the count. Against chi2.
+With a clustered criterion (`symiv.criteria.clustered`) the summands are first added up within each cluster, here and in the
+variance of the constants.
 
 A rejection by the first test says that the formula and the spline differ by more than sampling error UNDER the
 control-function condition; it can also mean that the condition fails, since the two fits are then biased differently. A
@@ -118,17 +120,19 @@ def formula_tests(form: ParametricForm, theta: np.ndarray, X: np.ndarray, y: np.
     D = np.hstack([G, ctrl.C])
     U, sv, _ = np.linalg.svd(basis - D @ np.linalg.lstsq(D, basis, rcond=None)[0], full_matrices=False)
     U = U[:, sv > SV_TOL * np.linalg.svd(basis, compute_uv=False)[0]]
+    group = (lambda M: M) if crit.cluster_sum is None else (lambda M: np.asarray(crit.cluster_sum @ M))
     s = U.T @ e
-    lof, lof_df, lof_p = _quadratic(s, q(U))
-    naive, _, naive_p = _quadratic(s, e[:, None] * U)
+    lof, lof_df, lof_p = _quadratic(s, group(q(U)))
+    naive, _, naive_p = _quadratic(s, group(e[:, None] * U))
     M = A * raw[:, None]
     cov = np.zeros((len(theta), len(theta)))
     if G.shape[1]:
         Gt = np.column_stack([ctrl.M(g) for g in G.T])
         infl = q(Gt) @ np.linalg.pinv(Gt.T @ Gt, rcond=1e-12)  # n x p: the influence of each observation on the constants
         M = M - infl @ (G.T @ A)
-        cov[np.ix_(free, free)] = infl.T @ infl
-    J, J_df, J_p = _quadratic(A.T @ raw, M)
+        total = group(infl)
+        cov[np.ix_(free, free)] = total.T @ total
+    J, J_df, J_p = _quadratic(A.T @ raw, group(M))
     return FormulaTests(lof, lof_df, lof_p, J, J_df, J_p, naive, naive_p, cov)
 
 

@@ -22,6 +22,9 @@ It is consistent only if E[u | X, Z] is an additive function of the residuals v_
 
 No sample is trimmed (P trims none); the first-stage residuals are those of P's first step, V = T - A A'T with A the
 orthonormal instrument matrix of the moment criterion.
+
+Regressors listed in `exogenous` get no control spline: each is its own instrument, so its residual is rounding noise
+(as in `symiv.baselines.multi_exog`).
 """
 
 from __future__ import annotations
@@ -42,7 +45,7 @@ INVALID = 1e6
 class Control:
     Q: np.ndarray  # n x k, orthonormal columns spanning the centred control columns
     C: np.ndarray  # the centred control columns
-    V: np.ndarray  # first-stage residuals of log x on the instruments
+    V: np.ndarray  # first-stage residuals of log x on the instruments, one column per endogenous regressor
 
     @property
     def k(self) -> int:
@@ -52,9 +55,13 @@ class Control:
         return v - self.Q @ (self.Q.T @ v)
 
 
-def control(X: np.ndarray, crit: MomentCriterion, Z: np.ndarray | None = None, extended: bool = False) -> Control:
+def control(X: np.ndarray, crit: MomentCriterion, Z: np.ndarray | None = None, extended: bool = False, exogenous=()) -> Control:
     """The control columns of the module docstring for the sample (X, Z) and the instrument matrix of `crit`."""
     T = np.log(B.as_2d(X))
+    if len(exogenous):
+        T = T[:, [j for j in range(T.shape[1]) if j not in set(exogenous)]]
+        if not T.shape[1]:
+            raise ValueError("at least one regressor must be endogenous")
     A = crit.A
     V = T - A @ (A.T @ T)
     Bv = B._v_basis(V, B.CF_JV)(V)

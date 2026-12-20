@@ -1,0 +1,22 @@
+\section{The candidate formulas}
+\label{sec:cf-cands}
+
+Three sources propose formulas, and all three see the first-step estimate $\hat h$ and not $y$.
+
+\paragraph{The library.} The forms that applied work writes down have a common structure: each regressor enters through a simple univariate shape, and the shapes are combined. The library lists these combinations. The shapes are
+\begin{equation}
+\mathcal{B} = \bigl\{\,x,\ \ x^{b},\ \ \log x,\ \ \log(x + c),\ \ x/(x + c),\ \ e^{bx},\ \ (x + c)^{b}\,\bigr\}
+\label{eq:cf-blocks}
+\end{equation}
+with free constants $b$ and $c$. For $d \geq 2$ a form is $A(g_1(x_1), \dots, g_d(x_d))$ with every $g_j \in \mathcal{B}$ and $A$ one of five aggregators,
+\begin{gather*}
+\text{sum } a_0 + \textstyle\sum_ja_jg_j, \qquad \text{product } a\prod_jg_j, \qquad \text{CES } \bigl(\sum_ja_jg_j\bigr)^{s}, \\
+\text{maximum and minimum } a_0 + a\max\{g_1, k_2g_2 + e_2, \dots, k_dg_d + e_d\} \text{ and the same with } \min,
+\end{gather*}
+which gives 245 forms for $d = 2$ and 1{,}715 for $d = 3$. For $d = 1$ the forms are one shape, the sum or the product of two, and compositions of two, 73 in all after duplicates and forms whose constants are not locally identified are removed. The Cobb--Douglas, CES and Leontief technologies and the semilog are members. Every form is fitted to $\hat h$ by nonlinear least squares, and the 40 with the smallest BIC in that fit are candidates.
+
+\paragraph{The templates.} Textbook forms that are always candidates, whatever their fit to $\hat h$: eleven for $d = 1$ and, for $d \geq 2$, eight, among them the linear, Cobb--Douglas, CES, quadratic in logs and translog forms.
+
+\paragraph{The searches.} Three runs of a symbolic regression \citep{cranmer2023} on the pairs $(X_i, \hat h(X_i))$. Each evolves a population of expressions with at most 15 nodes, built from $+$, $-$, $\times$, $\div$, powers, the maximum, $\log$ and $\exp$, and returns the most accurate expression it found for each size; all of these are candidates. The searches are there for laws that the lists miss. They are stochastic and, run on several threads, not reproducible from a seed. Everything after them is deterministic: the procedure returns the expressions that they proposed, and a fit that starts from them repeats exactly.
+
+\paragraph{One scale for all.} A candidate enters the estimation as a form, with the proposed constants as starting values, and no candidate is favoured for its source. The theory needs a true form among the candidates. The lists make this likely for laws of the kind that economists write down; for other laws nothing does, and the tests of Section~\ref{sec:cf-tests} then decide whether a formula is reported.

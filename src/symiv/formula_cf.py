@@ -17,6 +17,10 @@ control-function condition E[u | X, Z] = sum_j g_j(v_j), v_j the first-stage res
 
 No step uses the moments of the instruments to estimate: they enter in the J test only, which does not need the control-function
 condition to be valid for a formula that is true.
+
+Regressors that are exogenous (`exogenous`, column indices) must be among the instruments Z, themselves or as functions; they
+enter the formula and the first step but have no control spline. With `cluster` (one label per row) the variances of step 5
+and 7 allow dependence within clusters; steps 1 to 4 do not use a variance and are unchanged.
 """
 
 from __future__ import annotations
@@ -111,13 +115,15 @@ class FormulaFit:
 
 
 def fit_formula(X, y, Z, *, seed: int = 0, fronts: Sequence[Sequence[str]] | None = None, n_searches: int = N_SEARCHES,
-                search_seeds: Sequence[int] | None = None, library: Sequence[str] | None = None) -> FormulaFit:
+                search_seeds: Sequence[int] | None = None, library: Sequence[str] | None = None, exogenous: Sequence[int] = (), cluster=None) -> FormulaFit:
     """The procedure of the module docstring. `fronts`: saved search fronts (lists of formula strings), then no search is run;
     PySR is multithreaded, so keep `FormulaFit.fronts` to repeat a fit. `n_searches=0`: the lists only.
     `library`: the library forms of an earlier fit of the same sample (`FormulaFit.library`), then they are not ranked again."""
     from symiv import library_compose as LIB
     from symiv import pcf
     from symiv.baselines.multi import as_2d, fit_control_function
+    from symiv.baselines.multi_exog import fit_control_function_exog
+    from symiv.criteria import clustered
     from symiv.criteria.multi import multi_criterion
     from symiv.derived_seeds import derived_seed
     from symiv.lackfit import formula_tests
@@ -127,12 +133,17 @@ def fit_formula(X, y, Z, *, seed: int = 0, fronts: Sequence[Sequence[str]] | Non
 
     X, y, Z = _inputs(X, y, Z)
     n, d = X.shape
+    exo = tuple(sorted({int(j) for j in exogenous}))
+    if any(j < 0 or j >= d for j in exo) or len(exo) == d:
+        raise ValueError(f"exogenous column indices must be in 0..{d - 1} and leave one endogenous regressor, not {list(exogenous)}")
     secs = {}
     with warnings.catch_warnings(), np.errstate(all="ignore"):
         warnings.simplefilter("ignore")
         t = time.time()
         crit = multi_criterion(Z)
-        first = fit_control_function(X, y, crit, seed=seed)
+        if cluster is not None:
+            crit = clustered(crit, np.asarray(cluster).reshape(-1))
+        first = fit_control_function_exog(X, y, crit, exo, seed=seed) if exo else fit_control_function(X, y, crit, seed=seed)
         target = first(X)
         secs["first_step"], t = time.time() - t, time.time()
         if library is None:
@@ -152,7 +163,7 @@ def fit_formula(X, y, Z, *, seed: int = 0, fronts: Sequence[Sequence[str]] | Non
             sources.setdefault(canon(e), set()).add(LIBRARY)
         for e in templates_for(d).values():
             sources.setdefault(canon(e), set()).add(TEMPLATE)
-        ctrl = pcf.control(X, crit)
+        ctrl = pcf.control(X, crit, exogenous=exo)
         cands = []
         for e, src in sources.items():
             c = FormulaCandidate(e, tuple(sorted(src)), n_nodes(e), -1, float("inf"), float("inf"), None)
