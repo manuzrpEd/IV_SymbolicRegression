@@ -1,0 +1,126 @@
+"""The tables of the paper on Phase 37, from its records: paper/tables/new_*.tex. Written before any sample of the design was
+drawn; it uses the functions of `experiments/phase37.py` and adds no statistic of its own.
+
+    python experiments/phase37_tables.py [--trial]     # --trial writes to paper/tables/trial/, a test of the code
+
+  new_main           by group and cell: formulas reported, of which within 0.2 and of the true form; median function error of
+                     the procedure, the spline and the true form; samples in which it is closer / farther than the spline
+  new_rivals         median function and elasticity error of every estimator by group and number of regressors
+  new_coverage       coverage and length of the two intervals over the reported formulas, and the rejections of the true form
+  new_expectations   the ten expectations with their parts and outcomes
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import phase37 as P  # noqa: E402  (first: it sets the thread variables)
+
+import argparse  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+CELLS = (("base500", "$n = 500$"), ("base1000", "$n = 1{,}000$"), ("base2000", "$n = 2{,}000$"), ("weak", "Weaker instruments"), ("skew", "Skewed"), ("hfs", "Condition fails"))
+GROUPS = (("A", "Listed laws"), ("B", "In the class, on no list"), ("C", "Outside the class"))
+ESTIMATORS = (("F", "Procedure"), ("L", "\\quad without searches"), ("cf", "Control-function spline"), ("sieve", "Sieve"), ("pen", "Penalized sieve"), ("adaptive", "Adaptive sieve"), ("kiv", "Kernel IV"),
+              ("rkhs", "RKHS minimax"), ("loglin", "Cobb--Douglas 2SLS"), ("translog", "Translog 2SLS"), ("P", "GMM selection"), ("R2", "Distance rule"), ("oracle", "True form"))
+
+
+def num(x: float) -> str:
+    return "--" if not np.isfinite(x) else f"{x:.3f}"
+
+
+def tex(s: str) -> str:
+    return s.replace("%", "\\%").replace(">=", "$\\geq$").replace("<=", "$\\leq$").replace("–", "--")
+
+
+def table(label: str, caption: str, spec: str, head: list[str], body: list[str], size: str = "\\small") -> str:
+    return "\n".join(["\\begin{table}[tbp]", f"\\centering{size}", f"\\caption{{{caption}}}", f"\\label{{tab:{label}}}", "\\fittable{%", f"\\begin{{tabular}}{{{spec}}}", "\\toprule", *head, "\\midrule", *body,
+                      "\\bottomrule", "\\end{tabular}}", "\\end{table}", ""])
+
+
+def grouped(rows) -> list[str]:
+    """Rows by group with a heading for each; `rows(g)` gives the lines of a group."""
+    out = []
+    for i, (g, name) in enumerate(GROUPS):
+        out += (["\\addlinespace"] if i else []) + [f"\\multicolumn{{2}}{{@{{}}l}}{{\\emph{{{name}}}}} \\\\"] + rows(g)
+    return out
+
+
+def main_table(R) -> str:
+    def rows(g):
+        out = []
+        for c, name in CELLS:
+            v = P.sub(R, cells=(c,), group=g)
+            rep = [r for r in v if r["reported"]]
+            within, exact = sum(r["E"]["sel"]["error"] <= P.WITHIN for r in rep), sum(bool(r["exact"]) for r in rep)
+            a, b, _ = P.closer(v, "F", "cf")
+            out.append(f"{name} & {len(v)} & {len(rep)} & {within} & {exact if g != 'C' else '--'} & {num(P.med(v, 'F'))} & {num(P.med(v, 'cf'))} & {num(P.med(v, 'oracle')) if g != 'C' else '--'} & {a} / {b} \\\\")
+        return out
+    head = ["& & \\multicolumn{3}{c}{Formula reported} & \\multicolumn{3}{c}{Median function error} & \\\\", "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}",
+            "Design & Samples & All & \\makecell{Within\\\\0.2} & \\makecell{True\\\\form} & Procedure & Spline & \\makecell{True\\\\form} & \\makecell{Closer / farther\\\\than the spline} \\\\"]
+    return table("new-main", "The procedure on new laws. Function error: $\\mathrm{RMS}(\\hat f - f_0)/\\mathrm{sd}(f_0)$; that of the procedure is the error of what it reports, the formula or the spline, so that the two are equal where no formula is "
+                 "reported. Within 0.2: reported formulas with a function error of at most 0.2. True form, last error column: the form of the law with constants estimated as in the procedure.", "@{}lrrrrrrrr@{}", head, grouped(rows))
+
+
+def rivals_table(R) -> str:
+    blocks = [(g, d, P.sub(R, group=g, d=(d,))) for g, _ in GROUPS for d in P.DS]
+    head = ["& " + " & ".join(f"\\multicolumn{{3}}{{c}}{{{n}}}" for _, n in GROUPS) + " \\\\", "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}", "& " + " & ".join(f"$d = {d}$" for _, d, _ in blocks) + " \\\\"]
+    body = []
+    for i, (metric, name) in enumerate((("error", "Function error"), ("elast_rms", "Elasticity error"))):
+        body += (["\\addlinespace"] if i else []) + [f"\\multicolumn{{10}}{{@{{}}l}}{{\\emph{{{name}}}}} \\\\"]
+        body += [f"{label} & " + " & ".join(num(P.med(v, e, metric)) if not (g == "C" and e == "oracle") else "--" for g, _, v in blocks) + " \\\\" for e, label in ESTIMATORS]
+    return table("new-rivals", "Median errors by group of laws and number of regressors, over the five designs in which the control-function condition holds. Elasticity error: root mean square over the interior observations and the regressors, "
+                 "in absolute units.", "@{}l" + "r" * 9 + "@{}", head, body, "\\footnotesize")
+
+
+def coverage_table(R) -> str:
+    def cov(v, w):
+        k, n = P.coverage(v, w)
+        return "--" if not n else f"{100 * k / n:.0f}\\% ({n})"
+
+    def width(v, i):
+        x = [r["width"][i] for r in v if r["width"][i] is not None]
+        return num(float(np.median(x)) if x else float("nan"))
+
+    def rows(g):
+        out = []
+        for c, name in CELLS:
+            v = P.sub(R, cells=(c,), group=g)
+            rep = [r for r in v if r["reported"]]
+            o = [r["p_O"] for r in v if "p_O" in r]
+            rej = [f"{100 * sum(x[i] < 0.05 for x in o) / len(o):.0f}\\%" if o else "--" for i in (0, 1)]
+            out.append(f"{name} & {cov(rep, 'B')} & {cov(rep, 'F')} & {width(rep, 1)} & {width(rep, 0)} & {rej[0]} & {rej[1]} \\\\")
+        return out
+    head = ["& \\multicolumn{4}{c}{95\\% intervals, reported formulas} & \\multicolumn{2}{c}{\\makecell{True form rejected\\\\at 5\\%}} \\\\", "\\cmidrule(lr){2-5}\\cmidrule(lr){6-7}",
+            "Design & \\makecell{Coverage,\\\\procedure} & \\makecell{Coverage,\\\\delta method} & \\makecell{Length,\\\\procedure} & \\makecell{Length,\\\\delta method} & \\makecell{Lack\\\\of fit} & $J$ \\\\"]
+    return table("new-coverage", "Inference on new laws. Coverage of the law's elasticity at the median point, one interval per regressor, with the number of intervals in brackets. The procedure repeats the selection in every bootstrap resample; "
+                 "the delta method takes the selected form as given. Length: the median over samples of the mean over regressors.", "@{}lrrrrrr@{}", head, grouped(rows))
+
+
+def expectations_table(R) -> str:
+    body = []
+    for f in P.EXPECTATIONS:
+        parts = f(R)
+        met = "--" if any(ok is None for _, ok in parts) else "met" if all(ok for _, ok in parts) else "not met"
+        for i, (t, ok) in enumerate(parts):
+            body.append(f"{f.__name__ if not i else ''} & {tex(t)} & {'--' if ok is None else 'yes' if ok else 'no'} & {met if not i else ''} \\\\")
+    return table("new-expectations", "The ten expectations fixed before the samples were drawn. An expectation is met if all its parts are. Over the five designs in which the control-function condition holds, except E10.", "@{}lp{0.68\\textwidth}ll@{}",
+                 ["& Statement and result & Part & Outcome \\\\"], body, "\\footnotesize")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--trial", action="store_true")
+    a = ap.parse_args()
+    P.configure()
+    R = P.load(a.trial)
+    if not a.trial and len(R) != len(P.units()):
+        raise SystemExit(f"{len(R)} of {len(P.units())} samples have their records: no table is written from an incomplete run")
+    out = Path(__file__).parents[1] / "paper" / "tables" / ("trial" if a.trial else "")
+    out.mkdir(exist_ok=True)
+    for name, make in (("new_main", main_table), ("new_rivals", rivals_table), ("new_coverage", coverage_table), ("new_expectations", expectations_table)):
+        (out / f"{name}.tex").write_text(f"% Written by experiments/phase37_tables.py{' --trial: TRIAL SEEDS, NOT EVIDENCE' if a.trial else ''}\n" + make(R), encoding="utf-8")
+        print(out / f"{name}.tex")
