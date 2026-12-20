@@ -30,7 +30,7 @@ with $a(Z) \in \R^K$ a vector of known functions of the instruments that contain
 where $\hat c_i$ is row $i$ of $\hat C$. The formula replaces $B(t)$; everything else is the first step.
 \item \textbf{Selection.} The candidate $\hat s$ with the smallest $\mathrm{BIC}_s = n\ln(\mathrm{RSS}_s/n) + p_s\ln n$, with $p_s$ the number of constants of the formula. The control columns are the same for all candidates and are not counted.
 \item \textbf{Two tests} of the selected formula, each at 5\%: its lack of fit against the first step, and a $J$ test of the moments of the instruments (Section~\ref{sec:cf-tests}).
-\item \textbf{Report.} If neither test rejects, the formula with its constants, and intervals for the elasticities or any other smooth functional. If one rejects, the first-step estimate $\hat h$ and no formula.
+\item \textbf{Report.} If neither test rejects, the formula with its constants, and bootstrap intervals for the elasticities or any other smooth functional, with the selection repeated in every resample. If one rejects, the first-step estimate $\hat h$ and no formula.
 \end{enumerate}
 
 There is one estimate in every sample, and the rule has no constant to tune beyond the level of the tests. The moments of the instruments are used in the $J$ test only.
@@ -59,7 +59,9 @@ with $\hat S_U = \hat U'\hat e$, $\hat S_A = A'\hat u$, $\hat u = y - f_{\hat s}
 \hat V = (\tilde G'\tilde G)^{-1}\Bigl(\sum_i\hat q_i(\tilde G)\hat q_i(\tilde G)'\Bigr)(\tilde G'\tilde G)^{-1},
 \label{eq:cf-var}
 \end{equation}
-from which the delta method gives the interval of a functional. All three allow heteroskedasticity.
+from which the delta method gives an interval of a functional. All three allow heteroskedasticity.
+
+The delta-method interval takes the selected form as given, and it is too short where several forms fit about equally well. The interval that the procedure reports repeats the selection. In each of 199 resamples of the observations the first-stage residuals and their spline are computed again, the five distinct forms with the smallest BIC in the sample are estimated again, and the one with the smallest BIC in the resample gives the draw; the interval runs between the 2.5\% and 97.5\% order statistics. The first step, the library's ranking and the searches are not repeated, so the interval does not allow for a form that no source proposed. It is a device for the uncertainty among the candidates that we evaluate by simulation, and not one for which we have a theorem.
 
 A rejection by the first test has two readings: the formula is wrong, or the condition~\eqref{eq:cf-condition} fails and biases the formula and the spline in different directions. A rejection by the second says that the formula, with constants estimated under~\eqref{eq:cf-condition}, violates the moments that hold without it. In both cases the procedure reports the first step, which is itself valid only under~\eqref{eq:cf-condition}. A formula that passes has not been shown to be true: the tests have no power against a formula that differs from $f_0$ in directions that neither $B(t)$ nor $a(Z)$ sees.
 

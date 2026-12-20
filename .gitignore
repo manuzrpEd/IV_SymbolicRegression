@@ -47,3 +47,4 @@ experiments/phase29/candidates.jsonl
 
 # Phase 36 records of the parametric control-function arm: the gzip copy is committed
 experiments/phase36/pcf/pcf.jsonl
+experiments/phase36/inference/boot_pcf.jsonl

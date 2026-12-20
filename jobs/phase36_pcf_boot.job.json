@@ -1,0 +1,4 @@
+{"name": "phase36 pcf boot: bootstrap intervals for the elasticities of the form selected by the parametric control function, on used samples (exploratory)",
+ "done": "jobs/phase36_pcf_boot_done.txt",
+ "match": "phase36_pcf_boot",
+ "cmd": "jobs/phase36_pcf_boot_chain.cmd"}
