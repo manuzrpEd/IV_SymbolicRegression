@@ -1,0 +1,4 @@
+{"name": "phase36 ENIGH: one more member in the household (post hoc)",
+ "done": "jobs/phase36_enigh_size_done.txt",
+ "match": "phase36_enigh_size",
+ "cmd": "jobs/phase36_enigh_size_chain.cmd"}
