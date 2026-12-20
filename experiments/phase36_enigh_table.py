@@ -1,6 +1,9 @@
-"""Phase 36 (ENIGH), POST HOC: the table of the paper on the Engel curves, from the records only; nothing is computed here.
+"""Phase 36 (ENIGH), POST HOC: the tables of the paper on the Engel curves, from the records only; nothing is computed here.
 
-    python experiments/phase36_enigh_table.py     # phase36/enigh/runs.jsonl and boot.jsonl -> paper/tables/app_main.tex
+    python experiments/phase36_enigh_table.py     # phase36/enigh/{runs,boot,size}.jsonl -> paper/tables/app_main.tex, supp_app.tex
+
+  app_main   the formula of each share, its tests, what is reported, the elasticity and the distance from the spline
+  supp_app   the best textbook form of each share; the half samples with the hold-out; one more member of the household
 """
 from __future__ import annotations
 
@@ -13,9 +16,48 @@ NAMES = {"food_home": "Food at home", "food_away": "Food away from home", "cloth
          "vehicle_fuel": "Vehicle fuel", "communications": "Communications", "leisure": "Leisure"}
 
 
-def read(name: str) -> dict[str, dict]:
+def rows_of(name: str) -> list[dict]:
     rows = [json.loads(x) for x in (HERE / "phase36" / "enigh" / name).read_text(encoding="utf-8").splitlines()]
-    return {r["share"]: r for r in rows if "error" not in r and r["sample"] == "full"}
+    return [r for r in rows if "error" not in r]
+
+
+def read(name: str) -> dict[str, dict]:
+    return {r["share"]: r for r in rows_of(name) if r["sample"] == "full"}
+
+
+def table(label: str, caption: str, spec: str, head: list[str], body: list[str]) -> str:
+    return "\n".join(["\\begin{table}[tbp]", "\\centering\\scriptsize", f"\\caption{{{caption}}}", f"\\label{{tab:{label}}}", "\\fittable{%", f"\\begin{{tabular}}{{{spec}}}", "\\toprule", *head, "\\midrule", *body,
+                      "\\bottomrule", "\\end{tabular}}", "\\end{table}", ""])
+
+
+def supplement(runs: dict[str, dict]) -> str:
+    halves = {(r["share"], r["sample"]): r for r in rows_of("runs.jsonl") if r["sample"] != "full"}
+    size = read("size.jsonl")
+    if len(halves) != 16 or set(size) != set(NAMES) or not all(r["same"] for r in size.values()):
+        raise SystemExit("the records are incomplete, or a formula differs between two files")
+    code_col = ">{\\raggedright\\arraybackslash}p{6.2cm}"
+    text = []
+    for k, name in NAMES.items():
+        t = min(runs[k]["templates"], key=lambda c: c["bic"])
+        text.append(f"{name} & {code(t['expr'])} & {t['p']} & {t['bic'] - runs[k]['top'][0]['bic']:.1f} & {t['lof']:.1f} ({t['lof_df']}) & {p(t['lof_p'])} & {t['J']:.1f} ({t['J_df']}) & {p(t['J_p'])} \\\\")
+    half = []
+    for k, name in NAMES.items():
+        for i, h in enumerate(("half1", "half2")):
+            r = halves[k, h]
+            a, s = r["holdout"], r["selected"]
+            ar = [f"{a['ar'][e]:.1f}" + ("" if a["ar"][e] <= a["critical"] else "$^*$") for e in ("formula", "spline")]
+            half.append(f"{name if not i else ''} & {i + 1} & {code(s['expr'])} & {p(s['lof_p'])} & {p(s['J_p'])} & {'formula' if r['reported'] else 'spline'} & {ar[0]} & {ar[1]} \\\\")
+    critical = {round(r["holdout"]["critical"], 1) for r in halves.values()}
+    assert len(critical) == 1
+    n = lambda v: f"{v:.2f}".replace("-0.00", "0.00").replace("-", "$-$")  # noqa: E731
+    more = [f"{name} & " + " & ".join(f"{n(size[k]['est'][j])} [{n(size[k]['lo'][j])}, {n(size[k]['hi'][j])}] & {n(size[k]['first'][j])}" for j in (0, 1, 2, 3)) + " \\\\" for k, name in NAMES.items()]
+    return "% Written by experiments/phase36_enigh_table.py\n" + "\n".join([
+        table("app-textbook", "The textbook form with the smallest BIC for each budget share, all households. BIC: less that of the selected formula of Table~\\ref{tab:app-main}. Statistics with their degrees of freedom. No textbook form passes either test for any share.",
+              f"@{{}}l{code_col}rrrrrr@{{}}", ["Share & Form & Constants & BIC & Lack of fit & $p$ & $J$ & $p$ \\\\"], text),
+        table("app-halves", f"The procedure on each half of the sampling units, and the Anderson--Rubin statistic of its formula and of its spline on the other half. An asterisk marks a statistic above the critical value at 5\\%, {critical.pop()}.",
+              f"@{{}}lr{code_col}rrlrr@{{}}", ["& & & \\multicolumn{2}{c}{$p$-value} & & \\multicolumn{2}{c}{Other half} \\\\", "\\cmidrule(lr){4-5}\\cmidrule(lr){7-8}", "Share & Half & Formula & \\makecell{Lack\\\\of fit} & $J$ & Reported & Formula & Spline \\\\"], half),
+        table("app-size", "One more member in the household: change of the budget share, in points of the budget, at the median expenditure per head. Formula, with the 95\\% interval of the procedure, and spline. Only the formula for food away from home is reported by the procedure.",
+              "@{}lrrrrrrrr@{}", ["& " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{a} to {a + 1} members}}" for a in (2, 3, 4, 5)) + " \\\\", "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}", "Share" + " & Formula & Spline" * 4 + " \\\\"], more)])
 
 
 def code(e: str) -> str:
@@ -46,6 +88,10 @@ def main() -> None:
          "Share & Formula & \\makecell{Lack\\\\of fit} & $J$ & Reported & Formula & Spline & Distance \\\\", "\\midrule", *body, "\\bottomrule", "\\end{tabular}}", "\\end{table}", ""]
     out = HERE.parent / "paper" / "tables" / "app_main.tex"
     out.write_text("\n".join(L), encoding="utf-8", newline="\n")
+    print(out)
+    assert not any(t["lof_p"] > 0.05 or t["J_p"] > 0.05 for r in runs.values() for t in r["templates"])  # the caption of app-textbook says so
+    out = out.with_name("supp_app.tex")
+    out.write_text(supplement(runs), encoding="utf-8", newline="\n")
     print(out)
 
 
