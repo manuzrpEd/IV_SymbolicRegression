@@ -1,17 +1,16 @@
 """Phase 37: one procedure (`symiv.formula_cf.fit_formula`) on new laws and new designs.
 
-DRAFT, NOT YET THE SPECIFICATION: the thresholds are settled; the laws for d = 3 and the trial are missing. [remove when fixed]
-
     python experiments/phase37.py --part count      # the design and its seeds; draws nothing
     python experiments/phase37.py --part check      # draws the samples and checks them -> phase37/draws_check.md
     python experiments/phase37.py --part run --workers 3    # resumable -> phase37/{runs,analysis,candidates,formula}.jsonl
     python experiments/phase37.py --part analysis   # -> phase37/expectations.md, phase37/summary.md
     --trial: 12 samples on another seed index, in phase37/trial/; a test of the code, never read by the analysis
 
-To be committed before any sample of the design is drawn. The laws come from a program that was committed before it ran
+The specification, committed before any sample of the design is drawn. The laws come from a program that was committed before it ran
 (experiments/phase37_laws.py); this text is fixed after they are drawn and before any sample of the design is. The thresholds were
 settled before the trial, which uses some of the same laws on a seed index that the design does not have; eight of its samples
-were run once before, while the laws for d = 3 were being drawn, to test the code. No threshold was changed after that.
+were run once before, while the laws for d = 3 were being drawn, to test the code. No threshold was changed
+after that: they are those of commit 874937d. The trial of 12 samples ran without an error.
 
 Design. 54 laws: for each d = 1, 2, 3, six listed (A), six of the formula class on no list (B), six outside the class (C).
 Six cells: base500, base1000, base2000 (the design of `symiv.dgp.multi`, pi = 1), weak (the same at n = 1,000 with pi = 0.4,
