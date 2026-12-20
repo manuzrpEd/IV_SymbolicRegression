@@ -1,0 +1,98 @@
+% Written by experiments/phase37_tables.py
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{The 54 laws of the evaluation, as code. a: listed, with the library form or the template from which the law was drawn; b: random formulas on no list; c: outside the class, with the kind of irregularity. Constants are rounded to three decimals for display.}
+\label{tab:new-laws}
+\fittable{%
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{11.5cm}@{}}
+\toprule
+Name & Origin & Law \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{$d = 1$}} \\
+\code{a1} & template, hyperbola & \code{2.85/(x0 + 1.87)} \\
+\code{a2} & comp(log,sat) & \code{0.4*log(x0/(x0 + 2.59)) + 0.78} \\
+\code{a3} & prod(log,spow) & \code{0.74*(x0 + 0.9)\^{}0.34*log(x0)} \\
+\code{a4} & comp(slog,exp) & \code{0.96*log(exp(0.14*x0) + 2.55) + 0.75} \\
+\code{a5} & template, kink & \code{0.72*x0 - 0.4*Max(0, x0 - 1.52)} \\
+\code{a6} & prod(log,slog) & \code{2.4*log(x0)*log(x0 + 1.45)} \\
+\code{b1} & random formula & \code{0.584*(-2*x0 + 1.2/x0)*exp(-x0)} \\
+\code{b2} & random formula & \code{0.476*log(x0 + 1.7)/(x0*(x0 + 0.5))} \\
+\code{b3} & random formula & \code{0.3*x0 - 0.72 - exp(-2.0/x0)} \\
+\code{b4} & random formula & \code{(2.6*x0 + 2.9)\^{}(-0.429*x0)} \\
+\code{b5} & random formula & \code{4.953*exp(-0.9/x0)} \\
+\code{b6} & random formula & \code{2.534*exp(0.7\^{}x0)} \\
+\code{c1} & wave & \code{0.89*(1.394*log(x0) - 0.913*sin(0.994*log(x0) + 2.035))} \\
+\code{c2} & step & \code{3.879*(0.768*log(x0) - 1.094*atan(2.674*(log(x0) - 0.512)))} \\
+\code{c3} & bump & \code{1.356*(1.03*log(x0) + 0.546*cos(2.71*log(x0) + 6.094)/(1 + (log(x0) - 0.189)\^{}2))} \\
+\code{c4} & wave & \code{1.131*(0.989*log(x0) + 1.18*sin(1.11*log(x0) + 1.186))} \\
+\code{c5} & step & \code{4.924*(0.495*log(x0) - 0.462*atan(3.618*(log(x0) - 1.103)))} \\
+\code{c6} & bump & \code{1.033*(1.311*log(x0) + 1.053*cos(3.004*log(x0) + 5.403)/(1 + (log(x0) - 0.113)\^{}2))} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{$d = 2$}} \\
+\code{a1} & sum(spow,slog) & \code{1.08*(x0 + 0.8)\^{}0.38 + 0.3*log(x1 + 0.62) + 0.63} \\
+\code{a2} & prod(lin,sat) & \code{0.73*x0*x1/(x1 + 1.49)} \\
+\code{a3} & ces(slog,sat) & \code{(0.61*x1/(x1 + 0.86) + 0.94*log(x0 + 1.27))\^{}0.85} \\
+\code{a4} & min(lin,lin) & \code{0.23 - 0.57*Max(-x0, -0.43*x1 - 0.16)} \\
+\code{a5} & ces(spow,lin) & \code{(0.46*x1 + 0.66*(x0 + 1.74)\^{}0.85)\^{}0.94} \\
+\code{a6} & min(spow,log) & \code{0.87 - 0.39*Max(-(x0 + 0.67)\^{}0.49, -1.03*log(x1) - 0.44)} \\
+\code{b1} & random formula & \code{0.4*x0 + 0.588*x1 + log(x1) + 1.4} \\
+\code{b2} & random formula & \code{(1.8*x0 + 1.111*x1)/(-x0 - 1.118)} \\
+\code{b3} & random formula & \code{-0.443/(x0 + 0.9*x1)} \\
+\code{b4} & random formula & \code{(x0 - 0.223)*exp(-0.714*x1)} \\
+\code{b5} & random formula & \code{(1.3\^{}x1 + 2.6)/(x0 + exp(x1))} \\
+\code{b6} & random formula & \code{0.8 + 1.3/(x0 + x1)} \\
+\code{c1} & wave & \code{0.78*(0.897*log(x0) + 0.898*sin(1.509*log(x0) + 5.394) + 1.024*log(x1) + 1.017*sin(1.694*log(x1) + 0.75))} \\
+\code{c2} & step & \code{1.902*(0.356*log(x0) - 1.125*atan(3.237*(log(x0) - -0.146)) + 1.029*log(x1) - 0.922*atan(2.44*(log(x1) - -0.716)))} \\
+\code{c3} & bump & \code{1.096*(0.618*log(x0) + 1.439*cos(2.884*log(x0) + 6.104)/(1 + (log(x0) - 0.925)\^{}2) + 0.862*log(x1) - 1.085*cos(3.849*log(x1) + 2.443)/(1 + (log(x1) - 0.111)\^{}2))} \\
+\code{c4} & xstep & \code{0.94*(0.707*log(x0) + 0.906*log(x1) - 1.643*atan(2.346*(log(x0) - -0.47))*atan(2.659*(log(x1) - -0.68)))} \\
+\code{c5} & iwave & \code{0.841*(1.472*(log(x0) + log(x1))/1.414 + 0.762*sin(1.608*(log(x0) + log(x1))/1.414 + 2.993))} \\
+\code{c6} & xstep & \code{0.892*(0.34*log(x0) + 0.638*log(x1) + 1.922*atan(1.715*(log(x0) - 0.758))*atan(1.735*(log(x1) - -0.825)))} \\
+\addlinespace
+\multicolumn{3}{@{}l}{\emph{$d = 3$}} \\
+\code{a1} & sum(pow,slog,pow) & \code{0.98*x0\^{}0.41 + 0.98*x2\^{}0.76 + 1.04*log(x1 + 0.6) + 0.35} \\
+\code{a2} & prod(pow,log,log) & \code{0.95*x0\^{}0.36*log(x1)*log(x2)} \\
+\code{a3} & ces(slog,slog,spow) & \code{(0.93*(x2 + 2.38)\^{}0.3 + 0.98*log(x0 + 1.86) + 0.65*log(x1 + 1.63))\^{}1.35} \\
+\code{a4} & min(sat,log,sat) & \code{0.23 - 1.08*Max(-x0/(x0 + 1.9), -0.97*x2/(x2 + 1.79) - 0.15, -0.73*log(x1) - 0.4)} \\
+\code{a5} & min(lin,sat,exp) & \code{0.43 - 1.17*Max(-x0, -1.2*x1/(x1 + 2.05) - 0.25, -0.76*exp(0.15*x2) - 0.12)} \\
+\code{a6} & sum(log,spow,slog) & \code{0.88*(x1 + 2.16)\^{}0.69 + 0.31*log(x0) + 1.2*log(x2 + 1.92) + 0.4} \\
+\code{b1} & random formula & \code{(x0 + x2 + 2.7)/(x1 + 4.4)} \\
+\code{b2} & random formula & \code{(x0 + x1)/(x2 + 2.9) - 8.19} \\
+\code{b3} & random formula & \code{0.667*x0 + 1.2 + x2/(x1*(x0 + x2))} \\
+\code{b4} & random formula & \code{(2.9*x1 - 1.74)*exp(-x0 - x2)} \\
+\code{b5} & random formula & \code{-1.9*x1/(x2\^{}x0 + 2.7)} \\
+\code{b6} & random formula & \code{-2.7*0.7\^{}x0*(x1 + x2)*exp(-x1)/x2} \\
+\code{c1} & wave & \code{0.853*(0.777*log(x0) + 0.739*sin(2.192*log(x0) + 5.309) + 0.613*log(x1) - 0.959*sin(1.331*log(x1) + 5.395) + 0.735*log(x2) + 0.914*sin(2.202*log(x2) + 0.708))} \\
+\code{c2} & step & \code{0.827*(0.677*log(x0) + 0.59*atan(3.24*(log(x0) - 1.179)) + 0.679*log(x1) + 0.462*atan(3.399*(log(x1) - 1.395)) + 0.919*log(x2) - 0.865*atan(4.991*(log(x2) - 0.156)))} \\
+\code{c3} & bump & \code{0.529*(1.47*log(x0) - 0.657*cos(3.453*log(x0) + 3.366)/(1 + (log(x0) - 0.33)\^{}2) + 1.467*log(x1) + 0.562*cos(3.864*log(x1) + 5.737)/(1 + (log(x1) - 0.347)\^{}2) + 0.694*log(x2) - 0.573*cos(1.291*log(x2) + 3.825)/(1 + (log(x2) - -0.726)\^{}2))} \\
+\code{c4} & xstep & \code{0.675*(0.9*log(x0) + 0.841*log(x1) + 0.848*log(x2) - 1.204*atan(4.272*(log(x0) - -0.984))*atan(1.67*(log(x1) - 0.671)))} \\
+\code{c5} & iwave & \code{0.997*(1.065*(log(x0) + log(x1) + log(x2))/1.732 - 0.868*sin(0.868*(log(x0) + log(x1) + log(x2))/1.732 + 4.626))} \\
+\code{c6} & xstep & \code{0.544*(0.568*log(x0) + 0.344*log(x1) + 0.671*log(x2) + 1.841*atan(4.646*(log(x0) - -0.473))*atan(4.82*(log(x1) - -0.488)))} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{The draws of the generator of the laws, by outcome. The random formulas had first passed the screens of the generator of an earlier evaluation.}
+\label{tab:new-draws}
+\fittable{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Listed laws} & \multicolumn{3}{c}{Random formulas} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Outcome of the draw & $d = 1$ & $d = 2$ & $d = 3$ & $d = 1$ & $d = 2$ & $d = 3$ \\
+\midrule
+form of an earlier law & 82 & 42 & 32 & 3 & 0 & 0 \\
+a listed form reproduces it & 0 & 0 & 0 & 1 & 1 & 0 \\
+standard deviation out of range & 126 & 13 & 31 & 0 & 1 & 1 \\
+heavy tail & 3 & 0 & 0 & 0 & 0 & 0 \\
+nearly linear & 6 & 0 & 0 & 0 & 0 & 0 \\
+constants not locally identified & 11 & 0 & 2 & 0 & 0 & 0 \\
+not finite & 0 & 4 & 0 & 0 & 0 & 0 \\
+a regressor does not matter & 0 & 1 & 4 & 0 & 0 & 0 \\
+kept & 6 & 6 & 6 & 6 & 6 & 6 \\
+\midrule
+Draws tested & 234 & 66 & 75 & 10 & 8 & 7 \\
+\bottomrule
+\end{tabular}}
+\end{table}
