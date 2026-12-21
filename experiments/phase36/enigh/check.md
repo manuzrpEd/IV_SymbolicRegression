@@ -89,6 +89,42 @@ The moments alone: Hansen's J of the sieve (two-step efficient GMM, clustered) w
 | leisure | half1 | 0.239 | 23.5 (20) | 0.264 | 0.257 | 16.3 (15) | 0.365 |
 | leisure | half2 | 0.873 | 18.4 (20) | 0.561 | 0.842 | 10.6 (15) | 0.778 |
 
+Out of sample: the Anderson-Rubin statistic on the other half of the sieve estimated on the moments of a half, and of the first step (the control-function spline) of that half; in brackets the statistic of the spline in the record of `phase36_enigh_formula.py`; and the statistic of the sieve with the variance of its estimate ("corrected").
+
+| share | estimated on | critical value | sieve | sieve, corrected | spline |
+|---|---|---:|---:|---:|---:|
+| food_home | half1 | 45.0 | 52.2 * | 35.1 | 58.0 * (58.0) |
+| food_home | half2 | 45.0 | 54.8 * | 43.0 | 53.8 * (53.8) |
+| food_away | half1 | 45.0 | 38.1 | 28.9 | 41.0 (41.0) |
+| food_away | half2 | 45.0 | 41.2 | 32.3 | 34.0 (34.0) |
+| clothing | half1 | 45.0 | 47.6 * | 43.6 | 50.0 * (50.0) |
+| clothing | half2 | 45.0 | 51.1 * | 24.2 | 33.6 (33.6) |
+| energy | half1 | 45.0 | 45.0 * | 39.9 | 43.6 (43.6) |
+| energy | half2 | 45.0 | 45.9 * | 28.4 | 69.6 * (69.6) |
+| public_transport | half1 | 45.0 | 40.9 | 33.8 | 68.3 * (68.3) |
+| public_transport | half2 | 45.0 | 36.6 | 25.8 | 64.6 * (64.6) |
+| vehicle_fuel | half1 | 45.0 | 40.0 | 23.1 | 65.3 * (65.3) |
+| vehicle_fuel | half2 | 45.0 | 53.7 * | 27.9 | 58.0 * (58.0) |
+| communications | half1 | 45.0 | 43.9 | 38.5 | 61.1 * (61.1) |
+| communications | half2 | 45.0 | 35.7 | 28.7 | 36.7 (36.7) |
+| leisure | half1 | 45.0 | 48.7 * | 31.4 | 46.0 * (46.0) |
+| leisure | half2 | 45.0 | 59.5 * | 44.4 | 59.9 * (59.9) |
+
+Rejected (*): the sieve in 9 of 16, corrected in 0 of 16, the spline in 11 of 16.
+
+On all households: the expenditure elasticity averaged over the interior households and at the median household, by the formula of the record (reported or not), the control-function spline, and the sieve estimated on the moments (standard error in brackets).
+
+| share | check, p | mean: formula | spline | sieve (se) | median: formula | spline | sieve (se) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| food_home | 7e-06 | 0.44 | 0.44 | 0.42 (0.01) | 0.43 | 0.45 | 0.43 (0.20) |
+| food_away | 0.31 | 1.88 | 1.93 | 2.09 (0.23) | 2.00 | 1.78 | -0.30 (0.84) |
+| clothing | 0.048 | 1.17 | 1.23 | 1.30 (0.04) | 1.16 | 1.18 | 0.98 (0.54) |
+| energy | 7e-06 | 0.88 | 0.89 | 0.84 (0.03) | 0.81 | 0.88 | 1.79 (0.45) |
+| public_transport | 5.2e-08 | 0.46 | 0.35 | 0.23 (0.15) | 0.30 | 0.47 | 1.22 (0.66) |
+| vehicle_fuel | 2.2e-06 | 2.39 | 2.41 | 2.26 (0.21) | 1.92 | 2.06 | 2.02 (0.65) |
+| communications | 8.6e-15 | 1.39 | 1.36 | 1.43 (0.04) | 1.17 | 1.20 | 1.23 (0.05) |
+| leisure | 0.4 | 1.80 | 1.75 | 1.91 (0.09) | 1.81 | 1.89 | 2.21 (0.25) |
+
 P's formulas (Phase 28):
 
 - food_home, full: `Max(0.476162477488232, x1**(-0.395257607816057))/(x0 + x1**(-0.207175857706737))`

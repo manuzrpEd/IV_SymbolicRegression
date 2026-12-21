@@ -45,6 +45,7 @@ class MomentsJ:
     df: int
     p: float
     columns: int
+    beta: list  # the coefficients of the basis at the efficient estimate (empty when df <= 0)
 
 
 def moments_j(Bt: np.ndarray, y: np.ndarray, crit: MomentCriterion, steps: int = 2) -> MomentsJ:
@@ -56,7 +57,7 @@ def moments_j(Bt: np.ndarray, y: np.ndarray, crit: MomentCriterion, steps: int =
     M, Ay = A.T @ Bt, A.T @ y
     df = int(crit.K - np.linalg.matrix_rank(M))
     if df <= 0:
-        return MomentsJ(float("nan"), df, float("nan"), int(Bt.shape[1]))
+        return MomentsJ(float("nan"), df, float("nan"), int(Bt.shape[1]), [])
     beta = np.linalg.lstsq(M, Ay, rcond=None)[0]
     for _ in range(steps):
         W = np.linalg.pinv(crit.variance(y - Bt @ beta), rcond=1e-12)
@@ -64,7 +65,7 @@ def moments_j(Bt: np.ndarray, y: np.ndarray, crit: MomentCriterion, steps: int =
     u = y - Bt @ beta
     g = A.T @ u
     J = float(g @ np.linalg.pinv(crit.variance(u), rcond=1e-12) @ g)
-    return MomentsJ(J, df, float(chi2.sf(J, df)), int(Bt.shape[1]))
+    return MomentsJ(J, df, float(chi2.sf(J, df)), int(Bt.shape[1]), [float(b) for b in beta])
 
 
 @dataclass

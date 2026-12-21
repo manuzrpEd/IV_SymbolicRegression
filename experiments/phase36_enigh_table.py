@@ -1,11 +1,11 @@
 """Phase 36 (ENIGH), POST HOC: the tables of the paper on the Engel curves, from the records only; nothing is computed here.
 
-    python experiments/phase36_enigh_table.py     # phase36/enigh/{runs,boot,size,distance}.jsonl -> paper/tables/app_main.tex, supp_app.tex
+    python experiments/phase36_enigh_table.py     # phase36/enigh/{runs,boot,size,distance,check}.jsonl -> paper/tables/app_main.tex, supp_app.tex
 
   app_main   the formula of each share, its tests, what is reported, the elasticity and the distance from the spline, centred and
              uncentred, with the standard deviation of the spline (phase36_enigh_distance.py)
   supp_app   the best textbook form of each share; the half samples with their elasticities and the hold-out; one more member of
-             the household
+             the household; the check of the control-function condition and the test of the moments alone (phase36_enigh_check.py)
 """
 from __future__ import annotations
 
@@ -52,6 +52,14 @@ def supplement(runs: dict[str, dict]) -> str:
     critical = {round(r["holdout"]["critical"], 1) for r in halves.values()}
     assert len(critical) == 1
     n = lambda v: f"{v:.2f}".replace("-0.00", "0.00").replace("-", "$-$")  # noqa: E731
+    check = {(r["share"], r["sample"]): r for r in rows_of("check.jsonl")}
+    if len(check) != 24 or not all(r["tuning_same"] for r in check.values()):
+        raise SystemExit("the records of the check are incomplete, or a first step differs from the record")
+    chk = []
+    for k, name in NAMES.items():
+        a, f = check[k, "full"], check[k, "full"]["functionals"]
+        chk.append(f"{name} & {p(a['p'])} & {p(check[k, 'half1']['p'])} & {p(check[k, 'half2']['p'])} & {p(a['richer']['u2v12']['p'])} & "
+                   f"{p(a['sieve']['cv']['p'])} & {p(a['P_p'])} & {f['spline'][4]:.2f} & {f['sieve'][4]:.2f} ({f['sieve_se'][4]:.2f}) \\\\")
     more = [f"{name} & " + " & ".join(f"{n(size[k]['est'][j])} [{n(size[k]['lo'][j])}, {n(size[k]['hi'][j])}] & {n(size[k]['first'][j])}" for j in (0, 1, 2, 3)) + " \\\\" for k, name in NAMES.items()]
     return "% Written by experiments/phase36_enigh_table.py\n" + "\n".join([
         table("app-textbook", "The textbook form with the smallest BIC for each budget share, all households. BIC: less that of the selected formula of Table~\\ref{tab:app-main}. Statistics with their degrees of freedom. No textbook form passes either test for any share.",
@@ -59,7 +67,10 @@ def supplement(runs: dict[str, dict]) -> str:
         table("app-halves", f"The procedure on each half of the sampling units: the formula with the smallest BIC, its tests, what is reported, the expenditure elasticity averaged over the interior households by the formula and by the spline, and the Anderson--Rubin statistic of the formula and of the spline on the other half. An asterisk marks a statistic above the critical value at 5\\%, {critical.pop()}.",
               f"@{{}}lr{code_col}rrlrrrr@{{}}", ["& & & \\multicolumn{2}{c}{$p$-value} & & \\multicolumn{2}{c}{Elasticity} & \\multicolumn{2}{c}{Other half} \\\\", "\\cmidrule(lr){4-5}\\cmidrule(lr){7-8}\\cmidrule(lr){9-10}", "Share & Half & Formula & \\makecell{Lack\\\\of fit} & $J$ & Reported & Formula & Spline & Formula & Spline \\\\"], half),
         table("app-size", "One more member in the household: change of the budget share, in points of the budget, at the median expenditure per head. Formula, with the 95\\% interval of the procedure, and spline. Only the formula for food away from home is reported by the procedure.",
-              "@{}lrrrrrrrr@{}", ["& " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{a} to {a + 1} members}}" for a in (2, 3, 4, 5)) + " \\\\", "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}", "Share" + " & Formula & Spline" * 4 + " \\\\"], more)])
+              "@{}lrrrrrrrr@{}", ["& " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{a} to {a + 1} members}}" for a in (2, 3, 4, 5)) + " \\\\", "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}", "Share" + " & Formula & Spline" * 4 + " \\\\"], more),
+        table("app-check", "The check of the control-function condition: $p$-values of the $J$ test of the instruments' moments at the control-function spline, with the correction for the first stage, on all households and on each half; on all households with a richer spline (two steps more on the grid of columns per regressor, from 8 to 12 for most shares, and 11 columns instead of 4 for the first-stage residual). Moments: Hansen's $J$ of the sieve with the same spline in $\\log e$, estimated on the instruments' moments alone. P: the $J$ test of the selection by the moments. Elasticity: the expenditure elasticity averaged over the interior households by the control-function spline and by the sieve (standard error). Clustered by sampling unit. Post hoc.",
+              "@{}lrrrrrrrr@{}", ["& \\multicolumn{4}{c}{Check of the condition} & & & \\multicolumn{2}{c}{Elasticity} \\\\", "\\cmidrule(lr){2-5}\\cmidrule(lr){8-9}",
+                                  "Share & All & Half 1 & Half 2 & Richer & Moments & P & Spline & Sieve \\\\"], chk)])
 
 
 def code(e: str) -> str:

@@ -73,3 +73,26 @@ Leisure & 0.09 [0.05, 0.14] & 0.20 & 0.09 [0.04, 0.12] & 0.13 & 0.09 [0.04, 0.12
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{The check of the control-function condition: $p$-values of the $J$ test of the instruments' moments at the control-function spline, with the correction for the first stage, on all households and on each half; on all households with a richer spline (two steps more on the grid of columns per regressor, from 8 to 12 for most shares, and 11 columns instead of 4 for the first-stage residual). Moments: Hansen's $J$ of the sieve with the same spline in $\log e$, estimated on the instruments' moments alone. P: the $J$ test of the selection by the moments. Elasticity: the expenditure elasticity averaged over the interior households by the control-function spline and by the sieve (standard error). Clustered by sampling unit. Post hoc.}
+\label{tab:app-check}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Check of the condition} & & & \multicolumn{2}{c}{Elasticity} \\
+\cmidrule(lr){2-5}\cmidrule(lr){8-9}
+Share & All & Half 1 & Half 2 & Richer & Moments & P & Spline & Sieve \\
+\midrule
+Food at home & $<$0.001 & 0.001 & 0.004 & $<$0.001 & 0.984 & 0.514 & 0.44 & 0.42 (0.01) \\
+Food away from home & 0.306 & 0.355 & 0.298 & 0.296 & 0.533 & 0.083 & 1.93 & 2.09 (0.23) \\
+Clothing & 0.048 & 0.379 & 0.020 & 0.048 & 0.598 & 0.013 & 1.23 & 1.30 (0.04) \\
+Energy & $<$0.001 & $<$0.001 & 0.004 & $<$0.001 & 0.450 & 0.002 & 0.89 & 0.84 (0.03) \\
+Public transport & $<$0.001 & 0.008 & $<$0.001 & $<$0.001 & 0.778 & $<$0.001 & 0.35 & 0.23 (0.15) \\
+Vehicle fuel & $<$0.001 & 0.031 & 0.015 & $<$0.001 & 0.612 & $<$0.001 & 2.41 & 2.26 (0.21) \\
+Communications & $<$0.001 & $<$0.001 & $<$0.001 & $<$0.001 & 0.193 & $<$0.001 & 1.36 & 1.43 (0.04) \\
+Leisure & 0.399 & 0.239 & 0.873 & 0.342 & 0.748 & 0.045 & 1.75 & 1.91 (0.09) \\
+\bottomrule
+\end{tabular}}
+\end{table}

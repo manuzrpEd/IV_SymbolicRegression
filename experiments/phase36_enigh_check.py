@@ -24,7 +24,15 @@ units) of `phase36_enigh_formula.py`:
   degrees of freedom. It does not use the condition: if it does not reject where the check does, the moments admit a function
   of the sieve and the control-function spline is not one of them, a failure of the condition; if it rejects as well, no
   function of the sieve satisfies the moments (the instruments, or the additive model, fail), and the check says nothing about
-  the condition in particular.
+  the condition in particular;
+  on each half, the Anderson-Rubin statistic on the OTHER half (as `phase28_enigh2.analyse_holdout`) of the sieve estimated by
+  GMM on the moments of this half, with the spline basis of its first step, and of the first step itself. That statistic takes
+  the estimate as known; for the sieve also the statistic with the variance of the estimate added to that of the moments,
+  g2' (S2 + M2 V1 M2')^- g2, with g2 = A2'(y2 - B2 b1), M2 = A2'B2 and V1 = (M1' S1^- M1)^- the variance of the efficient
+  GMM estimate b1 on this half (clustered), chi-square with K of the other half;
+  on all households, the sieve's share, expenditure elasticity and dw/dlog h at the median household and averaged over the
+  interior households (`phase36_enigh_formula.functional`, the points and the floor of the record), with delta-method standard
+  errors from the variance of the GMM estimate, next to the spline's and the formula's of the record.
 """
 from __future__ import annotations
 
@@ -45,14 +53,17 @@ import numpy as np  # noqa: E402
 from scipy.stats import chi2  # noqa: E402
 
 import phase26 as P26  # noqa: E402
+import phase36_enigh_formula as P36  # noqa: E402
 from symiv import pcf  # noqa: E402
 import symiv.baselines.multi as BM  # noqa: E402
 from symiv.baselines.multi import CF_JV, ControlFunctionFit, _Basis, _v_basis  # noqa: E402
 from symiv.baselines.multi_exog import fit_control_function_exog  # noqa: E402
 from symiv.cfcheck import moments_j, spline_j  # noqa: E402
+from symiv.identification import ar_statistic  # noqa: E402
 
 OUT = Path(__file__).parent / "phase36" / "enigh"
 LEVEL_S, LEVEL_P = 0.05, 0.05  # the draft levels of F3 (experiments/phase38.py)
+OTHER = {"half1": "half2", "half2": "half1"}
 GRID = (1, 4, 6, 8, 10, 12)  # that of experiments/phase37_splineci.py
 
 
@@ -101,6 +112,36 @@ def task(share: str, sample: str, p28: dict, p36: dict) -> dict:
         P = p28["sets"]["P"]
         df_p = max(int(p28["K"]) - int(P["p"]), 1)
         pj = float(chi2.sf(P["J"], df_p))
+        if sample in OTHER:
+            Xt, yt, Zt, pt = P28.arrays(dict(share=share, sample=OTHER[sample], rows=None))
+            ct = P28.criterion(Zt, pt)
+            beta = np.asarray(sieve["cv"]["beta"])
+            fns = (("sieve", lambda Xn: first.basis(np.log(Xn)) @ beta), ("spline", first))
+            B1, B2 = first.basis(np.log(X)), first.basis(np.log(Xt))
+            M1, M2 = crit.A.T @ B1, ct.A.T @ B2
+            V1 = np.linalg.pinv(M1.T @ np.linalg.pinv(crit.variance(y - B1 @ beta), rcond=1e-12) @ M1, rcond=1e-12)
+            r2 = yt - B2 @ beta
+            g2 = ct.A.T @ r2
+            corrected = float(g2 @ np.linalg.pinv(ct.variance(r2) + M2 @ V1 @ M2.T, rcond=1e-12) @ g2)
+            out["holdout"] = dict(ar={k: float(ar_statistic(P28._Fitted(g), Xt, yt, ct, np.empty(0))) for k, g in fns}, sieve_corrected=corrected,
+                                  critical=float(chi2.ppf(P28.LEVEL, ct.K)), K=int(ct.K), ar_spline_record=p36["holdout"]["ar"]["spline"])
+        if sample == "full":
+            B1 = first.basis(np.log(X))
+            beta = np.asarray(sieve["cv"]["beta"])
+            M1 = crit.A.T @ B1
+            V = np.linalg.pinv(M1.T @ np.linalg.pinv(crit.variance(y - B1 @ beta), rcond=1e-12) @ M1, rcond=1e-12)
+            med = np.median(P28.sample(None)["X"], axis=0)
+            inner, floor = X[P28.points(X)[3]], P28.FLOOR * float(y.std())
+            g_of = lambda b: (lambda Xn: first.basis(np.log(Xn)) @ b)  # noqa: E731
+            F, left = P36.functional(med, inner, floor, g_of(beta))
+            with np.errstate(all="ignore"):
+                est = F(g_of(beta))
+                jac = np.column_stack([(F(g_of(beta + h * e)) - F(g_of(beta - h * e))) / (2 * h)
+                                       for e, h in ((np.eye(len(beta))[k], 1e-6 * max(1.0, abs(beta[k]))) for k in range(len(beta)))])
+            se = np.sqrt(np.clip(np.diag(jac @ V @ jac.T), 0, None))
+            out["functionals"] = dict(names=["share_med", "elasticity_med", "dlogh_med", "share_mean", "elasticity_mean", "dlogh_mean"],
+                                      sieve=P36.num(est), sieve_se=P36.num(se), sieve_left_out=left, spline=p36["spline"], formula=p36["est"],
+                                      formula_lo=p36["lo"], formula_hi=p36["hi"])
         reported = bool(p36["reported"])
         f3 = "formula" if reported else ("P" if (s.p < LEVEL_S and pj >= LEVEL_P) else "spline")
         out.update(n=len(y), K=int(crit.K), tuning=tuning, tuning_same=tuning == p36["cf_info"], J=s.J, df=s.df, p=s.p, naive=s.naive, naive_p=s.naive_p,
@@ -146,6 +187,30 @@ def main() -> int:
     for r in ok:
         a, b = r["sieve"]["cv"], r["sieve"]["u2"]
         L.append(f"| {r['share']} | {r['sample']} | {r['p']:.3g} | {a['J']:.1f} ({a['df']}) | {a['p']:.3g} | {r['richer']['u2']['p']:.3g} | {b['J']:.1f} ({b['df']}) | {b['p']:.3g} |")
+    L += ["", "Out of sample: the Anderson-Rubin statistic on the other half of the sieve estimated on the moments of a half, and of "
+          "the first step (the control-function spline) of that half; in brackets the statistic of the spline in the record of "
+          "`phase36_enigh_formula.py`; and the statistic of the sieve with the variance of its estimate (\"corrected\").", "",
+          "| share | estimated on | critical value | sieve | sieve, corrected | spline |", "|---|---|---:|---:|---:|---:|"]
+    H = [r for r in ok if "holdout" in r]
+    for r in H:
+        h = r["holdout"]
+        L.append(f"| {r['share']} | {r['sample']} | {h['critical']:.1f} | {h['ar']['sieve']:.1f}{' *' if h['ar']['sieve'] > h['critical'] else ''} | "
+                 f"{h['sieve_corrected']:.1f}{' *' if h['sieve_corrected'] > h['critical'] else ''} | "
+                 f"{h['ar']['spline']:.1f}{' *' if h['ar']['spline'] > h['critical'] else ''} ({h['ar_spline_record']:.1f}) |")
+    L += ["", f"Rejected (*): the sieve in {sum(r['holdout']['ar']['sieve'] > r['holdout']['critical'] for r in H)} of {len(H)}, "
+          f"corrected in {sum(r['holdout']['sieve_corrected'] > r['holdout']['critical'] for r in H)} of {len(H)}, "
+          f"the spline in {sum(r['holdout']['ar']['spline'] > r['holdout']['critical'] for r in H)} of {len(H)}."]
+    L += ["", "On all households: the expenditure elasticity averaged over the interior households and at the median household, by the "
+          "formula of the record (reported or not), the control-function spline, and the sieve estimated on the moments (standard "
+          "error in brackets).", "",
+          "| share | check, p | mean: formula | spline | sieve (se) | median: formula | spline | sieve (se) |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for r in ok:
+        if "functionals" not in r:
+            continue
+        f = r["functionals"]
+        v = lambda x: "-" if x is None else f"{x:.2f}"  # noqa: E731
+        L.append(f"| {r['share']} | {r['p']:.2g} | {v(f['formula'][4])} | {v(f['spline'][4])} | {v(f['sieve'][4])} ({v(f['sieve_se'][4])}) | "
+                 f"{v(f['formula'][1])} | {v(f['spline'][1])} | {v(f['sieve'][1])} ({v(f['sieve_se'][1])}) |")
     L += ["", "P's formulas (Phase 28):", ""] + [f"- {r['share']}, {r['sample']}: `{r['P_expr']}`" for r in ok if r["sample"] == "full"]
     L += [""] + [f"- ERROR {r['share']} {r['sample']}: {r['error'].splitlines()[-1]}" for r in recs if "error" in r]
     (OUT / "check.md").write_text("\n".join(L) + "\n", encoding="utf-8")
