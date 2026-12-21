@@ -1,0 +1,38 @@
+% Written by experiments/phase37_tables_971.py (the functions of phase37_tables.py on 971 samples)
+\begin{table}[tbp]
+\centering\small
+\caption{Inference on new laws. Coverage of the law's elasticity at the median point, one interval per regressor, with the number of intervals in brackets. The procedure repeats the selection in every bootstrap resample; the delta method takes the selected form as given. Length: the median over samples of the mean over regressors. One sample of the 972 has no estimates (the design in which the condition fails, $d = 1$, a listed law): at one of its 1{,}000 observations the law overflows in double precision, so that its outcome is infinite.}
+\label{tab:new-coverage}
+\fittable{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{95\% intervals, reported formulas} & \multicolumn{2}{c}{\makecell{True form rejected\\at 5\%}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Design & \makecell{Coverage,\\procedure} & \makecell{Coverage,\\delta method} & \makecell{Length,\\procedure} & \makecell{Length,\\delta method} & \makecell{Lack\\of fit} & $J$ \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Listed laws}} \\
+$n = 500$ & 92\% (104) & 70\% (104) & 0.158 & 0.067 & 4\% & 4\% \\
+$n = 1{,}000$ & 92\% (102) & 76\% (102) & 0.108 & 0.061 & 2\% & 2\% \\
+$n = 2{,}000$ & 97\% (100) & 86\% (100) & 0.072 & 0.043 & 4\% & 7\% \\
+Weaker instruments & 84\% (95) & 60\% (102) & 0.200 & 0.071 & 6\% & 6\% \\
+Skewed & 94\% (108) & 78\% (108) & 0.103 & 0.051 & 0\% & 2\% \\
+Condition fails & 82\% (11) & 73\% (11) & 0.155 & 0.039 & 85\% & 79\% \\
+\addlinespace
+\multicolumn{2}{@{}l}{\emph{In the class, on no list}} \\
+$n = 500$ & 88\% (88) & 57\% (88) & 0.153 & 0.055 & 4\% & 4\% \\
+$n = 1{,}000$ & 85\% (68) & 65\% (68) & 0.084 & 0.031 & 0\% & 2\% \\
+$n = 2{,}000$ & 92\% (65) & 72\% (65) & 0.071 & 0.030 & 2\% & 0\% \\
+Weaker instruments & 70\% (69) & 41\% (69) & 0.203 & 0.070 & 6\% & 2\% \\
+Skewed & 93\% (59) & 69\% (59) & 0.090 & 0.027 & 0\% & 4\% \\
+Condition fails & 67\% (3) & 0\% (3) & 0.291 & 0.237 & 93\% & 46\% \\
+\addlinespace
+\multicolumn{2}{@{}l}{\emph{Outside the class}} \\
+$n = 500$ & 38\% (21) & 38\% (21) & 0.200 & 0.183 & -- & -- \\
+$n = 1{,}000$ & 25\% (4) & 0\% (4) & 0.152 & 0.146 & -- & -- \\
+$n = 2{,}000$ & 100\% (1) & 100\% (1) & 0.119 & 0.112 & -- & -- \\
+Weaker instruments & 67\% (9) & 67\% (9) & 0.352 & 0.323 & -- & -- \\
+Skewed & 100\% (3) & 100\% (3) & 0.170 & 0.126 & -- & -- \\
+Condition fails & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,44 @@
+% Written by experiments/phase37_tables_971.py (the functions of phase37_tables.py on 971 samples)
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Median errors by group of laws and number of regressors, over the five designs in which the control-function condition holds. Elasticity error: root mean square over the interior observations and the regressors, in absolute units. One sample of the 972 has no estimates (the design in which the condition fails, $d = 1$, a listed law): at one of its 1{,}000 observations the law overflows in double precision, so that its outcome is infinite.}
+\label{tab:new-rivals}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Listed laws} & \multicolumn{3}{c}{In the class, on no list} & \multicolumn{3}{c}{Outside the class} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+& $d = 1$ & $d = 2$ & $d = 3$ & $d = 1$ & $d = 2$ & $d = 3$ & $d = 1$ & $d = 2$ & $d = 3$ \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Function error}} \\
+Procedure & 0.054 & 0.092 & 0.065 & 0.044 & 0.050 & 0.203 & 0.109 & 0.214 & 0.133 \\
+\quad without searches & 0.050 & 0.093 & 0.054 & 0.057 & 0.162 & 0.253 & 0.109 & 0.214 & 0.133 \\
+Control-function spline & 0.089 & 0.165 & 0.123 & 0.076 & 0.187 & 0.247 & 0.109 & 0.214 & 0.134 \\
+Sieve & 0.235 & 0.381 & 0.306 & 0.245 & 0.390 & 0.589 & 0.250 & 0.415 & 0.304 \\
+Penalized sieve & 0.226 & 0.400 & 0.371 & 0.206 & 0.381 & 0.615 & 0.241 & 0.404 & 0.295 \\
+Adaptive sieve & 0.272 & 0.429 & 0.242 & 0.206 & 0.344 & 0.386 & 0.262 & 0.413 & 0.280 \\
+Kernel IV & 0.409 & 0.364 & 0.386 & 0.563 & 0.558 & 0.613 & 0.214 & 0.358 & 0.283 \\
+RKHS minimax & 0.264 & 0.336 & 0.191 & 0.217 & 0.284 & 0.289 & 0.215 & 0.258 & 0.238 \\
+Cobb--Douglas 2SLS & 0.463 & 0.558 & 0.523 & 0.588 & 0.700 & 0.799 & 0.368 & 0.596 & 0.390 \\
+Translog 2SLS & 0.241 & 0.477 & 0.353 & 0.453 & 0.496 & 0.597 & 0.260 & 0.434 & 0.289 \\
+GMM selection & 0.156 & 0.208 & 0.172 & 0.142 & 0.087 & 0.255 & 0.230 & 0.399 & 0.298 \\
+Distance rule & 0.095 & 0.167 & 0.121 & 0.074 & 0.187 & 0.247 & 0.111 & 0.216 & 0.134 \\
+True form & 0.033 & 0.079 & 0.053 & 0.024 & 0.027 & 0.015 & -- & -- & -- \\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Elasticity error}} \\
+Procedure & 0.044 & 0.042 & 0.033 & 0.068 & 0.037 & 0.234 & 0.666 & 0.616 & 0.382 \\
+\quad without searches & 0.036 & 0.036 & 0.030 & 0.063 & 0.110 & 0.257 & 0.666 & 0.616 & 0.382 \\
+Control-function spline & 0.074 & 0.088 & 0.118 & 0.123 & 0.155 & 0.257 & 0.666 & 0.616 & 0.382 \\
+Sieve & 0.176 & 0.217 & 0.177 & 0.352 & 0.345 & 0.499 & 1.369 & 1.030 & 0.623 \\
+Penalized sieve & 0.227 & 0.206 & 0.191 & 0.338 & 0.305 & 0.533 & 1.133 & 1.056 & 0.620 \\
+Adaptive sieve & 0.188 & 0.243 & 0.200 & 0.248 & 0.309 & 0.371 & 1.224 & 1.004 & 0.558 \\
+Kernel IV & 0.280 & 0.167 & 0.174 & 0.366 & 0.414 & 0.456 & 1.208 & 0.932 & 0.609 \\
+RKHS minimax & 0.251 & 0.239 & 0.176 & 0.425 & 0.296 & 0.353 & 1.023 & 0.755 & 0.523 \\
+Cobb--Douglas 2SLS & 0.264 & 0.310 & 0.228 & 0.559 & 0.517 & 0.524 & 1.307 & 1.478 & 0.683 \\
+Translog 2SLS & 0.202 & 0.253 & 0.178 & 0.530 & 0.400 & 0.498 & 1.285 & 1.133 & 0.617 \\
+GMM selection & 0.088 & 0.102 & 0.068 & 0.139 & 0.045 & 0.238 & 1.060 & 1.119 & 0.620 \\
+Distance rule & 0.053 & 0.087 & 0.115 & 0.095 & 0.125 & 0.257 & 0.666 & 0.616 & 0.382 \\
+True form & 0.029 & 0.031 & 0.028 & 0.022 & 0.012 & 0.007 & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

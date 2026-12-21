@@ -1,0 +1,38 @@
+% Written by experiments/phase37_tables_971.py (the functions of phase37_tables.py on 971 samples)
+\begin{table}[tbp]
+\centering\small
+\caption{The procedure on new laws. Function error: $\mathrm{RMS}(\hat f - f_0)/\mathrm{sd}(f_0)$; that of the procedure is the error of what it reports, the formula or the spline, so that the two are equal where no formula is reported. Within 0.2: reported formulas with a function error of at most 0.2. True form, last error column: the form of the law with constants estimated as in the procedure. One sample of the 972 has no estimates (the design in which the condition fails, $d = 1$, a listed law): at one of its 1{,}000 observations the law overflows in double precision, so that its outcome is infinite.}
+\label{tab:new-main}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Formula reported} & \multicolumn{3}{c}{Median function error} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Design & Samples & All & \makecell{Within\\0.2} & \makecell{True\\form} & Procedure & Spline & \makecell{True\\form} & \makecell{Closer / farther\\than the spline} \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Listed laws}} \\
+$n = 500$ & 54 & 51 & 40 & 11 & 0.076 & 0.127 & 0.071 & 42 / 9 \\
+$n = 1{,}000$ & 54 & 51 & 45 & 17 & 0.063 & 0.123 & 0.047 & 44 / 7 \\
+$n = 2{,}000$ & 54 & 50 & 49 & 27 & 0.041 & 0.100 & 0.030 & 48 / 2 \\
+Weaker instruments & 54 & 51 & 31 & 8 & 0.132 & 0.188 & 0.124 & 42 / 9 \\
+Skewed & 54 & 54 & 49 & 20 & 0.048 & 0.115 & 0.044 & 46 / 8 \\
+Condition fails & 53 & 4 & 2 & 1 & 0.209 & 0.209 & 0.067 & 4 / 0 \\
+\addlinespace
+\multicolumn{2}{@{}l}{\emph{In the class, on no list}} \\
+$n = 500$ & 54 & 47 & 44 & 16 & 0.067 & 0.177 & 0.025 & 45 / 2 \\
+$n = 1{,}000$ & 54 & 39 & 37 & 18 & 0.046 & 0.162 & 0.014 & 38 / 1 \\
+$n = 2{,}000$ & 54 & 39 & 39 & 20 & 0.042 & 0.159 & 0.015 & 37 / 2 \\
+Weaker instruments & 54 & 41 & 32 & 12 & 0.141 & 0.192 & 0.041 & 34 / 7 \\
+Skewed & 54 & 35 & 33 & 16 & 0.053 & 0.175 & 0.017 & 34 / 1 \\
+Condition fails & 54 & 2 & 1 & 0 & 0.253 & 0.253 & 0.020 & 2 / 0 \\
+\addlinespace
+\multicolumn{2}{@{}l}{\emph{Outside the class}} \\
+$n = 500$ & 54 & 10 & 9 & -- & 0.135 & 0.137 & -- & 3 / 7 \\
+$n = 1{,}000$ & 54 & 3 & 2 & -- & 0.129 & 0.129 & -- & 1 / 2 \\
+$n = 2{,}000$ & 54 & 1 & 1 & -- & 0.119 & 0.119 & -- & 1 / 0 \\
+Weaker instruments & 54 & 7 & 6 & -- & 0.134 & 0.134 & -- & 2 / 4 \\
+Skewed & 54 & 3 & 3 & -- & 0.154 & 0.154 & -- & 1 / 2 \\
+Condition fails & 54 & 0 & 0 & -- & 0.196 & 0.196 & -- & 0 / 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
