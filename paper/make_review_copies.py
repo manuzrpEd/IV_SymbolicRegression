@@ -40,9 +40,7 @@ def anonymize(src: str) -> str:
     s, k = re.subn(r"\\date\{.*\}\n", lambda m: "\\date{" + date + "}\n", s)
     assert k == 1, (src, "date")
     s = s.replace(URL, "[URL withheld in this review copy]")
-    if src == "main.tex":
-        assert s.count(ACK_PUBLIC) == 1, (src, "acknowledgements")
-        s = s.replace(ACK_PUBLIC, ACK_REVIEW)
+    s = s.replace(ACK_PUBLIC, ACK_REVIEW)  # the clause of the record's acknowledgements; the paper's has none
     assert s.count("\\input{preamble}") == 1
     return s.replace("\\input{preamble}", "\\newcommand{\\commit}[1]{a public commit}\n\\input{preamble}")
 

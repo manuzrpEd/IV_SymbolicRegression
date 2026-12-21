@@ -1,0 +1,49 @@
+% The record of the earlier evaluations: the working paper of 19 December 2026, with its title page changed and nothing else.
+% Build: paper\build.cmd (Windows) or bash paper/build.sh, which build it with record-supplement.tex after the paper.
+\documentclass[11pt,a4paper]{article}
+
+\input{preamble}
+\externaldocument{record-supplement}
+
+\title{Symbolic IV: The Record of the Earlier Evaluations}
+\author{Manuel Sanchez\thanks{Independent researcher. ORCID: \href{https://orcid.org/0000-0002-2976-2733}{0000-0002-2976-2733}. E-mail: \href{mailto:manuzrp@gmail.com}{manuzrp@gmail.com}. Code and a replication guide: \url{https://github.com/manuzrpEd/IV_SymbolicRegression}.}}
+\date{The working paper of 19 December 2026, ``Symbolic IV: Selecting Economic Functional Forms under Endogeneity'', kept as a record; only this page is new.\\[4pt]\normalsize The current paper, with the same title, supersedes its conclusions; this document reports the earlier procedures and their evaluations as they were read.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Under endogeneity the form of a structural function cannot be chosen by fit. We fit formulas from a library of economic forms, symbolic-regression searches and textbook templates by GMM under instrumental-variable moment conditions and select one by a model-selection criterion. If a true form is among the candidates, selection is consistent and elasticities converge at the parametric rate; nothing ensures that one is. Simulations pre-specified in public commits vary the number of regressors, the sample size and the strength of the instruments. On laws that the lists contain, the selected formula is closer than sieve, kernel and minimax IV estimates and its elasticities are more accurate; but a control-function spline, valid in the design by construction, is as close in function, and selection among the listed forms alone, without the searches, is more accurate than the full procedure. Outside the formula class, and at a first-stage $R^2$ of 0.27 or less, the procedure fails; eleven of fourteen expectations were not met. A rule chosen afterwards, which reports a formula only within 0.1 standard deviations of the spline, met the seven expectations of its test on 792 new samples of the same laws and design: 168 of 171 formulas so reported were within 0.2 of the law, but they are a minority of samples and the estimate reported is on the whole no closer than the spline. In two-regressor Engel curves on Mexican survey data, a three-constant formula passes for food at home where every textbook form fails; for six of eight budget shares the selection fails its own test.
+
+\medskip\noindent\textbf{Keywords:} functional form; symbolic regression; instrumental variables; nonparametric IV; GMM model selection; weak identification; Engel curves.
+
+\noindent\textbf{JEL:} C14, C26, C52.
+\end{abstract}
+
+\newpage
+
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/theory}
+\input{sections/implementation}
+\input{sections/library}
+\input{sections/curves}
+\input{sections/amendment}
+\input{sections/evaluations-d1}
+\input{sections/applications-main}
+\input{sections/limits}
+
+\section*{Replication}
+\addcontentsline{toc}{section}{Replication}
+Every number in this paper is produced by the scripts in the repository \url{https://github.com/manuzrpEd/IV_SymbolicRegression} from the run records committed there; the file \code{REPLICATION.md} gives the exact software versions (Python 3.12, PySR 2.6.0, SymbolicRegression.jl 2.5.1, Julia 1.11), the data provenance with checksums, the measured runtime of every step (about 185 hours of compute on a four-core laptop, about 7 more for the analyses added after the first evaluation, about 14 for the second, third and fourth evaluations, about 34 for the fifth and its companion studies, about 29 and 37 hours of wall time for the sixth and its replication, about 14 for the Engel curves with two regressors, and about 74 and 11 for the evaluations over the number of regressors and the sample size and over the strength of the instruments; Table~\ref{tab:compute} of the supplement), the seeds, and a map from each table and figure to the script and output file that produce it. The seeds fix the simulated data and the starting values of the refits. The searches are stochastic: those of the earlier evaluations are not seeded, and those of the later ones are given a recorded seed but run on several threads, so that in either case a new run reproduces the reported rates in distribution, not run by run (Section~\ref{sec:conf-reruns} of the supplement repeats the searches of 152 runs three times); everything downstream of the saved Pareto fronts is deterministic and reproduces the committed files exactly. The deterministic steps of the proofs in Appendix~\ref{app:proofs} and in the supplement are machine-checked in Lean~4 with Mathlib (directory \code{lean/} of the repository, whose report lists what is covered). Each result has its own file except two groups: \res{Lemma}{2}, \res{Corollary}{1.1}, \res{Corollary}{1.2} and \res{Lemma}{4}(b), whose proofs only apply cited theorems, and \res{Proposition}{1.2}, \res{Lemma}{5}, \res{Proposition}{NS} and \res{Proposition}{ND}, which are not machine-checked; the deterministic steps of \res{Proposition}{1.3} are in the file \code{PilotWeight.lean}. The files compile without \code{sorry}, with the probabilistic tools that Mathlib does not provide (the matrix Bernstein inequality, the quadratic-form inequality of \citet{hsukakadezhang2012}, McDiarmid's inequality, the central limit theorem) entering as named hypotheses. The repository's theory note and the Lean files number the results differently, and \code{REPLICATION.md} gives the correspondence with the numbers of this paper. The four application data sets are public: the \code{Engel95} data frame of the R package \code{np} \citep{bck2007}, the ENIGH 2022 microdata of INEGI \citep{enigh2022}, the \code{orangeJuice} data of the R package \code{bayesm} \citep{bayesm} and the Angrist--Krueger extract distributed with \emph{Mastering 'Metrics}; none is redistributed, and a script downloads each from its source. No confidential data were used.
+
+\section*{Acknowledgements}
+\addcontentsline{toc}{section}{Acknowledgements}
+Claude (Anthropic) assisted with this project throughout: it implemented the code under the author's direction, ran the experiments, derived and checked the proofs, and drafted the text; two fresh-context instances read the proofs as referees before the first draft, and later rounds of fresh-context instances re-reviewed them, with their deterministic steps machine-checked in Lean. The author designed the study, directed every step, and is responsible for all content and any errors. No funding was received.
+
+\bibliography{references}
+
+\appendix
+\input{sections/proofs-main}
+
+\end{document}

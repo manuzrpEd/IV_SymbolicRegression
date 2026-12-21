@@ -21,7 +21,7 @@ with $a(Z) \in \R^K$ a vector of known functions of the instruments that contain
 
 \begin{enumerate}
 \item \textbf{First step.} Compute the residuals $\hat v_j$ of $t_j$ on $a(Z)$. Regress $y$ on a basis $B(t)$ and, for each regressor, a spline with four columns in $\hat v_j$, centred in the sample; write $\hat C$ for these columns. $B$ is an additive cubic spline with interactions whose size is chosen by cross-validation. The part in $t$ is the nonparametric estimate $\hat h$.
-\item \textbf{Candidates.} The forty forms of the library (Section~\ref{sec:lib-library}) closest to $\hat h$ in least squares; the textbook templates; and every formula on the Pareto fronts of three symbolic searches on the fitted values $\hat h(X_i)$.
+\item \textbf{Candidates.} The forty forms of the library (Section~\ref{sec:cf-cands}) closest to $\hat h$ in least squares; the textbook templates; and every formula on the Pareto fronts of three symbolic searches on the fitted values $\hat h(X_i)$.
 \item \textbf{Estimation.} For every candidate $f_s(x;\theta)$, nonlinear least squares of $y$ on the formula and the same control columns,
 \begin{equation}
 (\hat\theta_s, \hat\delta_s) \in \argmin_{\theta \in \Theta_s,\, \delta}\ \mathrm{RSS}_s(\theta, \delta), \qquad \mathrm{RSS}_s(\theta, \delta) = \sum_i\bigl(y_i - f_s(X_i;\theta) - \hat c_i'\delta\bigr)^2,
