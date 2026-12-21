@@ -1,0 +1,55 @@
+% Written by experiments/phase37_posthoc.py (post hoc)
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The parts of the ten expectations with 95\% intervals over laws: 2{,}000 draws of the 54 laws with replacement, the samples of a law together. Clears: the whole interval is on the side of the threshold that the part requires. Computed after the results had been read; the expectations themselves are point estimates (Table~\ref{tab:new-expectations}).}
+\label{tab:new-lawci}
+\fittable{%
+\begin{tabular}{@{}llrlll@{}}
+\toprule
+& Part & Estimate & Interval over laws & Threshold & Clears \\
+\midrule
+E1 & A: share closer than the spline & 0.822 & 0.749 to 0.884 & $\geq$ 0.65 & yes \\
+E1 & A: ratio of medians to the spline & 0.583 & 0.352 to 0.814 & $\leq$ 0.7 & no \\
+E2 & B: share closer than the spline & 0.696 & 0.546 to 0.826 & $\geq$ 0.5 & yes \\
+E2 & B: ratio of medians to the spline & 0.370 & 0.287 to 0.636 & $\leq$ 0.8 & yes \\
+E3 & C: share with a formula reported & 0.089 & 0.020 to 0.176 & $\leq$ 0.15 & no \\
+E3 & C: ratio of medians to the spline & 0.998 & 0.986 to 1.024 & $\leq$ 1.05 & yes \\
+E4 & reported formulas within 0.2 & 0.871 & 0.800 to 0.928 & $\geq$ 0.85 & no \\
+E5 & A: elasticity, ratio of medians to the spline & 0.457 & 0.272 to 0.687 & $\leq$ 0.7 & yes \\
+E5 & A: elasticity, ratio of medians to the sieve & 0.223 & 0.127 to 0.365 & $\leq$ 0.7 & yes \\
+E5 & B: elasticity, ratio of medians to the spline & 0.351 & 0.213 to 0.645 & $\leq$ 0.7 & yes \\
+E5 & B: elasticity, ratio of medians to the sieve & 0.147 & 0.094 to 0.283 & $\leq$ 0.7 & yes \\
+E6 & A, d = 1: ratio of medians to the best of eight rivals & 0.608 & 0.460 to 1.000 & $<$ 1 & no \\
+E6 & A, d = 2: ratio of medians to the best of eight rivals & 0.557 & 0.173 to 0.925 & $<$ 1 & yes \\
+E6 & A, d = 3: ratio of medians to the best of eight rivals & 0.529 & 0.279 to 0.815 & $<$ 1 & yes \\
+E6 & B, d = 1: ratio of medians to the best of eight rivals & 0.572 & 0.360 to 0.945 & $<$ 1 & yes \\
+E6 & B, d = 2: ratio of medians to the best of eight rivals & 0.264 & 0.188 to 0.379 & $<$ 1 & yes \\
+E6 & B, d = 3: ratio of medians to the best of eight rivals & 0.821 & 0.385 to 1.293 & $<$ 1 & no \\
+E7 & closer / farther, against the GMM selection & 6.788 & 4.664 to 10.739 & $\geq$ 2 & yes \\
+E7 & closer / farther, against the distance rule & 5.627 & 3.824 to 9.060 & $\geq$ 2 & yes \\
+E8 & true form rejected, lack of fit & 0.026 & 0.013 to 0.041 & $\leq$ 0.08 & yes \\
+E8 & true form rejected, J & 0.031 & 0.019 to 0.045 & $\leq$ 0.08 & yes \\
+E9 & A: bootstrap coverage & 0.921 & 0.882 to 0.958 & $\geq$ 0.9 & no \\
+E9 & B: bootstrap coverage & 0.854 & 0.793 to 0.907 & $\geq$ 0.8 & no \\
+E10 & condition fails: formula beyond 0.2 reported & 0.019 & 0.000 to 0.050 & $\leq$ 0.1 & yes \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Recall: samples in which the true form is among the candidates, in the five designs in which the control-function condition holds, and how often it is then selected and reported. Computed after the results had been read.}
+\label{tab:new-recall}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Laws & $d$ & Samples & \makecell{True form among\\the candidates} & \makecell{Selected,\\of those} & \makecell{Also\\reported} \\
+\midrule
+Listed & 1 & 90 & 90 & 37 & 35 \\
+Listed & 2 & 90 & 87 & 34 & 33 \\
+Listed & 3 & 90 & 71 & 15 & 15 \\
+On no list & 1 & 90 & 31 & 23 & 23 \\
+On no list & 2 & 90 & 53 & 36 & 36 \\
+On no list & 3 & 90 & 26 & 24 & 23 \\
+\bottomrule
+\end{tabular}
+\end{table}

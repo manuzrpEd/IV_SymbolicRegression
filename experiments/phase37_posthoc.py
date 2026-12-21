@@ -1,0 +1,174 @@
+"""Phase 37, POST HOC: analyses of the records added after the results had been read. Nothing here was specified in advance.
+
+    python experiments/phase37_posthoc.py     # -> experiments/phase37/posthoc.md, paper/tables/supp_new_posthoc.tex
+
+1. Every part of every expectation with a 95% interval over laws (`phase37.law_interval`: the laws drawn with replacement,
+   the samples of a law together), and whether the whole interval is on the side of the threshold that the part requires.
+2. Recall: in how many samples the true form is among the candidates, and how often it is selected and reported when it is.
+3. Losses: where the reported formula is farther from the law than the spline, by how much (ratio of the function errors).
+The statistics are those of `phase37.py`; the records are read through `phase37.load` and runs.jsonl.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import phase37 as P  # noqa: E402  (first: it sets the thread variables)
+
+import numpy as np  # noqa: E402
+
+HERE = Path(__file__).parent
+RIVALS8 = ("cf", "sieve", "pen", "kiv", "rkhs", "adaptive", "translog", "loglin")
+
+
+def share(k, n):
+    return k / n if n else float("nan")
+
+
+def parts(R):
+    """(expectation, label, statistic of a set of rows, threshold, '>=' or '<=')"""
+    sub, med = P.sub, P.med
+
+    def closer_share(g):
+        return lambda X: share(P.closer(sub(X, group=g), "F", "cf")[0], len(sub(X, group=g)))
+
+    def ratio(g, b, metric="error"):
+        return lambda X: med(sub(X, group=g), "F", metric) / med(sub(X, group=g), b, metric)
+
+    def reported(g):
+        return lambda X: share(sum(r["reported"] for r in sub(X, group=g)), len(sub(X, group=g)))
+
+    def within(X):
+        v = [r for r in sub(X) if r["reported"]]
+        return share(sum(r["E"]["sel"]["error"] <= P.WITHIN for r in v), len(v))
+
+    def e6(g, d):
+        def f(X):
+            v = sub(X, group=g, d=(d,))
+            m = [med(v, e) for e in RIVALS8]
+            m = [x for x in m if np.isfinite(x)]
+            return med(v, "F") / min(m) if m else float("nan")
+        return f
+
+    def e7(e):
+        def f(X):
+            a, b, _ = P.closer(sub(X), "F", e)
+            return a / b if b else float("inf")
+        return f
+
+    def e8(i):
+        def f(X):
+            v = [r for r in sub(X, group="AB") if "p_O" in r]
+            return share(sum(r["p_O"][i] < 0.05 for r in v), len(v))
+        return f
+
+    def e9(g):
+        def f(X):
+            k, n = P.coverage([r for r in sub(X, group=g) if r["reported"]], "B")
+            return share(k, n)
+        return f
+
+    def e10(X):
+        v = sub(X, cells=("hfs",))
+        return share(sum(r["reported"] and r["E"]["sel"]["error"] > P.WITHIN for r in v), len(v))
+
+    out = [("E1", "A: share closer than the spline", closer_share("A"), 0.65, ">="),
+           ("E1", "A: ratio of medians to the spline", ratio("A", "cf"), 0.70, "<="),
+           ("E2", "B: share closer than the spline", closer_share("B"), 0.50, ">="),
+           ("E2", "B: ratio of medians to the spline", ratio("B", "cf"), 0.80, "<="),
+           ("E3", "C: share with a formula reported", reported("C"), 0.15, "<="),
+           ("E3", "C: ratio of medians to the spline", ratio("C", "cf"), 1.05, "<="),
+           ("E4", "reported formulas within 0.2", within, 0.85, ">=")]
+    for g in "AB":
+        for b in ("cf", "sieve"):
+            out.append(("E5", f"{g}: elasticity, ratio of medians to the {'spline' if b == 'cf' else 'sieve'}", ratio(g, b, "elast_rms"), 0.70, "<="))
+    for g in "AB":
+        for d in P.DS:
+            out.append(("E6", f"{g}, d = {d}: ratio of medians to the best of eight rivals", e6(g, d), 1.0, "<"))
+    out += [("E7", "closer / farther, against the GMM selection", e7("P"), 2.0, ">="),
+            ("E7", "closer / farther, against the distance rule", e7("R2"), 2.0, ">="),
+            ("E8", "true form rejected, lack of fit", e8(0), 0.08, "<="),
+            ("E8", "true form rejected, J", e8(1), 0.08, "<="),
+            ("E9", "A: bootstrap coverage", e9("A"), 0.90, ">="),
+            ("E9", "B: bootstrap coverage", e9("B"), 0.80, ">="),
+            ("E10", "condition fails: formula beyond 0.2 reported", e10, 0.10, "<=")]
+    return out
+
+
+def ok(x, t, op):
+    return {">=": x >= t, "<=": x <= t, "<": x < t}[op]
+
+
+def recall(R):
+    runs = {}
+    with open(HERE / "phase37" / "runs.jsonl", encoding="utf-8") as fh:
+        for line in fh:
+            r = json.loads(line)
+            if isinstance(r.get("error"), str):
+                continue
+            runs[P.key(r)] = any(c.get("exact") for c in r["cands"])
+    rows = []
+    for g in "AB":
+        for d in P.DS:
+            v = P.sub(R, group=g, d=(d,))
+            has = [r for r in v if runs[(r["d"], r["law"], r["n"], r["cell"], r["index"])]]
+            rows.append((g, d, len(v), len(has), sum(r["exact"] for r in has), sum(r["exact"] and r["reported"] for r in has),
+                         sum(r["exact"] for r in v)))
+    return rows
+
+
+def losses(R):
+    rows = []
+    for g in "ABC":
+        v = [r for r in P.sub(R, group=g) if r["reported"]]
+        q = np.array([r["E"]["F"]["error"] / r["E"]["cf"]["error"] for r in v if r["E"]["F"]["error"] > r["E"]["cf"]["error"] + P.TIE])
+        rows.append((g, len(v), len(q), *(np.quantile(q, (0.5, 0.9)) if len(q) else (np.nan, np.nan)), q.max() if len(q) else np.nan))
+    return rows
+
+
+def main() -> None:
+    P.configure()
+    R = P.load(False)
+    L = ["# Phase 37: post hoc analyses of the records", "",
+         f"Written by `experiments/phase37_posthoc.py` on {len(R)} samples, after the results had been read. Nothing here was specified in advance.", "",
+         "## 1. Every part of every expectation, with a 95% interval over laws", "",
+         "2,000 draws of the laws with replacement, the samples of a law together (`phase37.law_interval`). 'Clears': the whole interval is on the required side of the threshold.", "",
+         "| E | part | estimate | 95% interval over laws | threshold | met | clears |", "|---|---|---|---|---|---|---|"]
+    tex = []
+    for e, label, stat, t, op in parts(R):
+        x = stat(R)
+        lo, hi = P.law_interval(R, stat)
+        clears = ok(hi, t, op) if op in ("<=", "<") else ok(lo, t, op)
+        L.append(f"| {e} | {label} | {x:.3f} | {lo:.3f} to {hi:.3f} | {op} {t:g} | {'yes' if ok(x, t, op) else 'no'} | {'yes' if clears else 'no'} |")
+        sym = {">=": "$\\geq$", "<=": "$\\leq$", "<": "$<$"}[op]
+        tex.append(f"{e} & {label} & {x:.3f} & {lo:.3f} to {hi:.3f} & {sym} {t:g} & {'yes' if clears else 'no'} \\\\")
+    L += ["", "## 2. Recall: is the true form among the candidates? (cells where the condition holds)", "",
+          "| group | d | samples | true form among the candidates | selected, of those | also reported | selected, all samples |", "|---|---|---|---|---|---|---|"]
+    rec = recall(R)
+    for g, d, n, has, sel, rep, allsel in rec:
+        L.append(f"| {g} | {d} | {n} | {has} | {sel} | {rep} | {allsel} |")
+    L += ["", "## 3. Losses: reported formulas farther from the law than the spline (function error)", "",
+          "| group | formulas reported | farther than the spline | ratio of errors, median | 90th percentile | largest |", "|---|---|---|---|---|---|"]
+    for g, n, k, m, q9, mx in losses(R):
+        L.append(f"| {g} | {n} | {k} | {m:.2f} | {q9:.2f} | {mx:.2f} |")
+    (HERE / "phase37" / "posthoc.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    T = [r"% Written by experiments/phase37_posthoc.py (post hoc)", r"\begin{table}[tbp]", r"\centering\footnotesize",
+         r"\caption{The parts of the ten expectations with 95\% intervals over laws: 2{,}000 draws of the 54 laws with replacement, the samples of a law together. Clears: the whole interval is on the side of the threshold that the part requires. Computed after the results had been read; the expectations themselves are point estimates (Table~\ref{tab:new-expectations}).}",
+         r"\label{tab:new-lawci}", r"\fittable{%", r"\begin{tabular}{@{}llrlll@{}}", r"\toprule",
+         r"& Part & Estimate & Interval over laws & Threshold & Clears \\", r"\midrule", *tex, r"\bottomrule", r"\end{tabular}}", r"\end{table}"]
+    rt = [r"\begin{table}[tbp]", r"\centering\small",
+          r"\caption{Recall: samples in which the true form is among the candidates, in the five designs in which the control-function condition holds, and how often it is then selected and reported. Computed after the results had been read.}",
+          r"\label{tab:new-recall}", r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
+          r"Laws & $d$ & Samples & \makecell{True form among\\the candidates} & \makecell{Selected,\\of those} & \makecell{Also\\reported} \\", r"\midrule"]
+    for g, d, n, has, sel, rep, _ in rec:
+        rt.append(f"{'Listed' if g == 'A' else 'On no list'} & {d} & {n} & {has} & {sel} & {rep} \\\\")
+    rt += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    (Path(__file__).parents[1] / "paper" / "tables" / "supp_new_posthoc.tex").write_text("\n".join(T + [""] + rt) + "\n", encoding="utf-8")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    main()
