@@ -48,3 +48,16 @@ experiments/phase29/candidates.jsonl
 # Phase 36 records of the parametric control-function arm: the gzip copy is committed
 experiments/phase36/pcf/pcf.jsonl
 experiments/phase36/inference/boot_pcf.jsonl
+
+# Scratch: caches of trial searches, markers and logs of the jobs, logs of post hoc scripts, tables of trials
+experiments/phase30/trial/search_cache/
+experiments/phase31/trial/search_cache/
+experiments/phase34/trial/search_cache/
+experiments/phase37/trial/search_cache/
+experiments/phase38/trial/search_cache/
+experiments/phase36/enigh/weights.log
+experiments/phase36/pcf/trial.jsonl
+jobs/*_done.txt
+jobs/*_start.txt
+jobs/*.log
+paper/tables/trial/
