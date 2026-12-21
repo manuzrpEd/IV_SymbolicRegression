@@ -1,0 +1,24 @@
+\section{Where the numbers of Section~\ref{sec:new-record} are in the record}
+\label{sec:supp-record}
+
+The record of the earlier evaluations is part of the replication package, as the sources \code{paper/record.tex} and \code{paper/record-supplement.tex}, which \code{paper/build.cmd} builds with the paper; it is the paper of an earlier stage of this project, unchanged but for its title page. Table~\ref{tab:supp-record} gives, for every number of Section~\ref{sec:new-record} of the main paper, where it is printed: a table or section of the record, or, for the two numbers of the development of the present procedure, a report of the replication package. The last two rows were not part of an evaluation specified in advance.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The numbers of Section~\ref{sec:new-record} and where they are printed. ``Record'': the document built from \code{paper/record.tex}; ``record supplement'': that built from \code{paper/record-supplement.tex}. Paths are those of the replication package.}
+\label{tab:supp-record}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+Statement & Where it is printed \\
+\midrule
+Selection by the moment conditions: 27 laws, one to three regressors, 250 to 4{,}000 observations; two of eight expectations met & Record, Section~6 and Table~5 (E3 and E7 met); the laws in the record supplement, Table~S7 \\
+Listed laws, $d = 2, 3$: closer than the sieve, the penalized sieve, kernel IV and the minimax estimator in 277 to 343 of 360 samples, than the spline in 171 & Record, Section~6.1 (the four counts, in the text); Table~1 (171 = 92 + 79) and Table~5, E1 \\
+Without the searches: closer in 162 of the 360 samples, farther in 71 & Record, Table~2 (the arm LT against P, $d = 2$ and 3) \\
+Positive verdict within 0.2 in 469 of 609 samples; outside the class in 45 of 157 & Record, Section~6.3, Table~4 (summed over its rows) and Table~5, E8 \\
+Weaker instruments ($R^2 \leq 0.27$): one expectation of six; closer than the spline in 14 of 144 samples & Record, Section~6.4, Table~5 (W1 to W6) and Table~6 \\
+Closeness to the spline: 792 new samples, seven expectations met; 168 of 171 within 0.2 in the 648 main samples; a formula in 54 of the 144 samples of listed laws, $d = 2, 3$ & Record, Sections~7.1 and 7.2, Table~7 (C1, C4) and Table~8 \\
+Development of the present procedure: 0.081 to 0.026 (listed laws) and 0.139 to 0.064 (in the class, on no list) & \code{experiments/phase36/pcf/exploratory.md}, section 1 (selection by BIC under the condition, no tests; 540 samples of each group) \\
+Strong failure: 0.144 against 0.094 on listed laws; no formula in 216 samples & \code{experiments/phase37/posthoc.md}, section 7, from \code{experiments/phase36/formula/formula.jsonl} and the analysis records of Phases 26 and 34 \\
+\bottomrule
+\end{tabular}
+\end{table}

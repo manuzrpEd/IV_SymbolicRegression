@@ -15,6 +15,10 @@
    smallest x within a sample.
 6. The design in which the condition fails (hfs): the median errors of every estimator by group, which the paper had
    given in its text only.
+7. The strong failure of Section 4 of the paper: the 216 development samples on which the procedure as fixed was run in the
+   design with a strong failure of the condition (Phase 26's cell het and Phase 34's cell het50, eta = 0.5; records of
+   experiments/phase36/formula/formula.jsonl): how many formulas are reported, and the median function error on listed laws
+   of the formula selected under the condition and of the GMM selection P (experiments/phase26 and phase34, analysis.jsonl).
 The statistics are those of `phase37.py`; the records are read through `phase37.load` and runs.jsonl.
 """
 from __future__ import annotations
@@ -192,6 +196,21 @@ def failing(R) -> list[tuple]:
     return [(k, lab, [P.med(S[g], k) for g in "ABC"], [P.med(S[g], k, "elast_rms") for g in "ABC"]) for k, lab in FAIL_ROWS]
 
 
+def strong() -> dict:
+    F = [json.loads(x) for x in (HERE / "phase36" / "formula" / "formula.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    F = [r for r in F if "error" not in r and r["cell"] in ("het", "het50")]
+    A = {}
+    for ph in (26, 34):
+        for x in (HERE / f"phase{ph}" / "analysis.jsonl").read_text(encoding="utf-8").splitlines():
+            if x.strip():
+                a = json.loads(x)
+                A[ph, int(a["d"]), a["law"], int(a["n"]), a["cell"], int(a["index"])] = a
+    listed = [r for r in F if r["group"] == "A"]
+    sel = [r["sel"]["error"] for r in listed]
+    gmm = [A[r["phase"], int(r["d"]), r["law"], int(r["n"]), r["cell"], int(r["index"])]["est"]["P"]["error"] for r in listed]
+    return dict(samples=len(F), reported=sum(bool(r["reported"]) for r in F), listed=len(listed), selected=float(np.median(sel)), gmm=float(np.median(gmm)))
+
+
 def main() -> None:
     P.configure()
     R = P.load(False)
@@ -238,6 +257,10 @@ def main() -> None:
     f3 = lambda v: "--" if not np.isfinite(v) else f"{v:.3f}"  # noqa: E731
     for k, lab, fe, ee in fl:
         L.append(f"| {k} | " + " | ".join(f3(v) for v in fe + ee) + " |")
+    st = strong()
+    L += ["", "## 7. The strong failure of Section 4 (development samples of the procedure as fixed)", "",
+          f"Samples {st['samples']} (cells het and het50), formulas reported {st['reported']}; listed laws {st['listed']}: median function error of the "
+          f"formula selected under the condition {st['selected']:.3f}, of the GMM selection P {st['gmm']:.3f}."]
     (HERE / "phase37" / "posthoc.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     T = [r"% Written by experiments/phase37_posthoc.py (post hoc)", r"\begin{table}[tbp]", r"\centering\footnotesize",
          r"\caption{The parts of the ten expectations with 95\% intervals over laws: 2{,}000 draws of the 54 laws with replacement, the samples of a law together. Clears: the whole interval is on the side of the threshold that the part requires. Computed after the results had been read; the expectations themselves are point estimates (Table~\ref{tab:new-expectations}).}",

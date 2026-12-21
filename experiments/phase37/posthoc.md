@@ -94,3 +94,7 @@ Over every regressor of every sample of the design (the samples drawn again; not
 | loglin | 0.630 | 0.810 | 0.415 | 0.247 | 0.747 | 1.024 |
 | translog | 0.433 | 0.582 | 0.338 | 0.194 | 0.639 | 0.980 |
 | oracle | 0.067 | 0.020 | -- | 0.069 | 0.021 | -- |
+
+## 7. The strong failure of Section 4 (development samples of the procedure as fixed)
+
+Samples 216 (cells het and het50), formulas reported 0; listed laws 72: median function error of the formula selected under the condition 0.144, of the GMM selection P 0.094.

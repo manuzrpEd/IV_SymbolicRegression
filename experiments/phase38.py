@@ -30,6 +30,11 @@ LM2 and the extended control function, a bootstrap of the spline's elasticities;
 (`symiv.cfcheck.spline_j`); and the bootstraps of the spline with less smoothing of `phase37_splineci.task` (imported
 unchanged; "u1" and "u2", one and two steps more of the grid of spline columns).
 
+In the cells base and noisy, also the procedure with the sample split in two at random ("H", `split_task`): on one half the
+first step, the ranking of the library and the three searches; on the other the rest of the procedure unchanged (estimation,
+selection, the two tests and the bootstrap), with the library forms and the fronts of the first half. Given the first half the
+candidates are a fixed list, as the theory of the paper assumes.
+
 The procedure under test, F3: the formula of F if F reports one; otherwise P (the GMM selection, which uses the moments of
 the instruments only) if the J test at the spline rejects at ALPHA_S and P's own J test (its statistic at its selected
 formula against chi-squared with K - p degrees of freedom) does not reject at ALPHA_P; otherwise the spline.
@@ -65,6 +70,10 @@ from symiv.criteria.multi import multi_criterion  # noqa: E402
 from symiv.derived_seeds import all_distinct, derived_seed  # noqa: E402
 from symiv.dgp.designs38 import simulate38  # noqa: E402
 from symiv.dgp.multi import hashed_seed  # noqa: E402
+from symiv.formula_boot import reselection_draws  # noqa: E402
+from symiv.formula_cf import fit_formula  # noqa: E402
+from symiv.metrics_multi import multi_errors  # noqa: E402
+from symiv.procedure import canon  # noqa: E402
 
 P26, P29, I = P37.P26, P37.P29, P37.I
 OUT_DIR = Path(__file__).parent / "phase38"
@@ -75,6 +84,7 @@ GROUPS = ("A", "B", "C", "N")
 CELLS = {"base": ("base", 1000, {}, "ABCN"), "noisy": ("base", 1000, {"sigma": 1.5}, "ABCN"), "weak": ("base", 1000, {"pi": 0.2}, "ABC"),
          "hfs2": ("hfs", 1000, {"a": 0.2}, "ABC"), "hfs5": ("hfs", 1000, {"a": 0.5}, "ABC"), "zdep": ("zdep", 1000, {}, "ABC"), "inter": ("inter", 1000, {}, "ABC")}
 HOLDS = ("base", "noisy", "weak")
+SPLIT_CELLS = ("base", "noisy")  # the cells with the arm H
 FAILS = ("hfs2", "hfs5", "zdep", "inter")
 INDICES = (0, 1)
 TRIAL_INDEX = P26.TRIAL_INDEX0 + 38
@@ -131,6 +141,14 @@ def search_seed(u: dict, name: str) -> int:
     return derived_seed("phase38/search", u["index"], u["law"], u["cell"], u["d"], u["n"], name)
 
 
+def split_seed(u: dict) -> int:
+    return derived_seed("phase38/split", u["index"], u["law"], u["cell"], u["d"], u["n"])
+
+
+def split_boot_seed(u: dict) -> int:
+    return derived_seed("phase38/split-boot", u["index"], u["law"], u["cell"], u["d"], u["n"])
+
+
 def is_trial(u: dict) -> bool:
     return u["index"] >= TRIAL_INDEX
 
@@ -141,6 +159,12 @@ def cache_file(u: dict, trial: bool = False) -> Path:
     p = P26.out_dir(is_trial(u)) / "search_cache"
     p.mkdir(parents=True, exist_ok=True)
     return p / f"d{u['d']}_{u['law']}_{u['cell']}_{u['index']}.jsonl"
+
+
+def split_cache(u: dict) -> Path:
+    """The saved fronts of the searches of the arm H, on the first half."""
+    c = cache_file(u)
+    return c.with_name(c.stem + "_split.jsonl")
 
 
 def configure() -> None:
@@ -173,6 +197,7 @@ def count(trial: bool) -> None:
         for p in ("sample", "fresh"):
             hs.append(hashed_seed(tag(u), u["law"], "hom" if design == "base" else design, u["d"], u["n"], u["index"], p)[0])
     ds = [s for u in both for s in (work_seed(u), boot_seed(u), *(search_seed(u, g) for g in P26.SRC_C))]
+    ds += [s for u in both if u["cell"] in SPLIT_CELLS for s in (split_seed(u), split_boot_seed(u), *(search_seed(u, "split-" + g) for g in P26.SRC_C))]
     print(f"hashed seeds {len(hs)}, distinct {all_distinct(hs)}; derived seeds {len(ds)}, distinct {all_distinct(ds)}")
     if not (all_distinct(hs) and all_distinct(ds)):
         raise SystemExit("THE SEEDS ARE NOT DISTINCT")
@@ -242,7 +267,57 @@ def extras_task(u: dict, run: dict, formula: dict) -> dict:
     return out
 
 
-STAGES = {"runs": "error", "analysis": "exception", "candidates": "error", "formula": "error", "extras": "error"}
+def split_task(u: dict) -> dict:
+    """The arm H (module docstring): the procedure with its candidates from one half of the sample and the rest on the other."""
+    out = {k: u[k] for k in ("d", "law", "group", "n", "cell", "index")}
+    warnings.filterwarnings("ignore")
+    try:
+        t0 = time.time()
+        d = u["d"]
+        law, meta = P26.get_law(d, u["law"])
+        s, fresh = draw(u)
+        n = len(s.y)
+        perm = np.random.default_rng(split_seed(u)).permutation(n)
+        one, two = np.sort(perm[: n // 2]), np.sort(perm[n // 2:])
+        ws = work_seed(u)
+        with np.errstate(all="ignore"):
+            target = B.fit_control_function(s.X[one], s.y[one], multi_criterion(s.Z[one]), seed=ws)(s.X[one])
+            library = list(dict.fromkeys(canon(r["expr"]) for r in P26.library(d, s.X[one], target, ws)))
+        cfile = split_cache(u)
+        done = {r["name"]: r for r in P26.read(cfile) if "error" not in r}
+        for g in P26.SRC_C:
+            if g not in done:
+                t = time.time()
+                rec = dict(name=g, random_state=search_seed(u, "split-" + g))
+                rec.update(P26.C.search_front(s.X[one], target, P26.MAXSIZE, P26.NITERATIONS, random_state=rec["random_state"]))
+                rec["secs"] = time.time() - t
+                with cfile.open("a") as f:
+                    f.write(json.dumps(rec) + "\n")
+                done[g] = rec
+        errs = lambda g: {k: v for k, v in P26.clean(multi_errors(g, law.parametric, s.X, fresh.X, meta["kind"])).items() if k in METRICS}  # noqa: E731
+        with np.errstate(all="ignore"):
+            fit = fit_formula(s.X[two], s.y[two], s.Z[two], seed=ws, fronts=[done[g]["exprs"] for g in P26.SRC_C], library=library)
+            pts = I.make_points(law, meta["kind"], s.X)
+            truth = I.functionals(law, pts)[0]
+            out.update(truth=[float(x) for x in truth], med_defined=bool(pts["med_defined"]), H=P37.describe(fit, errs, pts, truth), cf_half=errs(fit.first_step),
+                       n_candidates=len(fit.candidates), search_secs=[done[g].get("secs") for g in P26.SRC_C])
+            dr = reselection_draws(fit, s.X[two], s.y[two], s.Z[two], lambda g: np.full(2 * d, np.nan) if I.nonpositive(g, pts) else I.functionals(g, pts)[0],
+                                   seed=split_boot_seed(u))
+            lo, hi = dr.interval()
+        out["HB"] = dict(lo=[float(x) for x in lo], hi=[float(x) for x in hi], forms=len(dr.forms), other=float(np.mean(dr.picks > 0)),
+                         undefined=bool(out["H"]["undefined"] or not np.all(np.isfinite(np.r_[lo, hi]))))
+        out["secs"] = time.time() - t0
+    except Exception:
+        out["error"] = traceback.format_exc()[-3000:]
+    return out
+
+
+STAGES = {"runs": "error", "analysis": "exception", "candidates": "error", "formula": "error", "extras": "error", "split": "error"}
+
+
+def needs(u: dict) -> tuple[str, ...]:
+    """The stages a sample must have on disk to be complete."""
+    return tuple(n for n in STAGES if n != "split" or u["cell"] in SPLIT_CELLS)
 
 
 def sample_task(u: dict, trial: bool, have: dict) -> dict:
@@ -251,6 +326,8 @@ def sample_task(u: dict, trial: bool, have: dict) -> dict:
     have = dict(have) | new
     if "formula" in have and "error" not in have["formula"] and "extras" not in have:
         new["extras"] = extras_task(u, have["runs"], have["formula"])
+    if "formula" in have and "error" not in have["formula"] and u["cell"] in SPLIT_CELLS and "split" not in have:
+        new["split"] = split_task(u)
     if "candidates" in new:
         new["candidates"] = dict(new["candidates"], phase=38)
     return new
@@ -264,9 +341,9 @@ def run_all(workers: int, limit: int | None, trial: bool) -> int:
     od = P26.out_dir(trial)
     od.mkdir(parents=True, exist_ok=True)
     disk = {name: read_stage(od, name) for name in STAGES}
-    todo = [u for u in units(trial) if key(u) not in disk["extras"]][:limit]
+    todo = [u for u in units(trial) if not all(key(u) in disk[n] for n in needs(u))][:limit]
     total, n_done, n_fail, crashed, retries, pending, t0 = len(todo), 0, 0, False, defaultdict(int), {}, time.time()
-    print(f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {total} samples to do ({len(disk['extras'])} done), {workers} workers", flush=True)
+    print(f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {total} samples to do, {workers} workers", flush=True)
     pool = ProcessPoolExecutor(max_workers=workers)
     try:
         while todo or pending:
@@ -284,16 +361,16 @@ def run_all(workers: int, limit: int | None, trial: bool) -> int:
                     else:
                         disk[name][key(u)] = r
                 label = f"d={u['d']} {u['law']} {u['cell']} index={u['index']}"
-                if err or "extras" not in out:
+                if err or not all(key(u) in disk[n] for n in needs(u)):
                     retries[key(u)] += 1
                     if retries[key(u)] < 2:
                         todo.append(u)
                     else:
                         n_fail += 1
-                    print(f"[{n_done}/{total}] {label} ERROR {(err or 'no extras record')[:200]}", flush=True)
+                    print(f"[{n_done}/{total}] {label} ERROR {(err or 'a stage is missing')[:200]}", flush=True)
                     continue
                 n_done += 1
-                f, x, el = disk["formula"][key(u)], out["extras"], time.time() - t0
+                f, x, el = disk["formula"][key(u)], disk["extras"][key(u)], time.time() - t0
                 print(f"[{n_done}/{total}] {label} {'reported' if f['F']['reported'] else 'first step'} sj p={x['sj']['p']:.3g}  {f['F']['expr'][:50]}  "
                       f"{el:.0f}s elapsed, about {el / n_done * (total - n_done) / 3600:.1f} h left", flush=True)
     except Exception:
@@ -316,7 +393,7 @@ def p_of_P(run: dict) -> float:
     return float(chi2.sf(s["J"], max(run["K"] - s["p"], 1)))
 
 
-def evaluate(f: dict, a: dict, c: dict, x: dict, run: dict) -> dict:
+def evaluate(f: dict, a: dict, c: dict, x: dict, run: dict, h: dict | None = None) -> dict:
     """The row of `phase37.evaluate`, with the estimators of the extras, the check and F3."""
     row = P37.evaluate(f, a, c)
     E = dict(row["E"])
@@ -330,14 +407,24 @@ def evaluate(f: dict, a: dict, c: dict, x: dict, run: dict) -> dict:
     S = x["S"]
     hit = None if not f["med_defined"] or not np.all(np.isfinite(S["lo"][:d] + S["hi"][:d])) else [bool(lo <= t <= hi) for t, lo, hi in zip(f["truth"][:d], S["lo"][:d], S["hi"][:d])]
     row["hit_S"] = None if hit is None else dict(med=hit)
+    E["H"] = E["H_sel"] = E["cf_half"] = {}
+    row["H_reported"], row["hit_H"] = None, None
+    if h is not None:
+        E["H"] = h["H"]["errors"] if h["H"]["reported"] else h["cf_half"]
+        E["H_sel"], E["cf_half"] = h["H"]["errors"], h["cf_half"]
+        for w in ("H", "H_sel", "cf_half"):
+            E[w] = {m: (INF if m == "error" and E[w].get(m) is None else E[w].get(m)) for m in METRICS}
+        q = h["HB"]
+        row["H_reported"] = h["H"]["reported"]
+        row["hit_H"] = None if q["undefined"] or not h["med_defined"] else dict(med=[bool(lo <= t <= hi) for t, lo, hi in zip(h["truth"][:d], q["lo"][:d], q["hi"][:d])])
     return row
 
 
 def load(trial: bool) -> list[dict]:
     od = P26.out_dir(trial)
     disk = {n: read_stage(od, n) for n in STAGES}
-    return [evaluate(disk["formula"][key(u)], disk["analysis"][key(u)], disk["candidates"][key(u)], disk["extras"][key(u)], disk["runs"][key(u)]) for u in units(trial)
-            if all(key(u) in disk[n] for n in STAGES)]
+    return [evaluate(disk["formula"][key(u)], disk["analysis"][key(u)], disk["candidates"][key(u)], disk["extras"][key(u)], disk["runs"][key(u)],
+                     disk["split"].get(key(u))) for u in units(trial) if all(key(u) in disk[n] for n in needs(u))]
 
 
 def sub(R, cells=HOLDS, group="ABC", d=DS) -> list[dict]:
@@ -370,7 +457,8 @@ NAMES = (("F3", "procedure with the check"), ("F", "procedure"), ("sel", "its fo
          ("P", "GMM selection"), ("sieve", "sieve"), ("pen", "penalized sieve"), ("kiv", "kernel IV"), ("rkhs", "RKHS minimax"), ("adaptive", "adaptive sieve"),
          ("translog", "translog 2SLS"), ("loglin", "Cobb-Douglas 2SLS"), ("tl", "translog, control function"), ("cd", "Cobb-Douglas, control function"),
          ("T", "procedure, templates only"), ("bma", "average by BIC"), ("naive", "formula ignoring endogeneity"), ("x2", "extended control function"),
-         ("R2", "distance rule"), ("oracle", "true form, control function"))
+         ("R2", "distance rule"), ("oracle", "true form, control function"),
+         ("H", "procedure, sample split"), ("cf_half", "spline on half the sample"))
 fmt, pct = P37.fmt, P37.pct
 
 
@@ -395,11 +483,11 @@ def tables(R) -> list[str]:
     L += ["", "## F3 closer / farther than F and than P (function error)", "", "| samples of | than F | than P | than the spline |", "|---|---|---|---|"]
     L += [f"| {n} | " + " | ".join("{} / {}".format(*closer(v, "F3", e)[:2]) for e in ("F", "P", "cf")) + " |" for n, v in Bk]
     L += ["", "## Coverage of nominal 95% intervals for the elasticity at the median point", "",
-          "| samples of | bootstrap of the formula, reported | spline's bootstrap, where no formula | either, as reported |", "|---|---|---|---|"]
+          "| samples of | bootstrap of the formula, reported | spline's bootstrap, where no formula | either, as reported | sample split, reported |", "|---|---|---|---|---|"]
     for n, v in Bk:
         rep, no = [r for r in v if r["reported"]], [r for r in v if not r["reported"]]
         both = [x for r in rep if r.get("hit_B") for x in r["hit_B"]["med"]] + [x for r in no if r.get("hit_S") for x in r["hit_S"]["med"]]
-        L.append(f"| {n} | {pct(*coverage(rep, 'B'))} | {pct(*coverage(no, 'S'))} | {pct(sum(both), len(both))} |")
+        L.append(f"| {n} | {pct(*coverage(rep, 'B'))} | {pct(*coverage(no, 'S'))} | {pct(sum(both), len(both))} | {pct(*coverage([r for r in v if r['H_reported']], 'H'))} |")
     return L
 
 
