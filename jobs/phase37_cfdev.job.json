@@ -1,0 +1,4 @@
+{"name": "phase37 development: control-function baselines, LM2 and spline intervals on the Phase 37 samples (post hoc)",
+ "done": "experiments/phase37/cfdev/logs/chain_done.txt",
+ "match": "phase37_cfdev",
+ "cmd": "jobs/phase37_cfdev_chain.cmd"}

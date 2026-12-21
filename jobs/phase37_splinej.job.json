@@ -1,0 +1,4 @@
+{"name": "phase37 development: the J test at the control-function spline on the Phase 37 samples (post hoc)",
+ "done": "experiments/phase37/cfdev/logs/splinej_done.txt",
+ "match": "phase37_splinej",
+ "cmd": "jobs/phase37_splinej_chain.cmd"}
