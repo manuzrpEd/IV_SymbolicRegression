@@ -1,8 +1,13 @@
 """Phase 38: the procedure with a check of its condition, on new laws and on designs in which the condition fails in new ways.
 
-DRAFT: the levels of F3 (ALPHA_S, ALPHA_P), its fallback (FALLBACK) and the spline's interval scored by E12 (SPLINE_CI) are
-settled with the specification, from the development records of Phase 37 (experiments/phase37/cfdev/). Nothing of the
-design has been drawn.
+DRAFT: the spline's interval scored by E12 (SPLINE_CI) is settled with the specification. The levels of F3 and its fallback
+were set from the development records of Phase 37 (experiments/phase37/cfdev/report.md, section 4, on its 971 samples): the
+check rejects in 2-6% of the samples of each design where the condition holds and in 84% under the heteroskedastic first
+stage, so ALPHA_S = 0.05; with P as the fallback, P's own J test as a gate at 0.05 left the median error outside the class
+16% above the spline's there, at 0.25 7%, with most of the gain on listed laws and laws on no list kept (0.160 and 0.207
+against 0.209 and 0.253 for F), so ALPHA_P = 0.25. The average over the candidates by BIC did better as a fallback on those
+samples, but it averages formulas fitted under the condition that the check has just rejected; it is recorded as F3_bma, not
+used by F3. Nothing of the design has been drawn.
 
     python experiments/phase38.py --part count      # the design and its seeds; draws nothing
     python experiments/phase38.py --part check      # draws the samples and checks them -> phase38/draws_check.md
@@ -50,7 +55,8 @@ percentiles of the regressors, and the truth there: the coverage of the formula'
 The procedure under test, F3: the formula of F if F reports one; otherwise FALLBACK (P, the GMM selection, which uses the
 moments of the instruments only; or "bma", the average over the candidates by BIC) if the J test at the spline rejects at
 ALPHA_S and P's own J test (its statistic at its selected formula against chi-squared with K - p degrees of freedom) does not
-reject at ALPHA_P; otherwise the spline. F_bma: the average by BIC where F reports a formula, the spline elsewhere.
+reject at ALPHA_P; otherwise the spline. F_bma: the average by BIC where F reports a formula, the spline elsewhere. F3_bma: F3
+with the average by BIC in place of P as its fallback (recorded, not part of an expectation).
 
 Expectations (functions E1 to E14 below; "holds": base, noisy, weak pooled; "fails": hfs2, hfs5, zdep, inter pooled; errors are
 function errors unless said; "closer" means by more than the tie of Phase 37):
@@ -123,9 +129,9 @@ SPLIT_CELLS = ("base", "noisy")  # the cells with the arm H
 FAILS = ("hfs2", "hfs5", "zdep", "inter")
 INDICES = (0, 1)
 TRIAL_INDEX = P26.TRIAL_INDEX0 + 38
-ALPHA_S = 0.05  # level of the J test at the spline in F3 (DRAFT: settled with the specification)
-ALPHA_P = 0.05  # level of P's own J test in F3 (DRAFT: settled with the specification)
-FALLBACK = "P"  # what F3 reports when the check rejects: P, or "bma" (DRAFT: settled with the specification)
+ALPHA_S = 0.05  # level of the J test at the spline in F3
+ALPHA_P = 0.25  # level of P's own J test in F3: P only if its J test does not reject at 25%
+FALLBACK = "P"  # what F3 reports when the check rejects and P's J test does not: P, the GMM selection on the moments alone
 SPLINE_CI = "u1"  # the spline's interval scored by E12: "u1" or "u2" (DRAFT: settled with the specification)
 WITHIN, TIE, INF = P37.WITHIN, P37.TIE, P37.INF
 METRICS = P37.METRICS
@@ -510,6 +516,7 @@ def evaluate(f: dict, a: dict, c: dict, x: dict, run: dict, h: dict | None = Non
     fallback = (not f["F"]["reported"]) and p < ALPHA_S and pj >= ALPHA_P
     E["F3"] = E["F"] if f["F"]["reported"] else (E[FALLBACK] if fallback else E["cf"])
     E["F_bma"] = E["bma"] if f["F"]["reported"] else E["cf"]
+    E["F3_bma"] = E["F"] if f["F"]["reported"] else (E["bma"] if fallback else E["cf"])
     m = x["mdl"]
     E["F_mdl"] = {k: (INF if k == "error" and m["errors"].get(k) is None else m["errors"].get(k)) for k in METRICS} if m["reported"] else E["cf"]
     row["mdl_same"], row["mdl_reported"] = m["same"], m["reported"]
@@ -723,7 +730,7 @@ NAMES = (("F3", "procedure with the check"), ("F", "procedure"), ("sel", "its fo
          ("T", "procedure, templates only"), ("bma", "average by BIC"), ("naive", "formula ignoring endogeneity"), ("x2", "extended control function"),
          ("R2", "distance rule"), ("oracle", "true form, control function"),
          ("H", "procedure, sample split"), ("cf_half", "spline on half the sample"), ("F_bma", "procedure, average by BIC where reported"), ("cf_u1", "spline, J one step up"), ("cf_u2", "spline, J two steps up"),
-         ("F_mdl", "procedure, penalty on the structure"))
+         ("F_mdl", "procedure, penalty on the structure"), ("F3_bma", "procedure with the check, average by BIC as fallback"))
 fmt, pct = P37.fmt, P37.pct
 
 

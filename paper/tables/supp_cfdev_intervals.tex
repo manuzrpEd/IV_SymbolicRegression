@@ -1,0 +1,24 @@
+% Written by experiments/phase37_cfdev_tables.py (development, post hoc)
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Coverage (\%) of nominal 95\% intervals for the elasticities, one interval for each regressor, on the samples of the evaluation (development, computed after its results had been read). Spline: a pairs bootstrap of the first step, 199 resamples of the rows with the instrument basis, the first-stage residuals and the fit recomputed in each and the tuning held; with less smoothing, the number of spline columns per regressor is raised by one or two steps of the grid $\{1, 4, 6, 8, 10, 12\}$. What is reported: the bootstrap of the formula (Section~\ref{sec:cf-steps}) where the procedure reports one, the spline's interval otherwise, over all samples.}
+\label{tab:cfdev-intervals}
+\fittable{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Condition holds} & \multicolumn{3}{c}{Condition fails} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Listed & On no list & Outside & Listed & On no list & Outside \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Elasticity at the median point}} \\
+Spline, tuning by cross-validation & 82 & 80 & 51 & 73 & 70 & 33 \\
+What is reported, spline tuning by cross-validation & 92 & 84 & 50 & 74 & 70 & 33 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Average elasticity over the interior}} \\
+Spline, tuning by cross-validation & 93 & 87 & 84 & 96 & 93 & 89 \\
+What is reported, spline tuning by cross-validation & 90 & 87 & 85 & 92 & 93 & 89 \\
+\addlinespace
+Intervals, median point, spline & 500 & 525 & 540 & 96 & 99 & 108 \\
+\bottomrule
+\end{tabular}}
+\end{table}

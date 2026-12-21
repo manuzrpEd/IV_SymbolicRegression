@@ -18,3 +18,9 @@
 \input{tables/supp_new_posthoc}
 
 \input{tables/supp_snr}
+
+\paragraph{After the results: baselines that use the control function and intervals for the spline.} Table~\ref{tab:cfdev-baselines} compares the procedure with estimators that use the control function as it does, and Table~\ref{tab:cfdev-intervals} gives the coverage of bootstrap intervals for the spline's elasticities and of whatever the procedure reports. Both were computed after the results had been read, on the samples of the evaluation regenerated from their seeds, with the saved fronts of the searches and the library forms of the records (\code{experiments/phase37\_cfdev.py} and \code{phase37\_splineci.py}; the tables by \code{phase37\_cfdev\_tables.py}). The procedure fitted again selects the formula of the record in all 971 samples, and its first step has the error of the record. These are development results: they chose what a further evaluation tests, and are not evidence for it.
+
+\input{tables/supp_cfdev_baselines}
+
+\input{tables/supp_cfdev_intervals}

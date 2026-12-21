@@ -1,0 +1,18 @@
+% Written by experiments/phase37_cfdev_tables.py (development, post hoc)
+\begin{table}[tbp]
+\centering\small
+\caption{The check of the control-function condition (Section~\ref{sec:cf-tests}) on the samples of the evaluation: the share of samples (\%) in which the $J$ test at the spline rejects at 5\%, by design and group, and, in the last column, the same statistic with the first stage taken as known. Development, computed after the results had been read (\code{experiments/phase37\_splinej.py}).}
+\label{tab:cfdev-check}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Design & Samples & Listed & On no list & Outside & \makecell{First stage\\as known} \\
+\midrule
+Base, $n = 500$ & 162 & 2 & 2 & 2 & 1 \\
+Base, $n = 1{,}000$ & 162 & 2 & 4 & 9 & 1 \\
+Base, $n = 2{,}000$ & 162 & 4 & 0 & 6 & 1 \\
+Weaker instruments & 162 & 4 & 0 & 6 & 1 \\
+Other distributions & 162 & 4 & 9 & 4 & 2 \\
+Heteroskedastic first stage (fails) & 161 & 83 & 70 & 98 & 34 \\
+\bottomrule
+\end{tabular}
+\end{table}

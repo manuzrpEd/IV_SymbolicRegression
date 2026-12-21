@@ -1,0 +1,51 @@
+% Written by experiments/phase37_cfdev_tables.py (development, post hoc)
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{Baselines that use the control function, on the samples of the evaluation (development, computed after its results had been read; \code{experiments/phase37\_cfdev.py}). Median function error and median elasticity error over the five designs in which the control-function condition holds and in the design in which it fails, and the number of samples in which the procedure is closer to the law than each baseline and farther from it (function error, by more than $10^{-9}$). Templates only: the templates (eleven for one regressor, eight for more), selected by BIC with the control function, reported if neither test rejects and otherwise the spline. Average by BIC: the formulas of all the candidates averaged with weights proportional to $\exp(-\Delta\mathrm{BIC}/2)$. Formula ignoring the endogeneity: the library forms and templates fitted to $y$ by least squares with no control, the smallest BIC. Extended control function: the spline with the products of the first-stage residuals and the instruments as extra controls.}
+\label{tab:cfdev-baselines}
+\fittable{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Condition holds} & \multicolumn{3}{c}{Condition fails} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Listed & On no list & Outside & Listed & On no list & Outside \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Function error}} \\
+Procedure & 0.072 & 0.065 & 0.134 & 0.209 & 0.253 & 0.196 \\
+Control-function spline & 0.124 & 0.176 & 0.134 & 0.209 & 0.253 & 0.196 \\
+Templates only, with the two tests & 0.120 & 0.171 & 0.134 & 0.209 & 0.253 & 0.196 \\
+Templates only, tests ignored & 0.146 & 0.289 & 0.334 & 0.218 & 0.311 & 0.362 \\
+Translog with the control function & 0.261 & 0.493 & 0.333 & 0.604 & 0.644 & 0.363 \\
+Cobb--Douglas with the control function & 0.520 & 0.757 & 0.421 & 0.680 & 0.846 & 0.421 \\
+Average over the candidates by BIC & 0.065 & 0.055 & 0.224 & 0.095 & 0.110 & 0.261 \\
+Formula ignoring the endogeneity & 0.660 & 0.420 & 0.452 & 0.222 & 0.312 & 0.390 \\
+Extended control function & 0.166 & 0.194 & 0.153 & 0.172 & 0.238 & 0.180 \\
+GMM selection & 0.189 & 0.163 & 0.319 & 0.152 & 0.100 & 0.291 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Elasticity error}} \\
+Procedure & 0.040 & 0.062 & 0.502 & 0.212 & 0.385 & 0.508 \\
+Control-function spline & 0.088 & 0.176 & 0.502 & 0.222 & 0.385 & 0.508 \\
+Templates only, with the two tests & 0.080 & 0.157 & 0.502 & 0.222 & 0.385 & 0.508 \\
+Templates only, tests ignored & 0.091 & 0.215 & 0.954 & 0.148 & 0.258 & 0.975 \\
+Translog with the control function & 0.148 & 0.442 & 0.954 & 0.201 & 0.614 & 0.977 \\
+Cobb--Douglas with the control function & 0.239 & 0.549 & 1.028 & 0.238 & 0.668 & 1.019 \\
+Average over the candidates by BIC & 0.038 & 0.049 & 0.764 & 0.120 & 0.183 & 0.759 \\
+Formula ignoring the endogeneity & 0.299 & 0.368 & 0.924 & 0.280 & 0.389 & 0.910 \\
+Extended control function & 0.103 & 0.198 & 0.504 & 0.155 & 0.388 & 0.493 \\
+GMM selection & 0.089 & 0.136 & 0.956 & 0.098 & 0.102 & 0.991 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Procedure closer / farther, function error}} \\
+Control-function spline & 222/35 & 188/13 & 8/15 & 4/0 & 2/0 & 0/0 \\
+Templates only, with the two tests & 193/53 & 175/24 & 7/14 & 3/1 & 4/0 & 0/0 \\
+Templates only, tests ignored & 199/55 & 225/43 & 259/8 & 23/30 & 29/25 & 53/1 \\
+Translog with the control function & 246/24 & 270/0 & 260/9 & 44/9 & 52/2 & 53/1 \\
+Cobb--Douglas with the control function & 265/4 & 270/0 & 263/6 & 40/13 & 49/5 & 46/8 \\
+Average over the candidates by BIC & 107/163 & 82/175 & 205/64 & 10/43 & 11/43 & 37/17 \\
+Formula ignoring the endogeneity & 270/0 & 245/25 & 269/1 & 39/14 & 33/21 & 53/1 \\
+Extended control function & 256/14 & 259/11 & 235/35 & 19/34 & 18/36 & 13/41 \\
+GMM selection & 248/22 & 196/74 & 262/8 & 11/42 & 11/43 & 40/14 \\
+\addlinespace
+Samples & 270 & 270 & 270 & 53 & 54 & 54 \\
+\bottomrule
+\end{tabular}}
+\end{table}

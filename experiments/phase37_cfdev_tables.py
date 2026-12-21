@@ -69,7 +69,7 @@ def baselines(R: list[dict]) -> str:
          r"had been read; \code{experiments/phase37\_cfdev.py}). Median function error and median elasticity error over the five designs "
          r"in which the control-function condition holds and in the design in which it fails, and the number of samples in which the "
          r"procedure is closer to the law than each baseline and farther from it (function error, by more than $10^{-9}$). Templates only: "
-         r"the eight templates, selected by BIC with the control function, reported if neither test rejects and otherwise the spline. "
+         r"the templates (eleven for one regressor, eight for more), selected by BIC with the control function, reported if neither test rejects and otherwise the spline. "
          r"Average by BIC: the formulas of all the candidates averaged with weights proportional to $\exp(-\Delta\mathrm{BIC}/2)$. Formula "
          r"ignoring the endogeneity: the library forms and templates fitted to $y$ by least squares with no control, the smallest BIC. "
          r"Extended control function: the spline with the products of the first-stage residuals and the instruments as extra controls.}",
@@ -134,14 +134,14 @@ def cov(R: list[dict], f) -> list[bool]:
 
 def intervals(R: list[dict]) -> str:
     B = blocks(R)
-    have_ci = any(r.get("ci") for r in R)
+    have_ci = sum(bool(r.get("ci")) for r in R) >= 0.99 * len(R)  # the less smoothed splines once their run is complete
     variants = [("cv", "tuning by cross-validation")] + ([("u1", "one step less smoothing"), ("u2", "two steps less smoothing")] if have_ci else [])
     L = [HEAD + r"\begin{table}[tbp]", r"\centering\footnotesize",
          r"\caption{Coverage (\%) of nominal 95\% intervals for the elasticities, one interval for each regressor, on the samples of the "
          r"evaluation (development, computed after its results had been read). Spline: a pairs bootstrap of the first step, 199 resamples "
          r"of the rows with the instrument basis, the first-stage residuals and the fit recomputed in each and the tuning held; with less "
          r"smoothing, the number of spline columns per regressor is raised by one or two steps of the grid $\{1, 4, 6, 8, 10, 12\}$. What "
-         r"is reported: the bootstrap of the formula (Section~\ref{sec:cf-inference}) where the procedure reports one, the spline's "
+         r"is reported: the bootstrap of the formula (Section~\ref{sec:cf-steps}) where the procedure reports one, the spline's "
          r"interval otherwise, over all samples.}",
          r"\label{tab:cfdev-intervals}", r"\fittable{%", r"\begin{tabular}{@{}lrrrrrr@{}}"] + head6("")
     for part, title in (("med", "Elasticity at the median point"), ("avg", "Average elasticity over the interior")):
