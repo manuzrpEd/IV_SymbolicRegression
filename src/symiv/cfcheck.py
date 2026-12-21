@@ -16,6 +16,13 @@ small to approximate f0. Unlike LM2 (`symiv.extcf`), the check does not look for
 
 The computation is that of `symiv.lackfit.formula_tests`, step for step, with the linear form in place of a candidate; that
 module is not changed. `naive` is the same quadratic form with m_i = a_i u_i (the first stage taken as known).
+
+`moments_j` tests the moments alone, without the condition: Hansen's J of the linear sieve y = B(t) beta + u with E[A u] = 0,
+estimated by two-step efficient GMM (2SLS, then the weight of its residuals, updated once; clusters allowed), chi-square with
+K less the rank of A'B. With the same basis as the check it separates two reasons for a rejection by the check: if the
+moments admit a function of the basis (`moments_j` does not reject) and the spline is not one (the check rejects), the
+condition fails; if `moments_j` rejects too, no function of the basis satisfies the moments, and the check says nothing about
+the condition in particular.
 """
 
 from __future__ import annotations
@@ -29,7 +36,35 @@ from symiv.criteria import MomentCriterion
 from symiv.lackfit import _quadratic
 from symiv.pcf import Control
 
-__all__ = ["SplineJ", "spline_j"]
+__all__ = ["MomentsJ", "SplineJ", "moments_j", "spline_j"]
+
+
+@dataclass
+class MomentsJ:
+    J: float
+    df: int
+    p: float
+    columns: int
+
+
+def moments_j(Bt: np.ndarray, y: np.ndarray, crit: MomentCriterion, steps: int = 2) -> MomentsJ:
+    """Hansen's J of the module docstring for the basis matrix `Bt` (n x columns, intercept included) at the sample.
+    J and p are nan when the basis leaves no degree of freedom."""
+    from scipy.stats import chi2
+
+    A, y = crit.A, np.asarray(y, dtype=float)
+    M, Ay = A.T @ Bt, A.T @ y
+    df = int(crit.K - np.linalg.matrix_rank(M))
+    if df <= 0:
+        return MomentsJ(float("nan"), df, float("nan"), int(Bt.shape[1]))
+    beta = np.linalg.lstsq(M, Ay, rcond=None)[0]
+    for _ in range(steps):
+        W = np.linalg.pinv(crit.variance(y - Bt @ beta), rcond=1e-12)
+        beta = np.linalg.lstsq(M.T @ W @ M, M.T @ W @ Ay, rcond=None)[0]
+    u = y - Bt @ beta
+    g = A.T @ u
+    J = float(g @ np.linalg.pinv(crit.variance(u), rcond=1e-12) @ g)
+    return MomentsJ(J, df, float(chi2.sf(J, df)), int(Bt.shape[1]))
 
 
 @dataclass

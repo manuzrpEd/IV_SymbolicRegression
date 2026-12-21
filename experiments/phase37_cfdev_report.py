@@ -76,7 +76,7 @@ def rule_pj(r: dict, sj_level: float | None, pj_level: float) -> str:
     return "cf"
 
 
-PJ_RULES = [(sl, pl) for sl in (0.05, 0.01, None) for pl in (0.05, 0.01)]
+PJ_RULES = [(sl, pl) for sl in (0.05, 0.01, None) for pl in (0.01, 0.05, 0.10, 0.25, 0.50)]
 
 
 def pj_name(sl, pl) -> str:
@@ -207,6 +207,22 @@ def report() -> None:
         L.append(f"| {pj_name(sl, pl)} | " + " | ".join((lambda rs: f"{np.mean([rule_pj(r, sl, pl) == 'P' for r in rs]):.0%}" if rs else "-")(
             [r for r in P37.sub(R, cells, g) if r.get("sj") or sl is None]) for cells in (HOLDS, ("hfs",)) for g in "ABC") + " |")
     L.append("| P's J rejects at 5% | " + " | ".join(f"{np.mean([r['pj'] < 0.05 for r in P37.sub(R, cells, g)]):.0%}" for cells in (HOLDS, ("hfs",)) for g in "ABC") + " |")
+    L += ["", "How often each rule gives a formula (the procedure's, or P's on the fallback) farther than 0.2 from the law (function "
+          "error), as a share of all samples of the block; and, in the last two columns, the median function error of the rule over "
+          "the samples of C in hfs relative to the spline's, and over A and B in hfs relative to the procedure's.", "",
+          "| rule | A, holds | B, holds | C, holds | A, hfs | B, hfs | C, hfs | C hfs: rule / spline | A+B hfs: rule / procedure |",
+          "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+
+    def far(rs, sl, pl):
+        out = [rule_pj(r, sl, pl) for r in rs]
+        return f"{np.mean([o in ('F', 'P') and r['E'][o]['error'] > P37.WITHIN for o, r in zip(out, rs)]):.0%}" if rs else "-"
+
+    for sl, pl in PJ_RULES:
+        e = pj_name(sl, pl)
+        blk = [[r for r in P37.sub(R, cells, g) if r.get("sj") or sl is None] for cells in (HOLDS, ("hfs",)) for g in "ABC"]
+        c_h, ab_h = [r for r in P37.sub(R, ("hfs",), "C") if r.get("sj") or sl is None], [r for r in P37.sub(R, ("hfs",), "AB") if r.get("sj") or sl is None]
+        L.append(f"| {e} | " + " | ".join(far(rs, sl, pl) for rs in blk) + f" | {fmt(P37.med(c_h, e) / P37.med(c_h, 'cf')) if c_h else '-'} | "
+                 f"{fmt(P37.med(ab_h, e) / P37.med(ab_h, 'F')) if ab_h else '-'} |")
     L.append("")
 
     # 5 intervals
