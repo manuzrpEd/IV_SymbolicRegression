@@ -1,0 +1,420 @@
+"""Phase 38: the procedure with a check of its condition, on new laws and on designs in which the condition fails in new ways.
+
+DRAFT: the expectations and their thresholds are not written yet. Nothing of the design has been drawn.
+
+    python experiments/phase38.py --part count      # the design and its seeds; draws nothing
+    python experiments/phase38.py --part check      # draws the samples and checks them -> phase38/draws_check.md
+    python experiments/phase38.py --part run --workers 3    # resumable -> phase38/{runs,analysis,candidates,formula,extras}.jsonl
+    python experiments/phase38.py --part analysis   # -> phase38/expectations.md, phase38/summary.md
+    --trial: 12 samples on another seed index, in phase38/trial/; a test of the code, never read by the analysis
+
+Design. 72 laws (experiments/phase38_laws.py, committed before it ran; experiments/phase38/laws.json): for each d = 1, 2, 3,
+six listed laws (A), six of the class on no list (B), six outside the class (C), drawn by the generator of Phase 37 with new
+seeds and none of its laws; and six near the class (N): each law of A plus a wave in the first regressor of 0.10 or 0.25 of
+its sd. Seven cells at n = 1,000 (`symiv.dgp.designs38`), two seed indices:
+
+    base    the base design of Phase 37 (pi = 1, sigma = 0.5)                          condition holds   A B C N
+    noisy   the same with sigma = 1.5 (error variance 2.89 against 0.89)                condition holds   A B C N
+    weak    the same with pi = 0.2 (F of the excluded instruments about 40 / d)         condition holds   A B C
+    hfs2    heteroskedastic first stage, a = 0.2 (Phase 37: a = 0.35)                   condition fails   A B C
+    hfs5    heteroskedastic first stage, a = 0.5                                        condition fails   A B C
+    zdep    a confounding whose strength varies with the instrument, 1 + 0.8 sin(2z)   condition fails   A B C
+    inter   (d >= 2) the first two shocks interact in the confounder                   condition fails   A B C
+In every cell the instruments are valid. 792 samples.
+
+Per sample, everything of Phase 37 (`phase37.sample_task`, imported unchanged: P's run with its three searches and the
+rivals, the candidate records, the procedure F with its bootstrap, the lists-only procedure L, the true form for A and B, the
+adaptive sieve), and the computations of `phase37_cfdev.task` (imported unchanged): translog and Cobb-Douglas with the control
+function, the procedure with the templates only, the average over the candidates by BIC, a formula that ignores endogeneity,
+LM2 and the extended control function, a bootstrap of the spline's elasticities; and the J test at the spline
+(`symiv.cfcheck.spline_j`).
+
+The procedure under test, F3: the formula of F if F reports one; otherwise P (the GMM selection, which uses the moments of
+the instruments only) if the J test at the spline rejects at ALPHA_S; otherwise the spline.
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import phase37 as P37  # noqa: E402  (first: through phase26 it sets the thread variables)
+import phase37_cfdev as DEV  # noqa: E402  (calls phase37.configure(); configure() below replaces that)
+
+import argparse  # noqa: E402
+import hashlib  # noqa: E402
+import json  # noqa: E402
+import time  # noqa: E402
+import traceback  # noqa: E402
+import warnings  # noqa: E402
+from collections import defaultdict  # noqa: E402
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+from symiv import pcf  # noqa: E402
+from symiv.baselines import multi as B  # noqa: E402
+from symiv.cfcheck import spline_j  # noqa: E402
+from symiv.criteria.multi import multi_criterion  # noqa: E402
+from symiv.derived_seeds import all_distinct, derived_seed  # noqa: E402
+from symiv.dgp.designs38 import simulate38  # noqa: E402
+from symiv.dgp.multi import hashed_seed  # noqa: E402
+
+P26, P29, I = P37.P26, P37.P29, P37.I
+OUT_DIR = Path(__file__).parent / "phase38"
+TAG = "phase38"
+DS = (1, 2, 3)
+GROUPS = ("A", "B", "C", "N")
+# name -> (design of `symiv.dgp.designs38`, n, parameters, groups)
+CELLS = {"base": ("base", 1000, {}, "ABCN"), "noisy": ("base", 1000, {"sigma": 1.5}, "ABCN"), "weak": ("base", 1000, {"pi": 0.2}, "ABC"),
+         "hfs2": ("hfs", 1000, {"a": 0.2}, "ABC"), "hfs5": ("hfs", 1000, {"a": 0.5}, "ABC"), "zdep": ("zdep", 1000, {}, "ABC"), "inter": ("inter", 1000, {}, "ABC")}
+HOLDS = ("base", "noisy", "weak")
+FAILS = ("hfs2", "hfs5", "zdep", "inter")
+INDICES = (0, 1)
+TRIAL_INDEX = P26.TRIAL_INDEX0 + 38
+ALPHA_S = 0.05  # level of the J test at the spline in F3 (DRAFT: settled with the specification)
+WITHIN, TIE, INF = P37.WITHIN, P37.TIE, P37.INF
+METRICS = P37.METRICS
+BOOT, BOOT_SEED = 2000, 20261231
+
+
+# ------------------------------------------------------------------ the design
+
+
+def unit(d: int, l: dict, cell: str, index: int) -> dict:
+    return dict(d=d, law=l["name"], group=l["group"], n=CELLS[cell][1], cell=cell, index=index, original=False)
+
+
+def units(trial: bool = False) -> list[dict]:
+    """The seed index is the outer loop, then the cells, so an interrupted job leaves the laws and d balanced. The trial: twelve
+    samples on a seed index that the design does not have, every cell and group at least once."""
+    laws = {d: P26.laws(d) for d in DS}
+    if trial:
+        pick = lambda d, g: next(l for l in laws[d] if l["group"] == g)  # noqa: E731
+        plan = [(1, "A", "base"), (2, "N", "base"), (3, "B", "noisy"), (1, "N", "noisy"), (2, "C", "weak"), (3, "A", "hfs2"),
+                (1, "B", "hfs5"), (2, "A", "zdep"), (3, "C", "zdep"), (2, "B", "inter"), (3, "A", "inter"), (1, "C", "base")]
+        return [unit(d, pick(d, g), c, TRIAL_INDEX) for d, g, c in plan]
+    return [unit(d, l, c, i) for i in INDICES for c, (_, _, _, gs) in CELLS.items() for d in DS for l in laws[d]
+            if l["group"] in gs and not (c == "inter" and d < 2)]
+
+
+def key(u: dict) -> tuple:
+    return (u["d"], u["law"], u["n"], u["cell"], u["index"])
+
+
+def tag(u: dict) -> str:
+    return f"{TAG}-{u['cell']}"
+
+
+def draw(u: dict):
+    law, _ = P26.get_law(u["d"], u["law"])
+    design, n, par, _ = CELLS[u["cell"]]
+    return tuple(simulate38(law, n, u["index"], design, purpose=p, tag=tag(u), **par) for p in ("sample", "fresh"))
+
+
+def work_seed(u: dict) -> int:
+    return derived_seed("phase38/work", u["index"], u["law"], u["cell"], u["d"], u["n"])
+
+
+def boot_seed(u: dict) -> int:
+    return derived_seed("phase38/boot", u["index"], u["law"], u["cell"], u["d"], u["n"])
+
+
+def search_seed(u: dict, name: str) -> int:
+    return derived_seed("phase38/search", u["index"], u["law"], u["cell"], u["d"], u["n"], name)
+
+
+def is_trial(u: dict) -> bool:
+    return u["index"] >= TRIAL_INDEX
+
+
+def cache_file(u: dict, trial: bool = False) -> Path:
+    """The saved fronts of the searches. `trial` is ignored: the seed index says whether the sample is of the trial
+    (`phase37_cfdev.task` asks with trial=False)."""
+    p = P26.out_dir(is_trial(u)) / "search_cache"
+    p.mkdir(parents=True, exist_ok=True)
+    return p / f"d{u['d']}_{u['law']}_{u['cell']}_{u['index']}.jsonl"
+
+
+def configure() -> None:
+    """Points the functions of Phases 26 and 37 at this design; called at import, so that the spawned workers are configured too."""
+    P26.OUT_DIR, P26.LAWS_FILE, P26.TAG = OUT_DIR, OUT_DIR / "laws.json", None
+    P26.units, P26.key, P26.draw, P26.work_seed, P26.search_seed, P26.cache_file = units, key, draw, work_seed, search_seed, cache_file
+    P26.REPORT_SETS = ()
+    P26.laws_spec.cache_clear()
+    P26.get_law.cache_clear()
+    P37.OUT_DIR, P37.TAG, P37.CELLS = OUT_DIR, TAG, {c: v[:3] for c, v in CELLS.items()}
+    P37.units, P37.key, P37.tag, P37.draw = units, key, tag, draw
+    P37.work_seed, P37.boot_seed, P37.search_seed, P37.cache_file = work_seed, boot_seed, search_seed, cache_file
+
+
+configure()
+
+
+# ------------------------------------------------------------------ count and check
+
+
+def count(trial: bool) -> None:
+    us = units(trial)
+    print(f"{len(us)} samples ({'trial' if trial else 'design'}), {3 * len(us)} searches; laws per d: {[len(P26.laws(d)) for d in DS]}; seed indices {sorted({u['index'] for u in us})}")
+    for c in CELLS:
+        print(f"  {c:6s}", {f"d={d}": {g: sum(u["cell"] == c and u["d"] == d and u["group"] == g for u in us) for g in GROUPS} for d in DS})
+    both = units(False) + units(True)
+    hs = []
+    for u in both:
+        design = CELLS[u["cell"]][0]
+        for p in ("sample", "fresh"):
+            hs.append(hashed_seed(tag(u), u["law"], "hom" if design == "base" else design, u["d"], u["n"], u["index"], p)[0])
+    ds = [s for u in both for s in (work_seed(u), boot_seed(u), *(search_seed(u, g) for g in P26.SRC_C))]
+    print(f"hashed seeds {len(hs)}, distinct {all_distinct(hs)}; derived seeds {len(ds)}, distinct {all_distinct(ds)}")
+    if not (all_distinct(hs) and all_distinct(ds)):
+        raise SystemExit("THE SEEDS ARE NOT DISTINCT")
+
+
+def check_draws(trial: bool) -> None:
+    """Draws every sample and its fresh sample: no two share an array; the instruments and errors of different samples are
+    uncorrelated; the mean of u given the sign of each instrument is near zero (valid instruments) in every cell."""
+    us, h = units(trial), lambda v: hashlib.sha256(np.ascontiguousarray(v).tobytes()).hexdigest()  # noqa: E731
+    sig, m, moments, r2 = {k: set() for k in ("X", "Z", "v", "u")}, 0, defaultdict(list), defaultdict(list)
+    first = {"Z": [], "u": []}
+    for u in us:
+        for s in draw(u):
+            m += 1
+            for k, a in (("X", s.X), ("Z", s.Z), ("v", s.hidden["v"]), ("u", s.hidden["u"])):
+                sig[k].add(h(a))
+            Z, e = B.as_2d(s.Z), s.hidden["u"]
+            first["Z"].append(Z[:, 0])
+            first["u"].append(e)
+            moments[u["cell"]].append(np.sqrt(len(e)) * np.array([np.mean(e * np.sign(Z[:, 0])), np.mean(e * (Z[:, 0] ** 2 - 1))]) / e.std())
+            t, D = np.log(B.as_2d(s.X)[:, 0]), np.vander(Z[:, 0], 4)
+            r2[u["cell"]].append(1 - (t - D @ np.linalg.lstsq(D, t, rcond=None)[0]).var() / t.var())
+    ok = all(len(v) == m for v in sig.values())
+    L = [f"# Phase 38: the draws of the {'trial' if trial else 'design'}", "", "Written by `experiments/phase38.py --part check`; no search and no estimate.", "",
+         f"- Distinct arrays among {m} samples and fresh samples: " + ", ".join(f"{k} {len(v)}" for k, v in sig.items()) + f": **{ok}**."]
+    off = ~np.eye(len(first["Z"]), dtype=bool)
+    mz, mu = (float(np.abs(np.corrcoef(np.array(first[a]))[off]).max()) for a in ("Z", "u"))
+    fine = max(mz, mu) < 6.5 / np.sqrt(1000)
+    ok &= fine
+    L.append(f"- largest absolute correlation between two samples, first instrument {mz:.3f}, error {mu:.3f} (bound {6.5 / np.sqrt(1000):.3f}): **{fine}**.")
+    for c, v in moments.items():
+        z = np.abs(np.mean(v, axis=0)) * np.sqrt(len(v)) / np.std(v, axis=0)
+        fine = bool(np.all(z < 4.0))
+        ok &= fine
+        L.append(f"- cell {c}: t ratios over {len(v)} draws of the mean of u sign(z) and u (z^2 - 1): {z[0]:.2f}, {z[1]:.2f}: **{fine}**; first-stage R^2 of log x0 on a cubic in its instrument, mean {np.mean(r2[c]):.3f}.")
+    P26.out_dir(trial).mkdir(parents=True, exist_ok=True)
+    (P26.out_dir(trial) / "draws_check.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
+    if not ok:
+        raise SystemExit("THE CHECK OF THE DRAWS FAILED")
+
+
+# ------------------------------------------------------------------ one sample
+
+
+def extras_task(u: dict, run: dict, formula: dict) -> dict:
+    """`phase37_cfdev.task` on the sample, and the J test at the spline."""
+    lib = [c["expr"] for c in run["cands"] if "lib" in c["src"]]
+    out = DEV.task(u, lib, formula["F"]["found"])
+    if "error" in out:
+        return out
+    try:
+        warnings.filterwarnings("ignore")
+        s, _ = draw(u)
+        with np.errstate(all="ignore"):
+            crit = multi_criterion(s.Z)
+            cf = B.fit_control_function(s.X, s.y, crit, seed=work_seed(u))
+            r = spline_j(s.X, s.y, cf, pcf.control(s.X, crit), crit)
+        out["sj"] = dict(J=r.J, df=r.df, p=r.p, naive=r.naive, naive_p=r.naive_p)
+    except Exception:
+        out["error"] = traceback.format_exc()[-3000:]
+    return out
+
+
+STAGES = {"runs": "error", "analysis": "exception", "candidates": "error", "formula": "error", "extras": "error"}
+
+
+def sample_task(u: dict, trial: bool, have: dict) -> dict:
+    """The stages of Phase 37 (`phase37.sample_task`) that are not on disk, then the extras. Returns the new records."""
+    new = P37.sample_task(u, trial, have)
+    have = dict(have) | new
+    if "formula" in have and "error" not in have["formula"] and "extras" not in have:
+        new["extras"] = extras_task(u, have["runs"], have["formula"])
+    if "candidates" in new:
+        new["candidates"] = dict(new["candidates"], phase=38)
+    return new
+
+
+def read_stage(od: Path, name: str) -> dict:
+    return {key(r): r for r in P29.read(od / f"{name}.jsonl") if STAGES[name] not in r}
+
+
+def run_all(workers: int, limit: int | None, trial: bool) -> int:
+    od = P26.out_dir(trial)
+    od.mkdir(parents=True, exist_ok=True)
+    disk = {name: read_stage(od, name) for name in STAGES}
+    todo = [u for u in units(trial) if key(u) not in disk["extras"]][:limit]
+    total, n_done, n_fail, crashed, retries, pending, t0 = len(todo), 0, 0, False, defaultdict(int), {}, time.time()
+    print(f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {total} samples to do ({len(disk['extras'])} done), {workers} workers", flush=True)
+    pool = ProcessPoolExecutor(max_workers=workers)
+    try:
+        while todo or pending:
+            while todo and len(pending) < workers:
+                u = todo.pop(0)
+                pending[pool.submit(sample_task, u, trial, {n: disk[n][key(u)] for n in STAGES if key(u) in disk[n]})] = u
+            for fut in wait(pending, return_when=FIRST_COMPLETED)[0]:
+                u = pending.pop(fut)
+                out = fut.result()
+                err = None
+                for name, r in out.items():
+                    P29.append(od / f"{name}.jsonl", r)
+                    if STAGES[name] in r:
+                        err = str(r[STAGES[name]]).strip().splitlines()[-1]
+                    else:
+                        disk[name][key(u)] = r
+                label = f"d={u['d']} {u['law']} {u['cell']} index={u['index']}"
+                if err or "extras" not in out:
+                    retries[key(u)] += 1
+                    if retries[key(u)] < 2:
+                        todo.append(u)
+                    else:
+                        n_fail += 1
+                    print(f"[{n_done}/{total}] {label} ERROR {(err or 'no extras record')[:200]}", flush=True)
+                    continue
+                n_done += 1
+                f, x, el = disk["formula"][key(u)], out["extras"], time.time() - t0
+                print(f"[{n_done}/{total}] {label} {'reported' if f['F']['reported'] else 'first step'} sj p={x['sj']['p']:.3g}  {f['F']['expr'][:50]}  "
+                      f"{el:.0f}s elapsed, about {el / n_done * (total - n_done) / 3600:.1f} h left", flush=True)
+    except Exception:
+        crashed = True
+        print(f"the pass stopped:\n{traceback.format_exc()}", flush=True)
+    print(f"{time.strftime('%Y-%m-%d %H:%M:%S')}  pass done: {n_done} written, {n_fail} failed twice, crashed={crashed}", flush=True)
+    for p in list((pool._processes or {}).values()):
+        p.kill()
+    return 1 if (crashed or n_fail) else 0
+
+
+# ------------------------------------------------------------------ one row per sample
+
+NEW = ("T", "T_sel", "tl", "cd", "bma", "naive", "x2")
+
+
+def evaluate(f: dict, a: dict, c: dict, x: dict) -> dict:
+    """The row of `phase37.evaluate`, with the estimators of the extras, the check and F3."""
+    row = P37.evaluate(f, a, c)
+    E = dict(row["E"])
+    for w in NEW:
+        E[w] = {m: (INF if m == "error" and x[w].get(m) is None else x[w].get(m)) for m in METRICS}
+    p = x["sj"]["p"]
+    fallback = (not f["F"]["reported"]) and p < ALPHA_S
+    E["F3"] = E["F"] if f["F"]["reported"] else (E["P"] if fallback else E["cf"])
+    row.update(E=E, sj_p=p, sj_naive_p=x["sj"]["naive_p"], lm2_p=x["lm2"]["p"], fallback=fallback, T_reported=x["T_reported"], same=x["same"])
+    d = f["d"]
+    S = x["S"]
+    hit = None if not f["med_defined"] or not np.all(np.isfinite(S["lo"][:d] + S["hi"][:d])) else [bool(lo <= t <= hi) for t, lo, hi in zip(f["truth"][:d], S["lo"][:d], S["hi"][:d])]
+    row["hit_S"] = None if hit is None else dict(med=hit)
+    return row
+
+
+def load(trial: bool) -> list[dict]:
+    od = P26.out_dir(trial)
+    disk = {n: read_stage(od, n) for n in STAGES}
+    return [evaluate(disk["formula"][key(u)], disk["analysis"][key(u)], disk["candidates"][key(u)], disk["extras"][key(u)]) for u in units(trial)
+            if all(key(u) in disk[n] for n in STAGES)]
+
+
+def sub(R, cells=HOLDS, group="ABC", d=DS) -> list[dict]:
+    return [r for r in R if r["cell"] in cells and r["group"] in group and r["d"] in d]
+
+
+med, closer, coverage = P37.med, P37.closer, P37.coverage
+
+
+def law_interval(R, stat, reps: int = BOOT) -> tuple[float, float]:
+    by = defaultdict(list)
+    for r in R:
+        by[r["d"], r["law"], r["group"]].append(r)
+    groups, rng, v = list(by.values()), np.random.default_rng(BOOT_SEED), []
+    for _ in range(reps):
+        s = stat([r for i in rng.integers(0, len(groups), len(groups)) for r in groups[i]])
+        if np.isfinite(s):
+            v.append(s)
+    return (float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))) if v else (float("nan"), float("nan"))
+
+
+# ------------------------------------------------------------------ the expectations (DRAFT: to be written)
+
+EXPECTATIONS: tuple = ()
+
+
+# ------------------------------------------------------------------ the report
+
+NAMES = (("F3", "procedure with the check"), ("F", "procedure"), ("sel", "its formula, verdict ignored"), ("L", "procedure, lists only"), ("cf", "control-function spline"),
+         ("P", "GMM selection"), ("sieve", "sieve"), ("pen", "penalized sieve"), ("kiv", "kernel IV"), ("rkhs", "RKHS minimax"), ("adaptive", "adaptive sieve"),
+         ("translog", "translog 2SLS"), ("loglin", "Cobb-Douglas 2SLS"), ("tl", "translog, control function"), ("cd", "Cobb-Douglas, control function"),
+         ("T", "procedure, templates only"), ("bma", "average by BIC"), ("naive", "formula ignoring endogeneity"), ("x2", "extended control function"),
+         ("R2", "distance rule"), ("oracle", "true form, control function"))
+fmt, pct = P37.fmt, P37.pct
+
+
+def blocks(R) -> list[tuple[str, list[dict]]]:
+    out = [(f"group {g}, condition holds", sub(R, HOLDS, g)) for g in GROUPS]
+    out += [(f"group {g}, condition fails", sub(R, FAILS, g)) for g in GROUPS]
+    out += [(f"group {g}, {c}", sub(R, (c,), g)) for c in CELLS for g in GROUPS]
+    out += [(f"group {g}, d = {d}, condition holds", sub(R, HOLDS, g, (d,))) for g in GROUPS for d in DS]
+    return [(n, v) for n, v in out if v]
+
+
+def tables(R) -> list[str]:
+    Bk = blocks(R)
+    L = ["## The verdicts", "", "| samples of | samples | formula reported | within 0.2 | check rejects (5%) | fallback to P |", "|" + "---|" * 6]
+    for n, v in Bk:
+        rep = [r for r in v if r["reported"]]
+        L.append(f"| {n} | {len(v)} | {pct(len(rep), len(v))} | {pct(sum(r['E']['sel']['error'] <= WITHIN for r in rep), len(rep))} | "
+                 f"{pct(sum(r['sj_p'] < 0.05 for r in v), len(v))} | {pct(sum(r['fallback'] for r in v), len(v))} |")
+    for metric, label in (("error", "function error"), ("elast_rms", "elasticity error, RMS over the interior points")):
+        L += ["", f"## Median {label}", "", "| samples of | " + " | ".join(x for _, x in NAMES) + " |", "|" + "---|" * (len(NAMES) + 1)]
+        L += [f"| {n} | " + " | ".join(fmt(med(v, e, metric)) for e, _ in NAMES) + " |" for n, v in Bk]
+    L += ["", "## F3 closer / farther than F and than P (function error)", "", "| samples of | than F | than P | than the spline |", "|---|---|---|---|"]
+    L += [f"| {n} | " + " | ".join("{} / {}".format(*closer(v, "F3", e)[:2]) for e in ("F", "P", "cf")) + " |" for n, v in Bk]
+    L += ["", "## Coverage of nominal 95% intervals for the elasticity at the median point", "",
+          "| samples of | bootstrap of the formula, reported | spline's bootstrap, where no formula | either, as reported |", "|---|---|---|---|"]
+    for n, v in Bk:
+        rep, no = [r for r in v if r["reported"]], [r for r in v if not r["reported"]]
+        both = [x for r in rep if r.get("hit_B") for x in r["hit_B"]["med"]] + [x for r in no if r.get("hit_S") for x in r["hit_S"]["med"]]
+        L.append(f"| {n} | {pct(*coverage(rep, 'B'))} | {pct(*coverage(no, 'S'))} | {pct(sum(both), len(both))} |")
+    return L
+
+
+def analysis(trial: bool) -> None:
+    od, R, n = P26.out_dir(trial), load(trial), len(units(trial))
+    mark = " — TRIAL seeds, not evidence" if trial else ""
+    state = f"{len(R)} of the {n} samples of the {'trial' if trial else 'design'} have all their records" + ("." if len(R) == n else "; **the records are incomplete**.")
+    X = [f"# Phase 38: the expectations{mark}", "", f"Scored by `experiments/phase38.py --part analysis{' --trial' if trial else ''}`. {state}", ""]
+    for f in EXPECTATIONS:
+        parts = f(R)
+        met = None if any(ok is None for _, ok in parts) else all(ok for _, ok in parts)
+        X += [f"## {f.__name__}: {'no verdict' if met is None else 'MET' if met else 'NOT MET'}"] + [f"- {t}: {'not scored' if ok is None else 'yes' if ok else 'no'}" for t, ok in parts] + [""]
+    (od / "expectations.md").write_text("\n".join(X) + "\n", encoding="utf-8")
+    S = [f"# Phase 38: the procedure with a check of its condition{mark}", "", f"Written by `experiments/phase38.py --part analysis`. {state} The expectations are in expectations.md; the tables below are not expectations.", ""] + tables(R)
+    raw = {name: P29.read(od / f"{name}.jsonl") for name in STAGES}
+    S += ["", "## Records", ""] + [f"- {name}: {len(v)} lines, {sum(STAGES[name] in r for r in v)} with an error" for name, v in raw.items()]
+    S += [f"- samples in which the refit of the extras selected the formula of the record: {sum(r['same'] for r in R)} of {len(R)}", ""]
+    (od / "summary.md").write_text("\n".join(S) + "\n", encoding="utf-8")
+    print("\n".join(X))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--part", required=True, choices=["count", "check", "run", "analysis"])
+    ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--trial", action="store_true")
+    a = ap.parse_args()
+    warnings.filterwarnings("ignore")
+    if a.part == "run":
+        code = run_all(a.workers, a.limit, a.trial)
+        sys.stdout.flush()
+        os._exit(code)
+    {"count": count, "check": check_draws, "analysis": analysis}[a.part](a.trial)
