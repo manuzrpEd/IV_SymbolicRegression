@@ -16,7 +16,16 @@ in place of "max or min" and "any of these"); and, for d >= 2, every earlier law
 counts a form that contains the other (a wave in log x with its amplitude at zero is the additive template in logs), is
 taken out of the earlier laws, so that a template may be drawn again, with new constants. For d = 2 this takes 14 of the 36
 earlier laws out: the Cobb-Douglas, CES, additive-log, additive-power, translog and kink laws of earlier phases and eight
-laws of waves and steps in log x. d = 1 is as in Phase 37.
+laws of waves and steps in log x.
+For d = 1 the generator was first run as in Phase 37 (the log of that run is phase38/logs/laws_d1_first.log). After 919
+draws it had kept three listed laws, and in the fourth stratum, opened to every listed form after 40 draws, it had kept
+none in 697: every draw that passed the screens had the form of an earlier law (274 draws), and the forms of the
+one-regressor library that no earlier law has (33 were drawn) failed the screens in every draw, nearly all by a standard
+deviation outside 0.3 to 6 (forms with an exponential or a linear term in x, which the screen is there to keep out). The
+run was stopped and d = 1 drawn again from the start with one change, to group A only: its draws are not compared with the
+earlier laws (`group_a` is given no earlier laws), so that a listed law for one regressor may have the form of a law of an
+earlier phase, with new constants, as a template may for d >= 2. No two laws of this phase have the same form; groups B
+and C are drawn as in Phase 37.
 
 Group N, near the class: for each law a_i of group A, the law
     n_i = a_i + c_i sin(1.5 log x0),
@@ -70,6 +79,12 @@ def configure() -> None:
         return out
 
     L.earlier_laws = earlier_laws
+    group_a = L.group_a
+
+    def group_a_new(d: int, X, old: list[str]):
+        """d = 1: no earlier laws for group A (module docstring); the laws of this phase stay distinct in form."""
+        return group_a(d, X, [] if d == 1 else old)
+    L.group_a = group_a_new
 
 
 def near(a: dict, d: int, delta: float, i: int) -> dict:
