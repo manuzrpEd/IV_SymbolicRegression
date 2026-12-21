@@ -16,8 +16,8 @@ rem repeats the sixth evaluation on samples that share no draws (3,456 new searc
 rem scoring of its six expectations; Phase 26 is the evaluation over the number of regressors and the sample size
 rem (7,776 new searches on 1,944 samples), with the scoring of its eight expectations; Phase 27 the evaluation over
 rem the strength of the instruments at two regressors (1,296 new searches on 432 samples), with the scoring of its
-rem six expectations and the paper's tables of both; Phase 28 the Engel curves with two regressors on
-rem ENIGH 2022 (72 new searches), with the paper's tables and figure; Phase 29 the records of every candidate of
+rem six expectations and the record's tables of both; Phase 28 the Engel curves with two regressors on
+rem ENIGH 2022 (72 new searches), with the record's tables and figure; Phase 29 the records of every candidate of
 rem Phases 26 and 27 with its error and the exploration of selection rules on them (no search; not specified in
 rem advance); Phase 30 the test on new samples of the selection rule and the verdict that use the distance from
 rem the first step (2,376 new searches on 792 samples), with the scoring of its seven expectations; Phase 31
@@ -30,12 +30,15 @@ rem control-function regression extended with products of first-stage residuals 
 rem a test of the control-function condition (3,240 first-step samples without search and 1,944 new searches on 648
 rem samples), with the scoring of its thirteen expectations; Phase 35 that extended first step applied
 rem after the fact, in an adapted form, to the Engel curves of Phase 28, with a calibration of its test on the
-rem design of the application (no search; not specified in advance; not a test); Phase 36, last, explorations on
+rem design of the application (no search; not specified in advance; not a test); Phase 36 explorations on
 rem used samples of rules that try the listed forms first, of the strength of the instruments in conventional
-rem units and of intervals after the selection (no search; not specified in advance; not evidence). Phase 23 (an
-rem exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
+rem units and of intervals after the selection, and the one procedure built on the control function on used samples
+rem and, post hoc, on the Engel curves of Phase 28 (no search; not specified in advance; not evidence); Phase 37,
+rem last, the evaluation of that procedure on 54 new laws and six designs (2,916 new searches on 972 samples), with
+rem the scoring of its ten expectations, the tables and figures of the paper and an analysis after the fact. Phase 23
+rem (an exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 rem Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-rem and those of Phases 24 and 26 to 36 come last. The steps of Phases 18 to 22, 24 and 26 to 36 were added after those
+rem and those of Phases 24 and 26 to 37 come last. The steps of Phases 18 to 22, 24 and 26 to 37 were added after those
 rem phases were specified (after they were written, for Phases 32, 33, 35 and 36), and the chain was not executed with them.
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
@@ -51,9 +54,10 @@ rem about 75 for its run and analysis (74.4 h for the run, of which the first 22
 rem with 4, and 41 minutes for the analysis), about 11.3 for Phase 27 with 4 workers (11.2 h and 8 minutes),
 rem about 14.5 for Phase 28 with 1 worker, about 1.7 for Phase 29 with 3 workers, about 21.8 for Phase 30 with
 rem 3 workers, about 8.7 for Phase 31 with 3 workers, 95 seconds for Phase 32, about 1.0 for Phase 33 with 2 workers,
-rem about 25.2 for Phase 34 with 3 workers, about 25 minutes for Phase 35 with 2 workers, and 7,450 seconds with 2
-rem workers and 1,402 with one for the two long steps of Phase 36 (REPLICATION.md,
-rem section 3.3).
+rem about 25.2 for Phase 34 with 3 workers, about 25 minutes for Phase 35 with 2 workers, 7,450 seconds with 2
+rem workers and 1,402 with one for the two long steps of its explorations and 5.8 and 4.2 worker-hours for the two
+rem long steps of its procedure built on the control function for Phase 36, and about 30.7 hours with 3 workers
+rem for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3).
 rem Phases 3 and 4 can
 rem instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
@@ -364,7 +368,7 @@ rem phase26.py and reads phase26\laws.json (its laws) and phase26\analysis.jsonl
 rem figures), so it comes after Phase 26. phase27-check draws the 432 samples and their fresh samples and fails if two
 rem seeds coincide or two samples share an array; phase27-run makes 1,296 new searches (11.2 h of wall time with
 rem 4 workers as logged in phase27\logs\run.log; 44.6 worker-hours summed over the records), and its second pass runs the samples whose run raised twice in the first, as
-rem the job chain of the phase does (it does nothing when every sample is done). phase26-tables writes the paper's
+rem the job chain of the phase does (it does nothing when every sample is done). phase26-tables writes the record's
 rem tables of Phases 26 and 27 (paper\tables\curves_*.tex, curve_pi.tex, supp_curves_*.tex) from their analysis records.
 %PY% -u experiments\phase27.py --part check > %LOGS%\phase27-check.out.log 2> %LOGS%\phase27-check.err.log
 %PY% -u experiments\phase27.py --part run --workers 4 >> %LOGS%\phase27-run.out.log 2>> %LOGS%\phase27-run.err.log
@@ -383,7 +387,7 @@ rem prints the design and writes nothing; phase28-run makes 72 new searches, thr
 rem all households and on each half of the sampling units), with the identification report on the eight whole-sample
 rem units (14.4 h with 1 worker as measured); each front is saved in phase28\search_cache\ as it ends. phase28-analyse
 rem computes the baselines, the functionals and the hold-out and runs no search (9 min). phase28-tables writes the
-rem paper's tables (paper\tables\enigh2_main.tex, supp_enigh2_*.tex) and phase28-figure the figure, which was not fixed
+rem record's tables (paper\tables\enigh2_main.tex, supp_enigh2_*.tex) and phase28-figure the figure, which was not fixed
 rem in advance (paper\figures\enigh2_food.pdf, phase28\enigh2_food.png, phase28\figure.json); both read the records only.
 %PY% -u experiments\phase28_enigh2.py --part count > %LOGS%\phase28-count.out.log 2> %LOGS%\phase28-count.err.log
 %PY% -u experiments\phase28_enigh2.py --part run --workers 1 >> %LOGS%\phase28-run.out.log 2>> %LOGS%\phase28-run.err.log
@@ -418,7 +422,7 @@ rem 3 workers as logged in phase30\logs\run.log; 62.7 worker-hours summed over t
 rem in phase30\search_cache as it ends, and a resumed run skips the samples that have a candidate record. The second
 rem phase30-run does nothing when every sample is done; the job chain of the phase repeats the run in the same way.
 rem phase30-analysis computes the selections, the verdicts and the seven expectations from candidates.jsonl
-rem (summary.md, expectations.md). The two tables of the paper (Section 7.2) are set by hand from those two files.
+rem (summary.md, expectations.md). The two tables of the record (Section 7.2) are set by hand from those two files.
 %PY% -u experiments\phase30.py --part exploratory > %LOGS%\phase30-exploratory.out.log 2> %LOGS%\phase30-exploratory.err.log
 %PY% -u experiments\phase30.py --part check > %LOGS%\phase30-check.out.log 2> %LOGS%\phase30-check.err.log
 %PY% -u experiments\phase30.py --part run --workers 3 >> %LOGS%\phase30-run.out.log 2>> %LOGS%\phase30-run.err.log
@@ -440,7 +444,7 @@ rem as logged in phase31\logs\run.log; 25.4 worker-hours summed over the run rec
 rem phase31\search_cache as it ends, and a resumed run skips the samples that have a candidate record. The second
 rem phase31-run does nothing when every sample is done; the job chain of the phase repeats the run in the same way.
 rem phase31-analysis computes the selections, the verdicts and the five expectations from candidates.jsonl
-rem (summary.md, expectations.md). The table of the paper (Section 7.3) is set by hand from expectations.md.
+rem (summary.md, expectations.md). The table of the record (Section 7.3) is set by hand from expectations.md.
 %PY% -u experiments\phase31.py --part exploratory > %LOGS%\phase31-exploratory.out.log 2> %LOGS%\phase31-exploratory.err.log
 %PY% -u experiments\phase31.py --part check > %LOGS%\phase31-check.out.log 2> %LOGS%\phase31-check.err.log
 %PY% -u experiments\phase31.py --part run --workers 3 >> %LOGS%\phase31-run.out.log 2>> %LOGS%\phase31-run.err.log
@@ -493,7 +497,7 @@ rem workers as logged in phase34\logs\run.log; 72.5 worker-hours summed over the
 rem saved in phase34\search_cache as it ends, and a resumed run skips the samples that have a candidate record.
 rem The second phase34-run does nothing when every sample is done; the job chain of the phase repeats the run in
 rem the same way. phase34-analysis computes the reported estimates and the thirteen expectations from partN.jsonl
-rem and candidates.jsonl (summary.md, expectations.md). The table of the paper (Section 7.4) is set by hand from
+rem and candidates.jsonl (summary.md, expectations.md). The table of the record (Section 7.4) is set by hand from
 rem expectations.md.
 %PY% -u experiments\phase34.py --part exploratory > %LOGS%\phase34-exploratory.out.log 2> %LOGS%\phase34-exploratory.err.log
 %PY% -u experiments\phase34.py --part check > %LOGS%\phase34-check.out.log 2> %LOGS%\phase34-check.err.log
@@ -521,7 +525,7 @@ rem test and estimate to the 24 runs (phase35\records.jsonl; 52 s as summed over
 rem refuses this part without --adapted. The four skip what has a record. phase35-report, which comes after
 rem phase35-null because it reads the rate of rejections of the calibration, writes phase35\summary.md. In the
 rem committed history the first three steps and their records were committed before the fourth was run; a rerun
-rem cannot reproduce that order. The paragraphs of the paper (Sections 7.4 to 7.6) are set by hand from summary.md
+rem cannot reproduce that order. The paragraphs of the record (Sections 7.4 to 7.6) are set by hand from summary.md
 rem and null.md.
 %PY% -u experiments\phase35_enigh2_extcf.py --part check >> %LOGS%\phase35-check.out.log 2>> %LOGS%\phase35-check.err.log
 %PY% -u experiments\phase35_enigh2_extcf.py --part null --workers 2 >> %LOGS%\phase35-null.out.log 2>> %LOGS%\phase35-null.err.log
@@ -540,7 +544,7 @@ rem ENIGH file of Phase 28. The records are in the subfolders listfirst, strengt
 rem clear_results.py does not see them and they have no checksum, so move them aside by hand to start from scratch.
 rem phase36-strength-run draws the 4,032 samples again from their seeds and computes their first-stage statistics
 rem (not timed); phase36-enigh does it for the application; phase36-strength-report writes strength.md and cells.jsonl,
-rem and phase36-strength-table the supplement's Table S101 (paper\tables\supp_strength.tex). phase36-load reads the
+rem and phase36-strength-table the record supplement's Table S101 (paper\tables\supp_strength.tex). phase36-load reads the
 rem candidate records into listfirst\cache.pkl, a derived file that git ignores and that has to be deleted when those
 rem records change; phase36-pairs compares the formulas of the pooled and of the listed selection (77 s);
 rem phase36-onereg applies the distance rule to the saved candidates of Phases 17, 18 and 24 (1,402 s); phase36-tables
@@ -549,7 +553,7 @@ rem new draws of each of five configurations (127 s; the script's own default is
 rem form on one half of each of 168 samples and estimates it on the other (7,450 s with 2 workers) and reads the plain
 rem file phase29\candidates.jsonl of phase29-records; phase36-pseudo computes where the wrong forms converge (172 s),
 rem phase36-boot a bootstrap of the spline on nine samples (296 s), phase36-flags checks the true-form flags again, and
-rem phase36-inference-report writes results.md. The paper's Table 2, the arms of Phase 26, is written with the tables of
+rem phase36-inference-report writes results.md. The record's Table 2, the arms of Phase 26, is written with the tables of
 rem Phases 26 and 27 above. The steps that write one line per sample skip what has a record.
 %PY% -u experiments\phase36_strength.py --part run >> %LOGS%\phase36-strength-run.out.log 2>> %LOGS%\phase36-strength-run.err.log
 %PY% -u experiments\phase36_strength.py --part enigh >> %LOGS%\phase36-enigh.out.log 2>> %LOGS%\phase36-enigh.err.log
@@ -587,14 +591,25 @@ rem hoc, the Engel curves of Phase 28. No search; the fronts are those saved by 
 %PY% -u experiments\phase36_enigh_table.py > %LOGS%\phase36-enigh-table.out.log 2> %LOGS%\phase36-enigh-table.err.log
 echo %date% %time% phase 36 done >> %LOGS%\run_all.out.log
 
-rem Phase 37, the evaluation of the one procedure on 54 new laws and six designs, 972 samples, specified before any of them
-rem was drawn (commit d68748e). It runs three searches a sample, so it needs Julia. The laws are the committed files
-rem experiments\phase37\laws*.json: the program that drew them (phase37_laws.py) refuses to overwrite them, so it is not a
-rem step here. The run skips the samples that have a record; move experiments\phase37\*.jsonl and search_cache aside to start
-rem from scratch (clear_results.py does not see them). Run it again if it ends with samples not done.
+rem Phase 37, the evaluation of the one procedure (README 12.34) on 54 new laws and six designs, 972 samples, specified
+rem before any of them was drawn (commit d68748e). It runs three searches a sample, so it needs Julia. The laws are the
+rem committed files experiments\phase37\laws*.json: the program that drew them (phase37_laws.py) refuses to overwrite them,
+rem so it is not a step here, and clear_results.py lists them with the results, so they are restored from git when
+rem laws.json is missing. The run skips the samples that have a record; clear_results.py removes experiments\phase37\*.jsonl
+rem but not search_cache\, which has to be moved aside for the searches to be made again (otherwise the run reads the saved
+rem fronts: REPLICATION.md, section 5.5). One sample (d = 1, law a4, design hfs, seed index 2) fails in every pass, its
+rem outcome being infinite (REPLICATION.md, section 5.4, step 31), so phase37-run ends with an error in its log and the
+rem analysis scores the other 971; run the chain again only if other samples are missing. phase37_tables.py refuses an
+rem incomplete run: phase37-laws-table writes the tables of the laws (Tables S1 and S2 of the supplement), phase37-tables
+rem the tables of the paper from the 971 samples (Tables 1 to 4 and S3), phase37-figures its Figures 1 and 2, and
+rem phase37-posthoc the analysis after the fact (posthoc.md, Tables S4 to S6). None of these four was timed.
+if not exist experiments\phase37\laws.json git checkout -- experiments/phase37/laws.json experiments/phase37/laws_d1.json experiments/phase37/laws_d2.json experiments/phase37/laws_d3.json
 %PY% -u experiments\phase37.py --part count > %LOGS%\phase37-count.out.log 2> %LOGS%\phase37-count.err.log
 %PY% -u experiments\phase37.py --part check > %LOGS%\phase37-check.out.log 2> %LOGS%\phase37-check.err.log
 %PY% -u experiments\phase37.py --part run --workers 3 >> %LOGS%\phase37-run.out.log 2>> %LOGS%\phase37-run.err.log
 %PY% -u experiments\phase37.py --part analysis > %LOGS%\phase37-analysis.out.log 2> %LOGS%\phase37-analysis.err.log
-%PY% -u experiments\phase37_tables.py > %LOGS%\phase37-tables.out.log 2> %LOGS%\phase37-tables.err.log
+%PY% -u experiments\phase37_tables.py --laws > %LOGS%\phase37-laws-table.out.log 2> %LOGS%\phase37-laws-table.err.log
+%PY% -u experiments\phase37_tables_971.py > %LOGS%\phase37-tables.out.log 2> %LOGS%\phase37-tables.err.log
+%PY% -u experiments\phase37_figures.py > %LOGS%\phase37-figures.out.log 2> %LOGS%\phase37-figures.err.log
+%PY% -u experiments\phase37_posthoc.py > %LOGS%\phase37-posthoc.out.log 2> %LOGS%\phase37-posthoc.err.log
 echo %date% %time% phase 37 done; all done >> %LOGS%\run_all.out.log

@@ -1,16 +1,19 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
-What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 51 pages) and
-a supplement (`supplement.pdf`, 150 pages, numbered with an S), which refer to each other by section, table and
-result number. Read `main.pdf` first: at least the abstract, the statements of the results (Section 3) and the
-tables of Sections 5 and 6 (the five earlier evaluations in one table, and the sixth evaluation). Then tag the release and post. Everything below is done
+What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 31 pages) and
+a supplement (`supplement.pdf`, 7 pages, numbered with an S), which refer to each other by section, table and
+result number. The record of the earlier evaluations (`record.pdf`, 72 pages, and `record-supplement.pdf`, 176 pages:
+the working paper of 19 December 2026 with a new title page) is built with them; the paper refers to it as part of the
+replication package in the repository. Read `main.pdf` first: at least the abstract, the statements of the results
+(Section 2.4) and the tables of Section 6 (the ten expectations of the evaluation and its results). Then tag the release and post. Everything below is done
 by you in a browser; nothing is automated. Sections 2 to 4 describe a first posting; the first version was
 posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6.
 
 ## 0. Before posting
 
-1. Build the two PDFs: `& paper\build.cmd` from PowerShell (or `bash paper/build.sh`). The outputs are
-   `paper/main.pdf` and `paper/supplement.pdf`; check that the modification time of both has changed.
+1. Build the PDFs: `& paper\build.cmd` from PowerShell (or `bash paper/build.sh`). The outputs are
+   `paper/main.pdf` and `paper/supplement.pdf`, and the record, `paper/record.pdf` and `paper/record-supplement.pdf`;
+   check that the modification time of each has changed.
 2. Commit everything and tag the release, for example:
    `git add -A && git commit -m "Working paper v0.1" && git tag -a v0.1 -m "Working paper, preliminary draft"`.
 3. If you register an ORCID iD (free, https://orcid.org), add it to your SSRN, MPRA and Zenodo profiles and
@@ -24,25 +27,24 @@ posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6
 **Earlier titles.** The first version, 11 October 2026, posted on SSRN and archived on Zenodo: Symbolic IV: Discovering Structural Equations under Endogeneity. Drafts of 6 to 19 December 2026, in the repository only: Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity
 
 **Supplement.** Supplement to "Symbolic IV: Selecting Economic Functional Forms under Endogeneity"
-(`supplement.pdf`): remarks on the results of the paper and further theory with its proofs, the five earlier
-evaluations in full with their further analyses, a re-analysis of their records, further results of the sixth
-evaluation and its replication with independent draws, the experiments on which the method was developed, the four applications in full, and additional
-tables. The paper cites it by section and table number, so the two files
+(`supplement.pdf`): the laws of the evaluation, the draws of their generator that were rejected, the results for
+each law and three analyses made after the results had been read; and the application in more detail, with the
+textbook forms, the half samples and the effect of household size. The paper cites it by section and table number, so the two files
 belong together; how each platform takes a second file is noted in Section 6.
 
 **Author.** Manuel Sanchez, Independent researcher, manuzrp@gmail.com
 
 **Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Under endogeneity the form of a structural function cannot be chosen by fit. We fit formulas from a library of economic forms, symbolic-regression searches and textbook templates by GMM under instrumental-variable moment conditions and select one by a model-selection criterion. If a true form is among the candidates, selection is consistent and elasticities converge at the parametric rate; nothing ensures that one is. Simulations pre-specified in public commits vary the number of regressors, the sample size and the strength of the instruments. On laws that the lists contain, the selected formula is closer than sieve, kernel and minimax IV estimates and its elasticities are more accurate; but a control-function spline, valid in the design by construction, is as close in function, and selection among the listed forms alone, without the searches, is more accurate than the full procedure. Outside the formula class, and at a first-stage R-squared of 0.27 or less, the procedure fails; eleven of fourteen expectations were not met. A rule chosen afterwards, which reports a formula only within 0.1 standard deviations of the spline, met the seven expectations of its test on 792 new samples of the same laws and design: 168 of 171 formulas so reported were within 0.2 of the law, but they are a minority of samples and the estimate reported is on the whole no closer than the spline. In two-regressor Engel curves on Mexican survey data, a three-constant formula passes for food at home where every textbook form fails; for six of eight budget shares the selection fails its own test.
+Applied work takes elasticities from functional forms chosen in advance, and under endogeneity the form cannot be chosen by fit. We propose a procedure that chooses it under a control-function condition. Candidate formulas from a library of economic forms, textbook templates and symbolic-regression searches are estimated by least squares beside a spline in the first-stage residuals and compared by BIC. Two tests then decide whether the selected formula is reported or a nonparametric estimate in its place: one against the control-function spline, and one of the instruments' moment conditions with the estimation of the first stage taken into account. If a true form is in a fixed list of candidates and the control function is correctly specified, the selection is consistent and its elasticities converge at the parametric rate for any number of regressors; the theory does not cover candidates proposed by a search on the same data. In an evaluation specified in public before any sample was drawn, on 54 new laws with one to three regressors, all ten expectations were met. Where the condition holds, 87% of the reported formulas are within 0.2 standard deviations of the law, the errors of the elasticities are a half to a third of the spline's and a fifth to a seventh of a sieve's, and nominal 95% bootstrap intervals that repeat the selection cover in 92% and 85% of cases for listed and unlisted laws. The true form itself is selected in a third of the samples. When the condition fails the tests reject nearly every formula, but the spline then reported is less accurate than an estimator that uses only the moments of the instruments. In Engel curves for Mexican households, examined after the fact, a formula is reported for one budget share of eight.
 
-**Keywords.** functional form; symbolic regression; instrumental variables; nonparametric IV; GMM model
-selection; weak identification; Engel curves
+**Keywords.** functional form; control function; symbolic regression; instrumental variables; model
+selection; elasticities; Engel curves
 
 **JEL codes.** C14 (semiparametric and nonparametric methods), C26 (instrumental variables), C52 (model
 evaluation, validation and selection)
 
-**Date.** This version 19 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
+**Date.** This version 21 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
 says the same date); first version 11 October 2026. **Status.** Working paper, preliminary draft.
 
 **Code and data statement.** Code, run records and replication guide at
@@ -114,9 +116,10 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 
 The author, keywords and JEL codes are unchanged. The title is new (Section 1); the title page of the paper gives
 the earlier title next to the date of the first version. The abstract is new: paste the one in Section 1 on every
-platform. The paper is now two files: `paper/main.pdf` has 51 pages and `paper/supplement.pdf` has 150. The results
-are numbered differently from the earlier versions, and those of the supplement carry an S (`REPLICATION.md`
-section 6.2 has the correspondence; section 6.1 has the tables and figures).
+platform. The paper is now two files: `paper/main.pdf` has 31 pages and `paper/supplement.pdf` has 7; the record of the
+earlier evaluations (`paper/record.pdf`, 72 pages, and `paper/record-supplement.pdf`, 176) is in the repository. The
+tables and results of the supplement carry an S (`REPLICATION.md` section 6.2 has the results of the paper and, for
+the record, the correspondence with the earlier versions; section 6.1 has the tables and figures of all four).
 
 1. Build the two PDFs and check the date on each title page. Tag the release:
    `git tag -a v0.2 -m "Working paper, revised December 2026"` and `git push origin v0.2`.
