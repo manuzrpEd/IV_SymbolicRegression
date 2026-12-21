@@ -35,7 +35,8 @@ rem used samples of rules that try the listed forms first, of the strength of th
 rem units and of intervals after the selection, and the one procedure built on the control function on used samples
 rem and, post hoc, on the Engel curves of Phase 28 (no search; not specified in advance; not evidence); Phase 37,
 rem last, the evaluation of that procedure on 54 new laws and six designs (2,916 new searches on 972 samples), with
-rem the scoring of its ten expectations, the tables and figures of the paper and an analysis after the fact. Phase 23
+rem the scoring of its ten expectations, the tables and figures of the paper, an analysis after the fact and a check
+rem of the control-function condition at n = 32,000 (development, post hoc; no search). Phase 23
 rem (an exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 rem Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
 rem and those of Phases 24 and 26 to 37 come last. The steps of Phases 18 to 22, 24 and 26 to 37 were added after those
@@ -571,7 +572,11 @@ rem Phases 26 and 27 above. The steps that write one line per sample skip what h
 %PY% -u experiments\phase36_inference.py --part report > %LOGS%\phase36-inference-report.out.log 2> %LOGS%\phase36-inference-report.err.log
 rem The one procedure (README 12.33), in this order: every candidate fitted with the control function (5.8 worker-hours), two
 rem tests of the selected formula, the procedure on 864 used samples, bootstrap intervals on 456 (4.2 worker-hours), and, post
-rem hoc, the Engel curves of Phase 28. No search; the fronts are those saved by the earlier phases.
+rem hoc, the Engel curves of Phase 28. No search; the fronts are those saved by the earlier phases. Also post hoc, after
+rem the size step: phase36-enigh-distance the distances of the formulas from the spline and the constants of food away from
+rem home, phase36-enigh-constants-boot their 100 resamples (neither timed), and phase36-enigh-check the check of the
+rem control-function condition with a test of the moments alone (148 s); these three overwrite their records. Then
+rem phase36-enigh-table writes Table 5 of the paper and Tables S8 to S11 of the supplement.
 %PY% -u experiments\phase36_pcf.py --part run --workers 2 --max-priority 3 >> %LOGS%\phase36-pcf-run.out.log 2>> %LOGS%\phase36-pcf-run.err.log
 %PY% -u experiments\phase36_pcf.py --part report > %LOGS%\phase36-pcf-report.out.log 2> %LOGS%\phase36-pcf-report.err.log
 %PY% -u experiments\phase36_pcf_lf.py --part run --workers 2 >> %LOGS%\phase36-lf-run.out.log 2>> %LOGS%\phase36-lf-run.err.log
@@ -588,6 +593,9 @@ rem hoc, the Engel curves of Phase 28. No search; the fronts are those saved by 
 %PY% -u experiments\phase36_enigh_boot.py --part report > %LOGS%\phase36-enigh-boot-report.out.log 2> %LOGS%\phase36-enigh-boot-report.err.log
 %PY% -u experiments\phase36_enigh_size.py --part run >> %LOGS%\phase36-enigh-size-run.out.log 2>> %LOGS%\phase36-enigh-size-run.err.log
 %PY% -u experiments\phase36_enigh_size.py --part report > %LOGS%\phase36-enigh-size-report.out.log 2> %LOGS%\phase36-enigh-size-report.err.log
+%PY% -u experiments\phase36_enigh_distance.py > %LOGS%\phase36-enigh-distance.out.log 2> %LOGS%\phase36-enigh-distance.err.log
+%PY% -u experiments\phase36_enigh_distance.py --part boot > %LOGS%\phase36-enigh-constants-boot.out.log 2> %LOGS%\phase36-enigh-constants-boot.err.log
+%PY% -u experiments\phase36_enigh_check.py > %LOGS%\phase36-enigh-check.out.log 2> %LOGS%\phase36-enigh-check.err.log
 %PY% -u experiments\phase36_enigh_table.py > %LOGS%\phase36-enigh-table.out.log 2> %LOGS%\phase36-enigh-table.err.log
 echo %date% %time% phase 36 done >> %LOGS%\run_all.out.log
 
@@ -602,7 +610,12 @@ rem outcome being infinite (REPLICATION.md, section 5.4, step 31), so phase37-ru
 rem analysis scores the other 971; run the chain again only if other samples are missing. phase37_tables.py refuses an
 rem incomplete run: phase37-laws-table writes the tables of the laws (Tables S1 and S2 of the supplement), phase37-tables
 rem the tables of the paper from the 971 samples (Tables 1 to 4 and S3), phase37-figures its Figures 1 and 2, and
-rem phase37-posthoc the analysis after the fact (posthoc.md, Tables S4 to S6). None of these four was timed.
+rem phase37-posthoc the analysis after the fact (posthoc.md, Tables S4 to S7). None of these four was timed. Development,
+rem post hoc: phase37-checkn draws one new sample of n = 32,000 per law with one or two regressors and per design (72) and
+rem applies the check of the control-function condition and Hansen's J of the sieve (232 s, no search). It skips the samples
+rem that have a record in experiments\phase37\cfdev\checkn.jsonl, which clear_results.py does not see: move that folder
+rem aside by hand to start from scratch. The other development on the samples is not a step of this chain
+rem (REPLICATION.md, section 5.4, step 31).
 if not exist experiments\phase37\laws.json git checkout -- experiments/phase37/laws.json experiments/phase37/laws_d1.json experiments/phase37/laws_d2.json experiments/phase37/laws_d3.json
 %PY% -u experiments\phase37.py --part count > %LOGS%\phase37-count.out.log 2> %LOGS%\phase37-count.err.log
 %PY% -u experiments\phase37.py --part check > %LOGS%\phase37-check.out.log 2> %LOGS%\phase37-check.err.log
@@ -612,4 +625,5 @@ if not exist experiments\phase37\laws.json git checkout -- experiments/phase37/l
 %PY% -u experiments\phase37_tables_971.py > %LOGS%\phase37-tables.out.log 2> %LOGS%\phase37-tables.err.log
 %PY% -u experiments\phase37_figures.py > %LOGS%\phase37-figures.out.log 2> %LOGS%\phase37-figures.err.log
 %PY% -u experiments\phase37_posthoc.py > %LOGS%\phase37-posthoc.out.log 2> %LOGS%\phase37-posthoc.err.log
+%PY% -u experiments\phase37_checkn.py >> %LOGS%\phase37-checkn.out.log 2>> %LOGS%\phase37-checkn.err.log
 echo %date% %time% phase 37 done; all done >> %LOGS%\run_all.out.log

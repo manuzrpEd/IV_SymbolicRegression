@@ -35,7 +35,8 @@
 # units and of intervals after the selection, and the one procedure built on the control function on used samples
 # and, post hoc, on the Engel curves of Phase 28 (no search; not specified in advance; not evidence); Phase 37,
 # last, the evaluation of that procedure on 54 new laws and six designs (2,916 new searches on 972 samples), with
-# the scoring of its ten expectations, the tables and figures of the paper and an analysis after the fact. Phase 23
+# the scoring of its ten expectations, the tables and figures of the paper, an analysis after the fact and a check
+# of the control-function condition at n = 32,000 (development, post hoc; no search). Phase 23
 # (an exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 # Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
 # and those of Phases 24 and 26 to 37 come last. The steps of Phases 18 to 22, 24 and 26 to 37 were added after those
@@ -581,7 +582,11 @@ step phase36-flags              experiments/phase36_inference.py --part flags
 step phase36-inference-report   experiments/phase36_inference.py --part report
 # The one procedure (README 12.33), in this order: every candidate fitted with the control function (5.8 worker-hours), two
 # tests of the selected formula, the procedure on 864 used samples, bootstrap intervals on 456 (4.2 worker-hours), and, post
-# hoc, the Engel curves of Phase 28. No search; the fronts are those saved by the earlier phases.
+# hoc, the Engel curves of Phase 28. No search; the fronts are those saved by the earlier phases. Also post hoc, after
+# the size step: phase36-enigh-distance the distances of the formulas from the spline and the constants of food away from
+# home, phase36-enigh-constants-boot their 100 resamples (neither timed), and phase36-enigh-check the check of the
+# control-function condition with a test of the moments alone (148 s); these three overwrite their records. Then
+# phase36-enigh-table writes Table 5 of the paper and Tables S8 to S11 of the supplement.
 step phase36-pcf-run            experiments/phase36_pcf.py --part run --workers 2 --max-priority 3
 step phase36-pcf-report         experiments/phase36_pcf.py --part report
 step phase36-lf-run             experiments/phase36_pcf_lf.py --part run --workers 2
@@ -598,6 +603,9 @@ step phase36-enigh-boot-run     experiments/phase36_enigh_boot.py --part run
 step phase36-enigh-boot-report  experiments/phase36_enigh_boot.py --part report
 step phase36-enigh-size-run     experiments/phase36_enigh_size.py --part run
 step phase36-enigh-size-report  experiments/phase36_enigh_size.py --part report
+step phase36-enigh-distance     experiments/phase36_enigh_distance.py
+step phase36-enigh-constants-boot experiments/phase36_enigh_distance.py --part boot
+step phase36-enigh-check        experiments/phase36_enigh_check.py
 step phase36-enigh-table        experiments/phase36_enigh_table.py
 log "phase 36 done"
 
@@ -612,7 +620,12 @@ log "phase 36 done"
 # analysis scores the other 971; run the chain again only if other samples are missing. phase37_tables.py refuses an
 # incomplete run: phase37-laws-table writes the tables of the laws (Tables S1 and S2 of the supplement), phase37-tables
 # the tables of the paper from the 971 samples (Tables 1 to 4 and S3), phase37-figures its Figures 1 and 2, and
-# phase37-posthoc the analysis after the fact (posthoc.md, Tables S4 to S6). None of these four was timed.
+# phase37-posthoc the analysis after the fact (posthoc.md, Tables S4 to S7). None of these four was timed. Development,
+# post hoc: phase37-checkn draws one new sample of n = 32,000 per law with one or two regressors and per design (72) and
+# applies the check of the control-function condition and Hansen's J of the sieve (232 s, no search). It skips the samples
+# that have a record in experiments/phase37/cfdev/checkn.jsonl, which clear_results.py does not see: move that folder
+# aside by hand to start from scratch. The other development on the samples is not a step of this chain
+# (REPLICATION.md, section 5.4, step 31).
 [ -f experiments/phase37/laws.json ] || git checkout -- experiments/phase37/laws.json experiments/phase37/laws_d1.json \
     experiments/phase37/laws_d2.json experiments/phase37/laws_d3.json || log "phase37: restore experiments/phase37/laws*.json"
 step phase37-count              experiments/phase37.py --part count
@@ -623,4 +636,5 @@ step phase37-laws-table         experiments/phase37_tables.py --laws
 step phase37-tables             experiments/phase37_tables_971.py
 step phase37-figures            experiments/phase37_figures.py
 step phase37-posthoc            experiments/phase37_posthoc.py
+step phase37-checkn             experiments/phase37_checkn.py
 log "phase 37 done; all done"
