@@ -1,0 +1,4 @@
+{"name": "phase37 post hoc: sensitivity to the library size, the largest formula and the forms of the bootstrap",
+ "done": "experiments/phase37/sens/logs/sens_done.txt",
+ "match": "phase37_sens",
+ "cmd": "jobs/phase37_sens_chain.cmd"}

@@ -22,31 +22,31 @@ Leisure & \code{0.00282*log(e)\^{}2 + 0.011*log(e) + 0.000996*log(h)\^{}2 + 0.00
 
 \begin{table}[tbp]
 \centering\scriptsize
-\caption{The procedure on each half of the sampling units, and the Anderson--Rubin statistic of its formula and of its spline on the other half. An asterisk marks a statistic above the critical value at 5\%, 45.0.}
+\caption{The procedure on each half of the sampling units: the formula with the smallest BIC, its tests, what is reported, the expenditure elasticity averaged over the interior households by the formula and by the spline, and the Anderson--Rubin statistic of the formula and of the spline on the other half. An asterisk marks a statistic above the critical value at 5\%, 45.0.}
 \label{tab:app-halves}
 \fittable{%
-\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{6.2cm}rrlrr@{}}
+\begin{tabular}{@{}lr>{\raggedright\arraybackslash}p{6.2cm}rrlrrrr@{}}
 \toprule
-& & & \multicolumn{2}{c}{$p$-value} & & \multicolumn{2}{c}{Other half} \\
-\cmidrule(lr){4-5}\cmidrule(lr){7-8}
-Share & Half & Formula & \makecell{Lack\\of fit} & $J$ & Reported & Formula & Spline \\
+& & & \multicolumn{2}{c}{$p$-value} & & \multicolumn{2}{c}{Elasticity} & \multicolumn{2}{c}{Other half} \\
+\cmidrule(lr){4-5}\cmidrule(lr){7-8}\cmidrule(lr){9-10}
+Share & Half & Formula & \makecell{Lack\\of fit} & $J$ & Reported & Formula & Spline & Formula & Spline \\
 \midrule
-Food at home & 1 & \code{max(e*log(h + 0.754) + 1.24, -log(e) - 1.14)\^{}(-1.09)} & $<$0.001 & $<$0.001 & spline & 52.7$^*$ & 58.0$^*$ \\
- & 2 & \code{1/(h\^{}0.406*(e + max(e, 0.749*h)\^{}(-0.283)))} & 0.003 & 0.335 & spline & 51.3$^*$ & 53.8$^*$ \\
-Food away from home & 1 & \code{0.139/max(max(2.73, e + log(h))/e, log(h))} & 0.583 & 0.358 & formula & 46.5$^*$ & 41.0 \\
- & 2 & \code{0.0773*(0.876*(1/h)\^{}0.108)\^{}e*(e - 0.123)} & 0.083 & 0.024 & spline & 37.5 & 34.0 \\
-Clothing & 1 & \code{0.0524 - 0.0861/max(log(h)/e, h + h\^{}e)} & 0.156 & 0.498 & formula & 52.6$^*$ & 50.0$^*$ \\
- & 2 & \code{0.0579/e\^{}0.138 - 0.0547/h\^{}e} & 0.252 & 0.004 & spline & 37.0 & 33.6 \\
-Energy & 1 & \code{0.238/(max(e + log(h), exp(0.36/e)) + 2.43)} & 0.099 & 0.081 & formula & 46.0$^*$ & 43.6 \\
- & 2 & \code{0.101/(h\^{}0.215 + log(e) + 0.659/e)} & 0.042 & 0.022 & spline & 65.2$^*$ & 69.6$^*$ \\
-Public transport & 1 & \code{0.0304*((max(e, h) + 2.36)/(e*h))\^{}e} & 0.102 & 0.002 & spline & 57.6$^*$ & 68.3$^*$ \\
- & 2 & \code{0.4/(max(e\^{}2*h, log(h\^{}2)) + 4.41)} & 0.325 & $<$0.001 & spline & 72.5$^*$ & 64.6$^*$ \\
-Vehicle fuel & 1 & \code{0.0855*log(e*h) - 0.0203*log(max(e\^{}h, h))} & $<$0.001 & $<$0.001 & spline & 110.7$^*$ & 65.3$^*$ \\
- & 2 & \code{0.132*exp(-1.18/(e\^{}2*(h - 0.765)))} & $<$0.001 & $<$0.001 & spline & 83.0$^*$ & 58.0$^*$ \\
-Communications & 1 & \code{0.0588 - 0.325/(exp(2*e) + exp(e*(h + 1.65)))} & $<$0.001 & $<$0.001 & spline & 116.8$^*$ & 61.1$^*$ \\
- & 2 & \code{(0.566\^{}h)\^{}e*log(e\^{}0.0586) + 0.0563} & $<$0.001 & $<$0.001 & spline & 63.1$^*$ & 36.7 \\
-Leisure & 1 & \code{0.0651*max(0.447, e)/max(8.32 - h, e + 3.27)} & 0.014 & 0.021 & spline & 34.3 & 46.0$^*$ \\
- & 2 & \code{e*(0.0148 - 0.00419*log(e))} & 0.001 & 0.113 & spline & 72.6$^*$ & 59.9$^*$ \\
+Food at home & 1 & \code{max(e*log(h + 0.754) + 1.24, -log(e) - 1.14)\^{}(-1.09)} & $<$0.001 & $<$0.001 & spline & 0.43 & 0.43 & 52.7$^*$ & 58.0$^*$ \\
+ & 2 & \code{1/(h\^{}0.406*(e + max(e, 0.749*h)\^{}(-0.283)))} & 0.003 & 0.335 & spline & 0.45 & 0.45 & 51.3$^*$ & 53.8$^*$ \\
+Food away from home & 1 & \code{0.139/max(max(2.73, e + log(h))/e, log(h))} & 0.583 & 0.358 & formula & 1.88 & 1.93 & 46.5$^*$ & 41.0 \\
+ & 2 & \code{0.0773*(0.876*(1/h)\^{}0.108)\^{}e*(e - 0.123)} & 0.083 & 0.024 & spline & 1.90 & 1.93 & 37.5 & 34.0 \\
+Clothing & 1 & \code{0.0524 - 0.0861/max(log(h)/e, h + h\^{}e)} & 0.156 & 0.498 & formula & 1.18 & 1.17 & 52.6$^*$ & 50.0$^*$ \\
+ & 2 & \code{0.0579/e\^{}0.138 - 0.0547/h\^{}e} & 0.252 & 0.004 & spline & 1.24 & 1.25 & 37.0 & 33.6 \\
+Energy & 1 & \code{0.238/(max(e + log(h), exp(0.36/e)) + 2.43)} & 0.099 & 0.081 & formula & 0.86 & 0.88 & 46.0$^*$ & 43.6 \\
+ & 2 & \code{0.101/(h\^{}0.215 + log(e) + 0.659/e)} & 0.042 & 0.022 & spline & 0.90 & 0.91 & 65.2$^*$ & 69.6$^*$ \\
+Public transport & 1 & \code{0.0304*((max(e, h) + 2.36)/(e*h))\^{}e} & 0.102 & 0.002 & spline & 0.34 & 0.42 & 57.6$^*$ & 68.3$^*$ \\
+ & 2 & \code{0.4/(max(e\^{}2*h, log(h\^{}2)) + 4.41)} & 0.325 & $<$0.001 & spline & 0.34 & 0.28 & 72.5$^*$ & 64.6$^*$ \\
+Vehicle fuel & 1 & \code{0.0855*log(e*h) - 0.0203*log(max(e\^{}h, h))} & $<$0.001 & $<$0.001 & spline & 2.49 & 2.44 & 110.7$^*$ & 65.3$^*$ \\
+ & 2 & \code{0.132*exp(-1.18/(e\^{}2*(h - 0.765)))} & $<$0.001 & $<$0.001 & spline & 2.40 & 2.41 & 83.0$^*$ & 58.0$^*$ \\
+Communications & 1 & \code{0.0588 - 0.325/(exp(2*e) + exp(e*(h + 1.65)))} & $<$0.001 & $<$0.001 & spline & 1.43 & 1.40 & 116.8$^*$ & 61.1$^*$ \\
+ & 2 & \code{(0.566\^{}h)\^{}e*log(e\^{}0.0586) + 0.0563} & $<$0.001 & $<$0.001 & spline & 1.32 & 1.33 & 63.1$^*$ & 36.7 \\
+Leisure & 1 & \code{0.0651*max(0.447, e)/max(8.32 - h, e + 3.27)} & 0.014 & 0.021 & spline & 1.84 & 1.78 & 34.3 & 46.0$^*$ \\
+ & 2 & \code{e*(0.0148 - 0.00419*log(e))} & 0.001 & 0.113 & spline & 1.71 & 1.69 & 72.6$^*$ & 59.9$^*$ \\
 \bottomrule
 \end{tabular}}
 \end{table}

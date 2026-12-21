@@ -70,3 +70,28 @@ On no list & all & 9 & 0.066 & 0.156 & 18 & 0.053 & 0.164 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{The design in which the control-function condition fails (heteroskedastic first stage): median errors by group of laws. The procedure reports the spline where its tests reject; the second row is the formula it selected, whatever the tests say. Computed after the results had been read.}
+\label{tab:new-fail}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Function error} & \multicolumn{3}{c}{Elasticity error} \\ \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+& Listed & No list & Outside & Listed & No list & Outside \\
+\midrule
+Procedure & 0.209 & 0.253 & 0.196 & 0.212 & 0.385 & 0.508 \\
+\quad its formula, verdict ignored & 0.096 & 0.110 & 0.261 & 0.128 & 0.183 & 0.759 \\
+Control-function spline & 0.209 & 0.253 & 0.196 & 0.222 & 0.385 & 0.508 \\
+GMM selection & 0.152 & 0.100 & 0.291 & 0.098 & 0.102 & 0.991 \\
+Sieve & 0.205 & 0.341 & 0.277 & 0.196 & 0.527 & 0.940 \\
+Penalized sieve & 0.326 & 0.394 & 0.278 & 0.209 & 0.536 & 0.825 \\
+Adaptive sieve & 0.248 & 0.310 & 0.302 & 0.179 & 0.452 & 0.856 \\
+Kernel IV & 0.453 & 0.558 & 0.262 & 0.278 & 0.462 & 0.802 \\
+RKHS minimax & 0.161 & 0.148 & 0.213 & 0.182 & 0.359 & 0.644 \\
+Cobb--Douglas 2SLS & 0.630 & 0.810 & 0.415 & 0.247 & 0.747 & 1.024 \\
+Translog 2SLS & 0.433 & 0.582 & 0.338 & 0.194 & 0.639 & 0.980 \\
+True form & 0.067 & 0.020 & -- & 0.069 & 0.021 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

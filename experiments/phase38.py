@@ -26,11 +26,13 @@ Per sample, everything of Phase 37 (`phase37.sample_task`, imported unchanged: P
 rivals, the candidate records, the procedure F with its bootstrap, the lists-only procedure L, the true form for A and B, the
 adaptive sieve), and the computations of `phase37_cfdev.task` (imported unchanged): translog and Cobb-Douglas with the control
 function, the procedure with the templates only, the average over the candidates by BIC, a formula that ignores endogeneity,
-LM2 and the extended control function, a bootstrap of the spline's elasticities; and the J test at the spline
-(`symiv.cfcheck.spline_j`).
+LM2 and the extended control function, a bootstrap of the spline's elasticities; the J test at the spline
+(`symiv.cfcheck.spline_j`); and the bootstraps of the spline with less smoothing of `phase37_splineci.task` (imported
+unchanged; "u1" and "u2", one and two steps more of the grid of spline columns).
 
 The procedure under test, F3: the formula of F if F reports one; otherwise P (the GMM selection, which uses the moments of
-the instruments only) if the J test at the spline rejects at ALPHA_S; otherwise the spline.
+the instruments only) if the J test at the spline rejects at ALPHA_S and P's own J test (its statistic at its selected
+formula against chi-squared with K - p degrees of freedom) does not reject at ALPHA_P; otherwise the spline.
 """
 from __future__ import annotations
 
@@ -41,6 +43,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import phase37 as P37  # noqa: E402  (first: through phase26 it sets the thread variables)
 import phase37_cfdev as DEV  # noqa: E402  (calls phase37.configure(); configure() below replaces that)
+import phase37_splineci as SCI  # noqa: E402
 
 import argparse  # noqa: E402
 import hashlib  # noqa: E402
@@ -53,6 +56,7 @@ from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait  # noq
 from pathlib import Path  # noqa: E402
 
 import numpy as np  # noqa: E402
+from scipy.stats import chi2  # noqa: E402
 
 from symiv import pcf  # noqa: E402
 from symiv.baselines import multi as B  # noqa: E402
@@ -75,6 +79,7 @@ FAILS = ("hfs2", "hfs5", "zdep", "inter")
 INDICES = (0, 1)
 TRIAL_INDEX = P26.TRIAL_INDEX0 + 38
 ALPHA_S = 0.05  # level of the J test at the spline in F3 (DRAFT: settled with the specification)
+ALPHA_P = 0.05  # level of P's own J test in F3 (DRAFT: settled with the specification)
 WITHIN, TIE, INF = P37.WITHIN, P37.TIE, P37.INF
 METRICS = P37.METRICS
 BOOT, BOOT_SEED = 2000, 20261231
@@ -214,7 +219,7 @@ def check_draws(trial: bool) -> None:
 
 
 def extras_task(u: dict, run: dict, formula: dict) -> dict:
-    """`phase37_cfdev.task` on the sample, and the J test at the spline."""
+    """`phase37_cfdev.task` on the sample, the J test at the spline and the spline's intervals with less smoothing."""
     lib = [c["expr"] for c in run["cands"] if "lib" in c["src"]]
     out = DEV.task(u, lib, formula["F"]["found"])
     if "error" in out:
@@ -227,6 +232,11 @@ def extras_task(u: dict, run: dict, formula: dict) -> dict:
             cf = B.fit_control_function(s.X, s.y, crit, seed=work_seed(u))
             r = spline_j(s.X, s.y, cf, pcf.control(s.X, crit), crit)
         out["sj"] = dict(J=r.J, df=r.df, p=r.p, naive=r.naive, naive_p=r.naive_p)
+        ci = SCI.task(u, *out["tuning"])
+        if "error" in ci:
+            out["error"] = ci["error"]
+            return out
+        out["ci"] = {k: ci[k] for k in SCI.VARIANTS}
     except Exception:
         out["error"] = traceback.format_exc()[-3000:]
     return out
@@ -300,16 +310,22 @@ def run_all(workers: int, limit: int | None, trial: bool) -> int:
 NEW = ("T", "T_sel", "tl", "cd", "bma", "naive", "x2")
 
 
-def evaluate(f: dict, a: dict, c: dict, x: dict) -> dict:
+def p_of_P(run: dict) -> float:
+    """P's own J test: its J at the selected formula against chi-squared with K - p degrees of freedom (at least 1)."""
+    s = run["sets"]["P"]
+    return float(chi2.sf(s["J"], max(run["K"] - s["p"], 1)))
+
+
+def evaluate(f: dict, a: dict, c: dict, x: dict, run: dict) -> dict:
     """The row of `phase37.evaluate`, with the estimators of the extras, the check and F3."""
     row = P37.evaluate(f, a, c)
     E = dict(row["E"])
     for w in NEW:
         E[w] = {m: (INF if m == "error" and x[w].get(m) is None else x[w].get(m)) for m in METRICS}
-    p = x["sj"]["p"]
-    fallback = (not f["F"]["reported"]) and p < ALPHA_S
+    p, pj = x["sj"]["p"], p_of_P(run)
+    fallback = (not f["F"]["reported"]) and p < ALPHA_S and pj >= ALPHA_P
     E["F3"] = E["F"] if f["F"]["reported"] else (E["P"] if fallback else E["cf"])
-    row.update(E=E, sj_p=p, sj_naive_p=x["sj"]["naive_p"], lm2_p=x["lm2"]["p"], fallback=fallback, T_reported=x["T_reported"], same=x["same"])
+    row.update(E=E, sj_p=p, sj_naive_p=x["sj"]["naive_p"], pj=pj, lm2_p=x["lm2"]["p"], fallback=fallback, T_reported=x["T_reported"], same=x["same"])
     d = f["d"]
     S = x["S"]
     hit = None if not f["med_defined"] or not np.all(np.isfinite(S["lo"][:d] + S["hi"][:d])) else [bool(lo <= t <= hi) for t, lo, hi in zip(f["truth"][:d], S["lo"][:d], S["hi"][:d])]
@@ -320,7 +336,7 @@ def evaluate(f: dict, a: dict, c: dict, x: dict) -> dict:
 def load(trial: bool) -> list[dict]:
     od = P26.out_dir(trial)
     disk = {n: read_stage(od, n) for n in STAGES}
-    return [evaluate(disk["formula"][key(u)], disk["analysis"][key(u)], disk["candidates"][key(u)], disk["extras"][key(u)]) for u in units(trial)
+    return [evaluate(disk["formula"][key(u)], disk["analysis"][key(u)], disk["candidates"][key(u)], disk["extras"][key(u)], disk["runs"][key(u)]) for u in units(trial)
             if all(key(u) in disk[n] for n in STAGES)]
 
 

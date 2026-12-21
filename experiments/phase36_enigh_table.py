@@ -1,9 +1,11 @@
 """Phase 36 (ENIGH), POST HOC: the tables of the paper on the Engel curves, from the records only; nothing is computed here.
 
-    python experiments/phase36_enigh_table.py     # phase36/enigh/{runs,boot,size}.jsonl -> paper/tables/app_main.tex, supp_app.tex
+    python experiments/phase36_enigh_table.py     # phase36/enigh/{runs,boot,size,distance}.jsonl -> paper/tables/app_main.tex, supp_app.tex
 
-  app_main   the formula of each share, its tests, what is reported, the elasticity and the distance from the spline
-  supp_app   the best textbook form of each share; the half samples with the hold-out; one more member of the household
+  app_main   the formula of each share, its tests, what is reported, the elasticity and the distance from the spline, centred and
+             uncentred, with the standard deviation of the spline (phase36_enigh_distance.py)
+  supp_app   the best textbook form of each share; the half samples with their elasticities and the hold-out; one more member of
+             the household
 """
 from __future__ import annotations
 
@@ -46,7 +48,7 @@ def supplement(runs: dict[str, dict]) -> str:
             r = halves[k, h]
             a, s = r["holdout"], r["selected"]
             ar = [f"{a['ar'][e]:.1f}" + ("" if a["ar"][e] <= a["critical"] else "$^*$") for e in ("formula", "spline")]
-            half.append(f"{name if not i else ''} & {i + 1} & {code(s['expr'])} & {p(s['lof_p'])} & {p(s['J_p'])} & {'formula' if r['reported'] else 'spline'} & {ar[0]} & {ar[1]} \\\\")
+            half.append(f"{name if not i else ''} & {i + 1} & {code(s['expr'])} & {p(s['lof_p'])} & {p(s['J_p'])} & {'formula' if r['reported'] else 'spline'} & {r['est'][4]:.2f} & {r['spline'][4]:.2f} & {ar[0]} & {ar[1]} \\\\")
     critical = {round(r["holdout"]["critical"], 1) for r in halves.values()}
     assert len(critical) == 1
     n = lambda v: f"{v:.2f}".replace("-0.00", "0.00").replace("-", "$-$")  # noqa: E731
@@ -54,8 +56,8 @@ def supplement(runs: dict[str, dict]) -> str:
     return "% Written by experiments/phase36_enigh_table.py\n" + "\n".join([
         table("app-textbook", "The textbook form with the smallest BIC for each budget share, all households. BIC: less that of the selected formula of Table~\\ref{tab:app-main}. Statistics with their degrees of freedom. No textbook form passes either test for any share.",
               f"@{{}}l{code_col}rrrrrr@{{}}", ["Share & Form & Constants & BIC & Lack of fit & $p$ & $J$ & $p$ \\\\"], text),
-        table("app-halves", f"The procedure on each half of the sampling units, and the Anderson--Rubin statistic of its formula and of its spline on the other half. An asterisk marks a statistic above the critical value at 5\\%, {critical.pop()}.",
-              f"@{{}}lr{code_col}rrlrr@{{}}", ["& & & \\multicolumn{2}{c}{$p$-value} & & \\multicolumn{2}{c}{Other half} \\\\", "\\cmidrule(lr){4-5}\\cmidrule(lr){7-8}", "Share & Half & Formula & \\makecell{Lack\\\\of fit} & $J$ & Reported & Formula & Spline \\\\"], half),
+        table("app-halves", f"The procedure on each half of the sampling units: the formula with the smallest BIC, its tests, what is reported, the expenditure elasticity averaged over the interior households by the formula and by the spline, and the Anderson--Rubin statistic of the formula and of the spline on the other half. An asterisk marks a statistic above the critical value at 5\\%, {critical.pop()}.",
+              f"@{{}}lr{code_col}rrlrrrr@{{}}", ["& & & \\multicolumn{2}{c}{$p$-value} & & \\multicolumn{2}{c}{Elasticity} & \\multicolumn{2}{c}{Other half} \\\\", "\\cmidrule(lr){4-5}\\cmidrule(lr){7-8}\\cmidrule(lr){9-10}", "Share & Half & Formula & \\makecell{Lack\\\\of fit} & $J$ & Reported & Formula & Spline & Formula & Spline \\\\"], half),
         table("app-size", "One more member in the household: change of the budget share, in points of the budget, at the median expenditure per head. Formula, with the 95\\% interval of the procedure, and spline. Only the formula for food away from home is reported by the procedure.",
               "@{}lrrrrrrrr@{}", ["& " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{a} to {a + 1} members}}" for a in (2, 3, 4, 5)) + " \\\\", "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}", "Share" + " & Formula & Spline" * 4 + " \\\\"], more)])
 
@@ -72,20 +74,23 @@ def p(v: float) -> str:
 
 def main() -> None:
     runs, boot = read("runs.jsonl"), read("boot.jsonl")
+    dist = {r["share"]: r for r in rows_of("distance.jsonl") if r["kind"] == "distance"}
+    if set(dist) != set(NAMES) or not all(r["same"] and abs(r["centred"] - r["centred_record"]) < 5e-4 for r in dist.values()):
+        raise SystemExit("the distances are incomplete, or do not reproduce the record")
     if set(runs) != set(NAMES) or set(boot) != set(NAMES) or not all(r["same"] for r in boot.values()):
         raise SystemExit("the records are incomplete, or a formula differs between the two files")
     body = []
     for k, name in NAMES.items():
         r, b = runs[k], boot[k]
         s = r["selected"]
-        body.append(f"{name} & {code(s['expr'])} & {p(s['lof_p'])} & {p(s['J_p'])} & {'formula' if r['reported'] else 'spline'} & {b['est'][4]:.2f} [{b['lo'][4]:.2f}, {b['hi'][4]:.2f}] & {r['spline'][4]:.2f} & {b['selected']['points_inner']:.2f} \\\\")
+        body.append(f"{name} & {code(s['expr'])} & {p(s['lof_p'])} & {p(s['J_p'])} & {'formula' if r['reported'] else 'spline'} & {b['est'][4]:.2f} [{b['lo'][4]:.2f}, {b['hi'][4]:.2f}] & {r['spline'][4]:.2f} & {dist[k]['centred']:.2f} & {dist[k]['uncentred']:.2f} & {dist[k]['sd_spline']:.2f} \\\\")
     L = ["% Written by experiments/phase36_enigh_table.py", "\\begin{table}[tbp]", "\\centering\\scriptsize",
          "\\caption{Engel curves on ENIGH 2022, 32{,}007 households: the formula with the smallest BIC for each budget share, the $p$-values of the two tests, and what the procedure reports. $e$: expenditure per head in tens of thousands of pesos; "
          "$h$: household size. Elasticity: the expenditure elasticity averaged over the interior households, with the 95\\% interval of the procedure (199 resamples of the sampling units, the selection repeated); for a share whose formula is rejected it "
-         "describes a formula that is not reported. Distance: root mean square difference between formula and spline over the interior households, centred, in points of the budget. Post hoc.}",
-         "\\label{tab:app-main}", "\\fittable{%", "\\begin{tabular}{@{}l>{\\raggedright\\arraybackslash}p{5.2cm}rrlrrr@{}}", "\\toprule",
-         "& & \\multicolumn{2}{c}{$p$-value} & & \\multicolumn{2}{c}{Elasticity} & \\\\", "\\cmidrule(lr){3-4}\\cmidrule(lr){6-7}",
-         "Share & Formula & \\makecell{Lack\\\\of fit} & $J$ & Reported & Formula & Spline & Distance \\\\", "\\midrule", *body, "\\bottomrule", "\\end{tabular}}", "\\end{table}", ""]
+         "describes a formula that is not reported. Distance: root mean square difference between formula and spline over the interior households, centred at zero and not, and sd: standard deviation of the spline over the interior households, all in points of the budget. Post hoc.}",
+         "\\label{tab:app-main}", "\\fittable{%", "\\begin{tabular}{@{}l>{\\raggedright\\arraybackslash}p{5.2cm}rrlrrrrr@{}}", "\\toprule",
+         "& & \\multicolumn{2}{c}{$p$-value} & & \\multicolumn{2}{c}{Elasticity} & \\multicolumn{2}{c}{Distance} & \\\\", "\\cmidrule(lr){3-4}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}",
+         "Share & Formula & \\makecell{Lack\\\\of fit} & $J$ & Reported & Formula & Spline & Centred & Not & sd \\\\", "\\midrule", *body, "\\bottomrule", "\\end{tabular}}", "\\end{table}", ""]
     out = HERE.parent / "paper" / "tables" / "app_main.tex"
     out.write_text("\n".join(L), encoding="utf-8", newline="\n")
     print(out)

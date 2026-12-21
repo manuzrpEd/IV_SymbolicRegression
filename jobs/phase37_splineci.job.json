@@ -1,0 +1,4 @@
+{"name": "phase37 development: bootstrap intervals of the control-function spline with less smoothing (post hoc)",
+ "done": "experiments/phase37/cfdev/logs/splineci_done.txt",
+ "match": "phase37_splineci",
+ "cmd": "jobs/phase37_splineci_chain.cmd"}

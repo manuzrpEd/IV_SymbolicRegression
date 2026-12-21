@@ -10,6 +10,11 @@
    built on and 0.072 here. Both sets in the same designs (n = 500, 1,000, 2,000, pi = 1; Phase 26's cell "hom" against
    base500, base1000, base2000), by the number of constants of the law; the development records are those of
    experiments/phase36/formula/formula.jsonl, the formula if reported and the spline otherwise, as in Phase 37.
+5. The ranges of the regressors by design: the samples are drawn again (`phase37.draw`, nothing is estimated) and the
+   quantiles of x are taken over every regressor of every sample of a design; also the ratio of the largest to the
+   smallest x within a sample.
+6. The design in which the condition fails (hfs): the median errors of every estimator by group, which the paper had
+   given in its text only.
 The statistics are those of `phase37.py`; the records are read through `phase37.load` and runs.jsonl.
 """
 from __future__ import annotations
@@ -159,6 +164,34 @@ def gap(R):
     return rows, other
 
 
+def ranges() -> list[tuple]:
+    """Per design: samples, the 0.1st, 1st, 50th, 99th and 99.9th percentiles of x over all regressors of all its samples,
+    the largest x, and the median and largest ratio of the largest to the smallest x within a sample."""
+    out = []
+    for c in P.CELLS:
+        xs, ratios = [], []
+        for u in (u for u in P.units(False) if u["cell"] == c):
+            s = P.draw(u)[0]
+            X = np.asarray(s.X, dtype=float).reshape(len(s.y), -1)
+            xs.append(X.ravel())
+            ratios.append(float(X.max() / X.min()))
+        x = np.concatenate(xs)
+        q = np.quantile(x, [0.001, 0.01, 0.5, 0.99, 0.999])
+        out.append((c, len(ratios), *map(float, q), float(x.max()), float(np.median(ratios)), float(np.max(ratios))))
+    return out
+
+
+FAIL_ROWS = (("F", "Procedure"), ("sel", "\\quad its formula, verdict ignored"), ("cf", "Control-function spline"), ("P", "GMM selection"),
+             ("sieve", "Sieve"), ("pen", "Penalized sieve"), ("adaptive", "Adaptive sieve"), ("kiv", "Kernel IV"), ("rkhs", "RKHS minimax"),
+             ("loglin", "Cobb--Douglas 2SLS"), ("translog", "Translog 2SLS"), ("oracle", "True form"))
+
+
+def failing(R) -> list[tuple]:
+    """(key, label, [function error by group A, B, C], [elasticity error by group]) in the cell hfs."""
+    S = {g: P.sub(R, ("hfs",), g) for g in "ABC"}
+    return [(k, lab, [P.med(S[g], k) for g in "ABC"], [P.med(S[g], k, "elast_rms") for g in "ABC"]) for k, lab in FAIL_ROWS]
+
+
 def main() -> None:
     P.configure()
     R = P.load(False)
@@ -193,6 +226,18 @@ def main() -> None:
     for g, name, dl, dn, df, dc, nl, nn, nf, nc in grows:
         L.append(f"| {g} | {name} | {dl}, {dn} | {df:.3f} | {dc:.3f} | {nl}, {nn} | {nf:.3f} | {nc:.3f} |")
     L += ["", "Listed laws in the other two designs where the condition holds: " + "; ".join(f"{c}, procedure {f:.3f}, spline {sp:.3f}" for c, f, sp in other) + "."]
+    L += ["", "## 5. The ranges of the regressors by design", "",
+          "Over every regressor of every sample of the design (the samples drawn again; nothing estimated). Ratio: largest to smallest x within a sample.", "",
+          "| design | samples | 0.1% | 1% | median | 99% | 99.9% | largest | ratio, median | ratio, largest |", "|---|---|---|---|---|---|---|---|---|---|"]
+    rg = ranges()
+    for c, k, q0, q1, q5, q9, q99, mx, rm, rx in rg:
+        L.append(f"| {c} | {k} | {q0:.3g} | {q1:.3g} | {q5:.3g} | {q9:.3g} | {q99:.3g} | {mx:.4g} | {rm:.3g} | {rx:.4g} |")
+    fl = failing(R)
+    L += ["", "## 6. The design in which the condition fails (hfs): median errors", "",
+          "| estimator | function, A | B | C | elasticity, A | B | C |", "|---|---|---|---|---|---|---|"]
+    f3 = lambda v: "--" if not np.isfinite(v) else f"{v:.3f}"  # noqa: E731
+    for k, lab, fe, ee in fl:
+        L.append(f"| {k} | " + " | ".join(f3(v) for v in fe + ee) + " |")
     (HERE / "phase37" / "posthoc.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     T = [r"% Written by experiments/phase37_posthoc.py (post hoc)", r"\begin{table}[tbp]", r"\centering\footnotesize",
          r"\caption{The parts of the ten expectations with 95\% intervals over laws: 2{,}000 draws of the 54 laws with replacement, the samples of a law together. Clears: the whole interval is on the side of the threshold that the part requires. Computed after the results had been read; the expectations themselves are point estimates (Table~\ref{tab:new-expectations}).}",
@@ -213,7 +258,15 @@ def main() -> None:
     for g, name, dl, dn, df, dc, nl, nn, nf, nc in grows:
         gt.append(f"{'Listed' if g == 'A' else 'On no list'} & {dict(all='all').get(name, name.replace('at most 3 constants', '$\\leq 3$').replace('more than 3 constants', '$> 3$'))} & {dl} & {df:.3f} & {dc:.3f} & {nl} & {nf:.3f} & {nc:.3f} \\\\")
     gt += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
-    rt += [""] + gt
+    ft = [r"\begin{table}[tbp]", r"\centering\small",
+          r"\caption{The design in which the control-function condition fails (heteroskedastic first stage): median errors by group of laws. The procedure reports the spline where its tests reject; the second row is the formula it selected, whatever the tests say. Computed after the results had been read.}",
+          r"\label{tab:new-fail}", r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule",
+          r"& \multicolumn{3}{c}{Function error} & \multicolumn{3}{c}{Elasticity error} \\ \cmidrule(lr){2-4} \cmidrule(lr){5-7}",
+          r"& Listed & No list & Outside & Listed & No list & Outside \\", r"\midrule"]
+    for k, lab, fe, ee in fl:
+        ft.append(f"{lab} & " + " & ".join(f3(v) for v in fe + ee) + r" \\")
+    ft += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    rt += [""] + gt + [""] + ft
     (Path(__file__).parents[1] / "paper" / "tables" / "supp_new_posthoc.tex").write_text("\n".join(T + [""] + rt) + "\n", encoding="utf-8")
     print("\n".join(L))
 

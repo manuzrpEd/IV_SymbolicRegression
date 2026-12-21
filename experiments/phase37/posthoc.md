@@ -64,3 +64,33 @@ Median function error of the procedure (the formula if reported, otherwise the s
 | B | all | 9, 108 | 0.066 | 0.156 | 18, 162 | 0.053 | 0.164 |
 
 Listed laws in the other two designs where the condition holds: weak, procedure 0.132, spline 0.188; skew, procedure 0.048, spline 0.115.
+
+## 5. The ranges of the regressors by design
+
+Over every regressor of every sample of the design (the samples drawn again; nothing estimated). Ratio: largest to smallest x within a sample.
+
+| design | samples | 0.1% | 1% | median | 99% | 99.9% | largest | ratio, median | ratio, largest |
+|---|---|---|---|---|---|---|---|---|---|
+| base500 | 162 | 0.0123 | 0.0379 | 0.993 | 26.2 | 79.6 | 356.7 | 8.7e+03 | 7.937e+04 |
+| base1000 | 162 | 0.0127 | 0.0375 | 0.999 | 26.9 | 80.1 | 515 | 1.52e+04 | 1.169e+05 |
+| base2000 | 162 | 0.0125 | 0.0372 | 0.995 | 26.9 | 78.9 | 748.1 | 2.26e+04 | 1.767e+05 |
+| weak | 162 | 0.036 | 0.0817 | 0.999 | 12.2 | 27.9 | 146.9 | 1.51e+03 | 7493 |
+| skew | 162 | 0.0112 | 0.0433 | 0.936 | 26.8 | 101 | 5.232e+04 | 3.03e+04 | 2.413e+07 |
+| hfs | 162 | 0.0355 | 0.0701 | 0.853 | 59.1 | 536 | 2.038e+06 | 5.4e+04 | 4.358e+07 |
+
+## 6. The design in which the condition fails (hfs): median errors
+
+| estimator | function, A | B | C | elasticity, A | B | C |
+|---|---|---|---|---|---|---|
+| F | 0.209 | 0.253 | 0.196 | 0.212 | 0.385 | 0.508 |
+| sel | 0.096 | 0.110 | 0.261 | 0.128 | 0.183 | 0.759 |
+| cf | 0.209 | 0.253 | 0.196 | 0.222 | 0.385 | 0.508 |
+| P | 0.152 | 0.100 | 0.291 | 0.098 | 0.102 | 0.991 |
+| sieve | 0.205 | 0.341 | 0.277 | 0.196 | 0.527 | 0.940 |
+| pen | 0.326 | 0.394 | 0.278 | 0.209 | 0.536 | 0.825 |
+| adaptive | 0.248 | 0.310 | 0.302 | 0.179 | 0.452 | 0.856 |
+| kiv | 0.453 | 0.558 | 0.262 | 0.278 | 0.462 | 0.802 |
+| rkhs | 0.161 | 0.148 | 0.213 | 0.182 | 0.359 | 0.644 |
+| loglin | 0.630 | 0.810 | 0.415 | 0.247 | 0.747 | 1.024 |
+| translog | 0.433 | 0.582 | 0.338 | 0.194 | 0.639 | 0.980 |
+| oracle | 0.067 | 0.020 | -- | 0.069 | 0.021 | -- |

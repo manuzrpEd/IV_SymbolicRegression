@@ -4,12 +4,16 @@
 
 Joins the records of phase37/cfdev/records.jsonl to the rows of `phase37.load` (the errors of every estimator of Phase 37)
 by sample. Describes; tests nothing. The rules of section 4 are candidates for a later evaluation, chosen here on these
-samples: their numbers here are not evidence for them.
+samples: their numbers here are not evidence for them. Section 4 also has rules that fall back on P only where P's own J test
+does not reject (pj: chi-squared with K - p degrees of freedom at the J of P's selected formula, from runs.jsonl). Section 6:
+relative errors of the elasticities at the median point (the truth and the formula's estimates from formula.jsonl, the spline's
+from the records here).
 """
 
 from __future__ import annotations
 
 import numpy as np
+from scipy.stats import chi2
 
 import phase37 as P37
 from phase37_cfdev import OUT, REC, key, read
@@ -28,12 +32,15 @@ NEW = ("T", "T_sel", "tl", "cd", "bma", "naive", "x2")
 def joined() -> list[dict]:
     dev = {key(r): r for r in read(REC) if "error" not in r}
     sj = {key(r): r for r in read(SJ) if "error" not in r}
+    runs = {P37.key(r): r for r in P37.P29.read(P37.OUT_DIR / "runs.jsonl") if "error" not in r}
+    form = {P37.key(r): r for r in P37.P29.read(P37.OUT_DIR / "formula.jsonl") if "error" not in r}
     rows = []
     for r in P37.load(False):
         k = (r["d"], r["law"], r["n"], r["cell"], r["index"])
         if k in dev:
-            q = dev[k]
-            r = dict(r, dev=q, sj=sj.get(k))
+            q, u = dev[k], runs[k]
+            r = dict(r, dev=q, sj=sj.get(k), pj=float(chi2.sf(u["sets"]["P"]["J"], max(u["K"] - u["sets"]["P"]["p"], 1))),
+                     F_est=form[k]["F"]["est"], truth=form[k]["truth"])
             r["E"] = dict(r["E"], **{w: {m: (P37.INF if m == "error" and q[w].get(m) is None else q[w].get(m)) for m in P37.METRICS} for w in NEW})
             rows.append(r)
     return rows
@@ -59,6 +66,23 @@ def rule(r: dict, fallback: str, level: float | None, test: str = "lm2") -> str:
     return "cf"
 
 
+def rule_pj(r: dict, sj_level: float | None, pj_level: float) -> str:
+    """The formula if reported; otherwise P if the J test at the spline rejects at `sj_level` (always if None) and P's own J test
+    does not reject at `pj_level`; otherwise the spline."""
+    if r["reported"]:
+        return "F"
+    if (sj_level is None or (r.get("sj") and r["sj"]["p"] < sj_level)) and r["pj"] >= pj_level:
+        return "P"
+    return "cf"
+
+
+PJ_RULES = [(sl, pl) for sl in (0.05, 0.01, None) for pl in (0.05, 0.01)]
+
+
+def pj_name(sl, pl) -> str:
+    return f"P#sj{'all' if sl is None else f'{sl:g}'}&pj{pl:g}"
+
+
 def with_rules(R: list[dict]) -> list[dict]:
     out = []
     for r in R:
@@ -69,6 +93,8 @@ def with_rules(R: list[dict]) -> list[dict]:
             E[f"{fb}@all"] = E[rule(r, fb, None)]
             for lv in (0.05, 0.01):
                 E[f"{fb}#sj{lv:g}"] = E[rule(r, fb, lv, "sj")] if r.get("sj") else {}
+        for sl, pl in PJ_RULES:
+            E[pj_name(sl, pl)] = E[rule_pj(r, sl, pl)] if (r.get("sj") or sl is None) else {}
         out.append(dict(r, E=E))
     return out
 
@@ -170,10 +196,17 @@ def report() -> None:
           "reported. Median function error and, in brackets, median elasticity error.", "",
           "| rule | A, holds | B, holds | C, holds | A, hfs | B, hfs | C, hfs |", "|---|---:|---:|---:|---:|---:|---:|"]
     sjrules = [(f"{fb}#sj{lv:g}", f"{fb} if spline J p < {lv:g}") for fb in ("P", "x2") for lv in (0.05, 0.01)] if any(r.get("sj") for r in R) else []
-    for e, name in [("F", "procedure (formula or spline)")] + [(f"{fb}@{lv}", f"{fb} if LM2 p < {lv}") for fb in ("P", "x2") for lv in [f"{x:g}" for x in LEVELS] + ["all"]] + sjrules:
+    pjrules = [(pj_name(sl, pl), f"P if {'no formula' if sl is None else f'spline J p < {sl:g}'} and P's J p >= {pl:g}") for sl, pl in PJ_RULES]
+    for e, name in [("F", "procedure (formula or spline)")] + [(f"{fb}@{lv}", f"{fb} if LM2 p < {lv}") for fb in ("P", "x2") for lv in [f"{x:g}" for x in LEVELS] + ["all"]] + sjrules + pjrules:
         e = e.replace("@all", "@all")
         L.append(f"| {name if not name.endswith('< all') else name.replace(' if LM2 p < all', ' whenever no formula')} | " + " | ".join(
             f"{fmt(P37.med(P37.sub(R, cells, g), e))} ({fmt(P37.med(P37.sub(R, cells, g), e, 'elast_rms'))})" for cells in (HOLDS, ("hfs",)) for g in "ABC") + " |")
+    L += ["", "How often each rule with P's J falls back on P (share of all samples of the block), and the share where P's own J test rejects at 5%:", "",
+          "| rule | A, holds | B, holds | C, holds | A, hfs | B, hfs | C, hfs |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for sl, pl in PJ_RULES:
+        L.append(f"| {pj_name(sl, pl)} | " + " | ".join((lambda rs: f"{np.mean([rule_pj(r, sl, pl) == 'P' for r in rs]):.0%}" if rs else "-")(
+            [r for r in P37.sub(R, cells, g) if r.get("sj") or sl is None]) for cells in (HOLDS, ("hfs",)) for g in "ABC") + " |")
+    L.append("| P's J rejects at 5% | " + " | ".join(f"{np.mean([r['pj'] < 0.05 for r in P37.sub(R, cells, g)]):.0%}" for cells in (HOLDS, ("hfs",)) for g in "ABC") + " |")
     L.append("")
 
     # 5 intervals
@@ -192,6 +225,32 @@ def report() -> None:
         rs = [r for r in R if r["cell"] == c]
         lens = [np.mean(np.subtract(r["dev"]["S"]["hi"][: r["d"]], r["dev"]["S"]["lo"][: r["d"]])) for r in rs if np.all(np.isfinite(r["dev"]["S"]["lo"]))]
         L.append(f"| {c} | {cover(rs, spline_hits)} | {fmt(float(np.median(lens)) if lens else float('nan'))} |")
+    L.append("")
+    # 6 relative errors of the elasticities at the median point
+    L += ["## 6. Relative errors of the elasticities at the median point", "",
+          "|estimate - truth| / |truth| for each regressor at the median point (the vector of the medians of the regressors), over the "
+          "samples where the point is defined. Procedure: the formula's estimate where it reports one, the spline's otherwise. Median, "
+          "and in brackets the share within 10%; absolute errors for comparison.", "",
+          "| block | values | procedure, relative | spline, relative | procedure, absolute | spline, absolute |", "|---|---:|---|---|---:|---:|"]
+
+    def rel(rs, which):
+        out = []
+        for r in rs:
+            d = r["d"]
+            if not r["defined"]:
+                continue
+            est = (r["F_est"] if (which == "F" and r["reported"]) else r["dev"]["S"]["est"])[:d]
+            for e, t in zip(est, r["truth"][:d]):
+                if e is not None and np.isfinite(e) and abs(t) > 0:
+                    out.append((abs(e - t) / abs(t), abs(e - t)))
+        return np.array(out).reshape(-1, 2)
+
+    for cells, name in ((HOLDS, "holds"), (("hfs",), "hfs")):
+        for g in "ABC":
+            rs = P37.sub(R, cells, g)
+            a, b = rel(rs, "F"), rel(rs, "cf")
+            L.append(f"| {g}, {name} | {len(a)} | {np.median(a[:, 0]):.3f} ({np.mean(a[:, 0] <= 0.1):.0%}) | {np.median(b[:, 0]):.3f} ({np.mean(b[:, 0] <= 0.1):.0%}) | "
+                     f"{np.median(a[:, 1]):.3f} | {np.median(b[:, 1]):.3f} |")
     L.append("")
     secs = np.array([q["secs"]["total"] for q in dev])
     L += [f"Compute: {secs.sum() / 3600:.1f} worker-hours, median {np.median(secs):.0f} s per sample.", ""]
