@@ -1,0 +1,4 @@
+{"name": "phase38 laws: groups A, B, C with new seeds and group N near the class, drawn once",
+ "done": "experiments/phase38/logs/laws_done.txt",
+ "match": "phase38_laws",
+ "cmd": "jobs/phase38_laws_chain.cmd"}
