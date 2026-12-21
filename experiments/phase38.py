@@ -1,6 +1,8 @@
 """Phase 38: the procedure with a check of its condition, on new laws and on designs in which the condition fails in new ways.
 
-DRAFT: the expectations and their thresholds are not written yet. Nothing of the design has been drawn.
+DRAFT: the levels of F3 (ALPHA_S, ALPHA_P), its fallback (FALLBACK) and the spline's interval scored by E12 (SPLINE_CI) are
+settled with the specification, from the development records of Phase 37 (experiments/phase37/cfdev/). Nothing of the
+design has been drawn.
 
     python experiments/phase38.py --part count      # the design and its seeds; draws nothing
     python experiments/phase38.py --part check      # draws the samples and checks them -> phase38/draws_check.md
@@ -35,9 +37,34 @@ first step, the ranking of the library and the three searches; on the other the 
 selection, the two tests and the bootstrap), with the library forms and the fronts of the first half. Given the first half the
 candidates are a fixed list, as the theory of the paper assumes.
 
-The procedure under test, F3: the formula of F if F reports one; otherwise P (the GMM selection, which uses the moments of
-the instruments only) if the J test at the spline rejects at ALPHA_S and P's own J test (its statistic at its selected
-formula against chi-squared with K - p degrees of freedom) does not reject at ALPHA_P; otherwise the spline.
+Also recorded, and not part of any rule: the check with J two steps up the grid (`sj.u2`), and Hansen's J of the sieve on the
+moments alone (`symiv.cfcheck.moments_j`) with the basis of the first step and with a fixed coarse basis (four columns per
+regressor, no interaction), `sj.moments`.
+
+The procedure under test, F3: the formula of F if F reports one; otherwise FALLBACK (P, the GMM selection, which uses the
+moments of the instruments only; or "bma", the average over the candidates by BIC) if the J test at the spline rejects at
+ALPHA_S and P's own J test (its statistic at its selected formula against chi-squared with K - p degrees of freedom) does not
+reject at ALPHA_P; otherwise the spline. F_bma: the average by BIC where F reports a formula, the spline elsewhere.
+
+Expectations (functions E1 to E14 below; "holds": base, noisy, weak pooled; "fails": hfs2, hfs5, zdep, inter pooled; errors are
+function errors unless said; "closer" means by more than the tie of Phase 37):
+  E1  A, holds: F3 closer than the spline in >= 60%; median F3 <= 0.75 x spline; elasticity <= 0.70 x; in each cell <= 0.90 x.
+  E2  B, holds: closer in >= 45%; median <= 0.85 x; elasticity <= 0.70 x; in each cell <= 1.00 x.
+  E3  C, holds: a formula reported in <= 15%; median F3 <= 1.05 x spline; the fallback in <= 10%.
+  E4  reported formulas within 0.2 of the law: base >= 85%, noisy >= 70%, weak >= 50%.
+  E5  the check rejects at ALPHA_S in <= 10% of the samples of each of base, noisy, weak.
+  E6  the check rejects in >= 70% of the samples of hfs5.
+  E7  A and B, fails: F3 closer than F in >= 2 x as many samples as farther; median F3 <= 0.85 x F; elasticity <= 0.85 x.
+  E8  C, fails: median F3 <= 1.10 x spline.
+  E9  in each of hfs2, hfs5, zdep, inter: a formula of F farther than 0.2 reported in <= 10% of the samples.
+  E10 N in base and noisy, for delta = 0.10 and 0.25 apart: median F3 <= 1.05 x spline; a formula farther than 0.2 reported
+      in <= 15%.
+  E11 the bootstrap of the formula, reported, holds: covers in >= 88% (A) and >= 78% (B).
+  E12 the spline's interval SPLINE_CI where no formula is reported, holds, all groups: covers in >= 85%.
+  E13 the split, base and noisy, A: H's interval covers in >= 85% when H reports; H closer than the spline on the same half
+      in >= 55%.
+  E14 A and B, holds: F3 closer than the translog and than Cobb-Douglas with the control function in >= 2 x as many samples
+      as farther; F_bma closer than F in more samples than farther.
 """
 from __future__ import annotations
 
@@ -65,7 +92,7 @@ from scipy.stats import chi2  # noqa: E402
 
 from symiv import pcf  # noqa: E402
 from symiv.baselines import multi as B  # noqa: E402
-from symiv.cfcheck import spline_j  # noqa: E402
+from symiv.cfcheck import moments_j, spline_j  # noqa: E402
 from symiv.criteria.multi import multi_criterion  # noqa: E402
 from symiv.derived_seeds import all_distinct, derived_seed  # noqa: E402
 from symiv.dgp.designs38 import simulate38  # noqa: E402
@@ -90,6 +117,8 @@ INDICES = (0, 1)
 TRIAL_INDEX = P26.TRIAL_INDEX0 + 38
 ALPHA_S = 0.05  # level of the J test at the spline in F3 (DRAFT: settled with the specification)
 ALPHA_P = 0.05  # level of P's own J test in F3 (DRAFT: settled with the specification)
+FALLBACK = "P"  # what F3 reports when the check rejects: P, or "bma" (DRAFT: settled with the specification)
+SPLINE_CI = "u1"  # the spline's interval scored by E12: "u1" or "u2" (DRAFT: settled with the specification)
 WITHIN, TIE, INF = P37.WITHIN, P37.TIE, P37.INF
 METRICS = P37.METRICS
 BOOT, BOOT_SEED = 2000, 20261231
@@ -253,10 +282,17 @@ def extras_task(u: dict, run: dict, formula: dict) -> dict:
         warnings.filterwarnings("ignore")
         s, _ = draw(u)
         with np.errstate(all="ignore"):
+            X, y = B.as_2d(s.X), np.asarray(s.y, dtype=float)
             crit = multi_criterion(s.Z)
-            cf = B.fit_control_function(s.X, s.y, crit, seed=work_seed(u))
-            r = spline_j(s.X, s.y, cf, pcf.control(s.X, crit), crit)
-        out["sj"] = dict(J=r.J, df=r.df, p=r.p, naive=r.naive, naive_p=r.naive_p)
+            cf = B.fit_control_function(X, y, crit, seed=work_seed(u))
+            ctrl = pcf.control(X, crit)
+            r = spline_j(X, y, cf, ctrl, crit)
+            J2 = SCI.raised(int(cf.info["J"]), 2)
+            r2 = spline_j(X, y, DEV.cf_fixed(X, y, s.Z, J2, int(cf.info["q"])), ctrl, crit)
+            T = np.log(X)
+            mj = {"cv": moments_j(cf.basis(T), y, crit), "coarse": moments_j(B._Basis.fit(T, 4, 0)(T), y, crit)}
+        out["sj"] = dict(J=r.J, df=r.df, p=r.p, naive=r.naive, naive_p=r.naive_p, u2=dict(J_basis=J2, J=r2.J, df=r2.df, p=r2.p),
+                         moments={k: dict(J=v.J, df=v.df, p=v.p, columns=v.columns) for k, v in mj.items()})
         ci = SCI.task(u, *out["tuning"])
         if "error" in ci:
             out["error"] = ci["error"]
@@ -393,6 +429,15 @@ def p_of_P(run: dict) -> float:
     return float(chi2.sf(s["J"], max(run["K"] - s["p"], 1)))
 
 
+_META: dict = {}
+
+
+def law_meta(d: int, name: str) -> dict:
+    if (d, name) not in _META:
+        _META[d, name] = next(l for l in P26.laws(d) if l["name"] == name)
+    return _META[d, name]
+
+
 def evaluate(f: dict, a: dict, c: dict, x: dict, run: dict, h: dict | None = None) -> dict:
     """The row of `phase37.evaluate`, with the estimators of the extras, the check and F3."""
     row = P37.evaluate(f, a, c)
@@ -401,12 +446,19 @@ def evaluate(f: dict, a: dict, c: dict, x: dict, run: dict, h: dict | None = Non
         E[w] = {m: (INF if m == "error" and x[w].get(m) is None else x[w].get(m)) for m in METRICS}
     p, pj = x["sj"]["p"], p_of_P(run)
     fallback = (not f["F"]["reported"]) and p < ALPHA_S and pj >= ALPHA_P
-    E["F3"] = E["F"] if f["F"]["reported"] else (E["P"] if fallback else E["cf"])
+    E["F3"] = E["F"] if f["F"]["reported"] else (E[FALLBACK] if fallback else E["cf"])
+    E["F_bma"] = E["bma"] if f["F"]["reported"] else E["cf"]
     row.update(E=E, sj_p=p, sj_naive_p=x["sj"]["naive_p"], pj=pj, lm2_p=x["lm2"]["p"], fallback=fallback, T_reported=x["T_reported"], same=x["same"])
     d = f["d"]
     S = x["S"]
     hit = None if not f["med_defined"] or not np.all(np.isfinite(S["lo"][:d] + S["hi"][:d])) else [bool(lo <= t <= hi) for t, lo, hi in zip(f["truth"][:d], S["lo"][:d], S["hi"][:d])]
     row["hit_S"] = None if hit is None else dict(med=hit)
+    for v in SCI.VARIANTS:  # the spline's intervals with less smoothing
+        q = x["ci"][v]
+        ok = f["med_defined"] and np.all(np.isfinite(np.array(q["lo"][:d] + q["hi"][:d], dtype=float)))
+        row[f"hit_{v}"] = dict(med=[bool(lo <= t <= hi) for t, lo, hi in zip(f["truth"][:d], q["lo"][:d], q["hi"][:d])]) if ok else None
+    if row["group"] == "N":
+        row["delta"] = law_meta(d, row["law"])["delta"]
     E["H"] = E["H_sel"] = E["cf_half"] = {}
     row["H_reported"], row["hit_H"] = None, None
     if h is not None:
@@ -446,9 +498,147 @@ def law_interval(R, stat, reps: int = BOOT) -> tuple[float, float]:
     return (float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))) if v else (float("nan"), float("nan"))
 
 
-# ------------------------------------------------------------------ the expectations (DRAFT: to be written)
+# ------------------------------------------------------------------ the expectations (DRAFT: thresholds to be settled)
 
-EXPECTATIONS: tuple = ()
+
+def _share(k: int, n: int, frac: float, at_least: bool = True):
+    return None if not n else (k >= frac * n if at_least else k <= frac * n)
+
+
+def _ratio(v, a: str, b: str, most: float, metric: str = "error", what: str = "") -> tuple[str, bool | None]:
+    x, y = med(v, a, metric), med(v, b, metric)
+    n = dict(NAMES)
+    return (f"{what}median {'elasticity ' if metric == 'elast_rms' else ''}error of the {n[a]} {fmt(x)} at most {most:g} x that of the {n[b]} {fmt(y)}",
+            None if not (np.isfinite(x) and np.isfinite(y)) else x <= most * y)
+
+
+def _closer(v, a: str, b: str, frac: float, what: str = "") -> tuple[str, bool | None]:
+    k, _, n = closer(v, a, b)
+    return f"{what}{dict(NAMES)[a]} closer than the {dict(NAMES)[b]} in >= {100 * frac:g}%: {pct(k, n)}", _share(k, n, frac)
+
+
+def _twice(v, a: str, b: str, what: str = "") -> tuple[str, bool | None]:
+    k, m, n = closer(v, a, b)
+    return f"{what}{dict(NAMES)[a]} closer than the {dict(NAMES)[b]} in {k}, farther in {m}: closer >= 2 x farther", (None if not n else k >= 2 * m)
+
+
+def E1(R):
+    """Group A where the condition holds: the procedure with the check against the spline."""
+    v = sub(R, HOLDS, "A")
+    return [_closer(v, "F3", "cf", 0.60), _ratio(v, "F3", "cf", 0.75), _ratio(v, "F3", "cf", 0.70, "elast_rms")] + \
+        [_ratio(sub(R, (c,), "A"), "F3", "cf", 0.90, what=f"{c}: ") for c in HOLDS]
+
+
+def E2(R):
+    """Group B where the condition holds."""
+    v = sub(R, HOLDS, "B")
+    return [_closer(v, "F3", "cf", 0.45), _ratio(v, "F3", "cf", 0.85), _ratio(v, "F3", "cf", 0.70, "elast_rms")] + \
+        [_ratio(sub(R, (c,), "B"), "F3", "cf", 1.00, what=f"{c}: ") for c in HOLDS]
+
+
+def E3(R):
+    """Group C where the condition holds: few formulas, no loss."""
+    v = sub(R, HOLDS, "C")
+    k = sum(r["reported"] for r in v)
+    f = sum(r["fallback"] for r in v)
+    return [(f"formula reported in <= 15%: {pct(k, len(v))}", _share(k, len(v), 0.15, False)), _ratio(v, "F3", "cf", 1.05),
+            (f"fallback in <= 10%: {pct(f, len(v))}", _share(f, len(v), 0.10, False))]
+
+
+WITHIN_SHARE = {"base": 0.85, "noisy": 0.70, "weak": 0.50}
+
+
+def E4(R):
+    """Reported formulas within 0.2 of the law, by cell where the condition holds (groups A, B, C)."""
+    out = []
+    for c, least in WITHIN_SHARE.items():
+        v = [r for r in sub(R, (c,)) if r["reported"]]
+        k = sum(r["E"]["sel"]["error"] <= WITHIN for r in v)
+        out.append((f"{c}: reported formulas within 0.2 in >= {100 * least:g}%: {pct(k, len(v))}", _share(k, len(v), least)))
+    return out
+
+
+def E5(R):
+    """The check where the condition holds: its rejections at ALPHA_S, by cell (all groups)."""
+    out = []
+    for c in HOLDS:
+        v = sub(R, (c,))
+        k = sum(r["sj_p"] < ALPHA_S for r in v)
+        out.append((f"{c}: the check rejects in <= 10%: {pct(k, len(v))}", _share(k, len(v), 0.10, False)))
+    return out
+
+
+def E6(R):
+    """The check where the condition fails strongly (hfs5)."""
+    v = sub(R, ("hfs5",))
+    k = sum(r["sj_p"] < ALPHA_S for r in v)
+    return [(f"hfs5: the check rejects in >= 70%: {pct(k, len(v))}", _share(k, len(v), 0.70))]
+
+
+def E7(R):
+    """Groups A and B where the condition fails: the procedure with the check against the procedure."""
+    v = sub(R, FAILS, "AB")
+    return [_twice(v, "F3", "F"), _ratio(v, "F3", "F", 0.85), _ratio(v, "F3", "F", 0.85, "elast_rms")]
+
+
+def E8(R):
+    """Group C where the condition fails: the cost of the fallback."""
+    return [_ratio(sub(R, FAILS, "C"), "F3", "cf", 1.10)]
+
+
+def E9(R):
+    """Where the condition fails, a formula of the procedure farther than 0.2 is rarely reported, in each cell."""
+    out = []
+    for c in FAILS:
+        v = sub(R, (c,))
+        k = sum(r["reported"] and r["E"]["sel"]["error"] > WITHIN for r in v)
+        out.append((f"{c}: a formula farther than 0.2 reported in <= 10%: {pct(k, len(v))}", _share(k, len(v), 0.10, False)))
+    return out
+
+
+def E10(R):
+    """Laws near the class (base and noisy): no loss against the spline, and few formulas farther than 0.2."""
+    out = []
+    for delta in (0.10, 0.25):
+        v = [r for r in sub(R, ("base", "noisy"), "N") if abs(r.get("delta", -1) - delta) < 1e-9]
+        k = sum(r["reported"] and r["E"]["sel"]["error"] > WITHIN for r in v)
+        out += [_ratio(v, "F3", "cf", 1.05, what=f"delta {delta:g}: "),
+                (f"delta {delta:g}: a formula farther than 0.2 reported in <= 15%: {pct(k, len(v))}", _share(k, len(v), 0.15, False))]
+    return out
+
+
+def E11(R):
+    """Coverage of the bootstrap of the formula where it is reported and the condition holds."""
+    out = []
+    for g, least in (("A", 0.88), ("B", 0.78)):
+        k, n = coverage([r for r in sub(R, HOLDS, g) if r["reported"]], "B")
+        out.append((f"group {g}, reported: intervals that cover in >= {100 * least:g}%: {pct(k, n)}", _share(k, n, least)))
+    return out
+
+
+def E12(R):
+    """Coverage of the spline's interval with less smoothing (SPLINE_CI) where no formula is reported and the condition holds."""
+    k, n = coverage([r for r in sub(R, HOLDS) if not r["reported"]], SPLINE_CI)
+    return [(f"no formula, all groups: the spline's intervals ({SPLINE_CI}) cover in >= 85%: {pct(k, n)}", _share(k, n, 0.85))]
+
+
+def E13(R):
+    """The sample split (base and noisy, group A): coverage when a formula is reported, and the formula against the spline on
+    the same half."""
+    v = sub(R, SPLIT_CELLS, "A")
+    k, n = coverage([r for r in v if r["H_reported"]], "H")
+    return [(f"reported: intervals that cover in >= 85%: {pct(k, n)}", _share(k, n, 0.85)), _closer(v, "H", "cf_half", 0.55)]
+
+
+def E14(R):
+    """Groups A and B where the condition holds: against textbook forms with the control function, and the average by BIC."""
+    v = sub(R, HOLDS, "AB")
+    k, m, n = closer(v, "F_bma", "F")
+    return [_twice(v, "F3", "tl"), _twice(v, "F3", "cd"),
+            (f"{dict(NAMES)['F_bma']} closer than the {dict(NAMES)['F']} in {k}, farther in {m}: closer > farther", None if not n else k > m)]
+
+
+EXPECTATIONS = (E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13, E14)
 
 
 # ------------------------------------------------------------------ the report
@@ -458,7 +648,7 @@ NAMES = (("F3", "procedure with the check"), ("F", "procedure"), ("sel", "its fo
          ("translog", "translog 2SLS"), ("loglin", "Cobb-Douglas 2SLS"), ("tl", "translog, control function"), ("cd", "Cobb-Douglas, control function"),
          ("T", "procedure, templates only"), ("bma", "average by BIC"), ("naive", "formula ignoring endogeneity"), ("x2", "extended control function"),
          ("R2", "distance rule"), ("oracle", "true form, control function"),
-         ("H", "procedure, sample split"), ("cf_half", "spline on half the sample"))
+         ("H", "procedure, sample split"), ("cf_half", "spline on half the sample"), ("F_bma", "procedure, average by BIC where reported"))
 fmt, pct = P37.fmt, P37.pct
 
 
