@@ -451,10 +451,11 @@ def evaluate(f: dict, a: dict, c: dict, x: dict, run: dict, h: dict | None = Non
     row.update(E=E, sj_p=p, sj_naive_p=x["sj"]["naive_p"], pj=pj, lm2_p=x["lm2"]["p"], fallback=fallback, T_reported=x["T_reported"], same=x["same"])
     d = f["d"]
     S = x["S"]
-    hit = None if not f["med_defined"] or not np.all(np.isfinite(S["lo"][:d] + S["hi"][:d])) else [bool(lo <= t <= hi) for t, lo, hi in zip(f["truth"][:d], S["lo"][:d], S["hi"][:d])]
+    hit = None if not f["med_defined"] or not np.all(np.isfinite(np.array(S["lo"][:d] + S["hi"][:d], dtype=float))) else [bool(lo <= t <= hi) for t, lo, hi in zip(f["truth"][:d], S["lo"][:d], S["hi"][:d])]
     row["hit_S"] = None if hit is None else dict(med=hit)
-    for v in SCI.VARIANTS:  # the spline's intervals with less smoothing
+    for v in SCI.VARIANTS:  # the spline with less smoothing: its errors as an estimator, and its intervals
         q = x["ci"][v]
+        E[f"cf_{v}"] = {m: (INF if m == "error" and q["errors"].get(m) is None else q["errors"].get(m)) for m in METRICS}
         ok = f["med_defined"] and np.all(np.isfinite(np.array(q["lo"][:d] + q["hi"][:d], dtype=float)))
         row[f"hit_{v}"] = dict(med=[bool(lo <= t <= hi) for t, lo, hi in zip(f["truth"][:d], q["lo"][:d], q["hi"][:d])]) if ok else None
     if row["group"] == "N":
@@ -648,7 +649,7 @@ NAMES = (("F3", "procedure with the check"), ("F", "procedure"), ("sel", "its fo
          ("translog", "translog 2SLS"), ("loglin", "Cobb-Douglas 2SLS"), ("tl", "translog, control function"), ("cd", "Cobb-Douglas, control function"),
          ("T", "procedure, templates only"), ("bma", "average by BIC"), ("naive", "formula ignoring endogeneity"), ("x2", "extended control function"),
          ("R2", "distance rule"), ("oracle", "true form, control function"),
-         ("H", "procedure, sample split"), ("cf_half", "spline on half the sample"), ("F_bma", "procedure, average by BIC where reported"))
+         ("H", "procedure, sample split"), ("cf_half", "spline on half the sample"), ("F_bma", "procedure, average by BIC where reported"), ("cf_u1", "spline, J one step up"), ("cf_u2", "spline, J two steps up"))
 fmt, pct = P37.fmt, P37.pct
 
 

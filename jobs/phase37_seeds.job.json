@@ -1,0 +1,4 @@
+{"name": "phase37 post hoc: the procedure with the searches run again",
+ "done": "experiments/phase37/seeds/logs/seeds_done.txt",
+ "match": "phase37_seeds",
+ "cmd": "jobs/phase37_seeds_chain.cmd"}
