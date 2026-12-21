@@ -1,7 +1,7 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
-What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 31 pages) and
-a supplement (`supplement.pdf`, 7 pages, numbered with an S), which refer to each other by section, table and
+What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 33 pages) and
+a supplement (`supplement.pdf`, 14 pages, numbered with an S), which refer to each other by section, table and
 result number. The record of the earlier evaluations (`record.pdf`, 72 pages, and `record-supplement.pdf`, 176 pages:
 the working paper of 19 December 2026 with a new title page) is built with them; the paper refers to it as part of the
 replication package in the repository. Read `main.pdf` first: at least the abstract, the statements of the results
@@ -27,16 +27,19 @@ posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6
 **Earlier titles.** The first version, 11 October 2026, posted on SSRN and archived on Zenodo: Symbolic IV: Discovering Structural Equations under Endogeneity. Drafts of 6 to 19 December 2026, in the repository only: Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity
 
 **Supplement.** Supplement to "Symbolic IV: Selecting Economic Functional Forms under Endogeneity"
-(`supplement.pdf`): the laws of the evaluation, the draws of their generator that were rejected, the results for
-each law and three analyses made after the results had been read; and the application in more detail, with the
-textbook forms, the half samples and the effect of household size. The paper cites it by section and table number, so the two files
-belong together; how each platform takes a second file is noted in Section 6.
+(`supplement.pdf`): the laws of the evaluation, the draws of their generator by outcome, how the comparisons are
+tuned, the results for each law, five tables made after the results had been read and development results on the
+same samples; the application in more detail, with the textbook forms, the half samples, the effect of household
+size, the survey weights and a check of the control-function condition; where each number of the paper's summary of
+the earlier evaluations is printed; and the check of the condition on simulated samples. The paper cites it by
+section and table number, so the two files belong together; how each platform takes a second file is noted in
+Section 6.
 
 **Author.** Manuel Sanchez, Independent researcher, manuzrp@gmail.com
 
-**Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
+**Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Applied work takes elasticities from functional forms chosen in advance, and under endogeneity the form cannot be chosen by fit. We propose a procedure that chooses it under a control-function condition. Candidate formulas from a library of economic forms, textbook templates and symbolic-regression searches are estimated by least squares beside a spline in the first-stage residuals and compared by BIC. Two tests then decide whether the selected formula is reported or a nonparametric estimate in its place: one against the control-function spline, and one of the instruments' moment conditions with the estimation of the first stage taken into account. If a true form is in a fixed list of candidates and the control function is correctly specified, the selection is consistent and its elasticities converge at the parametric rate for any number of regressors; the theory does not cover candidates proposed by a search on the same data. In an evaluation specified in public before any sample was drawn, on 54 new laws with one to three regressors, all ten expectations were met. Where the condition holds, 87% of the reported formulas are within 0.2 standard deviations of the law, the errors of the elasticities are a half to a third of the spline's and a fifth to a seventh of a sieve's, and nominal 95% bootstrap intervals that repeat the selection cover in 92% and 85% of cases for listed and unlisted laws. The true form itself is selected in a third of the samples. When the condition fails the tests reject nearly every formula, but the spline then reported is less accurate than an estimator that uses only the moments of the instruments. In Engel curves for Mexican households, examined after the fact, a formula is reported for one budget share of eight.
+Applied work takes elasticities from functional forms chosen in advance, and under endogeneity the form cannot be chosen by fit. We propose a procedure that chooses it under a control-function condition. Candidate formulas from a library of economic forms, textbook templates and symbolic-regression searches are estimated by least squares beside a spline in the first-stage residuals and compared by BIC. Two tests then decide whether the selected formula is reported or a nonparametric estimate in its place: one against the control-function spline, and one of the instruments' moment conditions with the estimation of the first stage taken into account. If a true form is in a fixed list of candidates and the control function is correctly specified, the selection is consistent and its elasticities converge at the parametric rate for any number of regressors; the theory does not cover candidates proposed by a search on the same data. In an evaluation specified in public before any sample was drawn, on 54 new laws with one to three regressors, all ten expectations were met, 17 of their 24 parts by a margin that survives a redraw of the laws. Where the condition holds, 87% of the reported formulas are within 0.2 standard deviations of the law, the errors of the elasticities are a half to a third of those of the spline, which uses the same condition, and a fifth to a seventh of those of a sieve, which does not, and nominal 95% bootstrap intervals that repeat the selection cover in 92% and 85% of cases for listed and unlisted laws and in half of the few cases outside the class. The true form itself is selected in a third of the samples. When the condition fails the tests reject nearly every formula, but the spline then reported is less accurate than an estimator that uses only the moments of the instruments. In Engel curves for Mexican households, examined after the fact, a formula is reported for one budget share of eight, and a check of the condition, added after the evaluation, rejects it for six of the other seven, while the moments of the instruments alone are not rejected.
 
 **Keywords.** functional form; control function; symbolic regression; instrumental variables; model
 selection; elasticities; Engel curves
@@ -116,7 +119,7 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 
 The author, keywords and JEL codes are unchanged. The title is new (Section 1); the title page of the paper gives
 the earlier title next to the date of the first version. The abstract is new: paste the one in Section 1 on every
-platform. The paper is now two files: `paper/main.pdf` has 31 pages and `paper/supplement.pdf` has 7; the record of the
+platform. The paper is now two files: `paper/main.pdf` has 33 pages and `paper/supplement.pdf` has 14; the record of the
 earlier evaluations (`paper/record.pdf`, 72 pages, and `paper/record-supplement.pdf`, 176) is in the repository. The
 tables and results of the supplement carry an S (`REPLICATION.md` section 6.2 has the results of the paper and, for
 the record, the correspondence with the earlier versions; section 6.1 has the tables and figures of all four).

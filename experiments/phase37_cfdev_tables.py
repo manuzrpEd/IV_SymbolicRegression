@@ -139,9 +139,10 @@ def intervals(R: list[dict]) -> str:
     L = [HEAD + r"\begin{table}[tbp]", r"\centering\footnotesize",
          r"\caption{Coverage (\%) of nominal 95\% intervals for the elasticities, one interval for each regressor, on the samples of the "
          r"evaluation (development, computed after its results had been read). Spline: a pairs bootstrap of the first step, 199 resamples "
-         r"of the rows with the instrument basis, the first-stage residuals and the fit recomputed in each and the tuning held; with less "
-         r"smoothing, the number of spline columns per regressor is raised by one or two steps of the grid $\{1, 4, 6, 8, 10, 12\}$. What "
-         r"is reported: the bootstrap of the formula (Section~\ref{sec:cf-steps}) where the procedure reports one, the spline's "
+         r"of the rows with the instrument basis, the first-stage residuals and the fit recomputed in each and the tuning held"
+         + (r"; with less smoothing, the number of spline columns per regressor is raised by one or two steps of the grid "
+            r"$\{1, 4, 6, 8, 10, 12\}$" if have_ci else "") +
+         r". What is reported: the bootstrap of the formula (Section~\ref{sec:cf-steps}) where the procedure reports one, the spline's "
          r"interval otherwise, over all samples.}",
          r"\label{tab:cfdev-intervals}", r"\fittable{%", r"\begin{tabular}{@{}lrrrrrr@{}}"] + head6("")
     for part, title in (("med", "Elasticity at the median point"), ("avg", "Average elasticity over the interior")):
