@@ -218,7 +218,9 @@ def report() -> None:
             rep = [x["F"]["reported"] for x in runs]
             est = np.array([x["F"]["est"][:d] for x in runs], dtype=float)
             err = [x["F"]["errors"]["error"] for x in runs]
-            half = (np.array(r0["B"]["hi"][:d], dtype=float) - np.array(r0["B"]["lo"][:d], dtype=float)) / 2
+            b = r0["B"]
+            half = (np.full(d, np.nan) if b.get("undefined") or b.get("lo") is None or b.get("hi") is None
+                    else (np.array(b["hi"][:d], dtype=float) - np.array(b["lo"][:d], dtype=float)) / 2)
             rows.append(dict(group=r0["group"], d=d, same_form=len(set(forms)) == 1, pairs=sum(a == b for i, a in enumerate(forms) for b in forms[i + 1:]),
                              same_verdict=len(set(rep)) == 1, any_rep=any(rep), sd=np.nanstd(est, axis=0, ddof=1), half=half, err=err,
                              err_range=max(err) - min(err)))

@@ -40,10 +40,12 @@ candidates are a fixed list, as the theory of the paper assumes.
 
 Also recorded, and not part of any rule: the check with J two steps up the grid (`sj.u2`), and Hansen's J of the sieve on the
 moments alone (`symiv.cfcheck.moments_j`) with the basis of the first step and with a fixed coarse basis (four columns per
-regressor, no interaction), `sj.moments`; and "F_mdl" (`mdl_task`), the procedure with a penalty on the structure of the
+regressor, no interaction), `sj.moments`; and "F_mdl" (`refit_task`), the procedure with a penalty on the structure of the
 formula: among the candidates of F, the smallest BIC + 2 log(9 + d) x (nodes of the expression), the BIC plus the length of
 the expression tree in a two-part code over an alphabet of 8 operators, the d regressors and a constant, then the two tests
-of F; the formula if neither rejects, otherwise the spline.
+of F; the formula if neither rejects, otherwise the spline. And "Q" (`refit_task`): the bootstrap of F (that of Phase 37, with
+F's bootstrap seed, so the same resamples) for the elasticities at two more points, the coordinate-wise 25th and 75th
+percentiles of the regressors, and the truth there: the coverage of the formula's intervals away from the median point.
 
 The procedure under test, F3: the formula of F if F reports one; otherwise FALLBACK (P, the GMM selection, which uses the
 moments of the instruments only; or "bma", the average over the candidates by BIC) if the J test at the spline rejects at
@@ -304,7 +306,7 @@ def extras_task(u: dict, run: dict, formula: dict) -> dict:
             out["error"] = ci["error"]
             return out
         out["ci"] = {k: ci[k] for k in SCI.VARIANTS}
-        out["mdl"] = mdl_task(u, lib)
+        out["mdl"], out["quart"] = refit_task(u, lib)
     except Exception:
         out["error"] = traceback.format_exc()[-3000:]
     return out
@@ -315,9 +317,22 @@ def mdl_node(d: int) -> float:
     return 2.0 * float(np.log(9 + d))
 
 
-def mdl_task(u: dict, library: list[str]) -> dict:
-    """F_mdl (module docstring): the candidates of F fitted again (as `phase37_cfdev.task` does), the selection by BIC plus
-    `mdl_node(d)` per node, and the two tests of F at the formula selected."""
+QUARTILES = (0.25, 0.75)
+
+
+def quartile_points(law, kind: str, X: np.ndarray) -> list[dict]:
+    """The points of `phase36_inference.make_points` with the median point replaced by the coordinate-wise quantile q."""
+    base = I.make_points(law, kind, X)
+    out = []
+    for q in QUARTILES:
+        pt = np.quantile(X, q, axis=0)
+        out.append(dict(base, med=pt, med_defined=bool(kind != "level" or float(np.asarray(law(pt[None, :]), dtype=float).reshape(-1)[0]) > base["floor"])))
+    return out
+
+
+def refit_task(u: dict, library: list[str]) -> tuple[dict, dict]:
+    """The candidates of F fitted again (as `phase37_cfdev.task` does). F_mdl (module docstring): the selection by BIC plus
+    `mdl_node(d)` per node and the two tests of F at the formula selected. Q: the bootstrap of F at the quartile points."""
     d = u["d"]
     law, meta = P26.get_law(d, u["law"])
     s, fresh = draw(u)
@@ -333,8 +348,21 @@ def mdl_task(u: dict, library: list[str]) -> dict:
         tt = formula_tests(form, c.theta, s.X, s.y, ctrl, crit, fit.first_step.basis(np.log(X)), BOUND)
         g = Formula(str(form.expr(c.theta)), d)
         errors = {k: v for k, v in P26.clean(multi_errors(g, law.parametric, s.X, fresh.X, meta["kind"])).items() if k in METRICS}
-    return dict(expr=g.expr, same=c.expr == fit.candidate.expr, nodes=int(c.nodes), F_nodes=int(fit.candidate.nodes),
-                p=[float(tt.lof_p), float(tt.J_p)], reported=bool(decide(tt.lof_p, tt.J_p)), errors=errors)
+    mdl = dict(expr=g.expr, same=c.expr == fit.candidate.expr, nodes=int(c.nodes), F_nodes=int(fit.candidate.nodes),
+               p=[float(tt.lof_p), float(tt.J_p)], reported=bool(decide(tt.lof_p, tt.J_p)), errors=errors)
+    Q = quartile_points(law, meta["kind"], X)
+
+    def at_quartiles(gq) -> np.ndarray:
+        return np.concatenate([np.full(d, np.nan) if I.nonpositive(gq, q) else I.functionals(gq, q)[0][:d] for q in Q])
+
+    with np.errstate(all="ignore"):
+        truth = at_quartiles(law)
+        dr = reselection_draws(fit, s.X, s.y, s.Z, at_quartiles, seed=boot_seed(u))
+        lo, hi = dr.interval()
+        est = at_quartiles(fit.selected)
+    num = lambda v: [float(x) if np.isfinite(x) else None for x in v]  # noqa: E731
+    quart = dict(q=list(QUARTILES), defined=[bool(q["med_defined"]) for q in Q], truth=num(truth), est=num(est), lo=num(lo), hi=num(hi))
+    return mdl, quart
 
 
 def split_task(u: dict) -> dict:
@@ -485,6 +513,14 @@ def evaluate(f: dict, a: dict, c: dict, x: dict, run: dict, h: dict | None = Non
     m = x["mdl"]
     E["F_mdl"] = {k: (INF if k == "error" and m["errors"].get(k) is None else m["errors"].get(k)) for k in METRICS} if m["reported"] else E["cf"]
     row["mdl_same"], row["mdl_reported"] = m["same"], m["reported"]
+    q, d0 = x["quart"], f["d"]
+    hits = {}
+    for i, qq in enumerate(q["q"]):
+        s0 = slice(i * d0, (i + 1) * d0)
+        ends = q["lo"][s0] + q["hi"][s0] + q["truth"][s0]
+        if f["F"]["reported"] and q["defined"][i] and all(v is not None for v in ends):
+            hits[f"q{int(100 * qq)}"] = [bool(lo <= t <= hi) for lo, hi, t in zip(q["lo"][s0], q["hi"][s0], q["truth"][s0])]
+    row["hit_Q"] = hits or None
     row.update(E=E, sj_p=p, sj_naive_p=x["sj"]["naive_p"], pj=pj, lm2_p=x["lm2"]["p"], fallback=fallback, T_reported=x["T_reported"], same=x["same"])
     d = f["d"]
     S = x["S"]
@@ -717,6 +753,12 @@ def tables(R) -> list[str]:
         rep, no = [r for r in v if r["reported"]], [r for r in v if not r["reported"]]
         both = [x for r in rep if r.get("hit_B") for x in r["hit_B"]["med"]] + [x for r in no if r.get("hit_S") for x in r["hit_S"]["med"]]
         L.append(f"| {n} | {pct(*coverage(rep, 'B'))} | {pct(*coverage(no, 'S'))} | {pct(sum(both), len(both))} | {pct(*coverage([r for r in v if r['H_reported']], 'H'))} |")
+    L += ["", "## Coverage of the bootstrap of the reported formula: the median point, the average over the interior, the quartile points", "",
+          "| samples of | median point | interior average | 25th percentiles | 75th percentiles |", "|---|---|---|---|---|"]
+    for n, v in Bk:
+        rep = [r for r in v if r["reported"]]
+        qs = [[x for r in rep if r.get("hit_Q") and k in r["hit_Q"] for x in r["hit_Q"][k]] for k in ("q25", "q75")]
+        L.append(f"| {n} | {pct(*coverage(rep, 'B'))} | {pct(*coverage(rep, 'B', 'avg'))} | " + " | ".join(pct(sum(h), len(h)) for h in qs) + " |")
     return L
 
 
