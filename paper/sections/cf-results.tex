@@ -1,0 +1,63 @@
+\section{Results}
+\label{sec:new-results}
+
+All ten expectations are met (Table~\ref{tab:new-expectations}). One of the 972 samples has no estimates: it is from the design in which the control-function condition fails, and at one of its 1{,}000 observations, with $x = 49{,}065$ from the heavy tail of that design, the law overflows in double precision, so that its outcome is infinite. The other 971 samples are complete. Of the expectations it enters only E10, and counted as a failure of the procedure it would leave E10 at 4 of 162 samples, against a limit of 10\%.
+
+\input{tables/new_expectations}
+
+\subsection{The function and its elasticities}
+\label{sec:new-accuracy}
+
+\input{tables/new_main}
+
+Table~\ref{tab:new-main} gives the verdicts and the errors by design. In the five designs in which the control-function condition holds, the procedure reports a formula for 257 of the 270 samples of listed laws and for 201 of the 270 samples of laws on no list. Of the 458 reported formulas, 399 are within 0.2 of the law, and with the 24 reported for laws outside the class, 420 of 482. For listed laws the median error is 0.072 against 0.124 for the spline, and the procedure is closer to the law in 222 samples and farther in 35; for laws on no list it is 0.065 against 0.176, closer in 188 and farther in 13. Where no formula is reported the procedure returns the spline, so that the two errors are equal there.
+
+The reported formula is usually not the true form. The true form is selected in 32\% of the samples of listed laws and 31\% of those on no list, and its share rises with the sample size, for listed laws from 11 of 54 at $n = 500$ to 28 of 54 at $n = 2{,}000$. The other formulas are close to the law over the range of the data but have another expression. The accuracy that the procedure gains does not therefore come from finding the law: it comes from a formula with few constants that is close to it.
+
+\input{tables/new_rivals}
+
+\paragraph{Elasticities.} For elasticities the differences are larger than for the function (Table~\ref{tab:new-rivals}). Over the five designs, the median error of the procedure is 0.040 for listed laws and 0.062 for laws on no list. The spline's is 0.088 and 0.176, the sieve's 0.181 and 0.420, the adaptive sieve's 0.207 and 0.323, and the GMM selection's 0.089 and 0.136. In each group and for each number of regressors the median error of the procedure is below that of each of the eight other estimators, for the function (E6) and for the elasticities. The procedure is closer to the law than the sieve in 267 of 270 samples of listed laws and in all 270 of laws on no list, and closer than the adaptive sieve in 269 and 258. The closest rival is the minimax estimator in a reproducing-kernel space, which is closer than the procedure in 44 of the 270 samples of laws on no list, most of them with three regressors.
+
+\paragraph{What the searches add.} Without the searches, from the library and the templates only, the procedure is as accurate on listed laws (median error 0.066 against 0.072) and much less accurate on laws on no list (0.159 against 0.065). The searches are what makes the procedure useful when the form is not one that economists write down, and on listed laws they cost little.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/new_curve_n.pdf}
+\caption{Median errors over the sample size, in the base design with $\pi = 1$ and $d = 1, 2, 3$ pooled (162 samples for each point and group). Function error: $\mathrm{RMS}(\hat f - f_0)/\mathrm{sd}(f_0)$; elasticity error: root mean square over the interior observations and the regressors. True form: the form of the law with constants estimated as in the procedure. Logarithmic scales.}
+\label{fig:new-n}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/new_curve_d.pdf}
+\caption{Median errors over the number of regressors, in the five designs in which the control-function condition holds (90 samples for each point and group). The laws differ from one $d$ to the next, so a curve shows the effect of $d$ together with that of the laws. Measures as in Figure~\ref{fig:new-n}.}
+\label{fig:new-d}
+\end{figure}
+
+\paragraph{Sample size.} Figure~\ref{fig:new-n} shows the errors as the sample grows from 500 to 2{,}000 observations. For listed laws the median error of the procedure falls from 0.076 to 0.041 and that of its elasticities from 0.050 to 0.029, while the spline's falls from 0.127 to 0.100 and from 0.094 to 0.079. For laws on no list the procedure falls from 0.067 to 0.042, and the spline hardly moves. Of the estimators that use the moments only, the sieve improves most, from 0.322 to 0.183 for listed laws; at $n = 2{,}000$ all of them still have errors several times that of the procedure. The procedure stays above the true form at every size, by a little for listed laws and by a factor of about three for laws on no list.
+
+\paragraph{Number of regressors.} Figure~\ref{fig:new-d} shows the same over one, two and three regressors. For listed laws the procedure keeps its advantage at every $d$: its median error is 0.054, 0.092 and 0.065, the spline's 0.089, 0.165 and 0.123, and the median error of the elasticities stays between 0.033 and 0.044. For laws on no list it holds up to two regressors (0.044 and 0.050, against 0.076 and 0.187) and is mostly lost at three, where a formula is reported in 33 of 90 samples and the median error is 0.203 against 0.247 for the spline. The true form is selected about as often as with one regressor, in 24 of 90 samples, but the other selected formulas fail: the lack-of-fit test rejects the selected formula in 57 of 90 samples, against 2 and 6 of 90 with one and two regressors. The procedure then reports the spline, as it should.
+
+\paragraph{Weaker instruments and other distributions.} With a first-stage $R^2$ of 0.14 the procedure is still closer than the spline (median error 0.132 against 0.188 for listed laws and 0.141 against 0.192 for laws on no list), but fewer of its formulas are close: 31 of the 51 reported for listed laws are within 0.2. With skewed instruments, a saturating first stage and heavy-tailed errors, the results are as good as in the base design (0.048 against 0.115, and 0.053 against 0.175).
+
+\paragraph{Laws outside the class.} For waves, steps and bumps the procedure reports a formula in 24 of 270 samples, 21 of them within 0.2 of the law, and otherwise the spline; its median error is the spline's, 0.134. The error of the elasticities is large for every estimator, 0.50 for the procedure and the spline and between 0.70 and 1.03 for the estimators that do not use the spline. No formula helps here, and the procedure rarely pretends that one does.
+
+\paragraph{Uncertainty over laws.} Each group has 18 laws, and the results vary from law to law (supplement, Table~\ref{tab:new-bylaw}). Drawing the laws with replacement, with the samples of a law together, the ratio of the median error of the procedure to that of the spline is 0.58 for listed laws, with a 95\% interval of 0.36 to 0.80, and 0.37 for laws on no list, with an interval of 0.29 to 0.61. The share of samples in which the procedure is closer than the spline is 0.82 (0.76 to 0.88) and 0.70 (0.55 to 0.82). The first interval contains 0.70, the threshold of E1: that part of E1 is met by the point estimate, not by a margin that would survive another draw of the laws. For laws outside the class the ratio is 1.00 (0.99 to 1.02).
+
+\subsection{Inference}
+\label{sec:new-inference}
+
+\input{tables/new_coverage}
+
+Table~\ref{tab:new-coverage} gives the coverage of the 95\% intervals for the elasticity at the median point of the sample, one interval for each regressor, over the samples with a reported formula. Over the five designs in which the condition holds, the bootstrap that repeats the selection covers in 92\% of 509 intervals for listed laws and in 85\% of 349 for laws on no list. The delta method, which takes the selected form as given, covers in 74\% and 60\%, with intervals half as long or shorter. The difference comes from the samples in which a form other than the true one is selected: there the delta method covers in 67\% and 39\%, and the bootstrap in 90\% and 78\%; when the true form is selected the two cover in 92\% and 99\% (listed laws) and in 84\% and 94\% (laws on no list). Coverage improves with the sample size, to 97\% and 92\% at $n = 2{,}000$, and falls short with weaker instruments, to 84\% and 70\%.
+
+At the true form the two tests have about the right size or less: over the 540 samples of laws in the class, the lack-of-fit test rejects in 14 (2.6\%) and the $J$ test in 17 (3.1\%), at a nominal 5\%.
+
+\subsection{When the control-function condition fails}
+\label{sec:new-fails}
+
+In the design with a heteroskedastic first stage the instruments are valid but the condition fails. The two tests then reject the true form in 52 of 53 samples of listed laws and in 53 of 54 of laws on no list, and the procedure reports a formula in 6 of the 161 samples, 3 of them farther than 0.2 from the law (E10). In this sense the tests do what they are for: they do not let a formula through when the assumption behind it is false.
+
+What is reported instead is the spline, and the spline needs the same condition. Its median error is 0.209 for listed laws and 0.253 for laws on no list, while the GMM selection, which uses only the moments of the instruments, has 0.152 and 0.100 and is closer to the law in 42 of 53 and 43 of 54 samples. For elasticities the difference is larger: 0.212 and 0.385 for the procedure, 0.098 and 0.102 for the GMM selection. The formula that the procedure selects and then rejects is itself closer than the spline (0.096 and 0.110), but the tests reject it, as they reject the true form, because the condition under which both are estimated fails. When the condition is in doubt an estimator that does not need it should be reported, and the procedure does not say which of the two has failed, the form or the condition.
+
+\paragraph{Computation.} A sample took a median of 4.4 minutes on one core for the three searches and the other candidates, and 20 seconds for the selection, the two tests and the bootstrap of 199 resamples.
