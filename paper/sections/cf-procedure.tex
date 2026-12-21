@@ -54,7 +54,7 @@ J = \hat S_A'\Bigl(\sum_i\hat m_i\hat m_i'\Bigr)^{-}\hat S_A, \\
 \end{gathered}
 \label{eq:cf-stats}
 \end{equation}
-with $\hat S_U = \hat U'\hat e$, $\hat S_A = A'\hat u$, $\hat u = y - f_{\hat s}(X;\hat\theta)$, $\tilde G$ the residual of $\hat G$ on $\hat C$ and $\hat q_i$ the summand~\eqref{eq:cf-q} at the estimates ($\hat g_j'$ is the derivative of the fitted control spline). They are compared with the chi-squared distribution with as many degrees of freedom as the rank of the matrix. The constants have the variance estimate
+with $\hat S_U = \hat U'\hat e$, $\hat S_A = A'\hat u$, $\hat u = y - f_{\hat s}(X;\hat\theta)$, $\tilde G$ the residual of $\hat G$ on $\hat C$ and $\hat q_i$ the summand~\eqref{eq:cf-q} at the estimates ($\hat g_j'$ is the derivative of the fitted control spline). They are compared with the chi-squared distribution with as many degrees of freedom as the rank of the matrix. For $J$ this is not $K - p$: the constants are estimated from the regression~\eqref{eq:cf-nls} and not from these moments, so none is lost to them. When a constant of the formula shifts it, as an additive constant does or the $c$ of $\log(c\,g(x))$, the moment of the residual with the constant instrument is zero by the first-order condition of the fit, the correction in $\hat m_i$ removes its variance, and the rank is $K - 1$. The constants have the variance estimate
 \begin{equation}
 \hat V = (\tilde G'\tilde G)^{-1}\Bigl(\sum_i\hat q_i(\tilde G)\hat q_i(\tilde G)'\Bigr)(\tilde G'\tilde G)^{-1},
 \label{eq:cf-var}
