@@ -12,8 +12,9 @@ design has been drawn.
 
 Design. 72 laws (experiments/phase38_laws.py, committed before it ran; experiments/phase38/laws.json): for each d = 1, 2, 3,
 six listed laws (A), six of the class on no list (B), six outside the class (C), drawn by the generator of Phase 37 with new
-seeds and none of its laws; and six near the class (N): each law of A plus a wave in the first regressor of 0.10 or 0.25 of
-its sd. Seven cells at n = 1,000 (`symiv.dgp.designs38`), two seed indices:
+seeds and none of its laws; for d >= 2 the listed laws are drawn in six strata, sum, product, CES, maximum, minimum and a
+template, a template being allowed to have the form of an earlier law (every template has been one); and six near the class
+(N): each law of A plus a wave in the first regressor of 0.10 or 0.25 of its sd. Seven cells at n = 1,000 (`symiv.dgp.designs38`), two seed indices:
 
     base    the base design of Phase 37 (pi = 1, sigma = 0.5)                          condition holds   A B C N
     noisy   the same with sigma = 1.5 (error variance 2.89 against 0.89)                condition holds   A B C N
@@ -39,7 +40,10 @@ candidates are a fixed list, as the theory of the paper assumes.
 
 Also recorded, and not part of any rule: the check with J two steps up the grid (`sj.u2`), and Hansen's J of the sieve on the
 moments alone (`symiv.cfcheck.moments_j`) with the basis of the first step and with a fixed coarse basis (four columns per
-regressor, no interaction), `sj.moments`.
+regressor, no interaction), `sj.moments`; and "F_mdl" (`mdl_task`), the procedure with a penalty on the structure of the
+formula: among the candidates of F, the smallest BIC + 2 log(9 + d) x (nodes of the expression), the BIC plus the length of
+the expression tree in a two-part code over an alphabet of 8 operators, the d regressors and a constant, then the two tests
+of F; the formula if neither rejects, otherwise the spline.
 
 The procedure under test, F3: the formula of F if F reports one; otherwise FALLBACK (P, the GMM selection, which uses the
 moments of the instruments only; or "bma", the average over the candidates by BIC) if the J test at the spline rejects at
@@ -98,9 +102,11 @@ from symiv.derived_seeds import all_distinct, derived_seed  # noqa: E402
 from symiv.dgp.designs38 import simulate38  # noqa: E402
 from symiv.dgp.multi import hashed_seed  # noqa: E402
 from symiv.formula_boot import reselection_draws  # noqa: E402
-from symiv.formula_cf import fit_formula  # noqa: E402
+from symiv.expressions import parametrize  # noqa: E402
+from symiv.formula_cf import BOUND, decide, fit_formula  # noqa: E402
+from symiv.lackfit import formula_tests  # noqa: E402
 from symiv.metrics_multi import multi_errors  # noqa: E402
-from symiv.procedure import canon  # noqa: E402
+from symiv.procedure import Formula, canon  # noqa: E402
 
 P26, P29, I = P37.P26, P37.P29, P37.I
 OUT_DIR = Path(__file__).parent / "phase38"
@@ -298,9 +304,37 @@ def extras_task(u: dict, run: dict, formula: dict) -> dict:
             out["error"] = ci["error"]
             return out
         out["ci"] = {k: ci[k] for k in SCI.VARIANTS}
+        out["mdl"] = mdl_task(u, lib)
     except Exception:
         out["error"] = traceback.format_exc()[-3000:]
     return out
+
+
+def mdl_node(d: int) -> float:
+    """The penalty per node of the expression, in the units of the BIC: twice the log of the size of the alphabet."""
+    return 2.0 * float(np.log(9 + d))
+
+
+def mdl_task(u: dict, library: list[str]) -> dict:
+    """F_mdl (module docstring): the candidates of F fitted again (as `phase37_cfdev.task` does), the selection by BIC plus
+    `mdl_node(d)` per node, and the two tests of F at the formula selected."""
+    d = u["d"]
+    law, meta = P26.get_law(d, u["law"])
+    s, fresh = draw(u)
+    X = B.as_2d(s.X)
+    cache = {c["name"]: c for c in P26.read(cache_file(u)) if "error" not in c}
+    with np.errstate(all="ignore"):
+        fit = fit_formula(s.X, s.y, s.Z, seed=work_seed(u), fronts=[cache[g]["exprs"] for g in P26.SRC_C], library=library)
+        ok = [c for c in fit.candidates if c.theta is not None and np.isfinite(c.bic)]
+        c = min(ok, key=lambda c: (c.bic + mdl_node(d) * c.nodes, c.n_constants, c.nodes))
+        crit = multi_criterion(s.Z)
+        ctrl = pcf.control(s.X, crit)
+        form = parametrize(c.expr, d)
+        tt = formula_tests(form, c.theta, s.X, s.y, ctrl, crit, fit.first_step.basis(np.log(X)), BOUND)
+        g = Formula(str(form.expr(c.theta)), d)
+        errors = {k: v for k, v in P26.clean(multi_errors(g, law.parametric, s.X, fresh.X, meta["kind"])).items() if k in METRICS}
+    return dict(expr=g.expr, same=c.expr == fit.candidate.expr, nodes=int(c.nodes), F_nodes=int(fit.candidate.nodes),
+                p=[float(tt.lof_p), float(tt.J_p)], reported=bool(decide(tt.lof_p, tt.J_p)), errors=errors)
 
 
 def split_task(u: dict) -> dict:
@@ -448,6 +482,9 @@ def evaluate(f: dict, a: dict, c: dict, x: dict, run: dict, h: dict | None = Non
     fallback = (not f["F"]["reported"]) and p < ALPHA_S and pj >= ALPHA_P
     E["F3"] = E["F"] if f["F"]["reported"] else (E[FALLBACK] if fallback else E["cf"])
     E["F_bma"] = E["bma"] if f["F"]["reported"] else E["cf"]
+    m = x["mdl"]
+    E["F_mdl"] = {k: (INF if k == "error" and m["errors"].get(k) is None else m["errors"].get(k)) for k in METRICS} if m["reported"] else E["cf"]
+    row["mdl_same"], row["mdl_reported"] = m["same"], m["reported"]
     row.update(E=E, sj_p=p, sj_naive_p=x["sj"]["naive_p"], pj=pj, lm2_p=x["lm2"]["p"], fallback=fallback, T_reported=x["T_reported"], same=x["same"])
     d = f["d"]
     S = x["S"]
@@ -649,7 +686,8 @@ NAMES = (("F3", "procedure with the check"), ("F", "procedure"), ("sel", "its fo
          ("translog", "translog 2SLS"), ("loglin", "Cobb-Douglas 2SLS"), ("tl", "translog, control function"), ("cd", "Cobb-Douglas, control function"),
          ("T", "procedure, templates only"), ("bma", "average by BIC"), ("naive", "formula ignoring endogeneity"), ("x2", "extended control function"),
          ("R2", "distance rule"), ("oracle", "true form, control function"),
-         ("H", "procedure, sample split"), ("cf_half", "spline on half the sample"), ("F_bma", "procedure, average by BIC where reported"), ("cf_u1", "spline, J one step up"), ("cf_u2", "spline, J two steps up"))
+         ("H", "procedure, sample split"), ("cf_half", "spline on half the sample"), ("F_bma", "procedure, average by BIC where reported"), ("cf_u1", "spline, J one step up"), ("cf_u2", "spline, J two steps up"),
+         ("F_mdl", "procedure, penalty on the structure"))
 fmt, pct = P37.fmt, P37.pct
 
 

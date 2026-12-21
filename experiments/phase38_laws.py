@@ -7,6 +7,17 @@ is drawn and no estimate of a law is computed here.
 Groups A, B and C are drawn by the generator of Phase 37 (`phase37_laws`, imported and not changed) with new seeds, and every
 law of Phase 37 is added to the laws whose forms may not be drawn again: six laws per group and d, as there.
 
+Two changes to group A for d >= 2, both set here through the generator's module variables. In Phase 37 the stratum "max or
+min" drew the minimum each time, and the stratum of the templates was opened to every listed form after 40 draws because
+every template had the form of a law of an earlier phase, so that no Cobb-Douglas, translog or other template law, and no
+maximum, was among its laws. Here the six strata for d >= 2 are: sum; product; CES; maximum; minimum; template (STRATA_D2,
+in place of "max or min" and "any of these"); and, for d >= 2, every earlier law that has the form of a template
+(`symiv.templates_multi`, all but the linear) in the sense of the generator's comparison, `phase26.same_form`, which also
+counts a form that contains the other (a wave in log x with its amplitude at zero is the additive template in logs), is
+taken out of the earlier laws, so that a template may be drawn again, with new constants. For d = 2 this takes 14 of the 36
+earlier laws out: the Cobb-Douglas, CES, additive-log, additive-power, translog and kink laws of earlier phases and eight
+laws of waves and steps in log x. d = 1 is as in Phase 37.
+
 Group N, near the class: for each law a_i of group A, the law
     n_i = a_i + c_i sin(1.5 log x0),
 a wave in the first regressor, which no formula of the class or of the lists has (the searches have no trigonometric
@@ -30,21 +41,33 @@ from pathlib import Path  # noqa: E402
 
 import numpy as np  # noqa: E402
 
+from symiv.templates_multi import templates_for  # noqa: E402
+
 OUT = Path(__file__).parent / "phase38"
 SEEDS = dict(A=20261231, B=20261232, C=20261233)
 DELTA = (0.10, 0.25, 0.10, 0.25, 0.10, 0.25)
 WAVE = "sin(1.5*log(x0))"
 P37_LAWS = Path(__file__).parent / "phase37" / "laws.json"
+STRATA_D2 = (("sum",), ("prod",), ("ces",), ("max",), ("min",), ("template",))
+
+
+def template_forms(d: int) -> list[str]:
+    return [e for k, e in templates_for(d).items() if k != "linear"]
 
 
 def configure() -> None:
     L.OUT = OUT
     L.SEED_A, L.SEED_B, L.SEED_C = SEEDS["A"], SEEDS["B"], SEEDS["C"]
+    L.STRATA = {1: L.STRATA[1], 2: STRATA_D2}
     earlier = L.earlier_laws
 
     def earlier_laws(d: int) -> list[str]:
         p37 = [l["expr"] for l in json.loads(P37_LAWS.read_text(encoding="utf-8"))["laws"][str(d)]]
-        return list(dict.fromkeys(earlier(d) + p37))
+        out = list(dict.fromkeys(earlier(d) + p37))
+        if d >= 2:
+            X, T = L.reference(d), template_forms(d)
+            out = [e for e in out if not any(L.P26.same_form(e, t, d, X) for t in T)]
+        return out
 
     L.earlier_laws = earlier_laws
 
