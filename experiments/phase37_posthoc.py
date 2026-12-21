@@ -6,6 +6,10 @@
    the samples of a law together), and whether the whole interval is on the side of the threshold that the part requires.
 2. Recall: in how many samples the true form is among the candidates, and how often it is selected and reported when it is.
 3. Losses: where the reported formula is farther from the law than the spline, by how much (ratio of the function errors).
+4. The gap with the development samples: the median error of the procedure on listed laws was 0.026 on the samples it was
+   built on and 0.072 here. Both sets in the same designs (n = 500, 1,000, 2,000, pi = 1; Phase 26's cell "hom" against
+   base500, base1000, base2000), by the number of constants of the law; the development records are those of
+   experiments/phase36/formula/formula.jsonl, the formula if reported and the spline otherwise, as in Phase 37.
 The statistics are those of `phase37.py`; the records are read through `phase37.load` and runs.jsonl.
 """
 from __future__ import annotations
@@ -129,6 +133,32 @@ def losses(R):
     return rows
 
 
+def n_constants(laws_file: Path) -> dict:
+    spec = json.loads(laws_file.read_text())["laws"]
+    return {(int(d), l["name"]): P.P26.C.make_law(l["name"], int(d), l["expr"]).parametric.n_constants for d, ls in spec.items() for l in ls}
+
+
+def gap(R):
+    """Rows (label, samples, median error of the procedure, of the spline)."""
+    med = lambda v: float(np.median(v)) if len(v) else float("nan")  # noqa: E731
+    k37 = n_constants(HERE / "phase37" / "laws.json")
+    k26 = n_constants(HERE / "phase26" / "laws.json")
+    dev = [json.loads(x) for x in (HERE / "phase36" / "formula" / "formula.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    dev = [r for r in dev if r["phase"] == 26 and r["cell"] == "hom" and r["n"] in (500, 1000, 2000)]
+    new = P.sub(R, cells=("base500", "base1000", "base2000"))
+    rows = []
+    for g in "AB":
+        for name, few in (("all", None), ("at most 3 constants", True), ("more than 3 constants", False)):
+            if g == "B" and few is not None:
+                continue
+            dv = [r for r in dev if r["group"] == g and (few is None or (k26[r["d"], r["law"]] <= 3) == few)]
+            nw = [r for r in new if r["group"] == g and (few is None or (k37[r["d"], r["law"]] <= 3) == few)]
+            rows.append((g, name, len({(r["d"], r["law"]) for r in dv}), len(dv), med([r["sel"]["error"] if r["reported"] else r["cf"]["error"] for r in dv]),
+                         med([r["cf"]["error"] for r in dv]), len({(r["d"], r["law"]) for r in nw}), len(nw), med(P.err(nw, "F")), med(P.err(nw, "cf"))))
+    other = [(c, P.med(P.sub(R, cells=(c,), group="A"), "F"), P.med(P.sub(R, cells=(c,), group="A"), "cf")) for c in ("weak", "skew")]
+    return rows, other
+
+
 def main() -> None:
     P.configure()
     R = P.load(False)
@@ -154,6 +184,15 @@ def main() -> None:
           "| group | formulas reported | farther than the spline | ratio of errors, median | 90th percentile | largest |", "|---|---|---|---|---|---|"]
     for g, n, k, m, q9, mx in losses(R):
         L.append(f"| {g} | {n} | {k} | {m:.2f} | {q9:.2f} | {mx:.2f} |")
+    L += ["", "## 4. The gap with the development samples", "",
+          "Median function error of the procedure (the formula if reported, otherwise the spline) and of the spline, in the same designs: "
+          "n = 500, 1,000, 2,000 with pi = 1 (development: Phase 26's cell hom, records of experiments/phase36/formula; here: base500, "
+          "base1000, base2000).", "",
+          "| group | laws | development: laws, samples | procedure | spline | evaluation: laws, samples | procedure | spline |", "|---|---|---|---|---|---|---|---|"]
+    grows, other = gap(R)
+    for g, name, dl, dn, df, dc, nl, nn, nf, nc in grows:
+        L.append(f"| {g} | {name} | {dl}, {dn} | {df:.3f} | {dc:.3f} | {nl}, {nn} | {nf:.3f} | {nc:.3f} |")
+    L += ["", "Listed laws in the other two designs where the condition holds: " + "; ".join(f"{c}, procedure {f:.3f}, spline {sp:.3f}" for c, f, sp in other) + "."]
     (HERE / "phase37" / "posthoc.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     T = [r"% Written by experiments/phase37_posthoc.py (post hoc)", r"\begin{table}[tbp]", r"\centering\footnotesize",
          r"\caption{The parts of the ten expectations with 95\% intervals over laws: 2{,}000 draws of the 54 laws with replacement, the samples of a law together. Clears: the whole interval is on the side of the threshold that the part requires. Computed after the results had been read; the expectations themselves are point estimates (Table~\ref{tab:new-expectations}).}",
@@ -166,6 +205,15 @@ def main() -> None:
     for g, d, n, has, sel, rep, _ in rec:
         rt.append(f"{'Listed' if g == 'A' else 'On no list'} & {d} & {n} & {has} & {sel} & {rep} \\\\")
     rt += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    gt = [r"\begin{table}[tbp]", r"\centering\small",
+          r"\caption{The development samples and the evaluation in the same designs ($n = 500$, 1{,}000, 2{,}000, $\pi = 1$): median function error of the procedure (the formula if reported, otherwise the spline) and of the spline, by the number of constants of the law. Development: the samples in these designs among those on which the procedure was built, with the procedure as fixed. Computed after the results had been read.}",
+          r"\label{tab:new-gap}", r"\begin{tabular}{@{}llrrrrrr@{}}", r"\toprule",
+          r"& & \multicolumn{3}{c}{Development} & \multicolumn{3}{c}{Evaluation} \\ \cmidrule(lr){3-5} \cmidrule(lr){6-8}",
+          r"Laws & Constants & Laws & Procedure & Spline & Laws & Procedure & Spline \\", r"\midrule"]
+    for g, name, dl, dn, df, dc, nl, nn, nf, nc in grows:
+        gt.append(f"{'Listed' if g == 'A' else 'On no list'} & {dict(all='all').get(name, name.replace('at most 3 constants', '$\\leq 3$').replace('more than 3 constants', '$> 3$'))} & {dl} & {df:.3f} & {dc:.3f} & {nl} & {nf:.3f} & {nc:.3f} \\\\")
+    gt += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
+    rt += [""] + gt
     (Path(__file__).parents[1] / "paper" / "tables" / "supp_new_posthoc.tex").write_text("\n".join(T + [""] + rt) + "\n", encoding="utf-8")
     print("\n".join(L))
 

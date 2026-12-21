@@ -53,3 +53,20 @@ On no list & 3 & 90 & 26 & 24 & 23 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{table}[tbp]
+\centering\small
+\caption{The development samples and the evaluation in the same designs ($n = 500$, 1{,}000, 2{,}000, $\pi = 1$): median function error of the procedure (the formula if reported, otherwise the spline) and of the spline, by the number of constants of the law. Development: the samples in these designs among those on which the procedure was built, with the procedure as fixed. Computed after the results had been read.}
+\label{tab:new-gap}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Development} & \multicolumn{3}{c}{Evaluation} \\ \cmidrule(lr){3-5} \cmidrule(lr){6-8}
+Laws & Constants & Laws & Procedure & Spline & Laws & Procedure & Spline \\
+\midrule
+Listed & all & 9 & 0.026 & 0.065 & 18 & 0.060 & 0.118 \\
+Listed & $\leq 3$ & 5 & 0.024 & 0.053 & 7 & 0.022 & 0.103 \\
+Listed & $> 3$ & 4 & 0.029 & 0.084 & 11 & 0.090 & 0.124 \\
+On no list & all & 9 & 0.066 & 0.156 & 18 & 0.053 & 0.164 \\
+\bottomrule
+\end{tabular}
+\end{table}

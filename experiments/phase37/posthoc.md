@@ -51,3 +51,16 @@ Written by `experiments/phase37_posthoc.py` on 971 samples, after the results ha
 | A | 257 | 35 | 1.14 | 1.41 | 2.21 |
 | B | 201 | 13 | 1.07 | 1.18 | 1.33 |
 | C | 24 | 15 | 1.14 | 1.59 | 1.88 |
+
+## 4. The gap with the development samples
+
+Median function error of the procedure (the formula if reported, otherwise the spline) and of the spline, in the same designs: n = 500, 1,000, 2,000 with pi = 1 (development: Phase 26's cell hom, records of experiments/phase36/formula; here: base500, base1000, base2000).
+
+| group | laws | development: laws, samples | procedure | spline | evaluation: laws, samples | procedure | spline |
+|---|---|---|---|---|---|---|---|
+| A | all | 9, 108 | 0.026 | 0.065 | 18, 162 | 0.060 | 0.118 |
+| A | at most 3 constants | 5, 60 | 0.024 | 0.053 | 7, 63 | 0.022 | 0.103 |
+| A | more than 3 constants | 4, 48 | 0.029 | 0.084 | 11, 99 | 0.090 | 0.124 |
+| B | all | 9, 108 | 0.066 | 0.156 | 18, 162 | 0.053 | 0.164 |
+
+Listed laws in the other two designs where the condition holds: weak, procedure 0.132, spline 0.188; skew, procedure 0.048, spline 0.115.
