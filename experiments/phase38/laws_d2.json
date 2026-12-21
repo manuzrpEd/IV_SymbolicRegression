@@ -1,0 +1,327 @@
+{
+ "d": 2,
+ "seeds": {
+  "A": 20261231,
+  "B": 20261232,
+  "C": 20261233
+ },
+ "reasons": {
+  "A": {
+   "a regressor does not matter": 1,
+   "form of an earlier law": 2,
+   "affine": 1,
+   "kept": 6,
+   "not finite": 3,
+   "scale": 4
+  },
+  "B": {
+   "kept": 6,
+   "on a list": 5,
+   "form of an earlier law": 1,
+   "generator": {
+    "tried": 1811,
+    "reasons": {
+     "regressors": 1393,
+     "constants": 270,
+     "scale": 99,
+     "not finite": 27,
+     "affine": 2,
+     "kept": 12,
+     "size": 5,
+     "constants not identified": 3
+    }
+   }
+  }
+ },
+ "secs": 2021.8073613643646,
+ "laws": [
+  {
+   "name": "a1",
+   "group": "A",
+   "family": "sum",
+   "form": "sum(sat,sat)",
+   "stratum": "sum",
+   "expr": "0.8*x0/(x0 + 1.82) + 1.2*x1/(x1 + 0.98) + 0.85",
+   "origin": "drawn",
+   "form_error": 0.0,
+   "kind": "level",
+   "nodes": 18,
+   "constants": 5,
+   "sd_ref": 0.41669319117830844,
+   "min_ref": 0.8758636076071814
+  },
+  {
+   "name": "a2",
+   "group": "A",
+   "family": "prod",
+   "form": "prod(sat,slog)",
+   "stratum": "prod",
+   "expr": "1.46*x0*log(x1 + 2.14)/(x0 + 2.55)",
+   "origin": "drawn",
+   "form_error": 0.0,
+   "kind": "log",
+   "nodes": 12,
+   "constants": 3,
+   "sd_ref": 0.6950581316298563,
+   "min_ref": 0.0012896307600223655
+  },
+  {
+   "name": "a3",
+   "group": "A",
+   "family": "ces",
+   "form": "ces(sat,slog)",
+   "stratum": "ces",
+   "expr": "(0.42*x0/(x0 + 2.12) + 1.08*log(x1 + 2.68))**1.81",
+   "origin": "drawn",
+   "form_error": 8.973056483523511e-17,
+   "kind": "level",
+   "nodes": 17,
+   "constants": 5,
+   "sd_ref": 2.122779544521899,
+   "min_ref": 1.1373444803701411
+  },
+  {
+   "name": "a4",
+   "group": "A",
+   "family": "max",
+   "form": "max(lin,slog)",
+   "stratum": "max",
+   "expr": "0.72*Max(x0, 1.15*log(x1 + 1.82) + 0.45) + 0.71",
+   "origin": "drawn",
+   "form_error": 4.5345343104986476e-17,
+   "kind": "level",
+   "nodes": 14,
+   "constants": 5,
+   "sd_ref": 4.343013235103815,
+   "min_ref": 1.5311815212325892
+  },
+  {
+   "name": "a5",
+   "group": "A",
+   "family": "min",
+   "form": "min(exp,log)",
+   "stratum": "min",
+   "expr": "0.84 - 1.11*Max(-1.17*log(x1) - 0.29, -exp(0.05*x0))",
+   "origin": "drawn",
+   "form_error": 1.0632515293291957e-16,
+   "kind": "log",
+   "nodes": 17,
+   "constants": 5,
+   "sd_ref": 1.4055215030720973,
+   "min_ref": -6.40048982296314
+  },
+  {
+   "name": "a6",
+   "group": "A",
+   "family": "template",
+   "form": "template:quadlog",
+   "stratum": "template",
+   "expr": "-0.19*log(x0)**2 + 0.25*log(x0) - 0.35*log(x1)**2 + 0.8*log(x1) + 0.62",
+   "origin": "drawn",
+   "form_error": 9.664246716947453e-17,
+   "kind": "log",
+   "nodes": 22,
+   "constants": 5,
+   "sd_ref": 1.723244152024714,
+   "min_ref": -17.739898232723245
+  },
+  {
+   "name": "b1",
+   "group": "B",
+   "family": "random",
+   "form": null,
+   "expr": "(x0 + x1)**(-0.7) - 8.16616991256765",
+   "drawn": "(((x0) + (x1)) ** ((-0.7))) - (exp(((0.9)) + ((1.2))))",
+   "draw": 320,
+   "contained": {
+    "library": [],
+    "templates": []
+   },
+   "origin": "drawn",
+   "kind": "log",
+   "nodes": 7,
+   "constants": 2,
+   "sd_ref": 0.6936189014826795,
+   "min_ref": -8.148761345321475
+  },
+  {
+   "name": "b2",
+   "group": "B",
+   "family": "random",
+   "form": null,
+   "expr": "(1.5/(x0 + 2.9))**x1",
+   "drawn": "(((1.5)) / (((2.9)) + (x0))) ** (x1)",
+   "draw": 516,
+   "contained": {
+    "library": [],
+    "templates": []
+   },
+   "origin": "drawn",
+   "kind": "log",
+   "nodes": 9,
+   "constants": 2,
+   "sd_ref": 0.3266781149496657,
+   "min_ref": 5.118612574746024e-212
+  },
+  {
+   "name": "b3",
+   "group": "B",
+   "family": "random",
+   "form": null,
+   "expr": "-0.48*x1 + 1.152 - 0.6/x0",
+   "drawn": "(((-0.6)) / (x0)) - ((((2.4)) - (x1)) * (((-0.4)) * ((1.2))))",
+   "draw": 790,
+   "contained": {
+    "library": [],
+    "templates": []
+   },
+   "origin": "drawn",
+   "kind": "log",
+   "nodes": 10,
+   "constants": 3,
+   "sd_ref": 5.727317029274063,
+   "min_ref": -331.64005022666544
+  },
+  {
+   "name": "b4",
+   "group": "B",
+   "family": "random",
+   "form": null,
+   "expr": "x1**(0.18170686619519/x0**0.5)",
+   "drawn": "((x1) ** (exp((-1.6)))) ** (((0.9)) * ((x0) ** ((-0.5))))",
+   "draw": 1611,
+   "contained": {
+    "library": [],
+    "templates": []
+   },
+   "origin": "drawn",
+   "kind": "log",
+   "nodes": 7,
+   "constants": 2,
+   "sd_ref": 0.6241992760098036,
+   "min_ref": 5.1398561919650647e-05
+  },
+  {
+   "name": "b5",
+   "group": "B",
+   "family": "random",
+   "form": null,
+   "expr": "0.5*exp(-1/x1**0.7)/x0",
+   "drawn": "(((0.5)) / (x0)) / (exp((x1) ** ((-0.7))))",
+   "draw": 1766,
+   "contained": {
+    "library": [],
+    "templates": []
+   },
+   "origin": "drawn",
+   "kind": "log",
+   "nodes": 11,
+   "constants": 2,
+   "sd_ref": 1.3057543352808705,
+   "min_ref": 1.603127982641335e-25
+  },
+  {
+   "name": "b6",
+   "group": "B",
+   "family": "random",
+   "form": null,
+   "expr": "6.04964746441295*exp(-1/x0**2.2 - x1)",
+   "drawn": "exp((((1.8)) - (x1)) - ((x0) ** ((-2.2))))",
+   "draw": 1811,
+   "contained": {
+    "library": [],
+    "templates": []
+   },
+   "origin": "drawn",
+   "kind": "log",
+   "nodes": 12,
+   "constants": 2,
+   "sd_ref": 1.2975100453676407,
+   "min_ref": 0.0
+  },
+  {
+   "name": "c1",
+   "group": "C",
+   "family": "wave",
+   "form": null,
+   "expr": "0.8897*(1.172*log(x0) + 1.136*sin(1.958*log(x0) + 3.287) + 0.615*log(x1) + -0.631*sin(1.823*log(x1) + 2.082))",
+   "kind": "log",
+   "raw_sd": 2.247844431934659,
+   "origin": "outside",
+   "nodes": 27,
+   "constants": 8,
+   "sd_ref": 1.9834879152399882,
+   "min_ref": -8.902220524097116
+  },
+  {
+   "name": "c2",
+   "group": "C",
+   "family": "step",
+   "form": null,
+   "expr": "0.7782*(0.967*log(x0) + 0.453*atan(2.818*(log(x0) - 0.350)) + 0.673*log(x1) + 0.539*atan(1.931*(log(x1) - -1.433)))",
+   "kind": "log",
+   "raw_sd": 2.569990879279754,
+   "origin": "outside",
+   "nodes": 27,
+   "constants": 8,
+   "sd_ref": 1.979334030195566,
+   "min_ref": -7.101944084104588
+  },
+  {
+   "name": "c3",
+   "group": "C",
+   "family": "bump",
+   "form": null,
+   "expr": "1.1187*(0.545*log(x0) + 0.693*cos(1.774*log(x0) + 6.230)/(1 + (log(x0) - 0.204)**2) + 0.938*log(x1) + -0.714*cos(1.841*log(x1) + 3.309)/(1 + (log(x1) - -0.572)**2))",
+   "kind": "log",
+   "raw_sd": 1.787834425730921,
+   "origin": "outside",
+   "nodes": 47,
+   "constants": 10,
+   "sd_ref": 1.9748492794639296,
+   "min_ref": -7.674990681410947
+  },
+  {
+   "name": "c4",
+   "group": "C",
+   "family": "xstep",
+   "form": null,
+   "expr": "0.8345*(0.329*log(x0) + 0.623*log(x1) + -1.254*atan(4.323*(log(x0) - 0.940))*atan(3.279*(log(x1) - -0.840)))",
+   "kind": "log",
+   "raw_sd": 2.39654341930992,
+   "origin": "outside",
+   "nodes": 25,
+   "constants": 7,
+   "sd_ref": 1.9854632012602547,
+   "min_ref": -6.094611053069061
+  },
+  {
+   "name": "c5",
+   "group": "C",
+   "family": "iwave",
+   "form": null,
+   "expr": "1.5793*(0.755*(log(x0) + log(x1))/1.4142 + -0.689*sin(1.203*(log(x0) + log(x1))/1.4142 + 4.958))",
+   "kind": "log",
+   "raw_sd": 1.266354180386699,
+   "origin": "outside",
+   "nodes": 22,
+   "constants": 6,
+   "sd_ref": 1.9734446014746374,
+   "min_ref": -7.363639781059605
+  },
+  {
+   "name": "c6",
+   "group": "C",
+   "family": "xstep",
+   "form": null,
+   "expr": "0.6424*(0.918*log(x0) + 0.578*log(x1) + 1.730*atan(2.864*(log(x0) - 0.016))*atan(4.489*(log(x1) - -0.274)))",
+   "kind": "log",
+   "raw_sd": 3.1135454123885693,
+   "origin": "outside",
+   "nodes": 25,
+   "constants": 7,
+   "sd_ref": 2.0104194535094955,
+   "min_ref": -5.632561150855905
+  }
+ ]
+}
