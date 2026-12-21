@@ -1,13 +1,16 @@
 """Phase 38: the procedure with a check of its condition, on new laws and on designs in which the condition fails in new ways.
 
-DRAFT: the spline's interval scored by E12 (SPLINE_CI) is settled with the specification. The levels of F3 and its fallback
-were set from the development records of Phase 37 (experiments/phase37/cfdev/report.md, section 4, on its 971 samples): the
+The levels of F3 and its fallback and the spline's interval scored by E12 (SPLINE_CI) were settled before this file was
+committed as the specification, and nothing of the design had been drawn then. The levels were set from the development records of Phase 37 (experiments/phase37/cfdev/report.md, section 4, on its 971 samples): the
 check rejects in 2-6% of the samples of each design where the condition holds and in 84% under the heteroskedastic first
 stage, so ALPHA_S = 0.05; with P as the fallback, P's own J test as a gate at 0.05 left the median error outside the class
 16% above the spline's there, at 0.25 7%, with most of the gain on listed laws and laws on no list kept (0.160 and 0.207
 against 0.209 and 0.253 for F), so ALPHA_P = 0.25. The average over the candidates by BIC did better as a fallback on those
 samples, but it averages formulas fitted under the condition that the check has just rejected; it is recorded as F3_bma, not
-used by F3. Nothing of the design has been drawn.
+used by F3. SPLINE_CI: on the same samples (experiments/phase37/cfdev/splineci.jsonl, 971), where the condition holds and
+the procedure reports no formula, the spline's bootstrap interval at the median point covered in 59% of the intervals with
+the tuning of cross-validation, 80% one step up the grid of spline columns ("u1") and 88% two steps up ("u2": 100%, 94% and
+85% for groups A, B and C); so SPLINE_CI = "u2".
 
     python experiments/phase38.py --part count      # the design and its seeds; draws nothing
     python experiments/phase38.py --part check      # draws the samples and checks them -> phase38/draws_check.md
@@ -132,7 +135,7 @@ TRIAL_INDEX = P26.TRIAL_INDEX0 + 38
 ALPHA_S = 0.05  # level of the J test at the spline in F3
 ALPHA_P = 0.25  # level of P's own J test in F3: P only if its J test does not reject at 25%
 FALLBACK = "P"  # what F3 reports when the check rejects and P's J test does not: P, the GMM selection on the moments alone
-SPLINE_CI = "u1"  # the spline's interval scored by E12: "u1" or "u2" (DRAFT: settled with the specification)
+SPLINE_CI = "u2"  # the spline's interval scored by E12: two steps up the grid of spline columns (module docstring)
 WITHIN, TIE, INF = P37.WITHIN, P37.TIE, P37.INF
 METRICS = P37.METRICS
 BOOT, BOOT_SEED = 2000, 20261231
@@ -579,7 +582,7 @@ def law_interval(R, stat, reps: int = BOOT) -> tuple[float, float]:
     return (float(np.quantile(v, 0.025)), float(np.quantile(v, 0.975))) if v else (float("nan"), float("nan"))
 
 
-# ------------------------------------------------------------------ the expectations (DRAFT: thresholds to be settled)
+# ------------------------------------------------------------------ the expectations
 
 
 def _share(k: int, n: int, frac: float, at_least: bool = True):
@@ -754,6 +757,14 @@ def tables(R) -> list[str]:
         L += [f"| {n} | " + " | ".join(fmt(med(v, e, metric)) for e, _ in NAMES) + " |" for n, v in Bk]
     L += ["", "## F3 closer / farther than F and than P (function error)", "", "| samples of | than F | than P | than the spline |", "|---|---|---|---|"]
     L += [f"| {n} | " + " | ".join("{} / {}".format(*closer(v, "F3", e)[:2]) for e in ("F", "P", "cf")) + " |" for n, v in Bk]
+    L += ["", "## The sample split (cells base and noisy): H's verdicts, and H closer / farther than the spline on the same half and than F",
+          "", "| samples of | samples | H reports a formula | within 0.2 | than the spline on the half | than F (whole sample) |", "|---|---|---|---|---|---|"]
+    for n, v in Bk:
+        v = [r for r in v if r["cell"] in SPLIT_CELLS and r.get("H_reported") is not None]
+        if v:
+            rep = [r for r in v if r["H_reported"]]
+            L.append(f"| {n} | {len(v)} | {pct(len(rep), len(v))} | {pct(sum((r['E']['H'].get('error') or INF) <= WITHIN for r in rep), len(rep))} | "
+                     + " | ".join("{} / {}".format(*closer(v, "H", e)[:2]) for e in ("cf_half", "F")) + " |")
     L += ["", "## Coverage of nominal 95% intervals for the elasticity at the median point", "",
           "| samples of | bootstrap of the formula, reported | spline's bootstrap, where no formula | either, as reported | sample split, reported |", "|---|---|---|---|---|"]
     for n, v in Bk:
