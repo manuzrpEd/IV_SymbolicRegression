@@ -66,14 +66,20 @@ def rule(r: dict, fallback: str, level: float | None, test: str = "lm2") -> str:
     return "cf"
 
 
-def rule_pj(r: dict, sj_level: float | None, pj_level: float) -> str:
-    """The formula if reported; otherwise P if the J test at the spline rejects at `sj_level` (always if None) and P's own J test
-    does not reject at `pj_level`; otherwise the spline."""
+def rule_pj(r: dict, sj_level: float | None, pj_level: float | None, fallback: str = "P", on_report: str = "F") -> str:
+    """`on_report` (the formula, or "bma") if the procedure reports a formula; otherwise `fallback` (P, or "bma") if the J test at
+    the spline rejects at `sj_level` (always if None) and P's own J test does not reject at `pj_level` (no condition if None);
+    otherwise the spline."""
     if r["reported"]:
-        return "F"
-    if (sj_level is None or (r.get("sj") and r["sj"]["p"] < sj_level)) and r["pj"] >= pj_level:
-        return "P"
+        return on_report
+    if (sj_level is None or (r.get("sj") and r["sj"]["p"] < sj_level)) and (pj_level is None or r["pj"] >= pj_level):
+        return fallback
     return "cf"
+
+
+# rules with the average over the candidates by BIC: (name, sj level, pj level, fallback, on report)
+BMA_RULES = [("F_bma", None, None, "cf", "bma")] + [(f"{rep}#{fb}sj{sl:g}" + ("" if pl is None else f"&pj{pl:g}"), sl, pl, fb, rep)
+                                                    for rep in ("F", "bma") for fb in ("bma",) for sl in (0.05, 0.01) for pl in (None, 0.05, 0.25)]
 
 
 PJ_RULES = [(sl, pl) for sl in (0.05, 0.01, None) for pl in (0.01, 0.05, 0.10, 0.25, 0.50)]
@@ -95,6 +101,8 @@ def with_rules(R: list[dict]) -> list[dict]:
                 E[f"{fb}#sj{lv:g}"] = E[rule(r, fb, lv, "sj")] if r.get("sj") else {}
         for sl, pl in PJ_RULES:
             E[pj_name(sl, pl)] = E[rule_pj(r, sl, pl)] if (r.get("sj") or sl is None) else {}
+        for name, sl, pl, fb, rep in BMA_RULES:
+            E[name] = E[rule_pj(r, sl, pl, fb, rep)] if (r.get("sj") or sl is None) else {}
         out.append(dict(r, E=E))
     return out
 
@@ -223,6 +231,16 @@ def report() -> None:
         c_h, ab_h = [r for r in P37.sub(R, ("hfs",), "C") if r.get("sj") or sl is None], [r for r in P37.sub(R, ("hfs",), "AB") if r.get("sj") or sl is None]
         L.append(f"| {e} | " + " | ".join(far(rs, sl, pl) for rs in blk) + f" | {fmt(P37.med(c_h, e) / P37.med(c_h, 'cf')) if c_h else '-'} | "
                  f"{fmt(P37.med(ab_h, e) / P37.med(ab_h, 'F')) if ab_h else '-'} |")
+    L += ["", "Rules with the average over the candidates by BIC (\"bma\"): F_bma reports the average where the procedure reports a "
+          "formula and the spline elsewhere; \"F#bmasj...\" falls back on the average, \"bma#bmasj...\" also reports the average where the "
+          "procedure reports a formula. Median function error, (elasticity error), and in the last two columns closer/farther than "
+          "the procedure over A and B, where the condition holds and in hfs.", "",
+          "| rule | A, holds | B, holds | C, holds | A, hfs | B, hfs | C, hfs | vs F, AB holds | vs F, AB hfs |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for name, sl, pl, fb, rep in BMA_RULES:
+        blk = [[r for r in P37.sub(R, cells, g) if r.get("sj") or sl is None] for cells in (HOLDS, ("hfs",)) for g in "ABC"]
+        ab = [[r for r in P37.sub(R, cells, "AB") if r.get("sj") or sl is None] for cells in (HOLDS, ("hfs",))]
+        L.append(f"| {name} | " + " | ".join(f"{fmt(P37.med(rs, name))} ({fmt(P37.med(rs, name, 'elast_rms'))})" if rs else "-" for rs in blk) + " | "
+                 + " | ".join("{}/{}".format(*P37.closer(rs, name, "F")[:2]) if rs else "-" for rs in ab) + " |")
     L.append("")
 
     # 5 intervals
