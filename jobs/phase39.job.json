@@ -1,0 +1,4 @@
+{"name": "phase39: the procedure with the check on three public samples of household budgets (36 units)",
+ "done": "experiments/phase39/logs/chain_done.txt",
+ "match": "phase39_chain",
+ "cmd": "jobs/phase39_chain.cmd"}
