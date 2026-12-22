@@ -34,14 +34,19 @@
 # used samples of rules that try the listed forms first, of the strength of the instruments in conventional
 # units and of intervals after the selection, and the one procedure built on the control function on used samples
 # and, post hoc, on the Engel curves of Phase 28 (no search; not specified in advance; not evidence); Phase 37,
-# last, the evaluation of that procedure on 54 new laws and six designs (2,916 new searches on 972 samples), with
+# the evaluation of that procedure on 54 new laws and six designs (2,916 new searches on 972 samples), with
 # the scoring of its ten expectations, the tables and figures of the paper, an analysis after the fact, the results by
 # the signal-to-noise ratio of the law (post hoc), a check of the control-function condition at n = 32,000
 # (development, post hoc; no search) and, where the development records are present, the tables of the development.
+# Phase 38, a second evaluation specified before any of its samples was drawn: the procedure with a check of its
+# condition on 72 new laws and seven designs (792 samples, with their searches), with the scoring of its fourteen
+# expectations; and Phase 39, last, the procedure with the check on three public samples of household budgets,
+# specified before any model was fitted on them (36 units, with their searches), which runs only where its data
+# files are in data/candidates (REPLICATION.md, section 2).
 # Phase 23
 # (an exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 # Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-# and those of Phases 24 and 26 to 37 come last. The steps of Phases 18 to 22, 24 and 26 to 37 were added after those
+# and those of Phases 24 and 26 to 39 come last. The steps of Phases 18 to 22, 24 and 26 to 39 were added after those
 # phases were specified (after they were written, for Phases 32, 33, 35 and 36), and the chain was not executed with them.
 # Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 # To start from scratch, first run:   python replication/clear_results.py --yes      (or --move-to DIR)
@@ -59,7 +64,9 @@
 # about 25.2 for Phase 34 with 3 workers, about 25 minutes for Phase 35 with 2 workers, 7,450 seconds with 2
 # workers and 1,402 with one for the two long steps of its explorations and 5.8 and 4.2 worker-hours for the two
 # long steps of its procedure built on the control function for Phase 36, and about 30.7 hours with 3 workers
-# for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3).
+# for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3), about 55 hours with
+# 3 workers for Phase 38 (about 4 minutes a sample, as measured) and, as an estimate and not a measurement, 2 to 3
+# hours with 3 workers for Phase 39.
 # Phases 3 and 4 can
 # instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
@@ -653,4 +660,38 @@ if [ -f experiments/phase37/cfdev/records.jsonl ] && [ -f experiments/phase37/cf
 else
     log "phase37-cfdev-tables skipped: no development records in experiments/phase37/cfdev"
 fi
-log "phase 37 done; all done"
+log "phase 37 done"
+
+# Phase 38, the procedure with a check of its condition (README, section 11) on 72 new laws and seven designs, 792
+# samples, specified before any of them was drawn (commit aa290ce). It runs searches on every sample, so it needs
+# Julia. The laws are the committed files experiments/phase38/laws*.json: the program that drew them
+# (phase38_laws.py) refuses to overwrite them, so it is not a step here, and clear_results.py lists them with the
+# results, so they are restored from git when laws.json is missing. The run skips the samples whose records are all
+# on disk and reuses the saved searches of a sample that was interrupted; clear_results.py removes
+# experiments/phase38/*.jsonl but not search_cache/, which has to be moved aside for the searches to be made
+# again. About 55 hours with 3 workers on a 4-core laptop, at about 4 minutes a sample as measured. Its records are
+# written to experiments/phase38/; the committed copy has no record of the run, which had not ended when these
+# steps were added.
+[ -f experiments/phase38/laws.json ] || git checkout -- experiments/phase38/laws.json experiments/phase38/laws_d1.json \
+    experiments/phase38/laws_d2.json experiments/phase38/laws_d3.json || log "phase38: restore experiments/phase38/laws*.json"
+step phase38-count              experiments/phase38.py --part count
+step phase38-check              experiments/phase38.py --part check
+step phase38-run                experiments/phase38.py --part run --workers 3
+step phase38-analysis           experiments/phase38.py --part analysis
+log "phase 38 done"
+
+# Phase 39, the procedure with the check on three public samples of household budgets (README, section 11),
+# specified before any model was fitted on them (commit a9d7ea9). It runs searches, so it needs Julia. Its data are
+# not in the repository and fetch_data.py does not download them: REPLICATION.md, section 2, says which files to
+# put in data/candidates/engel95_bck2007, engel_bdp1998 and engel_shiw_bn2015. Where one of the three files is
+# missing the steps are skipped. The run skips the units that have a record. An estimate, not a measurement: 2 to 3
+# hours with 3 workers. Its records are written to experiments/phase39/.
+if [ -f data/candidates/engel95_bck2007/engel95.csv ] && [ -f data/candidates/engel_bdp1998/bdp-data.asc ] \
+    && [ -f data/candidates/engel_shiw_bn2015/bn-data.csv ]; then
+    step phase39-count          experiments/phase39.py --part count
+    step phase39-run            experiments/phase39.py --part run --workers 3
+    step phase39-analysis       experiments/phase39.py --part analysis
+else
+    log "phase 39 skipped: its data files are not in data/candidates"
+fi
+log "phase 39 done; all done"

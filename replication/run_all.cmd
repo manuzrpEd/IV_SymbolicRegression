@@ -34,14 +34,19 @@ rem design of the application (no search; not specified in advance; not a test);
 rem used samples of rules that try the listed forms first, of the strength of the instruments in conventional
 rem units and of intervals after the selection, and the one procedure built on the control function on used samples
 rem and, post hoc, on the Engel curves of Phase 28 (no search; not specified in advance; not evidence); Phase 37,
-rem last, the evaluation of that procedure on 54 new laws and six designs (2,916 new searches on 972 samples), with
+rem the evaluation of that procedure on 54 new laws and six designs (2,916 new searches on 972 samples), with
 rem the scoring of its ten expectations, the tables and figures of the paper, an analysis after the fact, the results by
 rem the signal-to-noise ratio of the law (post hoc), a check of the control-function condition at n = 32,000
 rem (development, post hoc; no search) and, where the development records are present, the tables of the development.
+rem Phase 38, a second evaluation specified before any of its samples was drawn: the procedure with a check of its
+rem condition on 72 new laws and seven designs (792 samples, with their searches), with the scoring of its fourteen
+rem expectations; and Phase 39, last, the procedure with the check on three public samples of household budgets,
+rem specified before any model was fitted on them (36 units, with their searches), which runs only where its data
+rem files are in data\candidates (REPLICATION.md, section 2).
 rem Phase 23
 rem (an exploratory diagnosis) and Phase 25 (development trials on trial seeds) are not steps.
 rem Phases 2 to 17 run in the order of their numbers; the steps of Phases 18 to 22 are in the order of what each reads,
-rem and those of Phases 24 and 26 to 37 come last. The steps of Phases 18 to 22, 24 and 26 to 37 were added after those
+rem and those of Phases 24 and 26 to 39 come last. The steps of Phases 18 to 22, 24 and 26 to 39 were added after those
 rem phases were specified (after they were written, for Phases 32, 33, 35 and 36), and the chain was not executed with them.
 rem Every script skips the runs already in its output file, so the chain is resumable: after an interruption, run it again.
 rem To start from scratch, first run:   python replication\clear_results.py --yes      (or --move-to DIR)
@@ -60,7 +65,9 @@ rem 3 workers, about 8.7 for Phase 31 with 3 workers, 95 seconds for Phase 32, a
 rem about 25.2 for Phase 34 with 3 workers, about 25 minutes for Phase 35 with 2 workers, 7,450 seconds with 2
 rem workers and 1,402 with one for the two long steps of its explorations and 5.8 and 4.2 worker-hours for the two
 rem long steps of its procedure built on the control function for Phase 36, and about 30.7 hours with 3 workers
-rem for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3).
+rem for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3), about 55 hours with
+rem 3 workers for Phase 38 (about 4 minutes a sample, as measured) and, as an estimate and not a measurement, 2 to 3
+rem hours with 3 workers for Phase 39.
 rem Phases 3 and 4 can
 rem instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
@@ -641,4 +648,35 @@ set CFDEV=0
 if exist experiments\phase37\cfdev\records.jsonl if exist experiments\phase37\cfdev\splinej.jsonl set CFDEV=1
 if %CFDEV%==1 %PY% -u experiments\phase37_cfdev_tables.py > %LOGS%\phase37-cfdev-tables.out.log 2> %LOGS%\phase37-cfdev-tables.err.log
 if %CFDEV%==0 echo %date% %time% phase37-cfdev-tables skipped: no development records in experiments\phase37\cfdev >> %LOGS%\run_all.out.log
-echo %date% %time% phase 37 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 37 done >> %LOGS%\run_all.out.log
+
+rem Phase 38, the procedure with a check of its condition (README, section 11) on 72 new laws and seven designs, 792
+rem samples, specified before any of them was drawn (commit aa290ce). It runs searches on every sample, so it needs
+rem Julia. The laws are the committed files experiments\phase38\laws*.json: the program that drew them
+rem (phase38_laws.py) refuses to overwrite them, so it is not a step here, and clear_results.py lists them with the
+rem results, so they are restored from git when laws.json is missing. The run skips the samples whose records are all
+rem on disk and reuses the saved searches of a sample that was interrupted; clear_results.py removes
+rem experiments\phase38\*.jsonl but not search_cache\, which has to be moved aside for the searches to be made
+rem again. About 55 hours with 3 workers on a 4-core laptop, at about 4 minutes a sample as measured. Its records are
+rem written to experiments\phase38\; the committed copy has no record of the run, which had not ended when these
+rem steps were added.
+if not exist experiments\phase38\laws.json git checkout -- experiments/phase38/laws.json experiments/phase38/laws_d1.json experiments/phase38/laws_d2.json experiments/phase38/laws_d3.json
+%PY% -u experiments\phase38.py --part count > %LOGS%\phase38-count.out.log 2> %LOGS%\phase38-count.err.log
+%PY% -u experiments\phase38.py --part check > %LOGS%\phase38-check.out.log 2> %LOGS%\phase38-check.err.log
+%PY% -u experiments\phase38.py --part run --workers 3 >> %LOGS%\phase38-run.out.log 2>> %LOGS%\phase38-run.err.log
+%PY% -u experiments\phase38.py --part analysis > %LOGS%\phase38-analysis.out.log 2> %LOGS%\phase38-analysis.err.log
+echo %date% %time% phase 38 done >> %LOGS%\run_all.out.log
+
+rem Phase 39, the procedure with the check on three public samples of household budgets (README, section 11),
+rem specified before any model was fitted on them (commit a9d7ea9). It runs searches, so it needs Julia. Its data are
+rem not in the repository and fetch_data.py does not download them: REPLICATION.md, section 2, says which files to
+rem put in data\candidates\engel95_bck2007, engel_bdp1998 and engel_shiw_bn2015. Where one of the three files is
+rem missing the steps are skipped. The run skips the units that have a record. An estimate, not a measurement: 2 to 3
+rem hours with 3 workers. Its records are written to experiments\phase39\.
+set P39=0
+if exist data\candidates\engel95_bck2007\engel95.csv if exist data\candidates\engel_bdp1998\bdp-data.asc if exist data\candidates\engel_shiw_bn2015\bn-data.csv set P39=1
+if %P39%==1 %PY% -u experiments\phase39.py --part count > %LOGS%\phase39-count.out.log 2> %LOGS%\phase39-count.err.log
+if %P39%==1 %PY% -u experiments\phase39.py --part run --workers 3 >> %LOGS%\phase39-run.out.log 2>> %LOGS%\phase39-run.err.log
+if %P39%==1 %PY% -u experiments\phase39.py --part analysis > %LOGS%\phase39-analysis.out.log 2> %LOGS%\phase39-analysis.err.log
+if %P39%==0 echo %date% %time% phase 39 skipped: its data files are not in data\candidates >> %LOGS%\run_all.out.log
+echo %date% %time% phase 39 done; all done >> %LOGS%\run_all.out.log
