@@ -1,0 +1,839 @@
+2026-12-21 20:06:09  792 samples to do, 3 workers
+[1/792] d=1 a1 base index=0 reported sj p=0.357  1.19660083256044*log(x0) + 0.334975623769825  736s elapsed, about 161.8 h left
+[2/792] d=1 a3 base index=0 reported sj p=0.73  log(x0)*log(x0**0.975828533829148 + 0.760087603568  882s elapsed, about 96.8 h left
+[3/792] d=1 a2 base index=0 reported sj p=0.0768  1.69396112975672*(x0 + x0**2.21832543300836)**0.18  1159s elapsed, about 84.6 h left
+[4/792] d=1 a4 base index=0 reported sj p=0.195  log(x0/(x0 + 1.21917401849935)**0.800698573280708)  1279s elapsed, about 70.0 h left
+[5/792] d=1 a5 base index=0 reported sj p=0.697  0.797159059653044*0.780454481712929**x0*x0  1481s elapsed, about 64.7 h left
+[6/792] d=1 a6 base index=0 reported sj p=0.352  (0.69859966127081*x0 + 1.75411481572858)**0.925493  1885s elapsed, about 68.6 h left
+[7/792] d=1 b1 base index=0 first step sj p=0.158  (0.524197232309155 + 0.580243808745539*exp(-x0))**  2089s elapsed, about 65.1 h left
+[8/792] d=1 b2 base index=0 reported sj p=0.72  exp(x0 - x0**1.60102350981538)  2414s elapsed, about 65.7 h left
+[9/792] d=1 b3 base index=0 first step sj p=0.914  8.93448119208379*log(0.365923534952392 + exp(-1.54  2501s elapsed, about 60.4 h left
+[10/792] d=1 b5 base index=0 reported sj p=0.842  -0.284926652225057 - 1.77541268886681/(x0 + exp(x0  2870s elapsed, about 62.4 h left
+[11/792] d=1 b6 base index=0 reported sj p=0.175  Max(0.0174949856077996*x0, exp((0.994304024706258   3058s elapsed, about 60.3 h left
+[12/792] d=1 b4 base index=0 reported sj p=0.591  (x0**(-1.48674214148711) + x0)**0.401297930237777  3225s elapsed, about 58.2 h left
+[13/792] d=1 c1 base index=0 first step sj p=0.108  2.35257455604826*Max((log(x0) + 1.71651897868269)/  3471s elapsed, about 57.8 h left
+[14/792] d=1 c2 base index=0 first step sj p=0.211  1.85340903936536*log(x0*Max(0.517222620508903, 3.7  3779s elapsed, about 58.3 h left
+[15/792] d=1 c3 base index=0 first step sj p=0.426  1.74421077865417*log(x0) + Max(-0.716570762434954,  3865s elapsed, about 55.6 h left
+[16/792] d=1 c4 base index=0 first step sj p=0.784  Max(3.80659582169649 - Max(2.29945669485802/x0, x0  4111s elapsed, about 55.4 h left
+[17/792] d=1 c5 base index=0 first step sj p=0.203  log(x0) + 0.901096631753307 - 1.48359415098757/(2.  4344s elapsed, about 55.0 h left
+[18/792] d=1 c6 base index=0 first step sj p=0.695  log(Max(x0**1.85959986531151, x0/(x0 + 0.080910969  4509s elapsed, about 53.9 h left
+[19/792] d=1 n1 base index=0 reported sj p=0.344  -x0**0.148809373640528/(x0 + x0**x0) + log(x0) + 0  4655s elapsed, about 52.6 h left
+[20/792] d=1 n2 base index=0 first step sj p=0.0468  Max((Max(-x0 - 0.661679980504592, log(x0)) + 1.840  5124s elapsed, about 54.9 h left
+[21/792] d=1 n4 base index=0 first step sj p=0.0541  (log(x0) - 0.964554307615079)/(x0*log(x0) + 1.5780  5270s elapsed, about 53.7 h left
+[22/792] d=1 n3 base index=0 first step sj p=0.688  log(x0)*log(Max(x0, 0.731965877176738*x0 - Max(-2.  5375s elapsed, about 52.3 h left
+[23/792] d=1 n5 base index=0 reported sj p=0.852  0.858902753946196*x0/1.28611680807411**x0  5764s elapsed, about 53.5 h left
+[24/792] d=1 n6 base index=0 first step sj p=0.692  Max(0.550897879310591*x0, 2.11887293103114*log(x0)  6074s elapsed, about 54.0 h left
+[25/792] d=2 a1 base index=0 reported sj p=0.389  1.37039694557675*x1/(x1 + 0.548132775688264) + 0.1  6403s elapsed, about 54.6 h left
+[26/792] d=2 a2 base index=0 reported sj p=0.643  1.36961323906046*x0*log(x1 + 2.04440215264144)/(x0  6859s elapsed, about 56.1 h left
+[27/792] d=2 a3 base index=0 first step sj p=0.000301  (0.447384416322431*x0/(x0 + 1.98509068021016) + 1.  7234s elapsed, about 56.9 h left
+[28/792] d=2 a4 base index=0 reported sj p=0.517  0.719334473311944*Max(x0, 3.65533380485367*x1/(x1   7290s elapsed, about 55.3 h left
+[29/792] d=2 a5 base index=0 reported sj p=0.488  1.14795435745033 - Max(-0.109477373875049*x0 - 0.7  7727s elapsed, about 56.5 h left
+[30/792] d=2 b1 base index=0 reported sj p=0.457  0.881749379423935/(x1 + exp(x0) - 1.01294303382229  7770s elapsed, about 54.8 h left
+[31/792] d=2 a6 base index=0 reported sj p=0.804  -0.183524400574565*log(x0)**2 + 0.289991101523044*  7807s elapsed, about 53.2 h left
+[32/792] d=2 b3 base index=0 first step sj p=0.196  -0.475991619551609*x1 + 1.17220884768634 - 0.60753  8333s elapsed, about 55.0 h left
+[33/792] d=2 b2 base index=0 reported sj p=0.536  1.19328004252829*exp(-0.0983960794564526*x0 - x1)  8538s elapsed, about 54.5 h left
+[34/792] d=2 b4 base index=0 first step sj p=0.0585  0.914466855879031 + log((x1 + 0.424178039981277)**  8682s elapsed, about 53.8 h left
+[35/792] d=2 b5 base index=0 reported sj p=0.649  0.500427674567592*exp(-1/x1**0.71654513130576)/x0  8917s elapsed, about 53.6 h left
+[36/792] d=2 b6 base index=0 reported sj p=0.723  6.11592372040814*exp(-1/x0**2.34365960956484)*exp(  9271s elapsed, about 54.1 h left
+[37/792] d=2 c1 base index=0 first step sj p=0.825  (-2.45234031957551*x0*exp(-x0) + 1.25486040522909)  9417s elapsed, about 53.4 h left
+[38/792] d=2 c2 base index=0 first step sj p=0.442  1.35263539800998*x1*exp(-x1) + log(x0*x1**0.773222  9670s elapsed, about 53.3 h left
+[39/792] d=2 c3 base index=0 first step sj p=0.121  log(x1*Max(0.408242668466782*x0, x0/Max(0.54421721  9954s elapsed, about 53.4 h left
+[40/792] d=2 c4 base index=0 first step sj p=0.548  Max(-3.53636080961603/x0, 1.30367402073702 - Max(x  9994s elapsed, about 52.2 h left
+[41/792] d=2 c5 base index=0 first step sj p=0.78  0.074378021202466*x0 + 1.40500788723993 + 0.719758  10183s elapsed, about 51.8 h left
+[42/792] d=2 n1 base index=0 reported sj p=0.958  2.05074632807907*x1**0.137416926037464*Max(0.49734  10470s elapsed, about 51.9 h left
+[43/792] d=2 c6 base index=0 first step sj p=0.431  log(Max(-0.251308067740124, (x0 - 0.75314720330396  10477s elapsed, about 50.7 h left
+[44/792] d=2 n2 base index=0 first step sj p=0.192  0.000123798554923645*exp(9.48104035954931*x1**0.02  10775s elapsed, about 50.9 h left
+[45/792] d=2 n4 base index=0 first step sj p=0.418  Max(1.11047828898731, 0.713971477711265*x0, 2.8523  11179s elapsed, about 51.5 h left
+[46/792] d=2 n3 base index=0 first step sj p=0.925  (4.5244757179541*x1 + 4.06249495480869)**0.5070987  46059s elapsed, about 207.5 h left
+[47/792] d=2 n5 base index=0 first step sj p=0.411  1.86445545528474 - 0.189670955073976*Max(-x0**0.68  46169s elapsed, about 203.3 h left
+[48/792] d=2 n6 base index=0 first step sj p=0.112  -0.184136460489911*log(x0)**2 + 0.365715230686634*  46395s elapsed, about 199.8 h left
+[49/792] d=3 a1 base index=0 reported sj p=0.366  (0.878094839205648*x0**0.7300090859853 + 0.3213771  46894s elapsed, about 197.5 h left
+[50/792] d=3 a2 base index=0 reported sj p=0.562  2.49477930967903*x2*log(x0 + 2.40034865306464)*log  46943s elapsed, about 193.5 h left
+[51/792] d=3 a3 base index=0 reported sj p=0.506  ((0.27228184257149**x1*exp(-x0) + 0.10834117573296  47283s elapsed, about 190.8 h left
+[52/792] d=3 a5 base index=0 reported sj p=0.422  0.817456213006452 - 0.252461125137502*Max(0.269246  47520s elapsed, about 187.8 h left
+[53/792] d=3 a4 base index=0 reported sj p=0.296  Max(exp(-0.100840538299245/x2), 0.592534445071089*  47548s elapsed, about 184.2 h left
+[54/792] d=3 a6 base index=0 reported sj p=0.858  ((3*x0 + x2)*(x1 + 0.0453132847449377))**0.1718369  47822s elapsed, about 181.5 h left
+[55/792] d=3 b2 base index=0 reported sj p=0.266  (-0.409539463835438*x0 - 0.416325878724202*x1)/(x2  47917s elapsed, about 178.4 h left
+[56/792] d=3 b1 base index=0 reported sj p=0.207  (0.388450585806771*Max(x1, x0 - x0**x1) + 1.038600  48050s elapsed, about 175.4 h left
+[57/792] d=3 b4 base index=0 first step sj p=0.848  (0.586290084374608 - x1)/(x0 + x2**2)  48279s elapsed, about 172.9 h left
+[58/792] d=3 b3 base index=0 reported sj p=0.816  0.539310744007717*x2*exp(-0.680472534758107*x1)/x0  48284s elapsed, about 169.7 h left
+[59/792] d=3 b5 base index=0 reported sj p=0.2  0.91071213894834**x1/(x1**x1 - 0.30469780841509)  48671s elapsed, about 168.0 h left
+[60/792] d=3 b6 base index=0 reported sj p=0.772  x2/(x0 + 0.48736907409795*x1 + 0.316631765586792)  48677s elapsed, about 165.0 h left
+[61/792] d=3 c1 base index=0 first step sj p=0.732  9.9999999994908*x0**0.0783926971909694 + 0.2325748  48768s elapsed, about 162.3 h left
+[62/792] d=3 c2 base index=0 first step sj p=0.927  2.86797017290487*x0/(x0 + 1.12160390879643) + 4.55  49102s elapsed, about 160.6 h left
+[63/792] d=3 c4 base index=0 first step sj p=0.989  9.99999999999998*x2**0.0566880994525143 - 9.124543  49170s elapsed, about 158.0 h left
+[64/792] d=3 c3 base index=0 first step sj p=0.431  3.19049155174364*x1/(x1 + 3.54676880560481) + 2.43  49191s elapsed, about 155.4 h left
+[65/792] d=3 c5 base index=0 reported sj p=0.727  0.620728362678435*log(x0*x1*x2)  49503s elapsed, about 153.8 h left
+[66/792] d=3 c6 base index=0 first step sj p=0.763  log(x2/x1) - 0.585302336283291 + log(x1)/(exp(x0)   49590s elapsed, about 151.5 h left
+[67/792] d=3 n1 base index=0 first step sj p=0.304  x0**0.592386973043628 + x1**0.465614563032606 + (x  49787s elapsed, about 149.6 h left
+[68/792] d=3 n2 base index=0 first step sj p=0.43  6.94587756515906*x0*x2*log(x1 + 1.22038492841156)/  50071s elapsed, about 148.1 h left
+[69/792] d=3 n3 base index=0 reported sj p=0.426  (0.74541833957948*x0/(x0 + 0.764810022923425) + 0.  50201s elapsed, about 146.1 h left
+[70/792] d=3 n4 base index=0 reported sj p=0.162  0.539722229559304*((x0 + 0.373033788421608/x0)*(x0  50280s elapsed, about 144.1 h left
+[71/792] d=1 a1 noisy index=0 reported sj p=0.719  log(x0) + 0.594364796194199 - 0.718763099902821*ex  50646s elapsed, about 142.9 h left
+[72/792] d=3 n5 base index=0 reported sj p=0.889  -2*0.0625751406487467**x0*x0 - 1/x1**0.31042071720  50654s elapsed, about 140.7 h left
+[73/792] d=3 n6 base index=0 first step sj p=0.016  1.67711406975873*(x1*x2**0.3580451626113)**0.14858  50782s elapsed, about 138.9 h left
+[74/792] d=1 a3 noisy index=0 reported sj p=0.647  log(x0)*log(x0 + 0.711463668173899)  51112s elapsed, about 137.8 h left
+[75/792] d=1 a4 noisy index=0 reported sj p=0.733  log(x0/(x0 + 0.972000690569341))  51173s elapsed, about 135.9 h left
+[76/792] d=1 a2 noisy index=0 reported sj p=0.163  x0**0.526148059360108 + x0/(x0 + 0.067499313317492  51241s elapsed, about 134.1 h left
+[77/792] d=1 a5 noisy index=0 reported sj p=0.516  0.718412106795321**x0*x0  51467s elapsed, about 132.8 h left
+[78/792] d=1 a6 noisy index=0 reported sj p=0.0941  x0*(0.564287635337819 - 0.000666379379450465*x0) +  51590s elapsed, about 131.2 h left
+[79/792] d=1 b1 noisy index=0 reported sj p=0.843  8.72933330388983*0.522372007933476**x0*(-x0 + (0.5  51689s elapsed, about 129.6 h left
+[80/792] d=1 b3 noisy index=0 first step sj p=0.397  8.98471241758058*log(0.361693571175669 + exp(-1.48  51882s elapsed, about 128.3 h left
+[81/792] d=1 b2 noisy index=0 reported sj p=0.669  x0**(-0.580229615406231*x0)  51951s elapsed, about 126.7 h left
+[82/792] d=1 b5 noisy index=0 reported sj p=0.966  -2.01721607098*exp(-x0)  52180s elapsed, about 125.5 h left
+[83/792] d=1 b6 noisy index=0 reported sj p=0.466  x0/(x0**1.22332391253724 - log(x0))  52276s elapsed, about 124.0 h left
+[84/792] d=1 b4 noisy index=0 reported sj p=0.374  (x0**(-1.41061141708213) + x0)**0.416598589929306  52283s elapsed, about 122.4 h left
+[85/792] d=1 c1 noisy index=0 first step sj p=0.682  2.399000025837*Max(-0.420781344496818, (log(x0) +   52445s elapsed, about 121.2 h left
+[86/792] d=1 c2 noisy index=0 reported sj p=0.431  1.93341751540144*log(x0) - 1.25773626239805 + 3.08  52614s elapsed, about 120.0 h left
+[87/792] d=1 c4 noisy index=0 first step sj p=0.0646  Max(-2.90185988411992, (x0 - 0.636050346433691)*ex  52670s elapsed, about 118.6 h left
+[88/792] d=1 c3 noisy index=0 reported sj p=0.124  Max(log(Max(0.287637832449561, x0) + 0.36807607782  52677s elapsed, about 117.1 h left
+[89/792] d=1 c5 noisy index=0 reported sj p=0.254  log(x0) - Max(-0.731335125466036, 0.91572008760849  52948s elapsed, about 116.2 h left
+[90/792] d=1 n1 noisy index=0 reported sj p=0.418  log(Max(x0, 2*x0 - 0.598790200869256))  52985s elapsed, about 114.8 h left
+[91/792] d=1 c6 noisy index=0 reported sj p=0.96  log(Max(x0, -4.53768716895421*x0*(x0 - 0.813643201  53144s elapsed, about 113.7 h left
+[92/792] d=1 n4 noisy index=0 reported sj p=0.856  -0.826123812096499/(x0**0.338602383535891*x0**x0)  53416s elapsed, about 112.9 h left
+[93/792] d=1 n2 noisy index=0 reported sj p=0.392  Max(x0**0.544708401734188, log(3.82356723420863*x0  53455s elapsed, about 111.6 h left
+[94/792] d=1 n3 noisy index=0 reported sj p=0.148  x0**0.348267284959359*log(Max(0.27259546024083/x0,  53456s elapsed, about 110.3 h left
+[95/792] d=1 n5 noisy index=0 reported sj p=0.6  x0/(x0/x0**x0 + exp(0.261170425199583*x0))  53764s elapsed, about 109.6 h left
+[96/792] d=1 n6 noisy index=0 first step sj p=0.892  0.451257017193399*x0 - Max(-2.96891241367812, -1.7  53859s elapsed, about 108.5 h left
+[97/792] d=2 a1 noisy index=0 reported sj p=0.137  log(6.05766859107884*(x0*x1)**0.185265881341343)  54036s elapsed, about 107.5 h left
+[98/792] d=2 a2 noisy index=0 reported sj p=0.781  (x0*Max(x1, log(x1/x0)))**0.224041864240419 - 0.40  54235s elapsed, about 106.7 h left
+[99/792] d=2 a4 noisy index=0 reported sj p=0.676  0.732749804133207*Max(x0, log(Max(x0*x1, x1 + 3.58  54436s elapsed, about 105.8 h left
+[100/792] d=2 a3 noisy index=0 reported sj p=0.854  x0**0.181312768190769 + log(x1 + 2.03028459832178)  54440s elapsed, about 104.6 h left
+[101/792] d=2 a5 noisy index=0 reported sj p=0.913  log(x1)/Max(0.814991376209051, log(x1)) + 1.076569  54706s elapsed, about 104.0 h left
+[102/792] d=2 b1 noisy index=0 reported sj p=0.732  (x0 + x1*exp(x0))**(-0.620865232268962) - 7.962562  54714s elapsed, about 102.8 h left
+[103/792] d=2 a6 noisy index=0 reported sj p=0.566  -0.177258380844769*log(x0)**2 + 0.271803294358795*  54829s elapsed, about 101.9 h left
+[104/792] d=2 b3 noisy index=0 reported sj p=0.0969  -0.498116261495386*x1**0.989453952085531 + 1.24722  55091s elapsed, about 101.2 h left
+[105/792] d=2 b2 noisy index=0 reported sj p=0.191  1.16303706667612*exp(-x1)  55237s elapsed, about 100.4 h left
+[106/792] d=2 b4 noisy index=0 reported sj p=0.613  Max(x1**0.172695046993258, log(x1)/(x0 + 0.4656277  55291s elapsed, about 99.4 h left
+[107/792] d=2 b5 noisy index=0 reported sj p=0.578  exp(-1/x1**0.559833466782446)/x0**0.78431180829478  55493s elapsed, about 98.7 h left
+[108/792] d=2 b6 noisy index=0 first step sj p=0.129  7.08728825500324*exp(-x1 - 1.06518894250646/x0) +   55587s elapsed, about 97.8 h left
+[109/792] d=2 c1 noisy index=0 first step sj p=0.731  -1/x0**0.515827621707692 - log(x1**(-0.58838741337  55757s elapsed, about 97.0 h left
+[110/792] d=2 c2 noisy index=0 first step sj p=0.00274  log(x1 + 0.212874801902937)/x1**0.191035008254185   55956s elapsed, about 96.4 h left
+[111/792] d=2 c3 noisy index=0 first step sj p=0.769  x0*exp(-x0) + log(x0**0.610725818800604*x1)  56009s elapsed, about 95.5 h left
+[112/792] d=2 c4 noisy index=0 first step sj p=0.32  -9.99999999980706*Max(-1/x0**1.82338856264206, -0.  56188s elapsed, about 94.8 h left
+[113/792] d=2 c5 noisy index=0 first step sj p=0.577  log(x0/Max(0.550604885315256/x1, (x0 + 0.664553044  56352s elapsed, about 94.1 h left
+[114/792] d=2 c6 noisy index=0 first step sj p=0.432  log(Max(0.0442708824231353, (x0 - 0.63866762283798  56434s elapsed, about 93.2 h left
+[115/792] d=2 n1 noisy index=0 reported sj p=0.414  1.68893386263711*(x0*x1)**0.0914787225870841  56635s elapsed, about 92.6 h left
+[116/792] d=2 n2 noisy index=0 reported sj p=0.289  (x1 + 2.48015997980509)**0.424229778525634*exp(-1.  56783s elapsed, about 91.9 h left
+[117/792] d=2 n3 noisy index=0 reported sj p=0.751  x0/Max(2.6292930647278, x0) + Max(1.32718593403204  57017s elapsed, about 91.4 h left
+[118/792] d=2 n4 noisy index=0 first step sj p=0.549  Max(0.57096349953579*x0 + 0.623838494261902*log(6.  57092s elapsed, about 90.6 h left
+[119/792] d=2 n5 noisy index=0 reported sj p=0.213  (log(x1) - 2.24847915539095)*exp(-x1) + 2.11059796  57134s elapsed, about 89.8 h left
+[120/792] d=2 n6 noisy index=0 first step sj p=0.156  2.33525016867499*x0*exp(-0.390705725725666*x0) - 0  57342s elapsed, about 89.2 h left
+[121/792] d=3 a1 noisy index=0 reported sj p=0.144  x1**0.502486254694771 + (2.7201654655572*x0 + x2)*  57665s elapsed, about 88.8 h left
+[122/792] d=3 a2 noisy index=0 first step sj p=0.576  2.47142331032901*x2*log(x0 + 2.18519021292085)*log  57689s elapsed, about 88.0 h left
+[123/792] d=3 a3 noisy index=0 reported sj p=0.271  log(x2 + 2.53007059212592)  57966s elapsed, about 87.6 h left
+[124/792] d=3 a4 noisy index=0 reported sj p=0.234  0.636274839355176*Max((x2/x0)**0.215929859188966,   58160s elapsed, about 87.0 h left
+[125/792] d=3 a5 noisy index=0 reported sj p=0.818  0.313469202275797*log(x1*(x2 + 1.66672439807585))  58221s elapsed, about 86.3 h left
+[126/792] d=3 a6 noisy index=0 reported sj p=0.76  log((x0*x1)**0.217516347439303) + 1.7493281520821  58467s elapsed, about 85.8 h left
+[127/792] d=3 b2 noisy index=0 reported sj p=0.584  (-0.357082634434958*x0 - 0.407218935089304*x1)/(x2  58528s elapsed, about 85.1 h left
+[128/792] d=3 b1 noisy index=0 reported sj p=0.709  (0.371492764387915*x1 + 1.08330307083617)/(x0 + x2  58602s elapsed, about 84.4 h left
+[129/792] d=3 b4 noisy index=0 first step sj p=0.798  -1.98542219591134*x1*exp(-1.61163862107011*x2)/x0*  58870s elapsed, about 84.0 h left
+[130/792] d=3 b3 noisy index=0 reported sj p=0.405  0.517673415241099*x2*exp(-0.660902037262996*x1)/x0  58878s elapsed, about 83.3 h left
+[131/792] d=3 b5 noisy index=0 reported sj p=0.672  1.66587105584891*(x1**(-1.28023286940418))**x1  59188s elapsed, about 83.0 h left
+[132/792] d=3 b6 noisy index=0 first step sj p=0.18  (x2/(x0 + 0.442647337850868*x1 + 0.266313949588441  59362s elapsed, about 82.4 h left
+[133/792] d=3 c1 noisy index=0 first step sj p=0.9  log(x0**0.836007038643523/Max(0.322830954303891, 0  59402s elapsed, about 81.8 h left
+[134/792] d=3 c2 noisy index=0 reported sj p=0.977  4.11633518151416*x1/(x1 + 0.921529299778255) + 3.4  59641s elapsed, about 81.4 h left
+[135/792] d=3 c4 noisy index=0 first step sj p=0.294  0.640782165651695*log(x2) + 0.761624843215697 + lo  59822s elapsed, about 80.9 h left
+[136/792] d=3 c3 noisy index=0 first step sj p=0.387  log(x0**0.830103388553419*x1**0.522999081228478*Ma  59897s elapsed, about 80.3 h left
+[137/792] d=3 c5 noisy index=0 reported sj p=0.184  0.638633740254668*log(x0*x1*x2)  60094s elapsed, about 79.8 h left
+[138/792] d=3 c6 noisy index=0 first step sj p=0.183  -1.51198329451908*exp(-x2) + exp(-x1)*log(x0)/(exp  60261s elapsed, about 79.3 h left
+[139/792] d=3 n1 noisy index=0 first step sj p=0.117  x0**0.563668853129059 + x1**0.497549568748774 + Ma  60490s elapsed, about 78.9 h left
+[140/792] d=3 n2 noisy index=0 first step sj p=0.313  (0.958683293526632*x0/(x0 + 0.124539023084588) + 0  60629s elapsed, about 78.4 h left
+[141/792] d=3 n3 noisy index=0 reported sj p=0.746  Max(-0.574449257915932, 0.478801066362368*log(x2))  60710s elapsed, about 77.9 h left
+[142/792] d=3 n4 noisy index=0 reported sj p=0.541  0.71786352181805*Max((x1*x2)**0.215010997071573, l  60945s elapsed, about 77.5 h left
+[143/792] d=3 n5 noisy index=0 reported sj p=0.446  (0.406457439297087 - 0.0484950679736335*log(x1))*l  61110s elapsed, about 77.0 h left
+[144/792] d=1 a1 weak index=0 reported sj p=0.714  log(x0) + 0.27241710505767  61111s elapsed, about 76.4 h left
+[145/792] d=3 n6 noisy index=0 reported sj p=0.856  1.74695916998479*(x0*x1*x2)**0.125230767650788  61154s elapsed, about 75.8 h left
+[146/792] d=1 a4 weak index=0 reported sj p=0.666  -1.92451771195588*exp(-x0)  61401s elapsed, about 75.5 h left
+[147/792] d=1 a3 weak index=0 reported sj p=0.686  log(x0)*log(1.37620893944583*x0 + 1.03618358450029  61435s elapsed, about 74.9 h left
+[148/792] d=1 a2 weak index=0 reported sj p=0.697  1.89709416372494*x0**0.430765520030387  61471s elapsed, about 74.3 h left
+[149/792] d=1 a5 weak index=0 reported sj p=0.983  0.757912204482992**x0*x0 - 0.0521572733575386/x0  61621s elapsed, about 73.9 h left
+[150/792] d=1 b1 weak index=0 first step sj p=0.00832  Max(-4.43792659021544, log(x0**(-4.94818621129332)  61714s elapsed, about 73.4 h left
+[151/792] d=1 a6 weak index=0 reported sj p=0.592  (x0 + 1.82830893045046)**0.812039136991031  61808s elapsed, about 72.9 h left
+[152/792] d=1 b2 weak index=0 reported sj p=0.615  Max(0.0188779119310128, (0.601599305014417**x0)**x  62016s elapsed, about 72.5 h left
+[153/792] d=1 b3 weak index=0 reported sj p=0.0482  (exp(Max(-5.14511200022488, 2.7436200165894 - x0))  62136s elapsed, about 72.1 h left
+[154/792] d=1 b4 weak index=0 reported sj p=0.648  x0**(-0.643334625759171) + log(x0 + 0.431524378926  62333s elapsed, about 71.7 h left
+[155/792] d=1 b5 weak index=0 reported sj p=0.542  -2.02510793425447*exp(-x0)  62352s elapsed, about 71.2 h left
+[156/792] d=1 b6 weak index=0 reported sj p=0.308  log(x0)/Max(0.3265357525186/x0, x0)**x0 + 1.120698  62581s elapsed, about 70.9 h left
+[157/792] d=1 c1 weak index=0 first step sj p=0.16  6.02421027854507*Max(0.964727699784095, 3.46275911  62838s elapsed, about 70.6 h left
+[158/792] d=1 c2 weak index=0 reported sj p=0.0899  ((0.982607291917569**x0 + 0.0685381712895026)**7.5  63149s elapsed, about 70.4 h left
+[159/792] d=1 c3 weak index=0 first step sj p=0.139  (log(x0) + 0.370943574670965)/Max(0.61517220214331  63216s elapsed, about 69.9 h left
+[160/792] d=1 c4 weak index=0 first step sj p=0.804  (9.99999999999851*Max(x0, 0.473579040206586 - x0)   63225s elapsed, about 69.4 h left
+[161/792] d=1 c5 weak index=0 reported sj p=0.434  (1.27616046690134*Max(0.625730459694591, x0) - 1.2  63437s elapsed, about 69.1 h left
+[162/792] d=1 c6 weak index=0 first step sj p=0.0651  2*log(x0) + log(Max(0.538025306500186, 2.828546660  63453s elapsed, about 68.5 h left
+[163/792] d=2 a1 weak index=0 reported sj p=0.187  x0**0.282404985122913 + log(x1 + 0.814867085605264  63827s elapsed, about 68.4 h left
+[164/792] d=2 a2 weak index=0 reported sj p=0.399  (x1/(0.548887363112115**x0 + 0.374144639058397))**  64184s elapsed, about 68.3 h left
+[165/792] d=2 a3 weak index=0 reported sj p=0.254  (0.189944435556434*log(x0) + 1.36239980583514*log(  64191s elapsed, about 67.8 h left
+[166/792] d=2 a4 weak index=0 first step sj p=0.0577  Max(0.814595683427451*x0, (x0**2 + x1)**0.32804160  64237s elapsed, about 67.3 h left
+[167/792] d=2 a6 weak index=0 reported sj p=0.756  -0.168108963334248*log(x0)**2 + 0.364473751629233*  64592s elapsed, about 67.1 h left
+[168/792] d=2 b1 weak index=0 reported sj p=0.737  -0.267325573659088*log(x1)/x0**0.527319597194048 -  64597s elapsed, about 66.6 h left
+[169/792] d=2 a5 weak index=0 reported sj p=0.578  0.11571440820867 - 0.865937085191911*Max(-1.662279  64618s elapsed, about 66.2 h left
+[170/792] d=2 b2 weak index=0 reported sj p=0.116  0.310616713893844*exp(0.0877474737577837/x1)  64976s elapsed, about 66.0 h left
+[171/792] d=2 b3 weak index=0 reported sj p=0.887  -0.473714679606708*x1 + 1.30454911435089 - 0.69090  65050s elapsed, about 65.6 h left
+[172/792] d=2 b4 weak index=0 reported sj p=0.0892  0.50594393675605*log(x1)/x0**0.143730437044288 + M  65228s elapsed, about 65.3 h left
+[173/792] d=2 b5 weak index=0 first step sj p=0.0171  0.240594414944762*log(x1 + (x0*x1)**x0)/x0  65382s elapsed, about 65.0 h left
+[174/792] d=2 b6 weak index=0 first step sj p=0.888  -0.534611547631418 + Max(4.7364779858119, x1)/(x0*  65540s elapsed, about 64.7 h left
+[175/792] d=2 c1 weak index=0 first step sj p=0.84  Max(-0.63106415881875, log(x1)) + 3.2664405876804*  65648s elapsed, about 64.3 h left
+[176/792] d=2 c2 weak index=0 first step sj p=0.0569  5.80543620842293*x1/(x1 + 0.167537786818281) + 1.2  65848s elapsed, about 64.0 h left
+[177/792] d=2 c3 weak index=0 first step sj p=0.714  log(x0) - Max(-3.16183344101124, -4.60697999742094  65891s elapsed, about 63.6 h left
+[178/792] d=2 c4 weak index=0 first step sj p=0.748  (9.99999999999993*log(x1) + 6.09304910935087)/(x0*  66126s elapsed, about 63.4 h left
+[179/792] d=2 c5 weak index=0 reported sj p=0.684  1.15745529307304 + exp(-2.618438512261*x0*x1)*log(  66198s elapsed, about 63.0 h left
+[180/792] d=2 c6 weak index=0 first step sj p=0.382  -4.8183702356992*Max(-x0, -2.68390765942268*x1/(x1  66340s elapsed, about 62.7 h left
+[181/792] d=3 a1 weak index=0 reported sj p=0.905  x0**0.637008273390842 + 0.854901181765457*x1**0.50  66697s elapsed, about 62.5 h left
+[182/792] d=3 a2 weak index=0 reported sj p=0.0139  2.4738378277964*x2*log(x0 + 2.35500669922489)*log(  66723s elapsed, about 62.1 h left
+[183/792] d=3 a3 weak index=0 reported sj p=0.407  (x1 + x2)**0.35051375522298  66976s elapsed, about 61.9 h left
+[184/792] d=3 a5 weak index=0 reported sj p=0.294  log((x1*(2*x0 + x2))**0.332890004021921)  67294s elapsed, about 61.8 h left
+[185/792] d=3 a4 weak index=0 reported sj p=0.0176  log(x0 + (x1*x2)**0.123467615590987)  67482s elapsed, about 61.5 h left
+[186/792] d=3 a6 weak index=0 reported sj p=0.0346  log((x0*x1)**0.448313279654049) + 1.75331437638225  67505s elapsed, about 61.1 h left
+[187/792] d=3 b1 weak index=0 reported sj p=0.839  (0.377497873913959*x1 + exp(-0.109737296794744*x2)  67794s elapsed, about 60.9 h left
+[188/792] d=3 b2 weak index=0 reported sj p=0.47  (-0.416600269445258*x0 - 0.415190428966462*x1)*(x2  67928s elapsed, about 60.6 h left
+[189/792] d=3 b3 weak index=0 first step sj p=0.825  Max(x2, x0*x1)/(x0 + (x0*exp(x1))**0.9957118802067  67931s elapsed, about 60.2 h left
+[190/792] d=3 b4 weak index=0 reported sj p=0.102  (0.601911313009691 - x1)/(x0 + x2**2.4573138659672  68121s elapsed, about 60.0 h left
+[191/792] d=3 b6 weak index=0 reported sj p=0.262  ((Max(0.475249308204219, x2) - 0.448014257032821)/  68422s elapsed, about 59.8 h left
+[192/792] d=3 b5 weak index=0 reported sj p=0.856  Max(0.256110598004608, (Max(1.28451071333497, 1.29  68558s elapsed, about 59.5 h left
+[193/792] d=3 c1 weak index=0 first step sj p=0.003  5.58632259006486*x0/(x0 + 0.131043370004923) + 0.0  68697s elapsed, about 59.2 h left
+[194/792] d=3 c2 weak index=0 first step sj p=0.251  5.42196869348844*x1/(x1 + 0.994531632423664) + 0.8  68892s elapsed, about 59.0 h left
+[195/792] d=3 c3 weak index=0 first step sj p=0.364  log(Max(x0, x0*x1)) + log(Max(x2, 0.82446560212550  69081s elapsed, about 58.7 h left
+[196/792] d=3 c4 weak index=0 first step sj p=0.225  log((x2*Max(0.153938888656504*x0, x0 + x1 - 1.2260  69174s elapsed, about 58.4 h left
+[197/792] d=3 c5 weak index=0 first step sj p=0.389  0.727494794058372*log(x0*x1*x2)  69294s elapsed, about 58.1 h left
+[198/792] d=3 c6 weak index=0 first step sj p=0.401  0.324408933760322*log(x0)**2 - 0.939517330684169*l  69514s elapsed, about 57.9 h left
+[199/792] d=1 a1 hfs2 index=0 reported sj p=0.00439  x0/(x0 + 0.218528935186165) + log(x0) - 0.48658965  69572s elapsed, about 57.6 h left
+[200/792] d=1 a2 hfs2 index=0 first step sj p=0.000527  -1/x0**0.170127103252081 + x0**0.510341868191361 +  70085s elapsed, about 57.6 h left
+[201/792] d=1 a4 hfs2 index=0 first step sj p=0.00925  (0.564121153444195 - 0.132296436980545*log(x0))*lo  70125s elapsed, about 57.3 h left
+[202/792] d=1 a3 hfs2 index=0 first step sj p=0.000149  log(x0**0.951072414748159 + 0.837541191725767)*log  70180s elapsed, about 56.9 h left
+[203/792] d=1 a5 hfs2 index=0 first step sj p=0.0019  (0.746156573378369**x0 - 0.00666078706297104)*(x0   70560s elapsed, about 56.9 h left
+[204/792] d=1 b1 hfs2 index=0 first step sj p=1.27e-06  Max(-4.37357125125132, 1.04908727512712 + Max(-1.3  70640s elapsed, about 56.6 h left
+[205/792] d=1 a6 hfs2 index=0 first step sj p=0.109  0.641507941459739*x0**0.0870956368153079*(x0 + 3.4  70769s elapsed, about 56.3 h left
+[206/792] d=1 b3 hfs2 index=0 first step sj p=2.58e-07  9.11513395251299*log(0.364726515494402 + exp(-1.45  71099s elapsed, about 56.2 h left
+[207/792] d=1 b2 hfs2 index=0 first step sj p=0.00525  x0**0.242943102924545/x0**(0.85477172756979*x0)  71181s elapsed, about 55.9 h left
+[208/792] d=1 b4 hfs2 index=0 first step sj p=0.000226  (x0 - log(x0) + Max(1.91142847311914, x0**(-1.5050  71372s elapsed, about 55.7 h left
+[209/792] d=1 b5 hfs2 index=0 reported sj p=8.43e-05  0.547653074039914*log(x0)/exp(x0)**0.1039079590934  71482s elapsed, about 55.4 h left
+[210/792] d=1 b6 hfs2 index=0 first step sj p=0.00967  (x0 + Max(1.36164937725079, log(x0)))/(x0 - log(x0  71544s elapsed, about 55.1 h left
+[211/792] d=1 c1 hfs2 index=0 first step sj p=0.141  2.25389763038476*Max(-0.582767397503722, log(5.397  71723s elapsed, about 54.9 h left
+[212/792] d=1 c2 hfs2 index=0 first step sj p=0.000552  log(Max(9.72225108360401, x0) - 4.64661314061084)   71819s elapsed, about 54.6 h left
+[213/792] d=1 c3 hfs2 index=0 first step sj p=5.61e-05  Max(Max(-0.4223878330956, log(x0 + 0.4161895673770  71880s elapsed, about 54.3 h left
+[214/792] d=1 c4 hfs2 index=0 first step sj p=0.0425  Max(3.93898480472189 - Max(x0, 2.31418141648452/Ma  72088s elapsed, about 54.1 h left
+[215/792] d=1 c5 hfs2 index=0 first step sj p=7.49e-06  x0 + log(x0) - Max(0.963891715876069, -1/x0**0.273  72130s elapsed, about 53.8 h left
+[216/792] d=1 c6 hfs2 index=0 first step sj p=0.0256  log(0.535077413026967*Max(x0, x0**1.41419691736683  72322s elapsed, about 53.6 h left
+[217/792] d=2 a1 hfs2 index=0 reported sj p=0.000596  x0**0.110137915908596 + exp(-0.158446693676013/x1)  72452s elapsed, about 53.3 h left
+[218/792] d=2 a2 hfs2 index=0 reported sj p=0.00308  (x1/x0)**0.311330871810908*log(x0 + 0.844613264042  72683s elapsed, about 53.2 h left
+[219/792] d=2 a4 hfs2 index=0 first step sj p=0.0114  0.715825544642549*Max(x0, 2.07044432742897*x1**0.2  72983s elapsed, about 53.0 h left
+[220/792] d=2 a3 hfs2 index=0 first step sj p=0.0343  (0.49749161547077*x0/(x0 + 1.29487514361987) + 0.9  73054s elapsed, about 52.8 h left
+[221/792] d=2 a5 hfs2 index=0 first step sj p=0.015  0.576301186275877 - 1.41425672261733*Max(-0.900960  73149s elapsed, about 52.5 h left
+[222/792] d=2 b1 hfs2 index=0 reported sj p=0.0253  exp(Max(x0, x1)**(-0.199670325707414)) - 9.9445116  73433s elapsed, about 52.4 h left
+[223/792] d=2 a6 hfs2 index=0 first step sj p=0.000967  -0.230313263833433*log(x0)**2 + 0.218079927459178*  73476s elapsed, about 52.1 h left
+[224/792] d=2 b2 hfs2 index=0 first step sj p=0.000303  0.548000593378116 - 0.339840046761808*log(x1 + 0.1  73646s elapsed, about 51.9 h left
+[225/792] d=2 b3 hfs2 index=0 first step sj p=0.0841  -Max(0.245772511744962, 0.517843113485992*x1)**0.9  73799s elapsed, about 51.7 h left
+[226/792] d=2 b4 hfs2 index=0 first step sj p=0.307  1.0628042956708 + 0.177706018165269*log(x1 + 0.116  73882s elapsed, about 51.4 h left
+[227/792] d=2 b5 hfs2 index=0 reported sj p=9.77e-06  Max(0.658528188123814, 0.445525572833144*(1/x0)**0  74043s elapsed, about 51.2 h left
+[228/792] d=2 b6 hfs2 index=0 reported sj p=0.0825  5.99839247466593/exp(x0**(-2.2007887427256) + x1)*  74364s elapsed, about 51.1 h left
+[229/792] d=2 c1 hfs2 index=0 first step sj p=0.00791  Max(-0.407775490404971/x0, log(x0) + 1.76294326654  74408s elapsed, about 50.8 h left
+[230/792] d=2 c2 hfs2 index=0 first step sj p=0.00221  log(1.47441667301828*x1*(x0/Max(0.803999208921524,  74564s elapsed, about 50.6 h left
+[231/792] d=2 c4 hfs2 index=0 first step sj p=0.0579  (3.35319857069512*x1 - 1.70856205584859)/Max(x1, e  74850s elapsed, about 50.5 h left
+[232/792] d=2 c3 hfs2 index=0 first step sj p=6.26e-05  -3.06364086383431*0.0600822879333354**x0 + log(x1)  74883s elapsed, about 50.2 h left
+[233/792] d=2 c5 hfs2 index=0 first step sj p=0.0171  1.59794276309868 - 0.568987862642817/(x0*x1 + 0.15  74981s elapsed, about 50.0 h left
+[234/792] d=2 c6 hfs2 index=0 first step sj p=0.495  log(Max(0.0444428472176719, (x0 - 0.74501522247839  75333s elapsed, about 49.9 h left
+[235/792] d=3 a2 hfs2 index=0 first step sj p=0.00195  2.3831034363225*x2*log(x0 + 2.26059316524257)*log(  75677s elapsed, about 49.8 h left
+[236/792] d=3 a1 hfs2 index=0 first step sj p=0.00269  0.818442574752182*x0**0.651116600770705 + 0.994233  75722s elapsed, about 49.6 h left
+[237/792] d=3 a3 hfs2 index=0 reported sj p=0.157  1.46661015184151*x2**0.149220473793098/Max(0.85364  75963s elapsed, about 49.4 h left
+[238/792] d=3 a5 hfs2 index=0 reported sj p=0.0432  0.105577856977907*log(x0) + log(0.310500844761523*  76204s elapsed, about 49.3 h left
+[239/792] d=3 a4 hfs2 index=0 first step sj p=0.00808  Max(1.03317096655047e-7, x0 + log(x1*x2) + 4.96304  76339s elapsed, about 49.1 h left
+[240/792] d=3 a6 hfs2 index=0 first step sj p=6.42e-05  1.73772963701803*(x0*x1*x2)**0.0964775457366789  76517s elapsed, about 48.9 h left
+[241/792] d=3 b1 hfs2 index=0 first step sj p=0.0201  (x1 + 2.79545169659843)/(2.99109263413951*x0 + 2.5  76740s elapsed, about 48.7 h left
+[242/792] d=3 b2 hfs2 index=0 first step sj p=0.174  -0.38938895410611*Max(0.958978683655494, x0**0.991  76834s elapsed, about 48.5 h left
+[243/792] d=3 b3 hfs2 index=0 first step sj p=0.0913  0.543447971562873*x2*exp(-0.665567022174312*x1)/(x  77087s elapsed, about 48.4 h left
+[244/792] d=3 b4 hfs2 index=0 first step sj p=1  -0.486102638150598*x1/((x0 - 0.0216950789753635)**  77209s elapsed, about 48.2 h left
+[245/792] d=3 b5 hfs2 index=0 first step sj p=0.148  Max(0.0162313848687345, -0.033357866545384*x0 + (x  77619s elapsed, about 48.1 h left
+[246/792] d=3 c1 hfs2 index=0 first step sj p=0.0464  x1**0.220163016052829 + 0.774720998752348*log(x0)   77658s elapsed, about 47.9 h left
+[247/792] d=3 b6 hfs2 index=0 first step sj p=0.518  2.33689559751757*x2**0.953629372622503/((x0 + 0.55  77684s elapsed, about 47.6 h left
+[248/792] d=3 c2 hfs2 index=0 first step sj p=0.00138  2.91512346319019*x0/(x0 + 0.986911352612489) + 4.5  78118s elapsed, about 47.6 h left
+[249/792] d=3 c4 hfs2 index=0 first step sj p=0.608  0.54538295612612*log(x2) + (x1 + log(x0) - 1.12185  78181s elapsed, about 47.4 h left
+[250/792] d=3 c3 hfs2 index=0 first step sj p=0.000869  log(1.80000902732497*x0*x1**0.426365980405451) - 1  78225s elapsed, about 47.1 h left
+[251/792] d=3 c5 hfs2 index=0 reported sj p=0.675  0.657587886354247*log(x0*x1*x2)  78593s elapsed, about 47.1 h left
+[252/792] d=1 a1 hfs5 index=0 first step sj p=4.44e-12  4.35927950838493*x0/(x0 + 0.216822752264744) + 0.4  78671s elapsed, about 46.8 h left
+[253/792] d=3 c6 hfs2 index=0 first step sj p=0.0101  log(x2) + Max(-2.03105249340572, (-log(x0) - 0.849  78709s elapsed, about 46.6 h left
+[254/792] d=1 a4 hfs5 index=0 first step sj p=1.63e-10  (-x0 + 3.61311043678281*log(x0))/(x0 + 3.588354785  78963s elapsed, about 46.5 h left
+[255/792] d=1 a2 hfs5 index=0 first step sj p=7.74e-12  x0**0.678244016702581*(1.84336738138172/Max(0.4000  79076s elapsed, about 46.3 h left
+[256/792] d=1 a3 hfs5 index=0 first step sj p=1.94e-07  (log(x0 + 1.43842570200911) - 0.194177980024696)**  79131s elapsed, about 46.0 h left
+[257/792] d=1 a5 hfs5 index=0 first step sj p=5.22e-13  2.28414255960408*exp(0.955248869422924**x0*x0**0.1  79261s elapsed, about 45.8 h left
+[258/792] d=1 b1 hfs5 index=0 first step sj p=5.47e-11  Max(-4.25595502027801, -0.19756333034705 - 10.0/x0  79390s elapsed, about 45.6 h left
+[259/792] d=1 a6 hfs5 index=0 first step sj p=0.402  0.57579882551145*x0**0.961547854877829 + 2.7672505  79391s elapsed, about 45.4 h left
+[260/792] d=1 b2 hfs5 index=0 first step sj p=1.97e-06  (0.945335546330934 + 1.25184318620351/x0**2)**x0 -  79623s elapsed, about 45.3 h left
+[261/792] d=1 b3 hfs5 index=0 first step sj p=1.54e-10  8.63014087894349*log(0.348132410609719 + exp(-1.42  79684s elapsed, about 45.0 h left
+[262/792] d=1 b4 hfs5 index=0 first step sj p=8.89e-09  (x0**(-1.16453691011044) + 0.416880997506894*x0 +   79768s elapsed, about 44.8 h left
+[263/792] d=1 b5 hfs5 index=0 first step sj p=1.09e-11  5.45751033928243*x0/(x0 + 0.34789648644096) - 0.46  79848s elapsed, about 44.6 h left
+[264/792] d=1 b6 hfs5 index=0 first step sj p=1.53e-09  -0.532317845736354 + 3.45336075284974/(x0**(-1.528  79989s elapsed, about 44.4 h left
+[265/792] d=1 c1 hfs5 index=0 first step sj p=0.0443  2.20888795795563*Max((log(x0) + 1.97749156714106)/  80062s elapsed, about 44.2 h left
+[266/792] d=1 c2 hfs5 index=0 first step sj p=3.82e-07  log(Max(6.56433675300749, x0 - 8.86321401017199))   80084s elapsed, about 44.0 h left
+[267/792] d=1 c4 hfs5 index=0 first step sj p=1.19e-10  Max(-3.0217445735918, Max(6.07279282530173 - x0, l  80254s elapsed, about 43.8 h left
+[268/792] d=1 c3 hfs5 index=0 first step sj p=1.78e-12  1.33026350689286*log(x0**2/Max(0.177323384670336,   80263s elapsed, about 43.6 h left
+[269/792] d=1 c5 hfs5 index=0 first step sj p=1.14e-10  2.81722930891257 - 4.17076432552853/(x0 + Max(0.56  80346s elapsed, about 43.4 h left
+[270/792] d=1 c6 hfs5 index=0 first step sj p=8.99e-11  Max(-0.392631945320777/x0, 1.32309454777894*log(0.  80515s elapsed, about 43.2 h left
+[271/792] d=2 a1 hfs5 index=0 first step sj p=2.31e-11  2.36743340649675 - exp(Max(0.344179186263495 - x1,  80546s elapsed, about 43.0 h left
+[272/792] d=2 a2 hfs5 index=0 first step sj p=1.99e-15  (x1**0.207179587866713 - 0.231676975559791)*(log(x  80816s elapsed, about 42.9 h left
+[272/792] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[273/792] d=2 a3 hfs5 index=0 first step sj p=6e-10  (0.483057841711016*x0/(x0 + 0.190798364986798) + 0  81021s elapsed, about 42.8 h left
+[274/792] d=2 a5 hfs5 index=0 first step sj p=9.44e-09  1.30502556665686 - 0.689330823650697*Max(0.1095788  81258s elapsed, about 42.7 h left
+[275/792] d=2 a6 hfs5 index=0 first step sj p=5.66e-07  -0.227463136329051*log(x0)**2 + 0.184868877278199*  81320s elapsed, about 42.5 h left
+[276/792] d=2 b1 hfs5 index=0 first step sj p=5.73e-09  -7.03405552872962*(x0 + Max(x1, x0 + log(x0)) - 0.  81361s elapsed, about 42.3 h left
+[277/792] d=2 b2 hfs5 index=0 first step sj p=9.52e-08  (0.803170670725443*0.949797844737957**x0)**x1 - 0.  81607s elapsed, about 42.1 h left
+[278/792] d=2 b3 hfs5 index=0 first step sj p=0.00107  -0.486284318028525*x1 + 0.00337931313887354*log(x1  81621s elapsed, about 41.9 h left
+[279/792] d=2 b4 hfs5 index=0 first step sj p=1.14e-05  -0.0525390091634087*log(x0)**2 - 0.133531000941337  81770s elapsed, about 41.8 h left
+[280/792] d=2 b5 hfs5 index=0 first step sj p=3.08e-08  (0.935135855051423**x1 + x0**(-0.657796864335906)   81957s elapsed, about 41.6 h left
+[281/792] d=2 b6 hfs5 index=0 first step sj p=2.4e-10  7.19396885769795/(x1 + Max(1.03845675914994, 2.382  81987s elapsed, about 41.4 h left
+[282/792] d=2 c1 hfs5 index=0 first step sj p=6.51e-06  -0.771959175978701/x0**0.689500429373206 + 0.74650  82262s elapsed, about 41.3 h left
+[283/792] d=2 c2 hfs5 index=0 first step sj p=4.13e-11  5.12467902127825*x0/(x0 + 0.938201663763936) + 5.5  82312s elapsed, about 41.1 h left
+[284/792] d=2 c3 hfs5 index=0 first step sj p=1.44e-11  log(x1) - log(Max(0.366520631914834, Max(0.3646953  82328s elapsed, about 40.9 h left
+[285/792] d=2 c4 hfs5 index=0 first step sj p=0.000319  (0.101097051531005**x1 - 0.412040655371905)/((0.98  82639s elapsed, about 40.8 h left
+[286/792] d=2 c5 hfs5 index=0 first step sj p=3.81e-05  5.72633169838357*x0/(x0 + 0.177743267125987) + 7.0  82658s elapsed, about 40.6 h left
+[287/792] d=2 c6 hfs5 index=0 first step sj p=0.000228  (log(x0) + 0.131387329857971)/Max(0.48030737674908  82662s elapsed, about 40.4 h left
+[288/792] d=3 a2 hfs5 index=0 first step sj p=7.45e-09  2.38872189421757*x2*log(x0 + 2.43714217308752)*log  83135s elapsed, about 40.4 h left
+[289/792] d=3 a3 hfs5 index=0 reported sj p=0.000717  1.91838028720452 - 0.269955895718633*log((x1 + 2.2  83145s elapsed, about 40.2 h left
+[290/792] d=3 a1 hfs5 index=0 first step sj p=0.00887  (0.827084227660978*x0**0.702949907600551 + 2.06975  83340s elapsed, about 40.1 h left
+[291/792] d=3 a5 hfs5 index=0 first step sj p=7.03e-07  0.956990593572369 - 0.322001902733562/(x1 + 0.0660  83489s elapsed, about 39.9 h left
+[292/792] d=3 a4 hfs5 index=0 first step sj p=1.16e-06  (-0.160587937825486**x2 + (x0 + x1**0.331516609646  83681s elapsed, about 39.8 h left
+[293/792] d=3 a6 hfs5 index=0 first step sj p=5.06e-06  exp(x2**0.260849656184644 - 0.337784343572132/x1)*  83845s elapsed, about 39.7 h left
+[294/792] d=3 b2 hfs5 index=0 first step sj p=0.444  (x0 + x1)/(-2*x2 - 1.83080142402975)  84018s elapsed, about 39.5 h left
+[295/792] d=3 b1 hfs5 index=0 first step sj p=0.706  1.48394760701993*x1/((x0 + 0.666618811463123)**1.0  84045s elapsed, about 39.3 h left
+[296/792] d=3 b3 hfs5 index=0 first step sj p=0.0431  0.571434764083686*(x2 - 0.0724845814294147)**0.999  84245s elapsed, about 39.2 h left
+[297/792] d=3 b4 hfs5 index=0 first step sj p=0.877  -9.99877468934668*x1/(x0**0.584692975998823*(x2 +   84528s elapsed, about 39.1 h left
+[298/792] d=3 b5 hfs5 index=0 first step sj p=8.85e-06  ((1.04635867541623*(1/x1)**2.68673393464582 + 0.58  84605s elapsed, about 39.0 h left
+[299/792] d=3 b6 hfs5 index=0 first step sj p=9.53e-05  1.2131806201183*x2**0.979207581666083/((x0 + 0.707  84745s elapsed, about 38.8 h left
+[300/792] d=3 c1 hfs5 index=0 first step sj p=2.43e-05  1.66488137689459*0.532311198702895**x2*log(x2) + 0  84906s elapsed, about 38.7 h left
+[301/792] d=3 c2 hfs5 index=0 first step sj p=0.00105  2.8520282992785*x0/(x0 + 0.956270742343515) + 4.84  85055s elapsed, about 38.5 h left
+[302/792] d=3 c3 hfs5 index=0 first step sj p=3.16e-07  2.24816796743731*x1/(x1 + 3.46551739992636) - 9.99  85225s elapsed, about 38.4 h left
+[303/792] d=3 c4 hfs5 index=0 first step sj p=1.79e-06  0.538101439966371*log(x1*x2) + (log(x0) - 0.195450  85269s elapsed, about 38.2 h left
+[304/792] d=3 c5 hfs5 index=0 first step sj p=0.00079  0.164709585105256 + exp(-0.418164587710687*x2**0.1  85403s elapsed, about 38.1 h left
+[305/792] d=3 c6 hfs5 index=0 first step sj p=0.000478  log(x2**0.780318552353209*Max(0.156475260668784, x  85561s elapsed, about 37.9 h left
+[306/792] d=1 a1 zdep index=0 first step sj p=0.000166  log(x0) + 0.424336475540465*Max(0.0088964889842692  85719s elapsed, about 37.8 h left
+[307/792] d=1 a2 zdep index=0 first step sj p=0.0231  Max(1.32675516760844, x0**0.52983638291558 - 1/exp  85867s elapsed, about 37.7 h left
+[308/792] d=1 a3 zdep index=0 first step sj p=0.00248  Max((0.00131678812768781**x0)**x0, log(1.287886780  85928s elapsed, about 37.5 h left
+[309/792] d=1 a4 zdep index=0 first step sj p=3.26e-05  8.28067982938021/(x0**(-9.45449492712003) + 2.8988  86016s elapsed, about 37.3 h left
+[310/792] d=1 a5 zdep index=0 first step sj p=0.0205  Max(0.478007981197123, x0)/(x0*exp(x0))**0.1598275  86149s elapsed, about 37.2 h left
+[311/792] d=1 a6 zdep index=0 first step sj p=0.000165  Max(2.33263107992411 - x0, x0 + 1.32679911888433)*  86359s elapsed, about 37.1 h left
+[312/792] d=1 b1 zdep index=0 first step sj p=0.0138  -10.0*exp(-0.384923728717937*x0)*log(x0 + 0.324934  86427s elapsed, about 36.9 h left
+[313/792] d=1 b2 zdep index=0 first step sj p=0.00534  Max(0.128478892529125, 1.26418793475762 - 0.624241  86488s elapsed, about 36.8 h left
+[314/792] d=1 b3 zdep index=0 reported sj p=0.22  Max(exp(Max(0.354765834500673**x0, 2.6170575471827  86657s elapsed, about 36.6 h left
+[315/792] d=1 b5 zdep index=0 first step sj p=0.000227  -0.0195972681877816*x0 + 0.910055581564456 - 0.010  86711s elapsed, about 36.5 h left
+[316/792] d=1 b4 zdep index=0 first step sj p=0.0337  Max((x0**(-0.50264783161384) - 0.596234712260988)*  86900s elapsed, about 36.4 h left
+[317/792] d=1 c1 zdep index=0 first step sj p=3.88e-05  2.63111340797411*Max(-0.00957919128392776, (log(x0  86961s elapsed, about 36.2 h left
+[318/792] d=1 b6 zdep index=0 first step sj p=0.000146  Max(0.127251267322323, x0/Max(1.5792952349743/x0,   86989s elapsed, about 36.0 h left
+[319/792] d=1 c3 zdep index=0 first step sj p=0.262  log(Max(0.0582598800055989, x0/Max(0.6220083429109  87263s elapsed, about 35.9 h left
+[320/792] d=1 c2 zdep index=0 first step sj p=0.107  1.58949230365389*log(x0) + Max(-0.318649565503287,  87267s elapsed, about 35.8 h left
+[321/792] d=1 c4 zdep index=0 first step sj p=0.00193  Max(9.4650503541374*exp(-x0)*log(1.56231415861592*  87272s elapsed, about 35.6 h left
+[322/792] d=1 c5 zdep index=0 reported sj p=0.184  log(x0*Max(0.246300855542847, x0 - 0.4206311022578  87524s elapsed, about 35.5 h left
+[323/792] d=1 c6 zdep index=0 first step sj p=0.000513  2*log(x0) + Max(-0.829675240106598, 2.453563385952  87578s elapsed, about 35.3 h left
+[324/792] d=2 a1 zdep index=0 first step sj p=0.0133  -0.832972209247116**x0 - (0.864558472523718**x1)**  87699s elapsed, about 35.2 h left
+[325/792] d=2 a2 zdep index=0 first step sj p=0.129  (log(Max(1.13079734490301, x1)) + 1.00944583071202  87907s elapsed, about 35.1 h left
+[326/792] d=2 a3 zdep index=0 first step sj p=0.301  Max(2.59364964420991, 2.79288495530676*x1**0.44067  88068s elapsed, about 35.0 h left
+[327/792] d=2 a4 zdep index=0 first step sj p=0.242  Max(0.714484901184583, 1.20000902633028 - x0) + Ma  88072s elapsed, about 34.8 h left
+[328/792] d=2 b1 zdep index=0 first step sj p=0.0242  -7.92612560653876 + 0.848793388515391/(x0 + x1*exp  88313s elapsed, about 34.7 h left
+[329/792] d=2 a5 zdep index=0 first step sj p=0.0381  1.90227889136291 - 0.126264646094164*Max(-x0, 6.84  88348s elapsed, about 34.5 h left
+[330/792] d=2 a6 zdep index=0 first step sj p=0.0257  -0.168905334173542*log(x0)**2 - 0.0312991882326745  88408s elapsed, about 34.4 h left
+[331/792] d=2 b3 zdep index=0 first step sj p=0.11  0.829435257335044/x1**0.214083666075219 - 0.273308  88601s elapsed, about 34.3 h left
+[332/792] d=2 b2 zdep index=0 reported sj p=0.534  1.61441753405602*0.0662076948670744**x1 + Max(-0.0  88764s elapsed, about 34.2 h left
+[333/792] d=2 b4 zdep index=0 first step sj p=0.207  0.814466708658029*Max(0.506573839044317, log(x0) +  88816s elapsed, about 34.0 h left
+[334/792] d=2 b5 zdep index=0 first step sj p=0.00187  0.461592088424239*x1/((x0 + 0.0170016774679445)**1  88929s elapsed, about 33.9 h left
+[335/792] d=2 b6 zdep index=0 first step sj p=0.00288  Max(0.0242870981981324, -2.51862658921868 + 9.9993  89142s elapsed, about 33.8 h left
+[336/792] d=2 c1 zdep index=0 first step sj p=0.00794  log(x0*Max(0.412710779528161, 0.665260378374611/x0  89162s elapsed, about 33.6 h left
+[337/792] d=2 c2 zdep index=0 first step sj p=0.00502  5.42994091797133*x0/(x0 + 1.97479197160906) + 0.72  89292s elapsed, about 33.5 h left
+[338/792] d=2 c4 zdep index=0 first step sj p=0.81  -0.416594113152197 + (x1 - 0.477246418960471)/(0.1  89473s elapsed, about 33.4 h left
+[339/792] d=2 c3 zdep index=0 first step sj p=0.137  log(x1*(Max(-1.30754005947938, -0.405423336487569*  89547s elapsed, about 33.2 h left
+[340/792] d=2 c5 zdep index=0 first step sj p=0.0913  (log(x0*x1) + 0.657916903333192)*Max(0.61490887750  89620s elapsed, about 33.1 h left
+[341/792] d=2 c6 zdep index=0 first step sj p=0.221  1.25121841587074*log(Max(0.216526746976397, (x0 -   89806s elapsed, about 33.0 h left
+[342/792] d=3 a1 zdep index=0 first step sj p=0.225  1.18164706494314*x1**0.456053116191181 + 0.3550792  90141s elapsed, about 32.9 h left
+[343/792] d=3 a2 zdep index=0 first step sj p=0.29  2.55656080571303*x2*log(x0 + 2.2563154206953)*log(  90159s elapsed, about 32.8 h left
+[344/792] d=3 a3 zdep index=0 first step sj p=0.0043  log(x2**(-0.290107380105742) + x2 + (x0 + x1)**0.4  90356s elapsed, about 32.7 h left
+[345/792] d=3 a4 zdep index=0 first step sj p=0.331  0.42190390050946*Max(x1, x2)**0.263755162702273 +   90657s elapsed, about 32.6 h left
+[346/792] d=3 a5 zdep index=0 reported sj p=0.00754  0.563669169824072 - 0.693515000767137*Max(-x0, 0.1  90774s elapsed, about 32.5 h left
+[347/792] d=3 a6 zdep index=0 first step sj p=0.0131  (1.99695167365512*x1/(x1 + 9.99999999999928) + 1.0  90801s elapsed, about 32.3 h left
+[348/792] d=3 b2 zdep index=0 first step sj p=0.00585  (-0.712505012033325*x0 - 0.69509780215536*x1)/(x2   91145s elapsed, about 32.3 h left
+[349/792] d=3 b1 zdep index=0 first step sj p=0.0248  Max(1.27697061349546, x1)**0.710700226950397/(x0 +  91148s elapsed, about 32.1 h left
+[350/792] d=3 b3 zdep index=0 first step sj p=0.368  0.532884264111975*x2**1.0171199366784*exp(-0.68647  91214s elapsed, about 32.0 h left
+[351/792] d=3 b4 zdep index=0 first step sj p=0.273  (0.636009712009455*0.559226072638173**x1 - 0.82388  91413s elapsed, about 31.9 h left
+[352/792] d=3 b6 zdep index=0 first step sj p=0.603  x2/(x0 + 0.470439825599362*x1 + 0.308450156682692)  91527s elapsed, about 31.8 h left
+[353/792] d=3 b5 zdep index=0 first step sj p=0.0256  Max(0.0860036157385013, (x1**(-1.59882593452816))*  91742s elapsed, about 31.7 h left
+[354/792] d=3 c1 zdep index=0 first step sj p=0.0623  6.16418488941739*x2/(x2 + 0.16771286263514) + 0.79  91836s elapsed, about 31.6 h left
+[355/792] d=3 c2 zdep index=0 first step sj p=0.297  3.31444214447979*x0/(x0 + 2.88053061255682) + 4.04  91896s elapsed, about 31.4 h left
+[356/792] d=3 c3 zdep index=0 first step sj p=0.00237  log(x0*Max(0.391242953674206, x2)**0.6303459402766  92180s elapsed, about 31.4 h left
+[357/792] d=3 c4 zdep index=0 first step sj p=0.141  1.68100916191017*0.445916730257846**x1*log(x0) + 0  92223s elapsed, about 31.2 h left
+[358/792] d=3 c5 zdep index=0 first step sj p=0.328  log(0.855624202301815*(x0*x1*Max(x2, x2**1.3034773  92239s elapsed, about 31.1 h left
+[359/792] d=3 c6 zdep index=0 first step sj p=0.914  -1.11914738893107 + 3.01100145946375*exp(-2.849095  92530s elapsed, about 31.0 h left
+[360/792] d=2 a1 inter index=0 reported sj p=0.00389  Max(3.78476759881269e-8, log(x0 + 0.91849690622561  92637s elapsed, about 30.9 h left
+[361/792] d=2 a2 inter index=0 first step sj p=0.00333  x1**0.375862698140635*Max(0.344147993839511*log(x0  92729s elapsed, about 30.8 h left
+[362/792] d=2 a4 inter index=0 first step sj p=0.0882  log(x1 + 1.73771662159517*Max(3.21020621586256, 2.  93029s elapsed, about 30.7 h left
+[363/792] d=2 a3 inter index=0 first step sj p=0.0301  Max(1.59680042917689, (x1*(log(x0) + 5.47751849327  93084s elapsed, about 30.6 h left
+[364/792] d=2 a5 inter index=0 first step sj p=0.106  1.21074991932447 + log(x1)/(0.504263554344742 + Ma  93148s elapsed, about 30.4 h left
+[365/792] d=2 a6 inter index=0 reported sj p=0.146  -0.191031630403992*log(x0)**2 + 0.0795857541454252  93342s elapsed, about 30.3 h left
+[366/792] d=2 b1 inter index=0 first step sj p=0.0951  Max(x0/x0**x1, x0 + x1)**(-0.732513810326081) - 8.  93358s elapsed, about 30.2 h left
+[367/792] d=2 b2 inter index=0 reported sj p=0.00891  1.56776731433875/(x0 + exp(x1))  93620s elapsed, about 30.1 h left
+[368/792] d=2 b3 inter index=0 first step sj p=0.00276  x1*(-0.468610668357947 - 0.0138985550505892/x0) +   93620s elapsed, about 30.0 h left
+[369/792] d=2 b4 inter index=0 reported sj p=0.0933  log(x1**0.188707272026596) + Max(1.01150215547255,  93865s elapsed, about 29.9 h left
+[370/792] d=2 b5 inter index=0 first step sj p=0.074  Max(0.178746992750336, 0.173167523507078/x0)/(exp(  94011s elapsed, about 29.8 h left
+[371/792] d=2 b6 inter index=0 first step sj p=0.434  5.56033752561817*0.428086958510614**x1*exp(-Max(0.  94181s elapsed, about 29.7 h left
+[372/792] d=2 c1 inter index=0 first step sj p=0.472  Max(-0.294633774346402, log(x1)) + Max(-0.36359947  94277s elapsed, about 29.6 h left
+[373/792] d=2 c2 inter index=0 first step sj p=0.0224  (x1 - 0.538252617208806)/Max(0.224209130977851, x1  94538s elapsed, about 29.5 h left
+[374/792] d=2 c3 inter index=0 first step sj p=0.164  -0.0724168880006972*log(x0)**2 + 0.13592955079276*  94758s elapsed, about 29.4 h left
+[375/792] d=2 c4 inter index=0 first step sj p=0.37  log(3.45519552814062*Max(0.244987894800835, x1) -   94831s elapsed, about 29.3 h left
+[376/792] d=2 c5 inter index=0 first step sj p=0.0243  log(x0*x1/(Max(2.21839792922938, x0*x1) - 2.078005  95058s elapsed, about 29.2 h left
+[377/792] d=2 c6 inter index=0 first step sj p=0.229  (log(x0)/Max(1.03744330857239, log(x1)) + 0.438013  95196s elapsed, about 29.1 h left
+[378/792] d=3 a1 inter index=0 reported sj p=0.339  (0.54817468183999*x0**0.480858220783474 + 0.719177  95688s elapsed, about 29.1 h left
+[379/792] d=3 a2 inter index=0 reported sj p=0.734  2.54535827223301*x2*log(x0 + 2.08282514834563)*log  95711s elapsed, about 29.0 h left
+[380/792] d=3 a3 inter index=0 first step sj p=0.543  log(x0/Max(1.4430093523491, x0/x1) + 0.75942565593  95906s elapsed, about 28.9 h left
+[381/792] d=3 a4 inter index=0 first step sj p=0.00593  Max(x2, x0*x1*log(x0))**0.156522505904446 - 0.3316  96312s elapsed, about 28.9 h left
+[382/792] d=3 a5 inter index=0 reported sj p=0.133  -1.37290426176433*Max(4.35835462466037 - 4.8771468  96546s elapsed, about 28.8 h left
+[383/792] d=3 a6 inter index=0 first step sj p=0.00938  x2**0.046575659832774*((x0*x1)**0.212226564752576   96632s elapsed, about 28.7 h left
+[384/792] d=3 b1 inter index=0 reported sj p=0.368  (0.346861965476693*x1 + 1.05153312468561)/(x0 + x2  96983s elapsed, about 28.6 h left
+[385/792] d=3 b2 inter index=0 first step sj p=0.589  Max(-9.14821814919473, Max(x0, x1)**0.829531008774  97171s elapsed, about 28.5 h left
+[386/792] d=3 b3 inter index=0 first step sj p=0.87  x2/(x0*(exp(x1) + 0.90507796666562))  97226s elapsed, about 28.4 h left
+[387/792] d=3 b4 inter index=0 first step sj p=0.68  (0.365269486478529 - 0.558431332812541*x1)/(x0*(ex  97407s elapsed, about 28.3 h left
+[388/792] d=3 b6 inter index=0 first step sj p=0.0146  (x2/(1.92032281182173*x0 + Max(x1, 0.0127556228139  97795s elapsed, about 28.3 h left
+[389/792] d=3 b5 inter index=0 first step sj p=0.00793  (0.933701497187289*(1/x1)**1.42448772528435)**x1/M  97932s elapsed, about 28.2 h left
+[390/792] d=3 c1 inter index=0 first step sj p=0.505  0.681571496169663*x1**0.350974276504187 + 0.805023  98062s elapsed, about 28.1 h left
+[391/792] d=3 c2 inter index=0 first step sj p=0.137  2.93223621479164*x0/(x0 + 1.48513846780969) + 4.49  98397s elapsed, about 28.0 h left
+[392/792] d=3 c3 inter index=0 first step sj p=0.662  log(x0*x1**0.411153536944817*Max(0.004231086282822  98529s elapsed, about 27.9 h left
+[393/792] d=3 c4 inter index=0 first step sj p=0.0522  0.816494980917633*log(x1)/Max(0.721925509864306, x  98585s elapsed, about 27.8 h left
+[394/792] d=3 c5 inter index=0 reported sj p=0.374  0.652182498657686*x0**0.0194981832430997*log(0.783  98858s elapsed, about 27.7 h left
+[395/792] d=3 c6 inter index=0 first step sj p=0.00722  -2.27150574162072*exp(-x2) + exp(-x1)*log(0.405758  99032s elapsed, about 27.6 h left
+[396/792] d=1 a1 base index=1 reported sj p=0.279  log(x0**1.18699044555886) + 0.296780131714669  99221s elapsed, about 27.6 h left
+[397/792] d=1 a2 base index=1 reported sj p=0.432  1.18339118770977*x0**0.501412720254712 + 0.6877934  99691s elapsed, about 27.6 h left
+[398/792] d=1 a3 base index=1 reported sj p=0.752  log(x0)*log(x0 + 0.747344107139952) - 0.0712048857  99717s elapsed, about 27.4 h left
+[399/792] d=1 a4 base index=1 reported sj p=0.3  log(x0) - 0.824218233131837*log(x0 + 1.20833727991  99840s elapsed, about 27.3 h left
+[400/792] d=1 a5 base index=1 reported sj p=0.598  x0/1.33085961907557**x0  100252s elapsed, about 27.3 h left
+[401/792] d=1 b1 base index=1 first step sj p=0.341  log(Max(0.0143455776795662, 0.0951425003503479*x0   100514s elapsed, about 27.2 h left
+[402/792] d=1 a6 base index=1 reported sj p=0.8  0.665684837060993*x0**0.940166399730397 + 1.632148  100589s elapsed, about 27.1 h left
+[403/792] d=1 b2 base index=1 reported sj p=0.0244  Max(0.173253565993658, Max(0.885634307914642**x0,   101002s elapsed, about 27.1 h left
+[404/792] d=1 b3 base index=1 first step sj p=0.661  8.7090626353573*log(0.354998516132978 + exp(-1.495  101028s elapsed, about 27.0 h left
+[405/792] d=1 b5 base index=1 reported sj p=0.561  -2.12242668889203*exp(-x0**0.601749131325348)  101519s elapsed, about 26.9 h left
+[406/792] d=1 b4 base index=1 reported sj p=0.817  (x0**(-1.48208083226984) + x0)**0.406263917178098  101572s elapsed, about 26.8 h left
+[407/792] d=1 b6 base index=1 reported sj p=0.0491  x0/(x0 - log(x0)/x0)  101583s elapsed, about 26.7 h left
+[408/792] d=1 c1 base index=1 first step sj p=0.683  2.60590954818462*Max((log(x0) + 1.68041578855929)/  102006s elapsed, about 26.7 h left
+[409/792] d=1 c2 base index=1 first step sj p=0.951  1.20026705522829*log(x0) + log(10.0*x0)/Max(1.4537  102069s elapsed, about 26.6 h left
+[410/792] d=1 c3 base index=1 first step sj p=0.494  1.77898510406366*((0.741872799942188/x0)**x0)**x0   102312s elapsed, about 26.5 h left
+[411/792] d=1 c4 base index=1 first step sj p=0.873  Max(-2.8443020466749, Max(5.7143218516617 - 1.1684  102469s elapsed, about 26.4 h left
+[412/792] d=1 c5 base index=1 first step sj p=0.0147  log(x0) + 1.40181786244047*log(x0)/Max(x0**(-0.621  102565s elapsed, about 26.3 h left
+[413/792] d=1 c6 base index=1 first step sj p=0.233  -log(x0**(-1.91852700922246)) - 0.910594405525019   102782s elapsed, about 26.2 h left
+[414/792] d=1 n1 base index=1 reported sj p=0.0629  log(x0 - 0.00407264457367515) + 0.753962962261009   102887s elapsed, about 26.1 h left
+[415/792] d=1 n2 base index=1 first step sj p=0.872  Max(1.34336338257625*x0**0.487512971802077, log(8.  103181s elapsed, about 26.0 h left
+[416/792] d=1 n4 base index=1 reported sj p=0.209  Max(2.17357074907095 - x0, -0.744229060198627*log(  103264s elapsed, about 25.9 h left
+[417/792] d=1 n3 base index=1 first step sj p=0.0807  log(x0)*log(x0 + (x0 + 0.564062352389287)/Max(0.81  103323s elapsed, about 25.8 h left
+[418/792] d=1 n5 base index=1 reported sj p=0.885  0.858129194613638*Max(0.277074894143676, x0)/1.274  103592s elapsed, about 25.7 h left
+[419/792] d=1 n6 base index=1 first step sj p=0.469  log(1.72026684289686**x0 + 9.99999999999627*Max(0.  103734s elapsed, about 25.7 h left
+[420/792] d=2 a1 base index=1 reported sj p=0.546  1.73684659768891*(x0*(0.912747635665084**x1*x1)**1  103922s elapsed, about 25.6 h left
+[421/792] d=2 a2 base index=1 reported sj p=0.824  1.43721992783597*x0*log(x1 + 1.75583709657124)/(x0  104192s elapsed, about 25.5 h left
+[422/792] d=2 a4 base index=1 reported sj p=0.291  Max(0.730087831152278*x0, log(x1 + 2.6215684367376  104482s elapsed, about 25.4 h left
+[423/792] d=2 a3 base index=1 reported sj p=0.889  (0.522835223818491*x0/(x0 + 4.58262101317309) + 1.  104499s elapsed, about 25.3 h left
+[424/792] d=2 b1 base index=1 reported sj p=0.415  ((x0 - 1.01495128818269)*exp(x0) + exp(x0 + x1))**  104817s elapsed, about 25.3 h left
+[425/792] d=2 a5 base index=1 reported sj p=0.152  0.203076764369305 - 1.71099161385585*Max(-0.785033  104835s elapsed, about 25.1 h left
+[426/792] d=2 a6 base index=1 reported sj p=0.768  -0.18939683553726*log(x0)**2 + 0.229658333085536*l  105018s elapsed, about 25.1 h left
+[427/792] d=2 b3 base index=1 reported sj p=0.754  -0.477174867551714*x1 + 1.16055652835085 - 0.60136  105221s elapsed, about 25.0 h left
+[428/792] d=2 b2 base index=1 reported sj p=0.267  1.06361497304005/(x0 + 1.41763290675398)**x1  105516s elapsed, about 24.9 h left
+[429/792] d=2 b4 base index=1 reported sj p=0.159  ((x0 + 0.0797623812002876*x1)/(x0 + 0.144333463532  105615s elapsed, about 24.8 h left
+[430/792] d=2 b5 base index=1 reported sj p=0.773  0.467060254813277*exp(-1/x1**0.769752100315106)/x0  105692s elapsed, about 24.7 h left
+[431/792] d=2 b6 base index=1 reported sj p=0.713  6.15840296010397*exp(-1/x0**2.11128304986111 - x1)  106046s elapsed, about 24.7 h left
+[432/792] d=2 c1 base index=1 first step sj p=0.487  log(x0) + log(x1)/(Max(0.460387233611677, log(x1)/  106095s elapsed, about 24.6 h left
+[433/792] d=2 c2 base index=1 first step sj p=0.0553  log(0.575274886507159*x0) + 0.601937913819968*log(  106217s elapsed, about 24.5 h left
+[434/792] d=2 c4 base index=1 first step sj p=0.712  (3.74192733677024*x1 - 1.62154688475241)/Max(0.504  106583s elapsed, about 24.4 h left
+[435/792] d=2 c3 base index=1 first step sj p=0.751  x1/x1**x1 + log(x0**0.67724349245673*x1) - 0.25614  106629s elapsed, about 24.3 h left
+[436/792] d=2 c5 base index=1 first step sj p=0.648  (log(x0) + 0.653872917550671)*((0.851254812748177*  106693s elapsed, about 24.2 h left
+[437/792] d=2 c6 base index=1 first step sj p=0.671  (-0.458008413117407 + 9.99999999999547/(x1**(-5.87  107062s elapsed, about 24.2 h left
+[438/792] d=2 n2 base index=1 first step sj p=0.566  1.27462605373614*exp(-1.2152021855125/x0)*log(x1 +  107243s elapsed, about 24.1 h left
+[439/792] d=2 n1 base index=1 reported sj p=0.384  log(x1**0.280518764550161) + Max(0.009701193238042  107276s elapsed, about 24.0 h left
+[440/792] d=2 n4 base index=1 first step sj p=0.61  0.72962392612432*Max(x0, 2.58350600446709*log(Max(  107663s elapsed, about 23.9 h left
+[441/792] d=2 n3 base index=1 first step sj p=0.866  1.18748071458646*log(x1 + 2.26932849342841)**1.836  107765s elapsed, about 23.8 h left
+[442/792] d=2 n5 base index=1 first step sj p=0.267  2.069088637339 - 0.172502794206457*Max(5.138444966  107801s elapsed, about 23.7 h left
+[443/792] d=2 n6 base index=1 first step sj p=0.291  -0.201614198082151*log(x0)**2 + 0.38619672247557*l  108142s elapsed, about 23.7 h left
+[444/792] d=3 a2 base index=1 reported sj p=0.883  2.52147424266609*x2*log(x0 + 2.20482914419882)*log  108535s elapsed, about 23.6 h left
+[445/792] d=3 a1 base index=1 reported sj p=0.857  0.776593169952483*x0**0.664435251217438 + 1.038271  108653s elapsed, about 23.5 h left
+[446/792] d=3 a3 base index=1 reported sj p=0.237  log(2.69014003916996*x0**0.101458843272538 + x2)  109143s elapsed, about 23.5 h left
+[447/792] d=3 a4 base index=1 reported sj p=0.524  0.761130167538935*Max(x2**0.140496659998263, log(x  109325s elapsed, about 23.4 h left
+[448/792] d=3 a5 base index=1 reported sj p=0.85  0.0872300374595616 - 1.23067995234489*Max(-x0, -0.  109390s elapsed, about 23.3 h left
+[449/792] d=3 a6 base index=1 reported sj p=0.312  (x1*Max(x0, x0 + log(x2) + 0.846348524521005))**0.  109796s elapsed, about 23.3 h left
+[450/792] d=3 b2 base index=1 first step sj p=0.0127  (-0.428619601669824*x0 - 0.413632229103012*x1)/(x2  109829s elapsed, about 23.2 h left
+[451/792] d=3 b1 base index=1 reported sj p=0.259  log(2.79417744708362*1.45449636429527**x1)/(x0 + x  109843s elapsed, about 23.1 h left
+[452/792] d=3 b4 base index=1 reported sj p=0.389  -0.997153194749595/((x0 + x2**2.43129887702829)/(x  110244s elapsed, about 23.0 h left
+[453/792] d=3 b3 base index=1 reported sj p=0.109  0.57726929604439*x2*exp(-0.731615389328319*x1)/x0*  110418s elapsed, about 23.0 h left
+[454/792] d=3 b5 base index=1 reported sj p=0.906  Max(0.914825456224425, 1.34091773339917 - log(x1**  110653s elapsed, about 22.9 h left
+[455/792] d=3 b6 base index=1 first step sj p=0.0993  2.32990205025733*x2/(0.994958528736002**x2 + 2*x0   110754s elapsed, about 22.8 h left
+[456/792] d=3 c1 base index=1 first step sj p=0.236  6.66743439803571*x2/(x2 + 0.154011822980406) + 0.8  110932s elapsed, about 22.7 h left
+[457/792] d=3 c2 base index=1 first step sj p=0.489  4.36148898441444*x1/(x1 + 1.00006907614582) + 3.82  111105s elapsed, about 22.6 h left
+[458/792] d=3 c3 base index=1 first step sj p=0.641  4.30068509400197*x1**0.114638151003583 + 2.8331204  111296s elapsed, about 22.5 h left
+[459/792] d=3 c4 base index=1 first step sj p=0.0768  0.523457460308902*log(x1*x2) + log(x0)/(x1**2 + 0.  111383s elapsed, about 22.4 h left
+[460/792] d=3 c5 base index=1 reported sj p=0.595  0.586874539991341*log(x0**1.18817470270158*x1*x2)  111645s elapsed, about 22.4 h left
+[461/792] d=3 c6 base index=1 first step sj p=0.507  -0.871952231623733**x2 + 4.09219128217409*exp(-3.4  111876s elapsed, about 22.3 h left
+[462/792] d=3 n1 base index=1 first step sj p=0.75  x0**0.592813374100861 + x1**0.477717587577704 + 0.  112150s elapsed, about 22.3 h left
+[463/792] d=3 n2 base index=1 first step sj p=0.921  3.18089816239068*x0**0.27867517126532*x2*log(x1 +   112299s elapsed, about 22.2 h left
+[464/792] d=3 n3 base index=1 reported sj p=0.474  log(x2 + (x0*x1)**0.237251007324203 + 1.9410880655  112733s elapsed, about 22.1 h left
+[465/792] d=3 n4 base index=1 reported sj p=0.259  (Max(-0.404747019053543, log(x2)) + Max(0.71770815  112867s elapsed, about 22.0 h left
+[466/792] d=3 n5 base index=1 reported sj p=0.0786  0.206281843247312 - 0.942217924545282*Max(-x0, 1.5  112915s elapsed, about 21.9 h left
+[467/792] d=1 a1 noisy index=1 reported sj p=0.879  0.00213445275873852*x0/(x0 - 0.286072257535363) +   113191s elapsed, about 21.9 h left
+[468/792] d=3 n6 base index=1 first step sj p=0.898  1.81649730891724*(x1*Max(x0 - 0.329529952416681, l  113393s elapsed, about 21.8 h left
+[469/792] d=1 a2 noisy index=1 reported sj p=0.675  1.98783039095809*x0**0.362608764015385  113542s elapsed, about 21.7 h left
+[470/792] d=1 a3 noisy index=1 reported sj p=0.308  log(x0)*log(x0 + 0.688929236115059)  113736s elapsed, about 21.6 h left
+[471/792] d=1 a4 noisy index=1 reported sj p=0.206  -0.558584916588939/(x0**0.485269298914461*x0**x0)  113768s elapsed, about 21.5 h left
+[472/792] d=1 a5 noisy index=1 reported sj p=0.723  0.751773988154292**x0*x0  113916s elapsed, about 21.5 h left
+[473/792] d=1 b1 noisy index=1 first step sj p=0.9  -0.980740708199642 - 10.0*exp(-x0**0.7287873515676  114294s elapsed, about 21.4 h left
+[474/792] d=1 a6 noisy index=1 reported sj p=0.198  x0**0.816292154723572 + Max(1.22868847795206, log(  114375s elapsed, about 21.3 h left
+[475/792] d=1 b2 noisy index=1 reported sj p=0.422  exp(0.769215220235002**x0) - 1.38178309409586  114438s elapsed, about 21.2 h left
+[476/792] d=1 b3 noisy index=1 reported sj p=0.784  exp(Max(-6.0228822192827/x0, 2.55136800182373 - Ma  114702s elapsed, about 21.2 h left
+[477/792] d=1 b5 noisy index=1 reported sj p=0.826  -1.8632205947239*exp(-x0)  114882s elapsed, about 21.1 h left
+[478/792] d=1 b6 noisy index=1 reported sj p=0.608  x0/(x0 - log(x0)/x0)  115029s elapsed, about 21.0 h left
+[479/792] d=1 b4 noisy index=1 reported sj p=0.157  (x0**(-1.39181172299462) + x0)**0.415440746470635  115062s elapsed, about 20.9 h left
+[480/792] d=1 c1 noisy index=1 first step sj p=0.556  log(Max(x0 - 4.27596765165312, Max(0.3299620656857  115189s elapsed, about 20.8 h left
+[481/792] d=1 c2 noisy index=1 reported sj p=0.959  4.88399217561769*x0*exp(-x0**0.808752371311522) +   115422s elapsed, about 20.7 h left
+[482/792] d=1 c3 noisy index=1 reported sj p=0.146  log(x0)/(0.553421388083197 + 0.402482132444261/log  115466s elapsed, about 20.6 h left
+[483/792] d=1 c4 noisy index=1 first step sj p=0.366  Max((3.92683474498931 - 2.41009847843166/x0)/x0, x  115499s elapsed, about 20.5 h left
+[484/792] d=1 c5 noisy index=1 reported sj p=0.916  -(0.637834392301276/x0)**x0 + log(x0) + 0.67666024  115807s elapsed, about 20.5 h left
+[485/792] d=1 c6 noisy index=1 reported sj p=0.497  Max(-x0 + log(x0), 1.85738993213267*log(x0) - 0.74  115864s elapsed, about 20.4 h left
+[486/792] d=1 n1 noisy index=1 reported sj p=0.443  1.14644647815776*log(x0) + 0.196554115613129  115870s elapsed, about 20.3 h left
+[487/792] d=1 n4 noisy index=1 reported sj p=0.988  (x0 - 2.53186728802201)*exp(-x0)  116240s elapsed, about 20.2 h left
+[488/792] d=1 n2 noisy index=1 reported sj p=0.499  Max(x0/Max(0.0563804554136757, x0), log(x0) + log(  116292s elapsed, about 20.1 h left
+[489/792] d=1 n3 noisy index=1 reported sj p=0.122  x0**0.333666277727948*(log(Max(0.148319064531829/x  116416s elapsed, about 20.0 h left
+[490/792] d=1 n5 noisy index=1 reported sj p=0.0257  x0/(exp(0.252089431495236*x0) + 0.509035893909745)  116604s elapsed, about 20.0 h left
+[491/792] d=1 n6 noisy index=1 first step sj p=0.828  Max(0.532086685720634*x0, log(x0**2) + 2.536507021  116751s elapsed, about 19.9 h left
+[492/792] d=2 a1 noisy index=1 reported sj p=0.343  0.0857202327661572*log(x0*x1**2) + 1.7759445933080  117003s elapsed, about 19.8 h left
+[493/792] d=2 a2 noisy index=1 reported sj p=0.249  1.51586911306714*x0*log(x1 + 4.93055459727122)/(x0  117295s elapsed, about 19.8 h left
+[494/792] d=2 a4 noisy index=1 reported sj p=0.217  0.718547834980416*Max(x0, (x0 + Max(x0, x1))**0.48  117475s elapsed, about 19.7 h left
+[495/792] d=2 a3 noisy index=1 reported sj p=0.234  x0**0.168758244457011 + (x1 + Max(1.60811948595975  117499s elapsed, about 19.6 h left
+[496/792] d=2 b1 noisy index=1 reported sj p=0.852  (x0 + x1)**(-0.654514416819599) - 8.13505387238694  117831s elapsed, about 19.5 h left
+[497/792] d=2 a5 noisy index=1 reported sj p=0.778  1.35785079806463 - 0.768189215256281*Max(0.2016209  117887s elapsed, about 19.4 h left
+[498/792] d=2 a6 noisy index=1 first step sj p=0.0452  -0.213948415408154*log(x0)**2 + 0.24162466286122*l  117933s elapsed, about 19.3 h left
+[499/792] d=2 b3 noisy index=1 first step sj p=0.0462  -0.473287210854404*x1 + 1.27682919867675 - 0.62149  118347s elapsed, about 19.3 h left
+[500/792] d=2 b4 noisy index=1 reported sj p=0.635  x1**0.205811391692693  118481s elapsed, about 19.2 h left
+[501/792] d=2 b2 noisy index=1 reported sj p=0.788  0.953485616577108**x0*exp(-x1)  118490s elapsed, about 19.1 h left
+[502/792] d=2 b5 noisy index=1 reported sj p=0.893  0.434962711367707*(1/x0)**1.03525988194503*exp(-1/  118830s elapsed, about 19.1 h left
+[503/792] d=2 c1 noisy index=1 first step sj p=0.039  -x0**2*exp(-Max(1.59309828617382, x0)) + log(x0*x1  119053s elapsed, about 19.0 h left
+[504/792] d=2 b6 noisy index=1 reported sj p=0.49  6.85847120055455*exp(-1.42214553852994/x0**2)*exp(  119071s elapsed, about 18.9 h left
+[505/792] d=2 c2 noisy index=1 first step sj p=0.295  log(x0 + 0.0267006693172155) + 0.590725653677548*l  119382s elapsed, about 18.8 h left
+[506/792] d=2 c4 noisy index=1 first step sj p=0.667  -0.491516144357047 + (x1 - 0.458433329014582)/(0.0  119529s elapsed, about 18.8 h left
+[507/792] d=2 c3 noisy index=1 first step sj p=0.976  log(x1) + log(7.00216603395415*x0*Max(0.0637346083  119632s elapsed, about 18.7 h left
+[508/792] d=2 c5 noisy index=1 reported sj p=0.845  (x0**2*x1)**0.148993639001595 - 5.05848602846908*(  119893s elapsed, about 18.6 h left
+[509/792] d=2 c6 noisy index=1 first step sj p=0.923  (0.962010850123437**x0 + 0.67383289587674*log(x1))  120016s elapsed, about 18.5 h left
+[510/792] d=2 n1 noisy index=1 reported sj p=0.48  0.12449584150375*log(x0**2*x1) + 1.7026806844651  120329s elapsed, about 18.5 h left
+[511/792] d=2 n2 noisy index=1 reported sj p=0.382  (x1*exp(-2.5509652818807/Max(0.108022806534766/x0,  120374s elapsed, about 18.4 h left
+[512/792] d=2 n3 noisy index=1 reported sj p=0.635  x1**0.710742248659947 - Max(0.793324107002868**x1,  120734s elapsed, about 18.3 h left
+[513/792] d=2 n4 noisy index=1 first step sj p=0.0353  Max(0.717155825933042*x0, 2.88518951206488*Max(0.0  120787s elapsed, about 18.2 h left
+[514/792] d=2 n5 noisy index=1 reported sj p=0.437  1.91186444891524 - 0.132804450105609*Max(-x0, 4.96  120943s elapsed, about 18.2 h left
+[515/792] d=2 n6 noisy index=1 first step sj p=0.961  -0.174804024327008*log(x0)**2 + 0.254988186644826*  121188s elapsed, about 18.1 h left
+[516/792] d=3 a2 noisy index=1 reported sj p=0.943  2.47266312244357*x2*log(x0 + 2.24514079727267)*log  121676s elapsed, about 18.1 h left
+[517/792] d=3 a1 noisy index=1 reported sj p=0.951  x0**0.559944122838092 + x1**0.478438104362199 + x2  121830s elapsed, about 18.0 h left
+[518/792] d=3 a3 noisy index=1 reported sj p=0.574  1.19298871363943*(x0 + x2)**0.23254933119462  121930s elapsed, about 17.9 h left
+[519/792] d=3 a4 noisy index=1 reported sj p=0.642  x0**0.192219197835386 - 0.135822275159188  122514s elapsed, about 17.9 h left
+[520/792] d=3 a5 noisy index=1 reported sj p=0.853  -0.704454766124852*Max(-1.51850644357357, -1.39380  122607s elapsed, about 17.8 h left
+[521/792] d=3 a6 noisy index=1 reported sj p=0.776  log(x0 + x1 + 0.225315920391823*x2 + 2.18237246063  122623s elapsed, about 17.7 h left
+[522/792] d=3 b2 noisy index=1 reported sj p=0.498  (0.343589945163733*x1 + Max(0.441565935095652*x0,   123109s elapsed, about 17.7 h left
+[523/792] d=3 b1 noisy index=1 reported sj p=0.94  (0.314778761200531*x1 + 1.04642647855093)/(x0 + x2  123171s elapsed, about 17.6 h left
+[524/792] d=3 b3 noisy index=1 reported sj p=0.834  0.57380273017944*x2*exp(-0.722452439628006*x1)/x0*  123218s elapsed, about 17.5 h left
+[525/792] d=3 b4 noisy index=1 reported sj p=0.448  (2.43465522652251 - 3.81780158868369*x1)/(x0*(exp(  123527s elapsed, about 17.5 h left
+[526/792] d=3 b6 noisy index=1 reported sj p=0.716  x2/(x0 + 0.466575439676306*x1 + 0.336312116096319)  123672s elapsed, about 17.4 h left
+[527/792] d=3 b5 noisy index=1 reported sj p=0.223  (x1**(-2.37547700572354))**x1  123983s elapsed, about 17.3 h left
+[528/792] d=3 c1 noisy index=1 first step sj p=0.701  0.0359299028718172*x1 + 6.95649087865167*x2/(x2 +   124029s elapsed, about 17.2 h left
+[529/792] d=3 c2 noisy index=1 first step sj p=0.164  4.47451093191082*x1/(x1 + 1.08191982590509) + 3.46  124188s elapsed, about 17.2 h left
+[530/792] d=3 c4 noisy index=1 first step sj p=0.0902  0.808521229443068*log(x0)/Max(0.561230102882799, x  124520s elapsed, about 17.1 h left
+[531/792] d=3 c3 noisy index=1 first step sj p=0.305  -(0.427507044897003/x2**2)**x2 + Max(log(x0), log(  124589s elapsed, about 17.0 h left
+[532/792] d=3 c5 noisy index=1 reported sj p=0.117  0.620509412054389*log(x0*x1*x2)  124758s elapsed, about 16.9 h left
+[533/792] d=3 c6 noisy index=1 first step sj p=0.252  -0.761698478880434*log(x0) + 0.586181307353947*log  125020s elapsed, about 16.9 h left
+[534/792] d=3 n1 noisy index=1 first step sj p=0.334  x0**0.584490960423826 + (2*x1 + x2 + 0.84884965014  125304s elapsed, about 16.8 h left
+[535/792] d=3 n2 noisy index=1 first step sj p=0.18  6.49135019553079*x0*x2*log(x1 + 1.25629891255135)/  125514s elapsed, about 16.7 h left
+[536/792] d=3 n3 noisy index=1 reported sj p=0.929  (x2 + Max(x0**0.541152998277337, log(x1/x0)))**0.3  125749s elapsed, about 16.7 h left
+[537/792] d=3 n4 noisy index=1 reported sj p=0.89  (x0*exp(-x1) + Max(x0, x2))**0.266432688498003 - 0  126106s elapsed, about 16.6 h left
+[538/792] d=3 n5 noisy index=1 reported sj p=0.531  0.31559718502299*log(x1*(x2 + 1.54521260141576))  126126s elapsed, about 16.5 h left
+[539/792] d=3 n6 noisy index=1 reported sj p=0.258  (x0 + x1 + exp(x2**0.226257432107683))**0.31598219  126363s elapsed, about 16.5 h left
+[540/792] d=1 a1 weak index=1 reported sj p=0.118  log(1.33128566674754*x0)  126396s elapsed, about 16.4 h left
+[541/792] d=1 a2 weak index=1 reported sj p=0.578  1.78927322425167*Max(0.642436786722428, x0**0.4404  126572s elapsed, about 16.3 h left
+[542/792] d=1 a4 weak index=1 reported sj p=0.68  0.549407481344614*log(x0) - 0.728107511131559  126623s elapsed, about 16.2 h left
+[543/792] d=1 a3 weak index=1 reported sj p=0.839  log(x0)*log(x0 + 0.733278116927197)  126694s elapsed, about 16.1 h left
+[544/792] d=1 a5 weak index=1 reported sj p=0.417  0.804448123066303**x0*(x0 - 0.246094413601185)  126923s elapsed, about 16.1 h left
+[545/792] d=1 a6 weak index=1 reported sj p=0.296  x0**0.824650145944223 + 1.2077280737404  127037s elapsed, about 16.0 h left
+[546/792] d=1 b1 weak index=1 first step sj p=0.44  log(0.131597081540405**x0 + 0.678379710007731)/Max  127038s elapsed, about 15.9 h left
+[547/792] d=1 b3 weak index=1 reported sj p=0.216  10.0*log(0.454321810908053 + exp(-1.43776637608237  127321s elapsed, about 15.8 h left
+[548/792] d=1 b2 weak index=1 reported sj p=0.235  (Max(0.495534443803155/x0, x0)**x0)**(-0.624578087  127360s elapsed, about 15.8 h left
+[549/792] d=1 b4 weak index=1 reported sj p=0.596  x0**(-0.689452666875819) + log(x0 + 0.352026120019  127390s elapsed, about 15.7 h left
+[550/792] d=1 b5 weak index=1 reported sj p=0.255  -2.05590342480642*exp(-x0)  127551s elapsed, about 15.6 h left
+[551/792] d=1 b6 weak index=1 reported sj p=0.653  0.00716315100343509/(0.00545117980273504 + exp(-6.  127603s elapsed, about 15.5 h left
+[552/792] d=1 c1 weak index=1 first step sj p=0.886  Max((3.87406933913062 - 0.711068949799105/x0)/Max(  127645s elapsed, about 15.4 h left
+[553/792] d=1 c3 weak index=1 first step sj p=0.142  Max(log(x0 + 0.343418208906329)/x0, 2.187978482589  127861s elapsed, about 15.4 h left
+[554/792] d=1 c2 weak index=1 first step sj p=0.766  Max(3.1682523023095, x0**0.582565021359273) - 3.76  127865s elapsed, about 15.3 h left
+[555/792] d=1 c4 weak index=1 first step sj p=0.0379  (Max(-7.84450267366233, -9.99993023472506*exp(-x0)  127870s elapsed, about 15.2 h left
+[556/792] d=1 c5 weak index=1 reported sj p=0.0363  1.94100784644317 - Max(-x0**2 - log(x0) + 2.678083  128110s elapsed, about 15.1 h left
+[557/792] d=1 c6 weak index=1 reported sj p=0.183  Max(-0.261186658894047/x0, log(x0*(x0 + 0.11565950  128146s elapsed, about 15.0 h left
+[558/792] d=2 a1 weak index=1 reported sj p=0.501  log(5.66189131070041*(x0*x1)**0.354501834383087)  128304s elapsed, about 14.9 h left
+[559/792] d=2 a2 weak index=1 reported sj p=0.631  (x0*x1)**0.279940826271188 - 0.502697659460233  131491s elapsed, about 15.2 h left
+[560/792] d=2 a4 weak index=1 reported sj p=0.536  x1**0.140165907504307 + 0.727577602051117*Max(x0 -  131603s elapsed, about 15.1 h left
+[561/792] d=2 a3 weak index=1 reported sj p=0.089  (x1 + Max(1.63324023468404, x1))**0.60452040784946  131619s elapsed, about 15.1 h left
+[562/792] d=2 b1 weak index=1 reported sj p=0.0975  (-0.597288635944661 + 0.392289507637521/x0)/Max(x1  131861s elapsed, about 15.0 h left
+[563/792] d=2 a5 weak index=1 reported sj p=0.262  2.24541554372976 - 0.157732208173665*Max(6.6335660  131917s elapsed, about 14.9 h left
+[564/792] d=2 a6 weak index=1 reported sj p=0.34  -0.296317694526455*log(x0)**2 + 0.252672950053178*  131942s elapsed, about 14.8 h left
+[565/792] d=2 b2 weak index=1 reported sj p=0.548  exp(-(x1/x0)**0.330770028846271)*Max(0.89956301766  132168s elapsed, about 14.8 h left
+[566/792] d=2 b3 weak index=1 reported sj p=0.95  x1**(-0.103282262768588) - 0.411685571519988*x1 -   132208s elapsed, about 14.7 h left
+[567/792] d=2 b4 weak index=1 reported sj p=0.484  log(1.97455512450407*x1**0.264324737044928 + 0.412  132335s elapsed, about 14.6 h left
+[568/792] d=2 b5 weak index=1 reported sj p=0.0424  0.47706352110584*log(x1 + 0.566170848194349)/(x0 -  132481s elapsed, about 14.5 h left
+[569/792] d=2 b6 weak index=1 first step sj p=0.337  8.56755967557302*exp(-x1 - 1.43129801760822/x0)  132555s elapsed, about 14.4 h left
+[570/792] d=2 c1 weak index=1 first step sj p=0.361  log(0.224788127141145*x0*x1*Max(x0, 5.502395817618  132642s elapsed, about 14.4 h left
+[571/792] d=2 c2 weak index=1 first step sj p=0.336  log((x1*Max(x0, 2.499171073505*x0 - 1.067387286319  132800s elapsed, about 14.3 h left
+[572/792] d=2 c3 weak index=1 first step sj p=0.51  log(x1) - Max(-2.53603198049481, -log(x0) + Max(-2  132935s elapsed, about 14.2 h left
+[573/792] d=2 c4 weak index=1 first step sj p=0.135  (-0.144693005201109 + 6.87452543711438/Max(x0**x0,  132976s elapsed, about 14.1 h left
+[574/792] d=2 c5 weak index=1 reported sj p=0.117  Max(-4.75388554011351, 2.78550078174313 - 1.963982  133231s elapsed, about 14.1 h left
+[575/792] d=2 c6 weak index=1 first step sj p=0.504  log(x0) - Max(-1.72276737695746, (-1.7169769016995  133253s elapsed, about 14.0 h left
+[576/792] d=3 a1 weak index=1 reported sj p=0.0995  (1.34221921347754*x0**0.563083299859072 + 5.607410  133428s elapsed, about 13.9 h left
+[577/792] d=3 a2 weak index=1 reported sj p=0.0321  3.03291539822808*x0**0.27943508831275*x2*log(x1 +   133688s elapsed, about 13.8 h left
+[578/792] d=3 a3 weak index=1 reported sj p=0.321  ((x0*x2)**0.368891119561512*(x1 + x2))**0.30084294  133718s elapsed, about 13.8 h left
+[579/792] d=3 a4 weak index=1 reported sj p=0.374  log(2.23413481018921*(x0*x2)**0.290431346482273)  134111s elapsed, about 13.7 h left
+[580/792] d=3 a5 weak index=1 reported sj p=0.733  (log(x1) + 0.627399405014537)/Max(x1/x0, x1 + 0.96  134217s elapsed, about 13.6 h left
+[581/792] d=3 a6 weak index=1 first step sj p=0.145  log(x1**0.446776360098617*(x0 + x2 + 3.10948763097  134442s elapsed, about 13.6 h left
+[582/792] d=3 b1 weak index=1 reported sj p=0.705  1.41874296461023*Max(x1, x0*x1)**0.28682928786816/  134546s elapsed, about 13.5 h left
+[583/792] d=3 b2 weak index=1 reported sj p=0.847  (x1 + Max(1.17184485933083, x0 - x2))/(-2.60778585  134562s elapsed, about 13.4 h left
+[584/792] d=3 b3 weak index=1 reported sj p=0.505  0.562019115106667*x2*exp(-0.698874845755905*x1)/x0  134779s elapsed, about 13.3 h left
+[585/792] d=3 b4 weak index=1 reported sj p=0.596  (0.579493420985671 - x1)/(x0 + x2**2)  134827s elapsed, about 13.3 h left
+[586/792] d=3 b5 weak index=1 reported sj p=0.641  (1.22718110755489/x1**2)**x1 + 0.170359588441469  135094s elapsed, about 13.2 h left
+[587/792] d=3 b6 weak index=1 first step sj p=0.695  x2/(x0 + x1**0.537123477626119)  135211s elapsed, about 13.1 h left
+[588/792] d=3 c1 weak index=1 first step sj p=0.00194  log(x0) + Max(1.72206740273966, log(x0) + 1.060387  135231s elapsed, about 13.0 h left
+[589/792] d=3 c2 weak index=1 first step sj p=0.311  log(x0**0.568732599130748*x2*Max(0.20043208141742,  135494s elapsed, about 13.0 h left
+[590/792] d=3 c4 weak index=1 first step sj p=0.883  log(x1*x2**0.554357236169484) - 0.166067236152325   135559s elapsed, about 12.9 h left
+[591/792] d=3 c3 weak index=1 first step sj p=0.775  log(x0*Max(1.1222281817436, x1)) + Max(-1.84334125  135598s elapsed, about 12.8 h left
+[592/792] d=1 a1 hfs2 index=1 first step sj p=1.26e-06  -0.0385170302269273*log(x0)**2 + 1.19948834533929*  135879s elapsed, about 12.8 h left
+[593/792] d=3 c5 weak index=1 first step sj p=0.24  log((x0*x1*x2)**0.787124665479781)  135897s elapsed, about 12.7 h left
+[594/792] d=3 c6 weak index=1 first step sj p=0.111  3.77938567464109 - 4.02049101584966*Max(1.46904350  135973s elapsed, about 12.6 h left
+[595/792] d=1 a4 hfs2 index=1 reported sj p=0.000217  (-x0 + 1.05991057984795*log(x0) - 0.47477152767453  136222s elapsed, about 12.5 h left
+[596/792] d=1 a3 hfs2 index=1 first step sj p=1.66e-05  log(Max(0.367316606866302**x0, x0) + 1.38168941415  136250s elapsed, about 12.4 h left
+[597/792] d=1 a2 hfs2 index=1 reported sj p=0.011  x0**0.499165033781522 + (x0/(x0 - log(x0)))**0.143  136296s elapsed, about 12.4 h left
+[598/792] d=1 a5 hfs2 index=1 reported sj p=0.0155  x0/1.35837824657378**x0  136446s elapsed, about 12.3 h left
+[599/792] d=1 b1 hfs2 index=1 first step sj p=0.00129  Max(-1.70082683984705, 0.687272429727681 - x0)/Max  136607s elapsed, about 12.2 h left
+[600/792] d=1 a6 hfs2 index=1 first step sj p=0.0273  0.63183453166132*x0**0.076784858681534*(x0 + 3.606  136647s elapsed, about 12.1 h left
+[601/792] d=1 b2 hfs2 index=1 reported sj p=0.00124  Max(0.812503767860362, x0**(-1.38713263861476) + 0  136825s elapsed, about 12.1 h left
+[602/792] d=1 b3 hfs2 index=1 first step sj p=0.000213  exp(Max(0.0839910179511952, 2.63362149611054 - Max  136894s elapsed, about 12.0 h left
+[603/792] d=1 b5 hfs2 index=1 reported sj p=0.000284  -0.00946989213078934*x0 - 0.836541933431337/(x0 +   137010s elapsed, about 11.9 h left
+[604/792] d=1 b4 hfs2 index=1 reported sj p=0.000135  Max((x0**(-1.60147068375654) + x0)**0.355494299402  137060s elapsed, about 11.9 h left
+[605/792] d=1 b6 hfs2 index=1 first step sj p=0.000837  (x0 + 0.76485092143727)/(x0 - log(x0)) - 0.7174967  137072s elapsed, about 11.8 h left
+[606/792] d=1 c1 hfs2 index=1 first step sj p=0.00882  2.22642182191993*Max(log(7.75321182551226*x0)/Max(  137197s elapsed, about 11.7 h left
+[607/792] d=1 c2 hfs2 index=1 first step sj p=0.00031  log(2.42918686059429*x0)*Max(0.998999470517483, 2.  137294s elapsed, about 11.6 h left
+[608/792] d=1 c3 hfs2 index=1 first step sj p=5.39e-06  Max(1.34939457970694 - Max(1.02375538158835, 0.768  137363s elapsed, about 11.5 h left
+[609/792] d=1 c4 hfs2 index=1 first step sj p=0.255  Max(-3.08752379342344, Max(3.97102205562725 - 2.33  137407s elapsed, about 11.5 h left
+[610/792] d=1 c5 hfs2 index=1 first step sj p=0.000396  log(x0) - Max(-0.709955651847023, 0.88887990596608  137506s elapsed, about 11.4 h left
+[611/792] d=1 c6 hfs2 index=1 first step sj p=0.000207  Max(-0.851506973487863*x0 - 0.323854613111869/x0,   137671s elapsed, about 11.3 h left
+[612/792] d=2 a1 hfs2 index=1 reported sj p=0.000431  0.850710702306894*exp(x1/(0.2812654793121/x0**0.53  137701s elapsed, about 11.3 h left
+[613/792] d=2 a2 hfs2 index=1 first step sj p=0.0449  exp(-0.587712211031487/x0)*Max(x1, x0**0.415590738  137922s elapsed, about 11.2 h left
+[614/792] d=2 a4 hfs2 index=1 reported sj p=0.0953  0.719157445740134*Max(x0, 2.09497300472114*x1**0.2  138031s elapsed, about 11.1 h left
+[615/792] d=2 a3 hfs2 index=1 reported sj p=0.0348  (0.0764586934322439*log(x0) + 1.1621978424635*log(  138121s elapsed, about 11.0 h left
+[616/792] d=2 a5 hfs2 index=1 first step sj p=0.000132  1.25044548492724 + log(x1)/(exp(x1/Max(6.885704191  138287s elapsed, about 11.0 h left
+[617/792] d=2 a6 hfs2 index=1 reported sj p=0.241  -0.221937753567597*log(x0)**2 + 0.26207784062167*l  138359s elapsed, about 10.9 h left
+[618/792] d=2 b1 hfs2 index=1 first step sj p=0.00398  -log((x0 + 2*x1)**0.266005839099902 - 0.5916310052  138459s elapsed, about 10.8 h left
+[619/792] d=2 b3 hfs2 index=1 reported sj p=0.0781  -Max(-2*x1 - 0.708165807371797, 0.480356030854207*  138616s elapsed, about 10.8 h left
+[620/792] d=2 b2 hfs2 index=1 first step sj p=0.000179  0.548216556239807**x1/Max(1.14576817753892**x0, 0.  138757s elapsed, about 10.7 h left
+[621/792] d=2 b4 hfs2 index=1 first step sj p=0.00033  0.228632515864296*log(x1 + 0.233430071928696)/x0**  138843s elapsed, about 10.6 h left
+[622/792] d=2 b5 hfs2 index=1 reported sj p=0.188  exp(-1/(x0 + x1)**0.800131397367979)/x0**0.7233508  138890s elapsed, about 10.5 h left
+[623/792] d=2 b6 hfs2 index=1 reported sj p=0.0147  5.82998849916746*exp(-0.93503161710976/x0**2.27121  139155s elapsed, about 10.5 h left
+[624/792] d=2 c1 hfs2 index=1 first step sj p=0.0147  Max(-0.25230256762453, log(x1)) + Max(-0.378107590  139203s elapsed, about 10.4 h left
+[625/792] d=2 c2 hfs2 index=1 first step sj p=0.00165  (0.729371970884495 - 0.0994934907287448*log(x1))*l  139223s elapsed, about 10.3 h left
+[626/792] d=2 c4 hfs2 index=1 first step sj p=0.018  (3.44864613859121*x1 - 1.83169844410995)/Max(x1, e  139497s elapsed, about 10.3 h left
+[627/792] d=2 c5 hfs2 index=1 first step sj p=0.0162  (0.412725567023139**x1 + 0.607907140352474)*(log(x  139543s elapsed, about 10.2 h left
+[628/792] d=2 c3 hfs2 index=1 first step sj p=0.0565  0.644996787914921*log(3.77820210535538*x0*Max(0.07  139549s elapsed, about 10.1 h left
+[629/792] d=2 c6 hfs2 index=1 first step sj p=0.322  log(Max(-0.274761698340861, (x0 - 0.79492772487419  139803s elapsed, about 10.1 h left
+[630/792] d=3 a2 hfs2 index=1 reported sj p=0.281  2.43085062837358*x2*log(x0 + 2.28834023916086)*log  140085s elapsed, about 10.0 h left
+[631/792] d=3 a1 hfs2 index=1 first step sj p=0.00464  0.76800023925124*x0**0.661667710694459 + 1.0731496  140146s elapsed, about 9.9 h left
+[632/792] d=3 a3 hfs2 index=1 first step sj p=0.000518  log(2.656839626237*(x2*(x0*x1)**0.12481615705002)*  140451s elapsed, about 9.9 h left
+[633/792] d=3 a5 hfs2 index=1 reported sj p=0.0393  -0.113220832139059**x1 - Max(0.0641185740535661**x  140627s elapsed, about 9.8 h left
+[634/792] d=3 a4 hfs2 index=1 reported sj p=0.0004  (0.156281326896024*x0 - Max(-0.571783419158572, -1  140682s elapsed, about 9.7 h left
+[635/792] d=3 a6 hfs2 index=1 first step sj p=0.00222  0.23308061630719*log(x0*x1*x2**0.646192793916508)   140883s elapsed, about 9.7 h left
+[636/792] d=3 b2 hfs2 index=1 reported sj p=0.0373  (-0.413793879165775*x0 - 0.423461660364193*Max(0.4  141029s elapsed, about 9.6 h left
+[637/792] d=3 b1 hfs2 index=1 first step sj p=0.13  0.390274387321178/((x0 + x2)/(x1 + 2.5894871231261  141240s elapsed, about 9.5 h left
+[638/792] d=3 b3 hfs2 index=1 first step sj p=0.0342  0.521068322846014*x2*exp(-0.63407575689921*x1)/x0*  141301s elapsed, about 9.5 h left
+[639/792] d=3 b4 hfs2 index=1 first step sj p=0.339  -9.99999999988547*x1/((x0 + 0.225115151235906)**0.  141388s elapsed, about 9.4 h left
+[640/792] d=3 b6 hfs2 index=1 first step sj p=0.449  1.14247268173699*x2/((x0 + 0.407782537204803)**0.7  141802s elapsed, about 9.4 h left
+[641/792] d=3 c1 hfs2 index=1 first step sj p=0.025  0.00219199614865862*x1 + 0.896587911420681*log(x0   141903s elapsed, about 9.3 h left
+[642/792] d=3 b5 hfs2 index=1 reported sj p=0.184  ((x1 + Max(0.0118556886647836*x0, 0.20710941161002  141937s elapsed, about 9.2 h left
+[643/792] d=3 c2 hfs2 index=1 first step sj p=0.0293  3.10358143371712*x0/(x0 + 0.963115812743627) + 4.3  142252s elapsed, about 9.2 h left
+[644/792] d=3 c4 hfs2 index=1 first step sj p=0.00528  0.546094726192042*log(x1*x2) + 1.83795403032823*ex  142365s elapsed, about 9.1 h left
+[645/792] d=3 c3 hfs2 index=1 first step sj p=0.0945  0.388915569027361*log(x1*Max(0.0348563428000724, x  142429s elapsed, about 9.0 h left
+[646/792] d=3 c5 hfs2 index=1 first step sj p=0.0679  0.61857227434942*log(x0*x1*x2)/x0**0.0214835385434  142693s elapsed, about 9.0 h left
+[647/792] d=1 a1 hfs5 index=1 first step sj p=3.65e-10  log(x0) + (log(x0) + 1.37313560257431)/(x0 + 1.590  142766s elapsed, about 8.9 h left
+[648/792] d=3 c6 hfs2 index=1 first step sj p=0.187  3.34519707056401*0.0504577898928887**x1*(log(x0) +  142790s elapsed, about 8.8 h left
+[649/792] d=1 a4 hfs5 index=1 first step sj p=3.5e-13  1.35643166353711*log(x0) - 1.95049873453323*log(x0  143185s elapsed, about 8.8 h left
+[650/792] d=1 a2 hfs5 index=1 first step sj p=2.41e-13  (x0 + Max(x0**0.529247013949588, log(x0) + 2.85062  143229s elapsed, about 8.7 h left
+[651/792] d=1 a3 hfs5 index=1 first step sj p=0.00412  0.367774350323873*Max(0.167402107144152, log(x0) +  143319s elapsed, about 8.6 h left
+[652/792] d=1 a5 hfs5 index=1 first step sj p=6.87e-05  3.21972468337513*(0.66930925762114**x0*x0)**0.2374  143496s elapsed, about 8.6 h left
+[653/792] d=1 b1 hfs5 index=1 first step sj p=4.02e-08  log((x0 + 0.252662566531851)**(-5.91622389233705))  143735s elapsed, about 8.5 h left
+[654/792] d=1 a6 hfs5 index=1 first step sj p=4.79e-05  0.529392743897524*x0**0.97388658290066 + 4.1251353  143738s elapsed, about 8.4 h left
+[655/792] d=1 b2 hfs5 index=1 first step sj p=1.01e-09  Max(-1.19951346093344, x0*(-0.0219127151970668 + 5  143949s elapsed, about 8.4 h left
+[656/792] d=1 b4 hfs5 index=1 first step sj p=1.22e-11  (0.440606359407106*x0 + exp(x0**(-0.49061682142934  144147s elapsed, about 8.3 h left
+[657/792] d=1 b3 hfs5 index=1 first step sj p=2.6e-11  8.84802946528255*log(0.357722823705074 + exp(-1.41  144148s elapsed, about 8.2 h left
+[658/792] d=1 b5 hfs5 index=1 first step sj p=1.81e-06  Max(0.655958145137435, x0 - 3.77071774667142)/(-x0  144248s elapsed, about 8.2 h left
+[659/792] d=1 b6 hfs5 index=1 first step sj p=9.11e-09  -x0**0.0978043561277561 + (x0 + Max(1.205111677049  144384s elapsed, about 8.1 h left
+[660/792] d=1 c1 hfs5 index=1 first step sj p=1.18e-05  4.20562144761227 - log(10.0*x0**9.99999999999833 +  144420s elapsed, about 8.0 h left
+[661/792] d=1 c2 hfs5 index=1 first step sj p=5.17e-08  log(x0)/Max(0.50193961196389, 0.383099151792825*x0  144583s elapsed, about 8.0 h left
+[662/792] d=1 c3 hfs5 index=1 first step sj p=4.39e-09  Max(log(2.3997509898787*x0)/Max(0.353464849593265,  144680s elapsed, about 7.9 h left
+[663/792] d=1 c4 hfs5 index=1 first step sj p=4.31e-05  (3.30768231430689/x0)**x0 + log(Max(0.031848085383  144730s elapsed, about 7.8 h left
+[664/792] d=1 c5 hfs5 index=1 first step sj p=8.42e-12  (x0 - 4.06139510644618)/(x0 + Max(0.67222227671587  144828s elapsed, about 7.8 h left
+[665/792] d=1 c6 hfs5 index=1 first step sj p=8.93e-12  1.27662139948125*x0 - 1.2762585244526*Max(1.313366  145014s elapsed, about 7.7 h left
+[666/792] d=2 a1 hfs5 index=1 first step sj p=9.88e-13  0.459240299529674 + exp(-0.266941619783152/x1**1.3  145059s elapsed, about 7.6 h left
+[667/792] d=2 a2 hfs5 index=1 first step sj p=0.00771  -0.0503254061720383*log(x0)**2 + 0.098697786419628  152423s elapsed, about 7.9 h left
+[668/792] d=2 a3 hfs5 index=1 first step sj p=1.74e-06  (0.738372985623312*x0/(x0 + 0.111496864857077) + 0  152635s elapsed, about 7.9 h left
+[669/792] d=2 a4 hfs5 index=1 first step sj p=0.697  (0.433371039406879*x0**2.47061124548495 + 5.453136  152722s elapsed, about 7.8 h left
+[670/792] d=2 a5 hfs5 index=1 first step sj p=8.04e-08  -2.60539608461246*Max(-0.50939082504704*log(x1 - 0  152938s elapsed, about 7.7 h left
+[671/792] d=2 a6 hfs5 index=1 first step sj p=7.1e-07  -0.221300856544911*log(x0)**2 - 0.0393820472549217  153034s elapsed, about 7.7 h left
+[672/792] d=2 b1 hfs5 index=1 first step sj p=1.03e-09  -0.102539088690555*log(x1) + Max(x0, x1)**(-0.3986  153072s elapsed, about 7.6 h left
+[673/792] d=2 b4 hfs5 index=1 first step sj p=1.23e-10  (0.107510835631381 + 1.34946320965026*exp(-0.16341  153423s elapsed, about 7.5 h left
+[674/792] d=2 b3 hfs5 index=1 first step sj p=0.00174  -0.604938624310345/x0**1.03046504868086 - 0.521045  153463s elapsed, about 7.5 h left
+[675/792] d=2 b2 hfs5 index=1 first step sj p=6.34e-10  0.766486626292266**x1 + 0.93693584666212**x0 - 1.1  153504s elapsed, about 7.4 h left
+[676/792] d=2 b5 hfs5 index=1 first step sj p=0.00209  Max(0.000199049670977688*x0, -0.372126826344955/(-  153808s elapsed, about 7.3 h left
+[677/792] d=2 b6 hfs5 index=1 first step sj p=0.000352  0.413702998129154**x1/(0.254444027933927/x0**3.968  153875s elapsed, about 7.3 h left
+[678/792] d=2 c1 hfs5 index=1 first step sj p=6.13e-08  log(x1**0.589762448243955*Max(0.629396456599121*x0  153973s elapsed, about 7.2 h left
+[679/792] d=2 c3 hfs5 index=1 first step sj p=3.91e-06  6.71368245284758*x1/(x1 + 0.24395889382882) - 3.96  154391s elapsed, about 7.1 h left
+[680/792] d=2 c2 hfs5 index=1 first step sj p=3.47e-09  -7.64664745139822/x0**0.128131470733154 - 1.746264  154412s elapsed, about 7.1 h left
+[681/792] d=2 c4 hfs5 index=1 first step sj p=0.00107  -9.9999999999999*Max(-1/x0**1.68780886073238, -1.0  154464s elapsed, about 7.0 h left
+[682/792] d=2 c5 hfs5 index=1 first step sj p=5.63e-06  -1/x1**0.657653624145058 + Max(3.05318614349226 -   154746s elapsed, about 6.9 h left
+[683/792] d=2 c6 hfs5 index=1 first step sj p=0.00327  (-0.449144164002341 + 9.99999999823564/(x1**(-5.65  154778s elapsed, about 6.9 h left
+[684/792] d=3 a1 hfs5 index=1 first step sj p=0.00107  0.7174255430379*x0**0.671659262325541 + 1.01970326  155111s elapsed, about 6.8 h left
+[685/792] d=3 a3 hfs5 index=1 first step sj p=5.03e-06  2.02670127924413*(x2/(x0 + x1 + 1.74266892491827/(  155219s elapsed, about 6.7 h left
+[686/792] d=3 a2 hfs5 index=1 first step sj p=9.14e-07  2.37530265521492*x2*log(x0 + 2.36248705801346)*log  155287s elapsed, about 6.7 h left
+[687/792] d=3 a4 hfs5 index=1 first step sj p=1.64e-06  (exp((0.0472133639154092**x0)**x1/x2)/x0)**(-0.135  155605s elapsed, about 6.6 h left
+[688/792] d=3 a5 hfs5 index=1 first step sj p=0.000355  exp(-0.0428549910328884*Max(x0, x1, x2)) - 1.83066  155615s elapsed, about 6.5 h left
+[689/792] d=3 a6 hfs5 index=1 first step sj p=2.96e-05  0.85018949828439*x2/(x2 + 0.207618799414259) + 0.2  155755s elapsed, about 6.5 h left
+[690/792] d=3 b2 hfs5 index=1 first step sj p=0.104  0.662066587219825**x2*(-0.398230342329748*x0 - 0.3  155993s elapsed, about 6.4 h left
+[691/792] d=3 b3 hfs5 index=1 first step sj p=1  x2/(8.3213498913684*x1*(x0 - 0.0955981128671181) +  156130s elapsed, about 6.3 h left
+[692/792] d=3 b4 hfs5 index=1 first step sj p=0.092  (0.577866533627976 - 1.0467688708339*x1)/(x0 + 1.0  156282s elapsed, about 6.3 h left
+[693/792] d=3 b1 hfs5 index=1 first step sj p=0.0309  0.40177012251666*x1**0.805081535896313/(x0**0.5571  156355s elapsed, about 6.2 h left
+[694/792] d=3 b5 hfs5 index=1 first step sj p=5.94e-08  (Max(x1, 0.0159436115120489*x0*x2)**(-2.5442582728  156603s elapsed, about 6.1 h left
+[695/792] d=3 c1 hfs5 index=1 first step sj p=6.07e-06  0.830851675245542*log((x0 - 0.0176861232241687)/Ma  156748s elapsed, about 6.1 h left
+[696/792] d=3 b6 hfs5 index=1 first step sj p=0.00831  0.576348746636066*x2**1.01409723831651/((x0 + 0.21  156804s elapsed, about 6.0 h left
+[697/792] d=3 c2 hfs5 index=1 first step sj p=9.9e-11  3.14167520401749*x0/(x0 + 0.660705800520627) + 4.2  156965s elapsed, about 5.9 h left
+[698/792] d=3 c4 hfs5 index=1 first step sj p=6.89e-05  (1.60480931371626*x1 - 1.51776606604116/x2**0.3659  157158s elapsed, about 5.9 h left
+[699/792] d=3 c3 hfs5 index=1 first step sj p=0.000169  3.32203823707111*x2/(x2 + 0.564837421080103) + 0.9  157164s elapsed, about 5.8 h left
+[700/792] d=3 c5 hfs5 index=1 first step sj p=6.81e-07  3.68110076469398*x0/(x0 + 0.268185940106581) + 0.6  157279s elapsed, about 5.7 h left
+[701/792] d=1 a1 zdep index=1 first step sj p=4.09e-06  (1.5089985772143 - 0.00430243566005378*x0)*(0.0611  157421s elapsed, about 5.7 h left
+[702/792] d=3 c6 hfs5 index=1 first step sj p=0.000555  log(x2) + Max(-2.88153740214862, log(2.36536053646  157455s elapsed, about 5.6 h left
+[703/792] d=1 a2 zdep index=1 reported sj p=0.145  (Max(0.7449823503452**x0, log(x0 + 1.7712701048625  157609s elapsed, about 5.5 h left
+[704/792] d=1 a3 zdep index=1 first step sj p=0.000409  8.36853836419301*x0**0.293742207289158 - 9.9999999  157739s elapsed, about 5.5 h left
+[705/792] d=1 a4 zdep index=1 first step sj p=0.00574  log(Max(0.308494207633898, x0**0.339986651859057,   157770s elapsed, about 5.4 h left
+[706/792] d=1 a5 zdep index=1 first step sj p=0.000137  0.587989525140169*exp(-0.152856932003339*x0)*Max(0  157822s elapsed, about 5.3 h left
+[707/792] d=1 b1 zdep index=1 first step sj p=0.0248  (9.99999999999999 - 0.179055908651229*exp(x0**0.47  158154s elapsed, about 5.3 h left
+[708/792] d=1 b2 zdep index=1 first step sj p=0.0482  (0.479621425809803**x0)**x0 + 0.215404180985966  158154s elapsed, about 5.2 h left
+[709/792] d=1 a6 zdep index=1 first step sj p=0.000323  Max(0.824590923092713, x0)**0.833569061560818 + 1.  158249s elapsed, about 5.1 h left
+[710/792] d=1 b3 zdep index=1 first step sj p=0.0446  exp(Max(0.215097007410466, 2.62191502407429 - Max(  158469s elapsed, about 5.1 h left
+[711/792] d=1 b5 zdep index=1 first step sj p=0.00427  0.279213735688002 - 7.81826738320893/(exp(x0) + 3.  158546s elapsed, about 5.0 h left
+[712/792] d=1 b4 zdep index=1 first step sj p=0.0124  1.28692926884054*Max(x0**(-0.54701939141425), log(  158699s elapsed, about 5.0 h left
+[713/792] d=1 b6 zdep index=1 reported sj p=0.104  1.24151442834994 - (1.45173746270743*exp(-x0))**x0  158776s elapsed, about 4.9 h left
+[714/792] d=1 c1 zdep index=1 first step sj p=0.0139  Max(-0.407720698643324, 3.00749599964838*log(x0) +  158827s elapsed, about 4.8 h left
+[715/792] d=1 c4 zdep index=1 first step sj p=0.236  Max(-2.77465821163814, 1.56019473933985*log(Max(9.  159095s elapsed, about 4.8 h left
+[716/792] d=1 c3 zdep index=1 first step sj p=0.0356  log(1.4227392657185*x0)/Max(0.657435724336548, 3.7  159138s elapsed, about 4.7 h left
+[717/792] d=1 c2 zdep index=1 first step sj p=0.476  1.94833954159775*((0.993413919436888**x0)**x0)**x0  159154s elapsed, about 4.6 h left
+[718/792] d=1 c6 zdep index=1 first step sj p=0.0274  log(x0) + log(Max(0.38176970605273*x0, 0.258282094  159451s elapsed, about 4.6 h left
+[719/792] d=1 c5 zdep index=1 first step sj p=0.000375  log(x0) + Max(-0.596349334483338, log(x0)/x0**0.32  159467s elapsed, about 4.5 h left
+[720/792] d=2 a1 zdep index=1 first step sj p=0.117  log(Max(x0, Max(x1, x0*x1) + 1.37713220630041))**0  159781s elapsed, about 4.4 h left
+[721/792] d=2 a2 zdep index=1 reported sj p=0.0332  Max(0.131345739467641, log(x0))**0.560067424018226  159951s elapsed, about 4.4 h left
+[722/792] d=2 a3 zdep index=1 first step sj p=0.0108  log(x1 + 0.994282044621793)**1.93174523438846 + Ma  160202s elapsed, about 4.3 h left
+[723/792] d=2 a4 zdep index=1 first step sj p=0.0337  Max(1.72447453520758, 0.685833381802887*x0 + 0.597  160328s elapsed, about 4.3 h left
+[724/792] d=2 a5 zdep index=1 first step sj p=0.00849  1.96340215286297 - 0.119819634909346*Max(-x0, 7.83  160587s elapsed, about 4.2 h left
+[725/792] d=2 b1 zdep index=1 first step sj p=0.0292  -7.83914568658691 + 0.898886315024739/Max(2*x0, ex  160605s elapsed, about 4.1 h left
+[726/792] d=2 a6 zdep index=1 first step sj p=0.0462  -0.140146229287141*log(x0)**2 + 0.185319468181962*  160688s elapsed, about 4.1 h left
+[727/792] d=2 b3 zdep index=1 first step sj p=4.75e-05  -0.450917835568943*0.820065225283623**x0 - 0.51671  161078s elapsed, about 4.0 h left
+[728/792] d=2 b2 zdep index=1 first step sj p=0.135  7.71715047057243*0.000126103970943785**x0*x0 + 1.4  161169s elapsed, about 3.9 h left
+[729/792] d=2 b4 zdep index=1 reported sj p=0.119  Max(Max(x0 - 0.83928658812983, log(x1))/x0, log(x1  161272s elapsed, about 3.9 h left
+[730/792] d=2 b5 zdep index=1 first step sj p=4.29e-08  log(x1 + 0.896977997988431)*Max(0.214893785194303,  161492s elapsed, about 3.8 h left
+[731/792] d=2 b6 zdep index=1 first step sj p=0.484  (0.296851872845814*x1 + 0.38974877555076*exp(x1**0  161674s elapsed, about 3.7 h left
+[732/792] d=2 c1 zdep index=1 first step sj p=0.131  log(Max(0.650460823726362, x1)) + Max(-0.318606766  161756s elapsed, about 3.7 h left
+[733/792] d=2 c2 zdep index=1 first step sj p=0.0473  -log(x1**(-0.732871921835885)) + log(x0 + Max(0.03  162058s elapsed, about 3.6 h left
+[734/792] d=2 c3 zdep index=1 first step sj p=0.0732  log(x1) + 0.668027897428285*log(Max(x0, 3.72664887  162225s elapsed, about 3.6 h left
+[735/792] d=2 c4 zdep index=1 first step sj p=0.0412  (3.26450211335741*log(x1) + 1.724868670949)/Max(1.  162234s elapsed, about 3.5 h left
+[736/792] d=2 c5 zdep index=1 first step sj p=0.0634  (0.922875017790702*0.352392687831037**x0 + 0.39006  162491s elapsed, about 3.4 h left
+[737/792] d=2 c6 zdep index=1 first step sj p=0.367  1.35522848371034*log(Max(0.255451709656223, (x0 -   162645s elapsed, about 3.4 h left
+[738/792] d=3 a1 zdep index=1 first step sj p=0.904  x1**0.505666756741346 + (x0**0.785686349545943 + M  163108s elapsed, about 3.3 h left
+[739/792] d=3 a2 zdep index=1 first step sj p=0.528  2.57446843352095*x2*log(x0 + 2.28685210475582)*log  163138s elapsed, about 3.2 h left
+[740/792] d=3 a3 zdep index=1 first step sj p=0.000408  Max(1.06853532117142, x1, x2*(x0 + x1 + log(x2)))*  163304s elapsed, about 3.2 h left
+[741/792] d=3 a4 zdep index=1 first step sj p=0.383  0.754478475597282*Max(log(x0), Max(0.5183231513735  163757s elapsed, about 3.1 h left
+[742/792] d=3 a5 zdep index=1 first step sj p=0.2  0.361296636066988*log(x1) + 0.426972862757919*Max(  163790s elapsed, about 3.1 h left
+[743/792] d=3 a6 zdep index=1 first step sj p=0.475  2.02273016322426*x0/(x0 + 7.25495686451631) + 0.52  163865s elapsed, about 3.0 h left
+[744/792] d=3 b2 zdep index=1 first step sj p=0.232  (x0 + x1)/(-2.41320643867919*x2 - 1.68157172722699  164186s elapsed, about 2.9 h left
+[745/792] d=3 b1 zdep index=1 first step sj p=0.407  (x1 + 3.05120753194234)/(2.70444174808787*x0 + 2.8  164319s elapsed, about 2.9 h left
+[746/792] d=3 b3 zdep index=1 first step sj p=0.424  0.527989086771794*x2*exp(-0.72157173974167*x1)/(x0  164325s elapsed, about 2.8 h left
+[747/792] d=3 b4 zdep index=1 first step sj p=0.66  (0.544963088432657 - x1)/((x0 + 0.195377438939649)  164544s elapsed, about 2.8 h left
+[748/792] d=3 b6 zdep index=1 first step sj p=0.426  x2/Max(0.0313592356817011*x2, x0 + 0.5052571581814  164825s elapsed, about 2.7 h left
+[749/792] d=3 b5 zdep index=1 first step sj p=0.301  Max(1.41963613585861/((1.09630542183871*x1)**x1)**  165068s elapsed, about 2.6 h left
+[750/792] d=3 c1 zdep index=1 first step sj p=0.1  8.88419797593926*x0**0.0888415573217631 + 5.781139  165096s elapsed, about 2.6 h left
+[751/792] d=3 c2 zdep index=1 first step sj p=0.039  3.10986568796058*x0/(x0 + 2.16687878979573) + 4.62  165288s elapsed, about 2.5 h left
+[752/792] d=3 c3 zdep index=1 first step sj p=0.228  0.869594063434319*log(x0) + 0.762923237211467*log(  165533s elapsed, about 2.4 h left
+[753/792] d=3 c4 zdep index=1 first step sj p=0.462  log(x2**0.540352899096988) + log(Max(0.08275142761  165594s elapsed, about 2.4 h left
+[754/792] d=3 c5 zdep index=1 first step sj p=0.108  0.610633581105142*log(x0*x2*Max(x1, x1**1.46934785  165719s elapsed, about 2.3 h left
+[755/792] d=3 c6 zdep index=1 first step sj p=0.0097  log(x2*Max(0.11985785091873, -1.36398898699004*x0*  165983s elapsed, about 2.3 h left
+[756/792] d=2 a1 inter index=1 reported sj p=0.0563  x1**0.0527477467293996 + (x0**(-1.22812036294722)   166114s elapsed, about 2.2 h left
+[757/792] d=2 a2 inter index=1 first step sj p=0.228  (1.7416947031947*x1**0.372574896970706*(x0 - 0.645  166316s elapsed, about 2.1 h left
+[758/792] d=2 a3 inter index=1 first step sj p=0.00118  Max(1.51482638684109, (x0*x1)**0.209001314367775 +  166654s elapsed, about 2.1 h left
+[759/792] d=2 a4 inter index=1 reported sj p=0.117  0.717356220188084*Max(x1**0.288238380587292 + Max(  166667s elapsed, about 2.0 h left
+[760/792] d=2 a5 inter index=1 first step sj p=0.00489  log(x1)/Max(0.763717158391306, x1/(x0 + x1**0.3088  166763s elapsed, about 2.0 h left
+[761/792] d=2 a6 inter index=1 first step sj p=0.0178  -0.199357359911882*log(x0)**2 + 0.110822929561493*  167008s elapsed, about 1.9 h left
+[762/792] d=2 b1 inter index=1 first step sj p=0.207  (0.966486463178063*x0*exp(-x1) + Max(x1, log(x0)))  167011s elapsed, about 1.8 h left
+[763/792] d=2 b2 inter index=1 first step sj p=0.0233  0.0107381693204222*x1*log(x0) + 1.10513500109929/M  167310s elapsed, about 1.8 h left
+[764/792] d=2 b3 inter index=1 first step sj p=0.119  -0.462053838401006*Max(-1.00395687271535, x1 - 2.5  167359s elapsed, about 1.7 h left
+[765/792] d=2 b4 inter index=1 reported sj p=0.723  Max(0.819518841450504, 0.0472499465654395*x0, x1**  167595s elapsed, about 1.6 h left
+[766/792] d=2 b5 inter index=1 first step sj p=0.00737  0.312812135107964/(x0 + exp(x0/x1**1.3155992407063  167746s elapsed, about 1.6 h left
+[767/792] d=2 b6 inter index=1 first step sj p=0.102  6.06184524580247*exp(-1/x0**1.95061685362055 - x1*  167855s elapsed, about 1.5 h left
+[768/792] d=2 c1 inter index=1 first step sj p=0.218  0.611684504412326*log(x1) + log(Max(x0/x0**x0, x0   168092s elapsed, about 1.5 h left
+[769/792] d=2 c2 inter index=1 first step sj p=0.0139  log(x0) - Max(-0.680392918625534*x0, log(x1**(-0.9  168266s elapsed, about 1.4 h left
+[770/792] d=2 c3 inter index=1 first step sj p=0.144  log(x1) - Max(-1.08887278766953, -1.60447463416976  168317s elapsed, about 1.3 h left
+[771/792] d=2 c4 inter index=1 first step sj p=0.687  (log(x1/Max(0.0105832153157372, 0.484923153226463   168479s elapsed, about 1.3 h left
+[772/792] d=2 c5 inter index=1 first step sj p=0.107  log(x0*x1*((0.789783694983393**x1)**x0 + 0.1207395  168689s elapsed, about 1.2 h left
+[773/792] d=2 c6 inter index=1 first step sj p=0.781  log(Max(-0.226235526893158, (x0 - 0.79130830607455  168747s elapsed, about 1.2 h left
+[774/792] d=3 a1 inter index=1 first step sj p=0.519  (0.415836677368283*x0**0.449111304147516 + 0.57769  169335s elapsed, about 1.1 h left
+[775/792] d=3 a2 inter index=1 reported sj p=0.425  2.4776796447671*x2*log(x0 + 2.15566842081325)*log(  169400s elapsed, about 1.0 h left
+[776/792] d=3 a3 inter index=1 first step sj p=0.45  x2**0.322340423616254 - Max(x0**(-0.03268005717166  169502s elapsed, about 1.0 h left
+[777/792] d=3 a5 inter index=1 first step sj p=0.127  0.0618524812046326 - 1.27450428167069*Max(-x0, -0.  169821s elapsed, about 0.9 h left
+[778/792] d=3 a4 inter index=1 first step sj p=0.11  Max(0.686407709396354**x1, x0**0.26596175987845 -   169907s elapsed, about 0.8 h left
+[779/792] d=3 a6 inter index=1 first step sj p=0.101  (x0**2*x1*x2)**0.11646719220151 + 0.67487860810099  169995s elapsed, about 0.8 h left
+[780/792] d=3 b2 inter index=1 reported sj p=0.191  (x0 + Max(x1, log(x0 + 0.859445895704573)))/(-2.57  170291s elapsed, about 0.7 h left
+[781/792] d=3 b1 inter index=1 reported sj p=0.937  (0.00954945326260145 + 0.339485291279234/(x0 + x2)  170389s elapsed, about 0.7 h left
+[782/792] d=3 b3 inter index=1 first step sj p=0.518  x2/(x0*(exp(x1) + 0.905703878528537))  170402s elapsed, about 0.6 h left
+[783/792] d=3 b4 inter index=1 first step sj p=0.996  (-1.47638603552902*x1 + exp(-8.09715927676877e-6*x  170578s elapsed, about 0.5 h left
+[784/792] d=3 b6 inter index=1 reported sj p=0.649  (x2 + 0.0840771036660941)/(x0 + 0.526763382908876*  170764s elapsed, about 0.5 h left
+[785/792] d=3 c1 inter index=1 first step sj p=0.000454  0.850381282491859*log(x0) + Max(1.41530881963891,   170976s elapsed, about 0.4 h left
+[786/792] d=3 b5 inter index=1 first step sj p=0.00272  (x1**(-2.05769246157489))**x1 + 0.858330668921943/  171058s elapsed, about 0.4 h left
+[787/792] d=3 c2 inter index=1 first step sj p=0.0126  2.81533379449796*x0/(x0 + 1.55669874983492) + 4.66  171196s elapsed, about 0.3 h left
+[788/792] d=3 c4 inter index=1 first step sj p=0.148  -0.31877589984299*log(x0)*log(x1) + 0.014570813740  171436s elapsed, about 0.2 h left
+[789/792] d=3 c3 inter index=1 first step sj p=0.0441  log(x0*(x1*(Max(0.588925723466281, x2) - 0.5750690  171484s elapsed, about 0.2 h left
+[789/792] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[790/792] d=3 c5 inter index=1 first step sj p=0.0357  0.660970337150806*x1**0.121707826946755*(log(x0) -  171535s elapsed, about 0.1 h left
+[791/792] d=3 c6 inter index=1 first step sj p=0.213  log(x1)*Max(-0.832256523204552, -log(x0) - 0.55712  171800s elapsed, about 0.1 h left
+2026-12-23 19:49:29  pass done: 791 written, 1 failed twice, crashed=False
+2026-12-23 19:49:37  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 19:50:38  pass done: 0 written, 1 failed twice, crashed=False
+2026-12-23 19:50:45  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 19:51:43  pass done: 0 written, 1 failed twice, crashed=False
+2026-12-23 19:51:48  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 19:52:44  pass done: 0 written, 1 failed twice, crashed=False
+2026-12-23 19:52:50  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 19:53:46  pass done: 0 written, 1 failed twice, crashed=False
+2026-12-23 19:53:52  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 19:54:48  pass done: 0 written, 1 failed twice, crashed=False
+2026-12-23 19:54:55  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 19:55:56  pass done: 0 written, 1 failed twice, crashed=False
+2026-12-23 19:56:04  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 19:57:00  pass done: 0 written, 1 failed twice, crashed=False
+2026-12-23 19:57:06  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 19:58:05  pass done: 0 written, 1 failed twice, crashed=False
+2026-12-23 19:58:11  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 19:59:10  pass done: 0 written, 1 failed twice, crashed=False
+2026-12-23 19:59:15  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 20:00:12  pass done: 0 written, 1 failed twice, crashed=False
+2026-12-23 20:00:18  1 samples to do, 3 workers
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+[0/1] d=2 a4 hfs5 index=0 ERROR ValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by SplineTransformer.
+2026-12-23 20:01:10  pass done: 0 written, 1 failed twice, crashed=False

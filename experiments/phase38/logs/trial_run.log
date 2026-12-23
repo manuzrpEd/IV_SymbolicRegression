@@ -1,0 +1,14 @@
+2026-12-21 19:15:54  12 samples to do, 3 workers
+[1/12] d=1 a1 base index=1990538 reported sj p=0.492  1.21254448569937*log(x0) + 0.266887672243876  680s elapsed, about 2.1 h left
+[2/12] d=2 n1 base index=1990538 reported sj p=0.514  (x0**0.107184379594661 + x1/(x1 + exp(0.0230959169  775s elapsed, about 1.1 h left
+[3/12] d=3 b1 noisy index=1990538 reported sj p=0.459  (0.413475133929503*x1 + 1.00896536107042)/(x0 + x2  950s elapsed, about 0.8 h left
+[4/12] d=1 n1 noisy index=1990538 reported sj p=0.467  log(Max(x0, 1.8216698221125*x0 - 0.279972698826178  1190s elapsed, about 0.7 h left
+[5/12] d=2 c1 weak index=1990538 first step sj p=0.955  -8.219241439756*0.000511840177297757**x0 + 0.57432  1352s elapsed, about 0.5 h left
+[6/12] d=1 b1 hfs5 index=1990538 first step sj p=2.44e-08  Max(-9.9999999999998/x0, -2.21991313907599*x0, 7.6  1492s elapsed, about 0.4 h left
+[7/12] d=2 a1 zdep index=1990538 reported sj p=0.632  1.26066746700263 + exp(-2.06454892576356/x1) + exp  1807s elapsed, about 0.4 h left
+[8/12] d=3 a1 hfs2 index=1990538 reported sj p=0.517  0.797904203196699*x0**0.649122975344692 + 1.059427  1836s elapsed, about 0.3 h left
+[9/12] d=3 c1 zdep index=1990538 first step sj p=0.000149  5.57969624314334*x2/(x2 + 0.193054492249521) + 0.8  2027s elapsed, about 0.2 h left
+[10/12] d=2 b1 inter index=1990538 first step sj p=0.000109  Max(x0/x0**x1, x0 + x1)**(-0.740150789411914) - 8.  2125s elapsed, about 0.1 h left
+[11/12] d=1 c1 base index=1990538 first step sj p=0.0328  3.10086843280473*log(Max(0.101272178786205, x0)) -  2467s elapsed, about 0.1 h left
+[12/12] d=3 a1 inter index=1990538 first step sj p=0.0184  (0.420927077184743*x0**0.493570430808783 + 0.46305  2914s elapsed, about 0.0 h left
+2026-12-21 20:04:28  pass done: 12 written, 0 failed twice, crashed=False
