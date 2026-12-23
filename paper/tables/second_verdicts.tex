@@ -1,0 +1,52 @@
+% Written by experiments/phase38_tables.py from 791 of the 792 samples
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The second evaluation: what is reported. Within 0.2: reported formulas with a function error of at most 0.2. GMM selection reported: no formula is reported, the check rejects and the GMM selection's own $J$ test does not reject at 25\%. Closer / farther: samples in which the procedure with the check is closer to the law than the spline, or than the procedure without the check, and farther; ties are left out.}
+\label{tab:second-verdicts}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Formula reported} & & & \multicolumn{2}{c}{\makecell{With the check:\\closer / farther than}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){8-9}
+Design & Samples & All & \makecell{Within\\0.2} & \makecell{Farther\\than 0.2} & \makecell{Check rejects\\at 5\%} & \makecell{GMM selection\\reported} & the spline & the procedure \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Listed laws}} \\
+Condition holds, pooled & 108 & 103 (95\%) & 62 & 41 & 6 (6\%) & 0 (0\%) & 77 / 25 & 0 / 0 \\
+\quad Base & 36 & 35 (97\%) & 29 & 6 & 1 (3\%) & 0 (0\%) & 29 / 5 & 0 / 0 \\
+\quad Noisy & 36 & 34 (94\%) & 21 & 13 & 1 (3\%) & 0 (0\%) & 25 / 9 & 0 / 0 \\
+\quad Weak first stage & 36 & 34 (94\%) & 12 & 22 & 4 (11\%) & 0 (0\%) & 23 / 11 & 0 / 0 \\
+Condition fails, pooled & 131 & 27 (21\%) & 12 & 15 & 95 (73\%) & 47 (36\%) & 63 / 11 & 40 / 7 \\
+\quad Heteroskedastic, mild & 36 & 15 (42\%) & 7 & 8 & 31 (86\%) & 10 (28\%) & 18 / 7 & 6 / 4 \\
+\quad Heteroskedastic, strong & 35 & 1 (3\%) & 0 & 1 & 33 (94\%) & 22 (63\%) & 22 / 1 & 21 / 1 \\
+\quad Varying confounding & 36 & 3 (8\%) & 0 & 3 & 23 (64\%) & 15 (42\%) & 15 / 3 & 13 / 2 \\
+\quad Interacting shocks & 24 & 8 (33\%) & 5 & 3 & 8 (33\%) & 0 (0\%) & 8 / 0 & 0 / 0 \\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{In the class, on no list}} \\
+Condition holds, pooled & 108 & 86 (80\%) & 56 & 30 & 8 (7\%) & 1 (1\%) & 73 / 14 & 0 / 1 \\
+\quad Base & 36 & 27 (75\%) & 23 & 4 & 3 (8\%) & 0 (0\%) & 26 / 1 & 0 / 0 \\
+\quad Noisy & 36 & 30 (83\%) & 21 & 9 & 1 (3\%) & 1 (3\%) & 25 / 6 & 0 / 1 \\
+\quad Weak first stage & 36 & 29 (81\%) & 12 & 17 & 4 (11\%) & 0 (0\%) & 22 / 7 & 0 / 0 \\
+Condition fails, pooled & 132 & 23 (17\%) & 12 & 11 & 78 (59\%) & 36 (27\%) & 51 / 8 & 30 / 6 \\
+\quad Heteroskedastic, mild & 36 & 12 (33\%) & 7 & 5 & 22 (61\%) & 6 (17\%) & 14 / 4 & 4 / 2 \\
+\quad Heteroskedastic, strong & 36 & 0 (0\%) & 0 & 0 & 30 (83\%) & 15 (42\%) & 14 / 1 & 14 / 1 \\
+\quad Varying confounding & 36 & 4 (11\%) & 1 & 3 & 19 (53\%) & 11 (31\%) & 13 / 2 & 9 / 2 \\
+\quad Interacting shocks & 24 & 7 (29\%) & 4 & 3 & 7 (29\%) & 4 (17\%) & 10 / 1 & 3 / 1 \\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Outside the class}} \\
+Condition holds, pooled & 108 & 20 (19\%) & 15 & 5 & 7 (6\%) & 1 (1\%) & 10 / 11 & 0 / 1 \\
+\quad Base & 36 & 2 (6\%) & 0 & 2 & 1 (3\%) & 0 (0\%) & 2 / 0 & 0 / 0 \\
+\quad Noisy & 36 & 12 (33\%) & 10 & 2 & 2 (6\%) & 0 (0\%) & 6 / 6 & 0 / 0 \\
+\quad Weak first stage & 36 & 6 (17\%) & 5 & 1 & 4 (11\%) & 1 (3\%) & 2 / 5 & 0 / 1 \\
+Condition fails, pooled & 132 & 3 (2\%) & 1 & 2 & 83 (63\%) & 22 (17\%) & 11 / 14 & 8 / 14 \\
+\quad Heteroskedastic, mild & 36 & 1 (3\%) & 0 & 1 & 25 (69\%) & 5 (14\%) & 2 / 4 & 1 / 4 \\
+\quad Heteroskedastic, strong & 36 & 0 (0\%) & 0 & 0 & 36 (100\%) & 8 (22\%) & 6 / 2 & 6 / 2 \\
+\quad Varying confounding & 36 & 1 (3\%) & 1 & 0 & 14 (39\%) & 6 (17\%) & 2 / 5 & 1 / 5 \\
+\quad Interacting shocks & 24 & 1 (4\%) & 0 & 1 & 8 (33\%) & 3 (12\%) & 1 / 3 & 0 / 3 \\
+\addlinespace
+\multicolumn{9}{@{}l}{\emph{Near the class}} \\
+Condition holds, pooled & 72 & 39 (54\%) & 19 & 20 & 4 (6\%) & 0 (0\%) & 19 / 19 & 0 / 0 \\
+\quad Base & 36 & 13 (36\%) & 5 & 8 & 2 (6\%) & 0 (0\%) & 7 / 6 & 0 / 0 \\
+\quad Noisy & 36 & 26 (72\%) & 14 & 12 & 2 (6\%) & 0 (0\%) & 12 / 13 & 0 / 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

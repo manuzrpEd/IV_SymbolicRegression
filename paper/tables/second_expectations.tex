@@ -1,0 +1,55 @@
+% Written by experiments/phase38_tables.py from 791 of the 792 samples
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The fourteen expectations of the second evaluation, fixed before its samples were drawn. An expectation is met if all its parts are. Holds: the base, noisy and weak designs; fails: the other four. Errors are function errors unless said, and errors and comparisons with no estimator named are of the procedure with the check: the formula if one is reported; otherwise the GMM selection if the check rejects at 5\% and the GMM selection's own $J$ test does not reject at 25\%; otherwise the spline. E1 to E3: listed laws, laws on no list and laws outside the class where the condition holds; E7 and E8: where it fails; E10: laws near the class.}
+\label{tab:second-expectations}
+\fittable{%
+\begin{tabular}{@{}lp{0.74\textwidth}ll@{}}
+\toprule
+& Statement and result & Part & Outcome \\
+\midrule
+E1 & closer than the spline in $\geq$ 60\%: 77 of 108 (71\%) & yes & not met \\
+ & median error 0.148 at most 0.75 $\times$ the spline's 0.171 & no &  \\
+ & median elasticity error 0.081 at most 0.7 $\times$ the spline's 0.120 & yes &  \\
+ & base: median error 0.043 at most 0.9 $\times$ the spline's 0.093 & yes &  \\
+ & noisy: median error 0.140 at most 0.9 $\times$ the spline's 0.159 & yes &  \\
+ & weak first stage: median error 0.260 at most 0.9 $\times$ the spline's 0.259 & no &  \\
+E2 & closer than the spline in $\geq$ 45\%: 73 of 108 (68\%) & yes & met \\
+ & median error 0.141 at most 0.85 $\times$ the spline's 0.286 & yes &  \\
+ & median elasticity error 0.117 at most 0.7 $\times$ the spline's 0.208 & yes &  \\
+ & base: median error 0.076 at most 1 $\times$ the spline's 0.210 & yes &  \\
+ & noisy: median error 0.133 at most 1 $\times$ the spline's 0.300 & yes &  \\
+ & weak first stage: median error 0.238 at most 1 $\times$ the spline's 0.393 & yes &  \\
+E3 & formula reported in $\leq$ 15\%: 20 of 108 (19\%) & no & not met \\
+ & median error 0.162 at most 1.05 $\times$ the spline's 0.167 & yes &  \\
+ & GMM selection reported in $\leq$ 10\%: 1 of 108 (1\%) & yes &  \\
+E4 & base: reported formulas within 0.2 in $\geq$ 85\%: 52 of 64 (81\%) & no & not met \\
+ & noisy: reported formulas within 0.2 in $\geq$ 70\%: 52 of 76 (68\%) & no &  \\
+ & weak first stage: reported formulas within 0.2 in $\geq$ 50\%: 29 of 69 (42\%) & no &  \\
+E5 & base: the check rejects in $\leq$ 10\%: 5 of 108 (5\%) & yes & not met \\
+ & noisy: the check rejects in $\leq$ 10\%: 4 of 108 (4\%) & yes &  \\
+ & weak first stage: the check rejects in $\leq$ 10\%: 12 of 108 (11\%) & no &  \\
+E6 & heteroskedastic, strong: the check rejects in $\geq$ 70\%: 99 of 107 (93\%) & yes & met \\
+E7 & closer than the procedure in 70, farther in 13: closer $\geq$ 2 $\times$ farther & yes & met \\
+ & median error 0.225 at most 0.85 $\times$ the procedure's 0.272 & yes &  \\
+ & median elasticity error 0.142 at most 0.85 $\times$ the procedure's 0.178 & yes &  \\
+E8 & median error 0.199 at most 1.1 $\times$ the spline's 0.188 & yes & met \\
+E9 & heteroskedastic, mild: a formula farther than 0.2 reported in $\leq$ 10\%: 14 of 108 (13\%) & no & not met \\
+ & heteroskedastic, strong: a formula farther than 0.2 reported in $\leq$ 10\%: 1 of 107 (1\%) & yes &  \\
+ & varying confounding: a formula farther than 0.2 reported in $\leq$ 10\%: 6 of 108 (6\%) & yes &  \\
+ & interacting shocks: a formula farther than 0.2 reported in $\leq$ 10\%: 7 of 72 (10\%) & yes &  \\
+E10 & $\delta$ = 0.1: median error 0.112 at most 1.05 $\times$ the spline's 0.118 & yes & not met \\
+ & $\delta$ = 0.1: a formula farther than 0.2 reported in $\leq$ 15\%: 13 of 36 (36\%) & no &  \\
+ & $\delta$ = 0.25: median error 0.120 at most 1.05 $\times$ the spline's 0.120 & yes &  \\
+ & $\delta$ = 0.25: a formula farther than 0.2 reported in $\leq$ 15\%: 7 of 36 (19\%) & no &  \\
+E11 & listed laws: intervals that cover in $\geq$ 88\%: 156 of 190 (82\%) & no & not met \\
+ & laws on no list: intervals that cover in $\geq$ 78\%: 132 of 173 (76\%) & no &  \\
+E12 & no formula reported: the spline's intervals with less smoothing cover in $\geq$ 85\%: 200 of 235 (85\%) & yes & met \\
+E13 & split, listed laws: intervals that cover in $\geq$ 85\%: 120 of 133 (90\%) & yes & met \\
+ & split closer than the spline on its half in $\geq$ 55\%: 51 of 72 (71\%) & yes &  \\
+E14 & closer than the translog with the control function in 185, farther in 31: closer $\geq$ 2 $\times$ farther & yes & met \\
+ & closer than the Cobb--Douglas with the control function in 196, farther in 18: closer $\geq$ 2 $\times$ farther & yes &  \\
+ & average by BIC closer than the selected formula in 124, farther in 60: closer $>$ farther & yes &  \\
+\bottomrule
+\end{tabular}}
+\end{table}

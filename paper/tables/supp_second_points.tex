@@ -1,0 +1,50 @@
+% Written by experiments/phase38_tables.py from 791 of the 792 samples
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The second evaluation: coverage of the bootstrap of the reported formula at other points. Interior average: the average elasticity over the interior observations. 25th and 75th percentiles: the points whose coordinates are those percentiles of the regressors. Number of intervals in brackets.}
+\label{tab:second-points}
+\fittable{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Design & \makecell{Median\\point} & \makecell{Interior\\average} & \makecell{25th\\percentiles} & \makecell{75th\\percentiles} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Listed laws}} \\
+Condition holds, pooled & 82\% (190) & 76\% (190) & 79\% (190) & 84\% (190) \\
+\quad Base & 96\% (70) & 91\% (70) & 94\% (70) & 94\% (70) \\
+\quad Noisy & 81\% (67) & 78\% (67) & 79\% (67) & 82\% (67) \\
+\quad Weak first stage & 66\% (53) & 53\% (53) & 60\% (53) & 74\% (53) \\
+Condition fails, pooled & 90\% (60) & 87\% (60) & 72\% (60) & 68\% (60) \\
+\quad Heteroskedastic, mild & 94\% (31) & 90\% (31) & 71\% (31) & 65\% (31) \\
+\quad Heteroskedastic, strong & 100\% (3) & 100\% (3) & 33\% (3) & 67\% (3) \\
+\quad Varying confounding & 100\% (6) & 67\% (6) & 33\% (6) & 67\% (6) \\
+\quad Interacting shocks & 80\% (20) & 85\% (20) & 90\% (20) & 75\% (20) \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{In the class, on no list}} \\
+Condition holds, pooled & 76\% (173) & 73\% (173) & 72\% (173) & 73\% (173) \\
+\quad Base & 85\% (55) & 84\% (55) & 80\% (55) & 78\% (55) \\
+\quad Noisy & 80\% (60) & 87\% (60) & 85\% (60) & 85\% (60) \\
+\quad Weak first stage & 64\% (58) & 50\% (58) & 52\% (58) & 55\% (58) \\
+Condition fails, pooled & 85\% (46) & 85\% (46) & 67\% (46) & 67\% (46) \\
+\quad Heteroskedastic, mild & 91\% (22) & 91\% (22) & 64\% (22) & 77\% (22) \\
+\quad Heteroskedastic, strong & -- & -- & -- & -- \\
+\quad Varying confounding & 83\% (6) & 100\% (6) & 33\% (6) & 33\% (6) \\
+\quad Interacting shocks & 78\% (18) & 72\% (18) & 83\% (18) & 67\% (18) \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Outside the class}} \\
+Condition holds, pooled & 30\% (33) & 88\% (33) & 42\% (33) & 39\% (33) \\
+\quad Base & 0\% (6) & 100\% (6) & 0\% (6) & 0\% (6) \\
+\quad Noisy & 26\% (19) & 95\% (19) & 37\% (19) & 47\% (19) \\
+\quad Weak first stage & 62\% (8) & 62\% (8) & 88\% (8) & 50\% (8) \\
+Condition fails, pooled & 14\% (7) & 100\% (7) & 0\% (7) & 0\% (7) \\
+\quad Heteroskedastic, mild & 0\% (3) & 100\% (3) & 0\% (3) & 0\% (3) \\
+\quad Heteroskedastic, strong & -- & -- & -- & -- \\
+\quad Varying confounding & 100\% (1) & 100\% (1) & 0\% (1) & 0\% (1) \\
+\quad Interacting shocks & 0\% (3) & 100\% (3) & 0\% (3) & 0\% (3) \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Near the class}} \\
+Condition holds, pooled & 64\% (74) & 78\% (74) & 70\% (74) & 81\% (74) \\
+\quad Base & 74\% (27) & 85\% (27) & 81\% (27) & 89\% (27) \\
+\quad Noisy & 57\% (47) & 74\% (47) & 64\% (47) & 77\% (47) \\
+\bottomrule
+\end{tabular}}
+\end{table}

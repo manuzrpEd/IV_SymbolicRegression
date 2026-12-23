@@ -1,0 +1,34 @@
+% Written by experiments/phase38_tables.py from 791 of the 792 samples
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The split version of the procedure in the second evaluation. Split: the candidates come from one half of the sample, and the estimation, the selection, the two tests and the bootstrap use the other half; it reports its formula or the spline of that half. Spline, half: the control-function spline on the half that the split estimates on. Procedure and spline, whole: on the whole sample. Coverage: of the bootstrap at the median point where a formula is reported, with the number of intervals in brackets.}
+\label{tab:second-split}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\makecell{Split: formula\\reported}} & \multicolumn{4}{c}{Median function error} & \multicolumn{2}{c}{\makecell{Split: closer /\\farther than}} & \multicolumn{2}{c}{Coverage} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+Design & Samples & All & \makecell{Within\\0.2} & Split & \makecell{Spline,\\half} & Procedure & \makecell{Spline,\\whole} & \makecell{spline,\\half} & procedure & Split & Procedure \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Listed laws}} \\
+Base and noisy & 72 & 68 & 42 & 0.115 & 0.145 & 0.093 & 0.116 & 51 / 15 & 15 / 57 & 90\% (133) & 88\% (137) \\
+\quad Base & 36 & 34 & 25 & 0.074 & 0.133 & 0.043 & 0.093 & 29 / 4 & 6 / 30 & 91\% (68) & 96\% (70) \\
+\quad Noisy & 36 & 34 & 17 & 0.208 & 0.185 & 0.140 & 0.159 & 22 / 11 & 9 / 27 & 89\% (65) & 81\% (67) \\
+\addlinespace
+\multicolumn{12}{@{}l}{\emph{In the class, on no list}} \\
+Base and noisy & 72 & 59 & 41 & 0.127 & 0.325 & 0.101 & 0.255 & 49 / 9 & 20 / 51 & 86\% (120) & 83\% (115) \\
+\quad Base & 36 & 28 & 24 & 0.078 & 0.275 & 0.076 & 0.210 & 26 / 2 & 11 / 24 & 85\% (60) & 85\% (55) \\
+\quad Noisy & 36 & 31 & 17 & 0.210 & 0.394 & 0.133 & 0.300 & 23 / 7 & 9 / 27 & 87\% (60) & 80\% (60) \\
+\addlinespace
+\multicolumn{12}{@{}l}{\emph{Outside the class}} \\
+Base and noisy & 72 & 14 & 10 & 0.189 & 0.191 & 0.145 & 0.144 & 9 / 4 & 3 / 69 & 27\% (26) & 20\% (25) \\
+\quad Base & 36 & 4 & 2 & 0.138 & 0.138 & 0.112 & 0.112 & 4 / 0 & 2 / 34 & 25\% (8) & 0\% (6) \\
+\quad Noisy & 36 & 10 & 8 & 0.200 & 0.205 & 0.149 & 0.149 & 5 / 4 & 1 / 35 & 28\% (18) & 26\% (19) \\
+\addlinespace
+\multicolumn{12}{@{}l}{\emph{Near the class}} \\
+Base and noisy & 72 & 40 & 14 & 0.176 & 0.174 & 0.113 & 0.118 & 25 / 15 & 11 / 61 & 70\% (77) & 64\% (74) \\
+\quad Base & 36 & 14 & 5 & 0.119 & 0.108 & 0.070 & 0.070 & 8 / 6 & 3 / 33 & 89\% (27) & 74\% (27) \\
+\quad Noisy & 36 & 26 & 9 & 0.201 & 0.206 & 0.146 & 0.141 & 17 / 9 & 8 / 28 & 60\% (50) & 57\% (47) \\
+\bottomrule
+\end{tabular}}
+\end{table}

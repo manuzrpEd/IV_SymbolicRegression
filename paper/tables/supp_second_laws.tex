@@ -1,0 +1,111 @@
+% Written by experiments/phase38_tables.py
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{The 72 laws of the second evaluation, as code: the 24 with one regressor (Tables~\ref{tab:second-laws-2} and~\ref{tab:second-laws-3} have those with two and three). a: listed, with the library form or the template from which the law was drawn; b: random formulas on no list; c: outside the class, with the kind of irregularity; n: near the class, a listed law plus a wave in the first regressor whose root mean square is $\delta$ times the standard deviation of the law. Constants are rounded to three decimals for display.}
+\label{tab:second-laws}
+\fittable{%
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{11cm}@{}}
+\toprule
+Name & Origin & Law \\
+\midrule
+\code{a1} & one0(log) & \code{1.17*log(x0) + 0.28} \\
+\code{a2} & sum(pow,sat) & \code{1.2*x0\^{}0.49 + 0.2*x0/(x0 + 2.28) + 0.65} \\
+\code{a3} & prod(log,slog) & \code{0.99*log(x0)*log(x0 + 0.77)} \\
+\code{a4} & comp(log,sat) & \code{0.91*log(x0/(x0 + 1.97)) + 0.35} \\
+\code{a5} & template, hump & \code{0.84*x0*exp(-0.25*x0)} \\
+\code{a6} & sum(lin,spow) & \code{0.37*x0 + 0.51*(x0 + 2.61)\^{}0.72 + 0.61} \\
+\code{b1} & random formula & \code{2.0\^{}(2.8 - x0)*(1.4 - 2*x0)} \\
+\code{b2} & random formula & \code{(1.8/(x0 + 2.0))\^{}log(x0\^{}x0)} \\
+\code{b3} & random formula & \code{log(0.417*x0) + 16.445*exp(-x0)} \\
+\code{b4} & random formula & \code{(x0\^{}(-1.5) + x0)\^{}0.4} \\
+\code{b5} & random formula & \code{-2.1/(1.8\^{}x0 + x0)} \\
+\code{b6} & random formula & \code{(0.966*x0\^{}2)\^{}(1.4*exp(-x0))} \\
+\code{c1} & wave & \code{1.852*(0.606*log(x0) + 1.198*sin(1.616*log(x0) + 2.568))} \\
+\code{c2} & step & \code{2.169*(0.89*log(x0) - 0.559*atan(2.763*(log(x0) - 1.452)))} \\
+\code{c3} & bump & \code{1.871*(0.81*log(x0) - 0.698*cos(1.506*log(x0) + 4.464)/(1 + (log(x0) - -0.069)\^{}2))} \\
+\code{c4} & wave & \code{1.618*(0.68*log(x0) - 1.027*sin(1.867*log(x0) + 4.331))} \\
+\code{c5} & step & \code{1.092*(0.857*log(x0) + 0.589*atan(2.607*(log(x0) - -0.104)))} \\
+\code{c6} & bump & \code{1.657*(0.913*log(x0) - 0.868*cos(1.137*log(x0) + 5.63)/(1 + (log(x0) - -0.836)\^{}2))} \\
+\code{n1} & \code{a1} plus a wave, $\delta = 0.1$ & \code{1.17*log(x0) + 0.28 + 0.232*sin(1.5*log(x0))} \\
+\code{n2} & \code{a2} plus a wave, $\delta = 0.25$ & \code{1.2*x0\^{}0.49 + 0.2*x0/(x0 + 2.28) + 0.65 + 0.437*sin(1.5*log(x0))} \\
+\code{n3} & \code{a3} plus a wave, $\delta = 0.1$ & \code{0.99*log(x0)*log(x0 + 0.77) + 0.316*sin(1.5*log(x0))} \\
+\code{n4} & \code{a4} plus a wave, $\delta = 0.25$ & \code{0.91*log(x0/(x0 + 1.97)) + 0.35 + 0.291*sin(1.5*log(x0))} \\
+\code{n5} & \code{a5} plus a wave, $\delta = 0.1$ & \code{0.84*x0*exp(-0.25*x0) + 0.054*sin(1.5*log(x0))} \\
+\code{n6} & \code{a6} plus a wave, $\delta = 0.25$ & \code{0.37*x0 + 0.51*(x0 + 2.61)\^{}0.72 + 0.61 + 1.313*sin(1.5*log(x0))} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{The laws of the second evaluation with two regressors. Notes as in Table~\ref{tab:second-laws}.}
+\label{tab:second-laws-2}
+\fittable{%
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{11cm}@{}}
+\toprule
+Name & Origin & Law \\
+\midrule
+\code{a1} & sum(sat,sat) & \code{0.8*x0/(x0 + 1.82) + 1.2*x1/(x1 + 0.98) + 0.85} \\
+\code{a2} & prod(sat,slog) & \code{1.46*x0*log(x1 + 2.14)/(x0 + 2.55)} \\
+\code{a3} & ces(sat,slog) & \code{(0.42*x0/(x0 + 2.12) + 1.08*log(x1 + 2.68))\^{}1.81} \\
+\code{a4} & max(lin,slog) & \code{0.72*Max(x0, 1.15*log(x1 + 1.82) + 0.45) + 0.71} \\
+\code{a5} & min(exp,log) & \code{0.84 - 1.11*Max(-1.17*log(x1) - 0.29, -exp(0.05*x0))} \\
+\code{a6} & template, quadlog & \code{-0.19*log(x0)\^{}2 + 0.25*log(x0) - 0.35*log(x1)\^{}2 + 0.8*log(x1) + 0.62} \\
+\code{b1} & random formula & \code{(x0 + x1)\^{}(-0.7) - 8.166} \\
+\code{b2} & random formula & \code{(1.5/(x0 + 2.9))\^{}x1} \\
+\code{b3} & random formula & \code{-0.48*x1 + 1.152 - 0.6/x0} \\
+\code{b4} & random formula & \code{x1\^{}(0.182/x0\^{}0.5)} \\
+\code{b5} & random formula & \code{0.5*exp(-1/x1\^{}0.7)/x0} \\
+\code{b6} & random formula & \code{6.05*exp(-1/x0\^{}2.2 - x1)} \\
+\code{c1} & wave & \code{0.89*(1.172*log(x0) + 1.136*sin(1.958*log(x0) + 3.287) + 0.615*log(x1) - 0.631*sin(1.823*log(x1) + 2.082))} \\
+\code{c2} & step & \code{0.778*(0.967*log(x0) + 0.453*atan(2.818*(log(x0) - 0.35)) + 0.673*log(x1) + 0.539*atan(1.931*(log(x1) - -1.433)))} \\
+\code{c3} & bump & \code{1.119*(0.545*log(x0) + 0.693*cos(1.774*log(x0) + 6.23)/(1 + (log(x0) - 0.204)\^{}2) + 0.938*log(x1) - 0.714*cos(1.841*log(x1) + 3.309)/(1 + (log(x1) - -0.572)\^{}2))} \\
+\code{c4} & xstep & \code{0.835*(0.329*log(x0) + 0.623*log(x1) - 1.254*atan(4.323*(log(x0) - 0.94))*atan(3.279*(log(x1) - -0.84)))} \\
+\code{c5} & iwave & \code{1.579*(0.755*(log(x0) + log(x1))/1.414 - 0.689*sin(1.203*(log(x0) + log(x1))/1.414 + 4.958))} \\
+\code{c6} & xstep & \code{0.642*(0.918*log(x0) + 0.578*log(x1) + 1.73*atan(2.864*(log(x0) - 0.016))*atan(4.489*(log(x1) - -0.274)))} \\
+\code{n1} & \code{a1} plus a wave, $\delta = 0.1$ & \code{0.8*x0/(x0 + 1.82) + 1.2*x1/(x1 + 0.98) + 0.85 + 0.058*sin(1.5*log(x0))} \\
+\code{n2} & \code{a2} plus a wave, $\delta = 0.25$ & \code{1.46*x0*log(x1 + 2.14)/(x0 + 2.55) + 0.238*sin(1.5*log(x0))} \\
+\code{n3} & \code{a3} plus a wave, $\delta = 0.1$ & \code{(0.42*x0/(x0 + 2.12) + 1.08*log(x1 + 2.68))\^{}1.81 + 0.294*sin(1.5*log(x0))} \\
+\code{n4} & \code{a4} plus a wave, $\delta = 0.25$ & \code{0.72*Max(x0, 1.15*log(x1 + 1.82) + 0.45) + 0.71 + 1.187*sin(1.5*log(x0))} \\
+\code{n5} & \code{a5} plus a wave, $\delta = 0.1$ & \code{0.84 - 1.11*Max(-1.17*log(x1) - 0.29, -exp(0.05*x0)) + 0.198*sin(1.5*log(x0))} \\
+\code{n6} & \code{a6} plus a wave, $\delta = 0.25$ & \code{-0.19*log(x0)\^{}2 + 0.25*log(x0) - 0.35*log(x1)\^{}2 + 0.8*log(x1) + 0.62 + 0.606*sin(1.5*log(x0))} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{The laws of the second evaluation with three regressors. Notes as in Table~\ref{tab:second-laws}.}
+\label{tab:second-laws-3}
+\fittable{%
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{11cm}@{}}
+\toprule
+Name & Origin & Law \\
+\midrule
+\code{a1} & sum(pow,pow,pow) & \code{0.78*x0\^{}0.66 + 1.04*x1\^{}0.47 + 0.28*x2\^{}0.66 + 0.78} \\
+\code{a2} & prod(slog,slog,sat) & \code{2.46*x2*log(x0 + 2.28)*log(x1 + 1.1)/(x2 + 0.97)} \\
+\code{a3} & ces(sat,sat,slog) & \code{(0.5*x0/(x0 + 1.98) + 0.44*x1/(x1 + 0.87) + 1.04*log(x2 + 1.8))\^{}0.78} \\
+\code{a4} & max(log,log,sat) & \code{0.57*Max(1.06*x2/(x2 + 0.65) + 0.27, 0.31*log(x1) + 0.36, log(x0)) + 0.28} \\
+\code{a5} & min(pow,log,exp) & \code{0.26 - 0.75*Max(-x0\^{}0.77, -0.51*exp(0.08*x2) - 0.13, -0.69*log(x1) - 0.36)} \\
+\code{a6} & template, ces & \code{(0.48*x0\^{}0.29 + 0.71*x1\^{}0.21 + 0.33*x2\^{}0.23)\^{}1.23} \\
+\code{b1} & random formula & \code{0.37*(x1 + 2.8)/(x0 + x2)} \\
+\code{b2} & random formula & \code{-0.417*(x0 + x1)/(x2 + 0.7)} \\
+\code{b3} & random formula & \code{1.04*x2/(x0*(exp(x1) + 1.0))} \\
+\code{b4} & random formula & \code{(0.6 - x1)/(x0 + x2\^{}2.4)} \\
+\code{b5} & random formula & \code{0.993\^{}(x0*x2)/(x1\^{}x1 - 0.3)} \\
+\code{b6} & random formula & \code{x2/(x0 + 0.5*x1 + 0.3)} \\
+\code{c1} & wave & \code{0.807*(0.998*log(x0) + 0.797*sin(2.251*log(x0) + 3.285) + 0.554*log(x1) - 0.779*sin(0.841*log(x1) + 0.412) + 0.83*log(x2) - 1.134*sin(0.983*log(x2) + 4.534))} \\
+\code{c2} & step & \code{0.396*(0.934*log(x0) + 0.566*atan(2.949*(log(x0) - 0.343)) + 1.175*log(x1) + 1.113*atan(3.992*(log(x1) - -0.128)) + 0.671*log(x2) + 1.185*atan(3.457*(log(x2) - -0.974)))} \\
+\code{c3} & bump & \code{0.675*(1.328*log(x0) - 0.581*cos(3.284*log(x0) + 0.433)/(1 + (log(x0) - -0.887)\^{}2) + 0.673*log(x1) + 1.23*cos(2.441*log(x1) + 2.973)/(1 + (log(x1) - 0.205)\^{}2) + 0.635*log(x2) - 1.466*cos(2.461*log(x2) + 2.228)/(1 + (log(x2) - -0.58)\^{}2))} \\
+\code{c4} & xstep & \code{0.713*(0.692*log(x0) + 0.575*log(x1) + 0.785*log(x2) - 1.187*atan(1.74*(log(x0) - 0.442))*atan(4.146*(log(x1) - 0.265)))} \\
+\code{c5} & iwave & \code{0.864*(1.268*(log(x0) + log(x1) + log(x2))/1.732 - 0.809*sin(2.006*(log(x0) + log(x1) + log(x2))/1.732 + 5.975))} \\
+\code{c6} & xstep & \code{0.83*(0.504*log(x0) + 0.45*log(x1) + 0.835*log(x2) - 1.735*atan(2.636*(log(x0) - -0.921))*atan(4.98*(log(x1) - -0.692)))} \\
+\code{n1} & \code{a1} plus a wave, $\delta = 0.1$ & \code{0.78*x0\^{}0.66 + 1.04*x1\^{}0.47 + 0.28*x2\^{}0.66 + 0.78 + 0.324*sin(1.5*log(x0))} \\
+\code{n2} & \code{a2} plus a wave, $\delta = 0.25$ & \code{2.46*x2*log(x0 + 2.28)*log(x1 + 1.1)/(x2 + 0.97) + 1.161*sin(1.5*log(x0))} \\
+\code{n3} & \code{a3} plus a wave, $\delta = 0.1$ & \code{(0.5*x0/(x0 + 1.98) + 0.44*x1/(x1 + 0.87) + 1.04*log(x2 + 1.8))\^{}0.78 + 0.071*sin(1.5*log(x0))} \\
+\code{n4} & \code{a4} plus a wave, $\delta = 0.25$ & \code{0.57*Max(1.06*x2/(x2 + 0.65) + 0.27, 0.31*log(x1) + 0.36, log(x0)) + 0.28 + 0.123*sin(1.5*log(x0))} \\
+\code{n5} & \code{a5} plus a wave, $\delta = 0.1$ & \code{0.26 - 0.75*Max(-x0\^{}0.77, -0.51*exp(0.08*x2) - 0.13, -0.69*log(x1) - 0.36) + 0.076*sin(1.5*log(x0))} \\
+\code{n6} & \code{a6} plus a wave, $\delta = 0.25$ & \code{(0.48*x0\^{}0.29 + 0.71*x1\^{}0.21 + 0.33*x2\^{}0.23)\^{}1.23 + 0.217*sin(1.5*log(x0))} \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,34 @@
+% Written by experiments/phase38_tables.py from 791 of the 792 samples
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The second evaluation by number of regressors, over the designs in which the control-function condition holds. Errors are medians. Coverage: of the bootstrap of the reported formula at the median point, with the number of intervals in brackets.}
+\label{tab:second-byd}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Formula reported} & \multicolumn{2}{c}{Function error} & \multicolumn{2}{c}{Elasticity error} & & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+& Samples & All & \makecell{Within\\0.2} & \makecell{With the\\check} & Spline & \makecell{With the\\check} & Spline & \makecell{Closer / farther\\than the spline} & \makecell{Coverage,\\bootstrap} \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Listed laws}} \\
+$d = 1$ & 36 & 36 & 28 & 0.101 & 0.094 & 0.071 & 0.101 & 24 / 11 & 86\% (36) \\
+$d = 2$ & 36 & 33 & 22 & 0.125 & 0.165 & 0.104 & 0.127 & 27 / 6 & 86\% (64) \\
+$d = 3$ & 36 & 34 & 12 & 0.300 & 0.318 & 0.081 & 0.124 & 26 / 8 & 78\% (90) \\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{In the class, on no list}} \\
+$d = 1$ & 36 & 28 & 18 & 0.117 & 0.163 & 0.147 & 0.162 & 20 / 8 & 79\% (28) \\
+$d = 2$ & 36 & 29 & 16 & 0.195 & 0.321 & 0.083 & 0.183 & 25 / 5 & 76\% (58) \\
+$d = 3$ & 36 & 29 & 22 & 0.120 & 0.344 & 0.106 & 0.263 & 28 / 1 & 76\% (87) \\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Outside the class}} \\
+$d = 1$ & 36 & 12 & 12 & 0.100 & 0.093 & 0.352 & 0.279 & 4 / 9 & 58\% (12) \\
+$d = 2$ & 36 & 3 & 2 & 0.186 & 0.193 & 0.338 & 0.364 & 3 / 0 & 33\% (6) \\
+$d = 3$ & 36 & 5 & 1 & 0.251 & 0.251 & 0.581 & 0.582 & 3 / 2 & 7\% (15) \\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Near the class}} \\
+$d = 1$ & 24 & 15 & 14 & 0.061 & 0.061 & 0.135 & 0.102 & 7 / 7 & 60\% (15) \\
+$d = 2$ & 24 & 10 & 5 & 0.112 & 0.115 & 0.132 & 0.143 & 5 / 5 & 45\% (20) \\
+$d = 3$ & 24 & 14 & 0 & 0.268 & 0.288 & 0.105 & 0.101 & 7 / 7 & 74\% (39) \\
+\bottomrule
+\end{tabular}}
+\end{table}
