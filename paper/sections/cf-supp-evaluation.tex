@@ -24,3 +24,41 @@
 \input{tables/supp_cfdev_baselines}
 
 \input{tables/supp_cfdev_intervals}
+
+\paragraph{After the results: three fixed choices.}\label{sec:supp-sens} The procedure fixes the number of library forms that enter as candidates (forty), the largest formula a search may return (15 nodes) and the number of forms among which the bootstrap repeats the selection (five). Each was changed with the rest unchanged on the 324 samples of the base design with $n = 1{,}000$ and of the design with a weak first stage (\code{experiments/phase37\_sens.py}), after the results had been read. No search was run again: the fronts are the saved ones, so the variant with smaller formulas keeps the formulas of those fronts with at most 10 nodes, which is not what a search limited to 10 nodes would return. The procedure fitted again selects the formula of the record in all 324 samples. Table~\ref{tab:sens} gives the results.
+
+\begin{table}[ht]
+\centering
+\caption{Three fixed choices changed one at a time, on 324 samples of the first evaluation (108 per group of laws). Upper part: formulas reported, formulas reported within 0.2 of the law, and median errors of what is reported (the formula, or else the spline). Lower part: coverage and median length of the 95\% intervals for the elasticities at the median point, where a formula is reported, by the number of forms among which the bootstrap repeats the selection. Computed after the results.}
+\label{tab:sens}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Variant & Laws & Reported & Within 0.2 & Function & Elasticity \\
+\midrule
+As in the procedure & listed & 102 & 76 & 0.112 & 0.045 \\
+ & in the class & 80 & 69 & 0.100 & 0.077 \\
+ & outside & 10 & 8 & 0.133 & 0.456 \\
+20 library forms & listed & 101 & 75 & 0.115 & 0.045 \\
+ & in the class & 80 & 69 & 0.100 & 0.077 \\
+ & outside & 10 & 8 & 0.133 & 0.456 \\
+80 library forms & listed & 102 & 77 & 0.112 & 0.045 \\
+ & in the class & 80 & 69 & 0.100 & 0.077 \\
+ & outside & 10 & 8 & 0.133 & 0.456 \\
+Formulas of at most 10 nodes & listed & 99 & 76 & 0.105 & 0.049 \\
+ & in the class & 63 & 55 & 0.136 & 0.118 \\
+ & outside & 9 & 7 & 0.133 & 0.456 \\
+\midrule
+Forms in the bootstrap & Laws & Intervals & Coverage & Length & \\
+\midrule
+3 & listed & 197 & 85\% & 0.109 & \\
+ & in the class & 137 & 73\% & 0.116 & \\
+5 (the procedure) & listed & 197 & 88\% & 0.119 & \\
+ & in the class & 137 & 77\% & 0.134 & \\
+10 & listed & 197 & 90\% & 0.131 & \\
+ & in the class & 137 & 79\% & 0.170 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The number of library forms hardly matters: with 20 or with 80 forms what is reported changes in 11 and in 3 of the 324 samples, all of listed laws, and no count of the table moves by more than one. The larger formulas matter for the laws that are in the class and on no list: without the formulas of more than 10 nodes a formula is reported in 63 of those 108 samples instead of 80, and the median errors rise from 0.100 to 0.136 for the function and from 0.077 to 0.118 for the elasticities; for the listed laws, which the library proposes, little changes. In the bootstrap, more forms give longer intervals that cover more often: from three to ten forms the coverage rises from 85\% to 90\% for the listed laws and from 73\% to 79\% for the others, and the median length by a fifth and by a half. With ten forms the coverage for the laws on no list is still far below the nominal level, so the shortfall of those intervals does not come from the number of forms alone.
