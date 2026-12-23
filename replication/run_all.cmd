@@ -40,7 +40,8 @@ rem the signal-to-noise ratio of the law (post hoc), a check of the control-func
 rem (development, post hoc; no search) and, where the development records are present, the tables of the development.
 rem Phase 38, a second evaluation specified before any of its samples was drawn: the procedure with a check of its
 rem condition on 72 new laws and seven designs (792 samples, with their searches), with the scoring of its fourteen
-rem expectations; and Phase 39, last, the procedure with the check on three public samples of household budgets,
+rem expectations and the tables of the paper; and Phase 39, last, the procedure with the check on three public
+rem samples of household budgets,
 rem specified before any model was fitted on them (36 units, with their searches), which runs only where its data
 rem files are in data\candidates (REPLICATION.md, section 2).
 rem Phase 23
@@ -65,9 +66,10 @@ rem 3 workers, about 8.7 for Phase 31 with 3 workers, 95 seconds for Phase 32, a
 rem about 25.2 for Phase 34 with 3 workers, about 25 minutes for Phase 35 with 2 workers, 7,450 seconds with 2
 rem workers and 1,402 with one for the two long steps of its explorations and 5.8 and 4.2 worker-hours for the two
 rem long steps of its procedure built on the control function for Phase 36, and about 30.7 hours with 3 workers
-rem for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3), about 55 hours with
-rem 3 workers for Phase 38 (about 4 minutes a sample, as measured) and, as an estimate and not a measurement, 2 to 3
-rem hours with 3 workers for Phase 39.
+rem for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3), about 47.7 hours of
+rem wall time with 3 workers for Phase 38 (about 12.3 of them with the laptop in hibernation or standby; 126.5
+rem worker-hours summed over its records) and, as an estimate and not a measurement, 2 to 3 hours with 3 workers
+rem for Phase 39.
 rem Phases 3 and 4 can
 rem instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
@@ -586,7 +588,7 @@ rem the size step: phase36-enigh-distance the distances of the formulas from the
 rem home, phase36-enigh-constants-boot their 100 resamples (neither timed), phase36-enigh-check the check of the
 rem control-function condition with a test of the moments alone (148 s), and phase36-enigh-weights the first step fitted
 rem with the survey weights and a bootstrap of the sampling units (497 s; the committed run used --boot 99, the script's
-rem default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 5 of the paper and Tables
+rem default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 9 of the paper and Tables
 rem S11 to S14 of the supplement.
 %PY% -u experiments\phase36_pcf.py --part run --workers 2 --max-priority 3 >> %LOGS%\phase36-pcf-run.out.log 2>> %LOGS%\phase36-pcf-run.err.log
 %PY% -u experiments\phase36_pcf.py --part report > %LOGS%\phase36-pcf-report.out.log 2> %LOGS%\phase36-pcf-report.err.log
@@ -657,14 +659,20 @@ rem (phase38_laws.py) refuses to overwrite them, so it is not a step here, and c
 rem results, so they are restored from git when laws.json is missing. The run skips the samples whose records are all
 rem on disk and reuses the saved searches of a sample that was interrupted; clear_results.py removes
 rem experiments\phase38\*.jsonl but not search_cache\, which has to be moved aside for the searches to be made
-rem again. About 55 hours with 3 workers on a 4-core laptop, at about 4 minutes a sample as measured. Its records are
-rem written to experiments\phase38\; the committed copy has no record of the run, which had not ended when these
-rem steps were added.
+rem again. The committed run took 47.7 hours of wall time with 3 workers on a 4-core laptop, about 12.3 of them in
+rem hibernation or standby (126.5 worker-hours summed over its records; REPLICATION.md, section 3.3). One sample
+rem (d = 2, law a4, design hfs5, seed index 0) fails in every pass, in the step of the spline's intervals of its
+rem further computations (extras.jsonl; REPLICATION.md, section 5.4, step 32), so phase38-run tries it twice and ends with an
+rem error code, which this script does not test, and the analysis scores the other 791; run the chain again only if
+rem other samples are missing. phase38-tables, written after the results had been read, writes the tables of the
+rem paper from the samples that have all their records (Tables 5 to 8 of the paper and S17 to S24 of the
+rem supplement; not timed).
 if not exist experiments\phase38\laws.json git checkout -- experiments/phase38/laws.json experiments/phase38/laws_d1.json experiments/phase38/laws_d2.json experiments/phase38/laws_d3.json
 %PY% -u experiments\phase38.py --part count > %LOGS%\phase38-count.out.log 2> %LOGS%\phase38-count.err.log
 %PY% -u experiments\phase38.py --part check > %LOGS%\phase38-check.out.log 2> %LOGS%\phase38-check.err.log
 %PY% -u experiments\phase38.py --part run --workers 3 >> %LOGS%\phase38-run.out.log 2>> %LOGS%\phase38-run.err.log
 %PY% -u experiments\phase38.py --part analysis > %LOGS%\phase38-analysis.out.log 2> %LOGS%\phase38-analysis.err.log
+%PY% -u experiments\phase38_tables.py > %LOGS%\phase38-tables.out.log 2> %LOGS%\phase38-tables.err.log
 echo %date% %time% phase 38 done >> %LOGS%\run_all.out.log
 
 rem Phase 39, the procedure with the check on three public samples of household budgets (README, section 11),

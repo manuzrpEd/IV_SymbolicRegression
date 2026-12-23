@@ -40,7 +40,8 @@
 # (development, post hoc; no search) and, where the development records are present, the tables of the development.
 # Phase 38, a second evaluation specified before any of its samples was drawn: the procedure with a check of its
 # condition on 72 new laws and seven designs (792 samples, with their searches), with the scoring of its fourteen
-# expectations; and Phase 39, last, the procedure with the check on three public samples of household budgets,
+# expectations and the tables of the paper; and Phase 39, last, the procedure with the check on three public
+# samples of household budgets,
 # specified before any model was fitted on them (36 units, with their searches), which runs only where its data
 # files are in data/candidates (REPLICATION.md, section 2).
 # Phase 23
@@ -64,9 +65,10 @@
 # about 25.2 for Phase 34 with 3 workers, about 25 minutes for Phase 35 with 2 workers, 7,450 seconds with 2
 # workers and 1,402 with one for the two long steps of its explorations and 5.8 and 4.2 worker-hours for the two
 # long steps of its procedure built on the control function for Phase 36, and about 30.7 hours with 3 workers
-# for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3), about 55 hours with
-# 3 workers for Phase 38 (about 4 minutes a sample, as measured) and, as an estimate and not a measurement, 2 to 3
-# hours with 3 workers for Phase 39.
+# for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3), about 47.7 hours of
+# wall time with 3 workers for Phase 38 (about 12.3 of them with the laptop in hibernation or standby; 126.5
+# worker-hours summed over its records) and, as an estimate and not a measurement, 2 to 3 hours with 3 workers
+# for Phase 39.
 # Phases 3 and 4 can
 # instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
@@ -596,7 +598,7 @@ step phase36-inference-report   experiments/phase36_inference.py --part report
 # home, phase36-enigh-constants-boot their 100 resamples (neither timed), phase36-enigh-check the check of the
 # control-function condition with a test of the moments alone (148 s), and phase36-enigh-weights the first step fitted
 # with the survey weights and a bootstrap of the sampling units (497 s; the committed run used --boot 99, the script's
-# default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 5 of the paper and Tables
+# default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 9 of the paper and Tables
 # S11 to S14 of the supplement.
 step phase36-pcf-run            experiments/phase36_pcf.py --part run --workers 2 --max-priority 3
 step phase36-pcf-report         experiments/phase36_pcf.py --part report
@@ -669,15 +671,21 @@ log "phase 37 done"
 # results, so they are restored from git when laws.json is missing. The run skips the samples whose records are all
 # on disk and reuses the saved searches of a sample that was interrupted; clear_results.py removes
 # experiments/phase38/*.jsonl but not search_cache/, which has to be moved aside for the searches to be made
-# again. About 55 hours with 3 workers on a 4-core laptop, at about 4 minutes a sample as measured. Its records are
-# written to experiments/phase38/; the committed copy has no record of the run, which had not ended when these
-# steps were added.
+# again. The committed run took 47.7 hours of wall time with 3 workers on a 4-core laptop, about 12.3 of them in
+# hibernation or standby (126.5 worker-hours summed over its records; REPLICATION.md, section 3.3). One sample
+# (d = 2, law a4, design hfs5, seed index 0) fails in every pass, in the step of the spline's intervals of its
+# further computations (extras.jsonl; REPLICATION.md, section 5.4, step 32), so phase38-run tries it twice and ends with an
+# error code (logged as FAILED: phase38-run), and the analysis scores the other 791; run the chain again only if
+# other samples are missing. phase38-tables, written after the results had been read, writes the tables of the
+# paper from the samples that have all their records (Tables 5 to 8 of the paper and S17 to S24 of the
+# supplement; not timed).
 [ -f experiments/phase38/laws.json ] || git checkout -- experiments/phase38/laws.json experiments/phase38/laws_d1.json \
     experiments/phase38/laws_d2.json experiments/phase38/laws_d3.json || log "phase38: restore experiments/phase38/laws*.json"
 step phase38-count              experiments/phase38.py --part count
 step phase38-check              experiments/phase38.py --part check
 step phase38-run                experiments/phase38.py --part run --workers 3
 step phase38-analysis           experiments/phase38.py --part analysis
+step phase38-tables             experiments/phase38_tables.py
 log "phase 38 done"
 
 # Phase 39, the procedure with the check on three public samples of household budgets (README, section 11),
