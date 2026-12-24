@@ -1,0 +1,4 @@
+{"name": "phase40 development: gated averages, richer lack-of-fit test, rivals, pooled searches",
+ "done": "experiments/phase40/dev/logs/dev_done.txt",
+ "match": "phase40_dev",
+ "cmd": "jobs/phase40_dev_chain.cmd"}
