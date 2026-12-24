@@ -67,8 +67,7 @@
 # long steps of its procedure built on the control function for Phase 36, and about 30.7 hours with 3 workers
 # for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3), about 47.7 hours of
 # wall time with 3 workers for Phase 38 (about 12.3 of them with the laptop in hibernation or standby; 126.5
-# worker-hours summed over its records) and, as an estimate and not a measurement, 2 to 3 hours with 3 workers
-# for Phase 39.
+# worker-hours summed over its records) and 66 minutes with 3 workers for Phase 39.
 # Phases 3 and 4 can
 # instead be run as two shards side by side
 # (REPLICATION.md, section 5.4); the later steps then continue from here.
@@ -598,7 +597,7 @@ step phase36-inference-report   experiments/phase36_inference.py --part report
 # home, phase36-enigh-constants-boot their 100 resamples (neither timed), phase36-enigh-check the check of the
 # control-function condition with a test of the moments alone (148 s), and phase36-enigh-weights the first step fitted
 # with the survey weights and a bootstrap of the sampling units (497 s; the committed run used --boot 99, the script's
-# default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 9 of the paper and Tables
+# default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 11 of the paper and Tables
 # S13 to S16 of the supplement.
 step phase36-pcf-run            experiments/phase36_pcf.py --part run --workers 2 --max-priority 3
 step phase36-pcf-report         experiments/phase36_pcf.py --part report
@@ -692,13 +691,19 @@ log "phase 38 done"
 # specified before any model was fitted on them (commit a9d7ea9). It runs searches, so it needs Julia. Its data are
 # not in the repository and fetch_data.py does not download them: REPLICATION.md, section 2, says which files to
 # put in data/candidates/engel95_bck2007, engel_bdp1998 and engel_shiw_bn2015. Where one of the three files is
-# missing the steps are skipped. The run skips the units that have a record. An estimate, not a measurement: 2 to 3
-# hours with 3 workers. Its records are written to experiments/phase39/.
+# missing the steps are skipped. The run skips the units that have a record, and reads the fronts of the searches
+# from experiments/phase39/search_cache where they are, so that with the committed fronts in place it repeats
+# everything but the searches; move that folder aside for the searches to be made again (they are not reproducible
+# from their seeds). The committed run took 66 minutes with 3 workers for its 36 units, with no error, and six of
+# its seven expectations hold (README, section 12.36). Its records are written to experiments/phase39/.
+# phase39-tables, written after the results had been read, writes the tables of the paper from the 36 records
+# (Tables 9 and 10 of the paper and S27 to S32 of the supplement; not timed).
 if [ -f data/candidates/engel95_bck2007/engel95.csv ] && [ -f data/candidates/engel_bdp1998/bdp-data.asc ] \
     && [ -f data/candidates/engel_shiw_bn2015/bn-data.csv ]; then
     step phase39-count          experiments/phase39.py --part count
     step phase39-run            experiments/phase39.py --part run --workers 3
     step phase39-analysis       experiments/phase39.py --part analysis
+    step phase39-tables         experiments/phase39_tables.py
 else
     log "phase 39 skipped: its data files are not in data/candidates"
 fi

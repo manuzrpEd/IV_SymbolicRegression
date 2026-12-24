@@ -68,8 +68,7 @@ rem workers and 1,402 with one for the two long steps of its explorations and 5.
 rem long steps of its procedure built on the control function for Phase 36, and about 30.7 hours with 3 workers
 rem for Phase 37 (80.9 worker-hours summed over its run records; REPLICATION.md, section 3.3), about 47.7 hours of
 rem wall time with 3 workers for Phase 38 (about 12.3 of them with the laptop in hibernation or standby; 126.5
-rem worker-hours summed over its records) and, as an estimate and not a measurement, 2 to 3 hours with 3 workers
-rem for Phase 39.
+rem worker-hours summed over its records) and 66 minutes with 3 workers for Phase 39.
 rem Phases 3 and 4 can
 rem instead be run as two shards side by side
 rem (REPLICATION.md, section 5.4); the later steps then continue from here.
@@ -588,7 +587,7 @@ rem the size step: phase36-enigh-distance the distances of the formulas from the
 rem home, phase36-enigh-constants-boot their 100 resamples (neither timed), phase36-enigh-check the check of the
 rem control-function condition with a test of the moments alone (148 s), and phase36-enigh-weights the first step fitted
 rem with the survey weights and a bootstrap of the sampling units (497 s; the committed run used --boot 99, the script's
-rem default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 9 of the paper and Tables
+rem default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 11 of the paper and Tables
 rem S13 to S16 of the supplement.
 %PY% -u experiments\phase36_pcf.py --part run --workers 2 --max-priority 3 >> %LOGS%\phase36-pcf-run.out.log 2>> %LOGS%\phase36-pcf-run.err.log
 %PY% -u experiments\phase36_pcf.py --part report > %LOGS%\phase36-pcf-report.out.log 2> %LOGS%\phase36-pcf-report.err.log
@@ -679,12 +678,18 @@ rem Phase 39, the procedure with the check on three public samples of household 
 rem specified before any model was fitted on them (commit a9d7ea9). It runs searches, so it needs Julia. Its data are
 rem not in the repository and fetch_data.py does not download them: REPLICATION.md, section 2, says which files to
 rem put in data\candidates\engel95_bck2007, engel_bdp1998 and engel_shiw_bn2015. Where one of the three files is
-rem missing the steps are skipped. The run skips the units that have a record. An estimate, not a measurement: 2 to 3
-rem hours with 3 workers. Its records are written to experiments\phase39\.
+rem missing the steps are skipped. The run skips the units that have a record, and reads the fronts of the searches
+rem from experiments\phase39\search_cache where they are, so that with the committed fronts in place it repeats
+rem everything but the searches; move that folder aside for the searches to be made again (they are not reproducible
+rem from their seeds). The committed run took 66 minutes with 3 workers for its 36 units, with no error, and six of
+rem its seven expectations hold (README, section 12.36). Its records are written to experiments\phase39\.
+rem phase39-tables, written after the results had been read, writes the tables of the paper from the 36 records
+rem (Tables 9 and 10 of the paper and S27 to S32 of the supplement; not timed).
 set P39=0
 if exist data\candidates\engel95_bck2007\engel95.csv if exist data\candidates\engel_bdp1998\bdp-data.asc if exist data\candidates\engel_shiw_bn2015\bn-data.csv set P39=1
 if %P39%==1 %PY% -u experiments\phase39.py --part count > %LOGS%\phase39-count.out.log 2> %LOGS%\phase39-count.err.log
 if %P39%==1 %PY% -u experiments\phase39.py --part run --workers 3 >> %LOGS%\phase39-run.out.log 2>> %LOGS%\phase39-run.err.log
 if %P39%==1 %PY% -u experiments\phase39.py --part analysis > %LOGS%\phase39-analysis.out.log 2> %LOGS%\phase39-analysis.err.log
+if %P39%==1 %PY% -u experiments\phase39_tables.py > %LOGS%\phase39-tables.out.log 2> %LOGS%\phase39-tables.err.log
 if %P39%==0 echo %date% %time% phase 39 skipped: its data files are not in data\candidates >> %LOGS%\run_all.out.log
 echo %date% %time% phase 39 done; all done >> %LOGS%\run_all.out.log

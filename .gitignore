@@ -62,6 +62,5 @@ jobs/*_start.txt
 jobs/*.log
 paper/tables/trial/
 
-# Phase 39: saved searches
-experiments/phase39/search_cache/
+# Phase 39: saved searches of the trial (those of the run are committed)
 experiments/phase39/trial/search_cache/
