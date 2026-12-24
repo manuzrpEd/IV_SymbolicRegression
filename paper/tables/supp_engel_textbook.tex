@@ -1,0 +1,36 @@
+% Written by experiments/phase39_tables.py from 36 of the 36 units
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The two textbook forms on every unit, estimated like any candidate: $p$-values of the lack-of-fit test and of the $J$ test, whether neither rejects at 5\%, and the BIC minus that of the selected formula. Columns: the number of columns in $\log x$ of the first-step spline chosen by cross-validation; with one column the first step is the Working--Leser form itself, the lack-of-fit test of that form and of the quadratic has no degrees of freedom, and its $p$-value is given as 1. Five best: how many of the five candidates with the smallest BIC pass both tests; several of the five can be the same form proposed by different sources.}
+\label{tab:engel-textbook}
+\fittable{%
+\begin{tabular}{@{}lllrrrlrrrlrl@{}}
+\toprule
+& & & & \multicolumn{4}{c}{Working--Leser} & \multicolumn{4}{c}{Quadratic in logs} & \\
+\cmidrule(lr){5-8}\cmidrule(lr){9-12}
+Sample & Share & Households & Columns & fit & $J$ & passes & BIC & fit & $J$ & passes & BIC & Five best \\
+\midrule
+UK 1995 & food & all & 1 & 1.000 & 0.530 & yes & 3.2 & 1.000 & 0.596 & yes & 8.4 & 4 of 5 \\
+UK 1980--82 & food & all & 1 & 1.000 & 0.870 & yes & 0.0 & 1.000 & 0.868 & yes & 7.1 & 5 of 5 \\
+Italy 2010 & food & all & 4 & 0.002 & 0.492 & no & 23.8 & 0.075 & 0.453 & yes & 13.5 & 5 of 5 \\
+UK 1995 & catering & all & 6 & 0.004 & 0.062 & no & 11.2 & 0.025 & 0.179 & no & 11.6 & 3 of 5 \\
+UK 1995 & alcohol & all & 4 & 0.321 & 0.253 & yes & 1.5 & 0.759 & 0.344 & yes & 7.5 & 5 of 5 \\
+UK 1995 & fuel & all & 1 & 1.000 & 0.080 & yes & 4.8 & 1.000 & 0.320 & yes & 6.2 & 1 of 5 \\
+UK 1995 & motoring & all & 6 & 0.028 & 0.002 & no & 14.1 & 0.057 & 0.023 & no & 13.6 & 0 of 5 \\
+UK 1995 & fares & all & 1 & 1.000 & 0.085 & yes & 10.0 & 1.000 & 0.258 & yes & 8.7 & 5 of 5 \\
+UK 1995 & leisure & all & 4 & $<$0.001 & 0.252 & no & 20.5 & 0.158 & 0.341 & yes & 11.5 & 3 of 5 \\
+UK 1980--82 & fuel & all & 6 & 0.017 & 0.003 & no & 14.6 & 0.185 & 0.007 & no & 16.2 & 0 of 5 \\
+UK 1980--82 & clothing & all & 4 & 0.035 & 0.484 & no & 22.2 & 0.365 & 0.398 & yes & 17.7 & 5 of 5 \\
+UK 1980--82 & alcohol & all & 1 & 1.000 & 0.572 & yes & 3.1 & 1.000 & 0.729 & yes & 7.9 & 2 of 5 \\
+UK 1980--82 & transport & all & 1 & 1.000 & 0.025 & no & 3.2 & 1.000 & 0.006 & no & 9.6 & 0 of 5 \\
+UK 1980--82 & other & all & 6 & 0.006 & 0.076 & no & 2.4 & 0.005 & 0.118 & no & 7.6 & 0 of 5 \\
+UK 1995 & food & no children & 4 & 0.015 & 0.477 & no & 8.1 & 0.012 & 0.502 & no & 14.4 & 5 of 5 \\
+UK 1995 & food & children & 1 & 1.000 & 0.580 & yes & 1.0 & 1.000 & 0.582 & yes & 7.4 & 5 of 5 \\
+UK 1980--82 & food & one child & 4 & 0.036 & 0.691 & no & 7.0 & 0.080 & 0.615 & yes & 8.2 & 5 of 5 \\
+UK 1980--82 & food & two children & 1 & 1.000 & 0.868 & yes & 0.7 & 1.000 & 0.844 & yes & 6.9 & 5 of 5 \\
+Italy 2010 & food & no children & 4 & 0.109 & 0.706 & yes & 7.3 & 0.064 & 0.538 & yes & 11.9 & 5 of 5 \\
+Italy 2010 & food & one child & 1 & 1.000 & 0.333 & yes & 3.7 & 1.000 & 0.304 & yes & 10.3 & 5 of 5 \\
+Italy 2010 & food & more than one & 4 & 0.033 & 0.379 & no & 13.1 & 0.245 & 0.523 & yes & 8.5 & 5 of 5 \\
+\bottomrule
+\end{tabular}}
+\end{table}

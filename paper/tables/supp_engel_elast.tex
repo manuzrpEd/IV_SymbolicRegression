@@ -1,0 +1,34 @@
+% Written by experiments/phase39_tables.py from 36 of the 36 units
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The expenditure elasticity at the median household of the whole sample ($x = 1$), every unit. Formula: the selected formula with its delta-method interval, and its bootstrap interval, which repeats the selection among five forms. First step: the control-function spline. Less smoothing: the spline with two more steps of its grid, with its interval. GMM: the GMM selection. Reported: the formula with the bootstrap interval or the spline with the interval of the spline with less smoothing, by the verdict. A delta-method interval of length zero is at a formula whose elasticity at $x = 1$ does not depend on its constants.}
+\label{tab:engel-elast}
+\fittable{%
+\begin{tabular}{@{}lllllrlrll@{}}
+\toprule
+Sample & Share & Households & Formula, delta method & Bootstrap & First step & Less smoothing & GMM & Verdict & Reported \\
+\midrule
+UK 1995 & food & all & 0.68 [0.59, 0.78] & [0.59, 0.76] & 0.68 & 0.60 [0.44, 0.74] & 0.67 & formula & 0.68 [0.59, 0.76] \\
+UK 1980--82 & food & all & 0.63 [0.57, 0.70] & [0.56, 0.69] & 0.63 & 0.67 [0.54, 0.79] & 0.62 & formula & 0.63 [0.56, 0.69] \\
+Italy 2010 & food & all & 0.14 [$-$0.01, 0.28] & [$-$0.06, 0.29] & 0.12 & 0.09 [$-$0.20, 0.42] & 0.15 & formula & 0.14 [$-$0.06, 0.29] \\
+UK 1995 & catering & all & 1.19 [1.03, 1.34] & [1.00, 1.37] & 1.39 & 0.98 [0.03, 2.19] & 1.00 & formula & 1.19 [1.00, 1.37] \\
+UK 1995 & alcohol & all & 0.71 [0.55, 0.86] & [0.50, 0.85] & 0.69 & 0.60 [$-$0.24, 1.48] & 0.73 & formula & 0.71 [0.50, 0.85] \\
+UK 1995 & fuel & all & 0.46 [0.34, 0.59] & [0.30, 0.55] & 0.49 & 0.42 [0.05, 0.59] & 0.46 & formula & 0.46 [0.30, 0.55] \\
+UK 1995 & motoring & all & 0.70 [0.61, 0.79] & [0.53, 0.82] & 0.75 & 0.37 [$-$0.62, 1.47] & 0.79 & spline & 0.75 [$-$0.62, 1.47] \\
+UK 1995 & fares & all & 2.00 [2.00, 2.00] & [0.73, 2.23] & 1.66 & 1.97 [0.61, 3.68] & 1.00 & formula & 2.00 [0.73, 2.23] \\
+UK 1995 & leisure & all & 2.09 [1.79, 2.39] & [1.88, 2.36] & 2.33 & 2.03 [1.33, 2.86] & 2.00 & formula & 2.09 [1.88, 2.36] \\
+UK 1980--82 & fuel & all & 0.00 [0.00, 0.00] & [0.00, 1.00] & 0.63 & 0.49 [$-$0.28, 1.21] & 0.00 & spline & 0.63 [$-$0.28, 1.21] \\
+UK 1980--82 & clothing & all & 1.70 [1.69, 1.72] & [1.42, 1.72] & 1.59 & 1.69 [0.91, 2.80] & 1.70 & formula & 1.70 [1.42, 1.72] \\
+UK 1980--82 & alcohol & all & 1.40 [1.17, 1.62] & [1.00, 1.58] & 1.28 & 1.16 [0.63, 1.64] & 1.00 & formula & 1.40 [1.00, 1.58] \\
+UK 1980--82 & transport & all & 1.21 [1.04, 1.39] & [1.00, 1.41] & 1.23 & 1.26 [0.84, 1.74] & 1.00 & spline & 1.23 [0.84, 1.74] \\
+UK 1980--82 & other & all & 1.26 [1.14, 1.37] & [1.00, 1.39] & 1.06 & 1.08 [0.61, 1.60] & 1.20 & spline & 1.06 [0.61, 1.60] \\
+UK 1995 & food & no children & 0.35 [0.21, 0.48] & [0.12, 0.45] & 0.29 & 0.24 [$-$0.27, 0.79] & 0.42 & formula & 0.35 [0.12, 0.45] \\
+UK 1995 & food & children & 0.70 [0.59, 0.81] & [0.59, 0.82] & 0.70 & 0.64 [0.49, 0.78] & 0.68 & formula & 0.70 [0.59, 0.82] \\
+UK 1980--82 & food & one child & 0.58 [0.51, 0.66] & [0.48, 0.67] & 0.61 & 0.44 [0.04, 0.75] & 0.55 & formula & 0.58 [0.48, 0.67] \\
+UK 1980--82 & food & two children & 0.67 [0.58, 0.76] & [0.58, 0.75] & 0.66 & 0.76 [0.57, 0.90] & 0.65 & formula & 0.67 [0.58, 0.75] \\
+Italy 2010 & food & no children & 0.00 [0.00, 0.00] & [$-$0.54, 0.86] & $-$0.29 & $-$0.15 [$-$0.58, 0.92] & 0.00 & formula & 0.00 [$-$0.54, 0.86] \\
+Italy 2010 & food & one child & 0.00 [0.00, 0.00] & [0.00, 0.42] & 0.22 & 0.04 [$-$0.23, 0.52] & 0.26 & formula & 0.00 [0.00, 0.42] \\
+Italy 2010 & food & more than one & 0.30 [0.21, 0.38] & [0.21, 0.43] & 0.29 & 0.16 [$-$0.13, 0.44] & 0.79 & formula & 0.30 [0.21, 0.43] \\
+\bottomrule
+\end{tabular}}
+\end{table}

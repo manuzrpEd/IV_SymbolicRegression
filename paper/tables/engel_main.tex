@@ -1,0 +1,26 @@
+% Written by experiments/phase39_tables.py from 36 of the 36 units
+\begin{table}[tbp]
+\centering\footnotesize\renewcommand{\arraystretch}{1.35}
+\caption{The food share on the three samples, all households. The formula gives the share as a function of $x$, total expenditure divided by its median over the sample. $F$: first-stage statistic of the instrument. Fit and $J$: $p$-values of the lack-of-fit test and of the $J$ test; check: $p$-value of the check of the control-function condition. A formula is reported on the three samples. Working--Leser, $a + b\log x$, and the quadratic in $\log x$ are estimated like any candidate; BIC: their BIC minus that of the selected formula. The lack-of-fit test of a form that the first step nests has no degrees of freedom, and its $p$-value is then given as 1. Lower part: the expenditure elasticity at $x = 1$ by the formula, with its bootstrap interval; by the spline with less smoothing, with its interval; by the first step; and by the GMM selection. Intervals at 95\%.}
+\label{tab:engel-main}
+\fittable{%
+\begin{tabular}{@{}lrrlrrrrrrrrr@{}}
+\toprule
+& & & & \multicolumn{3}{c}{Selected formula, $p$} & \multicolumn{3}{c}{Working--Leser} & \multicolumn{3}{c}{Quadratic in logs} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Sample & $n$ & $F$ & Selected formula & fit & $J$ & check & fit & $J$ & BIC & fit & $J$ & BIC \\
+\midrule
+UK 1995 & 1{,}655 & 363 & $\frac{0.667}{x + 2.17}$ & 0.172 & 0.705 & 0.530 & 1.000 & 0.530 & 3.2 & 1.000 & 0.596 & 8.4 \\
+UK 1980--82 & 1{,}519 & 326 & $0.358 - 0.131 \log{(x)}$ & 1.000 & 0.870 & 0.870 & 1.000 & 0.870 & 0.0 & 1.000 & 0.868 & 7.1 \\
+Italy 2010 & 2{,}311 & 109 & $(0.296 x^{0.357})^{x}$ & 0.313 & 0.515 & 0.329 & 0.002 & 0.492 & 23.8 & 0.075 & 0.453 & 13.5 \\
+\midrule
+& \multicolumn{3}{c}{Formula} & \multicolumn{3}{c}{Spline, less smoothing} & First & GMM & & & & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Elasticity at the median & estimate & interval & length & estimate & interval & length & step & selection & & & & \\
+\midrule
+UK 1995 & 0.68 & [0.59, 0.76] & 0.17 & 0.60 & [0.44, 0.74] & 0.31 & 0.68 & 0.67 & & & & \\
+UK 1980--82 & 0.63 & [0.56, 0.69] & 0.13 & 0.67 & [0.54, 0.79] & 0.25 & 0.63 & 0.62 & & & & \\
+Italy 2010 & 0.14 & [$-$0.06, 0.29] & 0.35 & 0.09 & [$-$0.20, 0.42] & 0.62 & 0.12 & 0.15 & & & & \\
+\bottomrule
+\end{tabular}}
+\end{table}

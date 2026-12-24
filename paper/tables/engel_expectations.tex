@@ -1,0 +1,20 @@
+% Written by experiments/phase39_tables.py from 36 of the 36 units
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The seven expectations of the application to Engel curves, fixed before any model was fitted on the three samples. The median is the household with the median total expenditure of its sample. Interior: between the 5th and 95th percentiles of expenditure. Same form: each of the two forms, with its constants fitted again, reproduces the other formula.}
+\label{tab:engel-expectations}
+\fittable{%
+\begin{tabular}{@{}lp{0.80\textwidth}l@{}}
+\toprule
+& Statement and result & Outcome \\
+\midrule
+A1 & Food: a formula is reported on at least 2 of the 3 samples. Reported on 3. & met \\
+A2 & Food, where a formula is reported: it decreases over the interior of the sample and its elasticity at the median is between 0 and 1. UK 1995: decreasing, 0.68; UK 1980--82: decreasing, 0.63; Italy 2010: decreasing, 0.14. & met \\
+A3 & Food: on at least 2 of the 3 samples, the procedure on a half selects the form selected on the whole sample in at least 5 of the 10 halves. UK 1995: 4 of 10; UK 1980--82: 2 of 10; Italy 2010: 0 of 10. (One form reproducing the other is enough: 5, 2, 0.) & not met \\
+A4 & Food: the estimate reported on a half is not rejected at 5\% by the Anderson--Rubin test on the other half in at least 80\% of the 30 halves. Not rejected in 28 of 30. & met \\
+A5 & Food, where a formula is reported: the bootstrap interval of the elasticity at the median is shorter than the interval of the spline with less smoothing, and the two overlap. UK 1995: [0.59, 0.76] and [0.44, 0.74]; UK 1980--82: [0.56, 0.69] and [0.54, 0.79]; Italy 2010: [$-$0.06, 0.29] and [$-$0.20, 0.42]. & met \\
+A6 & Food: the elasticity at the median reported on the whole sample is within half the length of the interval of the sample split, in at least 80\% of its 30 fits. Within in 29 of 30. & met \\
+A7 & The other eleven shares of the two British samples: a formula is reported for at least 6. Reported for 7. & met \\
+\bottomrule
+\end{tabular}}
+\end{table}

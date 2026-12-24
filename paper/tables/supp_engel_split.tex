@@ -1,0 +1,45 @@
+% Written by experiments/phase39_tables.py from 36 of the 36 units
+\begin{table}[tbp]
+\centering\footnotesize\renewcommand{\arraystretch}{1.35}
+\caption{The sample split on the same fifteen splits, in both directions: the candidates are those of the procedure on one half, and the first step, the estimation, the selection, the two tests and the intervals use the other half only. Fit, $J$: $p$-values of the two tests. Elasticity: at the median household of the whole sample, with the bootstrap interval of the formula.}
+\label{tab:engel-split}
+\fittable{%
+\begin{tabular}{@{}lllllrrlrl@{}}
+\toprule
+Sample & Split & Candidates & Estimation & Selected formula & Fit & $J$ & Reported & Elasticity & Interval \\
+\midrule
+UK 1995 & 1 & a & b & $\frac{0.479}{x + e^{\frac{0.22}{x}}}$ & 0.320 & 0.560 & formula & 0.68 & [0.60, 0.85] \\
+UK 1995 & 1 & b & a & $\frac{0.548}{x + 1.58}$ & 0.345 & 0.678 & formula & 0.61 & [0.44, 0.73] \\
+UK 1995 & 2 & a & b & $\frac{0.678}{x + 2.24}$ & 0.962 & 0.972 & formula & 0.69 & [0.58, 0.84] \\
+UK 1995 & 2 & b & a & $\frac{0.668}{x + 2.15}$ & 0.312 & 0.549 & formula & 0.68 & [0.48, 0.77] \\
+UK 1995 & 3 & a & b & $0.298 e^{- 0.336 x}$ & 0.112 & 0.380 & formula & 0.66 & [0.50, 0.77] \\
+UK 1995 & 3 & b & a & $0.208 - 0.0582 \log{(x)}$ & 1.000 & 0.889 & formula & 0.72 & [0.60, 0.87] \\
+UK 1995 & 4 & a & b & $\frac{0.686}{x + 2.24}$ & 0.973 & 0.560 & formula & 0.69 & [0.56, 0.83] \\
+UK 1995 & 4 & b & a & $\frac{0.622}{x + 1.96}$ & 0.488 & 0.911 & formula & 0.66 & [0.50, 0.78] \\
+UK 1995 & 5 & a & b & $0.209 - 0.0488 \log{(x)}$ & 1.000 & 0.798 & formula & 0.77 & [0.63, 0.90] \\
+UK 1995 & 5 & b & a & $0.312 e^{- 0.385 x}$ & 0.153 & 0.220 & formula & 0.62 & [0.50, 0.74] \\
+\addlinespace
+UK 1980--82 & 1 & a & b & $0.359 - 0.137 \log{(x)}$ & 0.080 & 0.699 & formula & 0.62 & [0.54, 0.69] \\
+UK 1980--82 & 1 & b & a & $\frac{0.354}{x^{0.339}}$ & 0.379 & 0.166 & formula & 0.66 & [0.55, 0.76] \\
+UK 1980--82 & 2 & a & b & $\frac{0.962}{x + 1.64}$ & 0.535 & 0.854 & formula & 0.62 & [0.53, 0.73] \\
+UK 1980--82 & 2 & b & a & $\frac{0.272 x}{x - 0.206}$ & 0.095 & 0.165 & formula & 0.74 & [0.58, 0.78] \\
+UK 1980--82 & 3 & a & b & $0.358 - 0.117 \log{(x)}$ & 1.000 & 0.759 & formula & 0.67 & [0.58, 0.78] \\
+UK 1980--82 & 3 & b & a & $\frac{0.354}{x^{0.412}}$ & 0.392 & 0.872 & formula & 0.59 & [0.51, 0.70] \\
+UK 1980--82 & 4 & a & b & $x^{-0.138} - 0.642$ & 0.233 & 0.965 & formula & 0.62 & [0.55, 0.76] \\
+UK 1980--82 & 4 & b & a & $\log{(x^{-0.126})} + 0.357$ & 1.000 & 0.938 & formula & 0.65 & [0.53, 0.74] \\
+UK 1980--82 & 5 & a & b & $\frac{0.355}{x^{0.466}}$ & 0.118 & 0.334 & formula & 0.53 & [0.45, 0.72] \\
+UK 1980--82 & 5 & b & a & $0.472 e^{- 0.268 x}$ & 0.875 & 0.660 & formula & 0.73 & [0.60, 0.83] \\
+\addlinespace
+Italy 2010 & 1 & a & b & $(0.293 x^{0.468})^{x}$ & 0.565 & 0.199 & formula & 0.24 & [$-$0.04, 0.47] \\
+Italy 2010 & 1 & b & a & $0.824 e^{- x}$ & 0.346 & 0.271 & formula & 0.00 & [$-$0.18, 0.36] \\
+Italy 2010 & 2 & a & b & $\max(0.195, 0.768 e^{- x})$ & 0.331 & 0.576 & formula & 0.00 & [$-$0.37, 0.48] \\
+Italy 2010 & 2 & b & a & $0.827 e^{- x}$ & 0.462 & 0.847 & formula & 0.00 & [0.00, 0.32] \\
+Italy 2010 & 3 & a & b & $e^{- 1.69 \cdot {0.744}^{x} x}$ & 0.424 & 0.774 & formula & 0.11 & [$-$0.02, 0.33] \\
+Italy 2010 & 3 & b & a & $0.832 e^{- x}$ & 0.425 & 0.852 & formula & 0.00 & [$-$0.21, 0.42] \\
+Italy 2010 & 4 & a & b & $- \frac{4.27 x}{x + 0.825} + 0.8 \log{(x)} + 2.63$ & 0.189 & 0.764 & formula & 0.12 & [$-$0.32, 0.38] \\
+Italy 2010 & 4 & b & a & $\frac{0.343}{x + 0.193}$ & 0.851 & 0.273 & formula & 0.16 & [0.00, 0.46] \\
+Italy 2010 & 5 & a & b & $\frac{0.365}{x + 0.275}$ & 0.248 & 0.649 & formula & 0.22 & [0.03, 0.54] \\
+Italy 2010 & 5 & b & a & $0.824 e^{- x}$ & 0.274 & 0.305 & formula & 0.00 & [$-$0.47, 0.24] \\
+\bottomrule
+\end{tabular}}
+\end{table}
