@@ -1,0 +1,38 @@
+2026-12-24 14:01:35  36 units to do (0 done), 3 workers, settings {'niterations': 40, 'reps': 199, 'spline_reps': 199, 'every': 1}
+[1/36] BDP wfood all 391s formula check p=0.87  0.358146650925368 - 0.130829411282145*log(x0)  396s elapsed, about 231 min left
+[2/36] E95 food all 414s formula check p=0.53  0.667408689670811/(x0 + 2.16564782870507)  420s elapsed, about 119 min left
+[3/36] SHIW w all 471s formula check p=0.329  (0.295899610056284*x0**0.356979238718421)**x0  476s elapsed, about 87 min left
+[4/36] E95 catering all 190s formula check p=0.118  0.20616416477883/(x0 + 3.97794602550992*exp(-x0))  586s elapsed, about 78 min left
+[5/36] E95 alcohol all 216s formula check p=0.342  0.211574870971768*exp(-1.26275973000853**x0)  635s elapsed, about 66 min left
+[6/36] E95 fuel all 230s formula check p=0.0797  0.0639492415259994/x0**0.535580966222608  706s elapsed, about 59 min left
+[7/36] E95 motor all 176s spline check p=0.0206  0.511657155052293*exp(-Max(1.26588578066248**x0, 0.165190172  762s elapsed, about 53 min left
+[8/36] E95 fares all 190s formula check p=0.0851  0.0143317163270621*x0  826s elapsed, about 48 min left
+[9/36] E95 leisure all 141s formula check p=0.325  0.0333498494847409/(0.0880918811000809 + exp(-1.538063507642  847s elapsed, about 42 min left
+[10/36] BDP wfuel all 144s spline check p=0.00948  Max(0.080872500376403, 0.0829534947520939/x0**x0)  906s elapsed, about 39 min left
+[11/36] BDP wcloth all 178s formula check p=0.522  x0/(exp(x0) + 6.4359714078085)  1004s elapsed, about 38 min left
+[12/36] BDP walc all 187s formula check p=0.572  0.114990787190868*x0*exp(-0.604602045442067*x0)  1034s elapsed, about 34 min left
+[13/36] BDP wtrans all 161s spline check p=0.0246  0.104202929318959*exp(0.212780558701303*x0)  1067s elapsed, about 31 min left
+[14/36] BDP wother all 143s spline check p=0.217  0.209421045442785*log(x0 + 2.27015695353764)  1146s elapsed, about 30 min left
+[15/36] E95 food kids1 180s formula check p=0.58  0.772016611357901/(x0 + 2.34112938101014)  1247s elapsed, about 29 min left
+[16/36] E95 food kids0 219s formula check p=0.545  0.247758220612934*exp(-0.348908686520915/x0)/x0  1253s elapsed, about 26 min left
+[17/36] BDP wfood nk1 176s formula check p=0.449  0.120473978073178*exp(x0**(-0.418546537501979))  1323s elapsed, about 25 min left
+[18/36] SHIW w nokids 195s formula check p=0.656  0.659306422298807*exp(-x0)  1448s elapsed, about 24 min left
+[19/36] BDP wfood nk2 350s formula check p=0.868  1.12233443219768/(x0 + 2.00661631728473)  1597s elapsed, about 24 min left
+[20/36] SHIW w onekid 306s formula check p=0.333  0.794829164739812*exp(-x0)  1629s elapsed, about 22 min left
+[21/36] SHIW w morekids 183s formula check p=0.543  0.448944480344956/(x0 + 0.428099029892083)  1631s elapsed, about 19 min left
+[22/36] E95 food split1 388s halves a: formula, b: formula; H ab: formula, ba: formula  1985s elapsed, about 21 min left
+[23/36] SHIW w split1 372s halves a: formula, b: formula; H ab: formula, ba: formula  2003s elapsed, about 19 min left
+[24/36] BDP wfood split1 487s halves a: formula, b: formula; H ab: formula, ba: formula  2116s elapsed, about 18 min left
+[25/36] SHIW w split2 322s halves a: formula, b: formula; H ab: formula, ba: formula  2438s elapsed, about 18 min left
+[26/36] E95 food split2 481s halves a: formula, b: formula; H ab: formula, ba: formula  2466s elapsed, about 16 min left
+[27/36] BDP wfood split2 535s halves a: formula, b: formula; H ab: formula, ba: formula  2538s elapsed, about 14 min left
+[28/36] E95 food split3 435s halves a: formula, b: formula; H ab: formula, ba: formula  2873s elapsed, about 14 min left
+[29/36] SHIW w split3 349s halves a: formula, b: formula; H ab: formula, ba: formula  2887s elapsed, about 12 min left
+[30/36] BDP wfood split3 492s halves a: formula, b: formula; H ab: formula, ba: formula  2959s elapsed, about 10 min left
+[31/36] SHIW w split4 303s halves a: formula, b: formula; H ab: formula, ba: formula  3261s elapsed, about 9 min left
+[32/36] BDP wfood split4 519s halves a: formula, b: formula; H ab: formula, ba: formula  3406s elapsed, about 7 min left
+[33/36] E95 food split4 638s halves a: formula, b: formula; H ab: formula, ba: formula  3511s elapsed, about 5 min left
+[34/36] E95 food split5 545s halves a: formula, b: formula; H ab: formula, ba: formula  3807s elapsed, about 4 min left
+[35/36] SHIW w split5 342s halves a: formula, b: formula; H ab: formula, ba: formula  3853s elapsed, about 2 min left
+[36/36] BDP wfood split5 528s halves a: formula, b: formula; H ab: formula, ba: formula  3934s elapsed, about 0 min left
+2026-12-24 15:07:09  pass done: 36 written, 0 failed twice, crashed=False

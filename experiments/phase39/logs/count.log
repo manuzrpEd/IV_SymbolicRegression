@@ -1,0 +1,7 @@
+design: 21 units on a whole sample or group (primary 3, other 11, children 7), 15 splits; procedures with searches 51, searches 153, fits of H 30
+trial: 1 units on a whole sample or group (primary 1, other 0, children 0), 1 splits; procedures with searches 3, searches 9, fits of H 2
+seeds 372, distinct True
+  E95: C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\data\candidates\engel95_bck2007\engel95.csv present
+  BDP: C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\data\candidates\engel_bdp1998\bdp-data.asc present
+  SHIW: C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\data\candidates\engel_shiw_bn2015\bn-data.csv present
+  GAS: C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\data\candidates\gasoline_hv2018\gasoline_demand.csv present
