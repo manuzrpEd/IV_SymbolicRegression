@@ -156,7 +156,7 @@ def main_table(R: dict) -> str:
     return table("engel-main", "The food share on the three samples, all households. The formula gives the share as a function of $x$, total expenditure divided by its median over the sample. $F$: first-stage statistic of the instrument. "
                  "Fit and $J$: $p$-values of the lack-of-fit test and of the $J$ test; check: $p$-value of the check of the control-function condition. A formula is reported on the three samples. Working--Leser, $a + b\\log x$, and the quadratic in $\\log x$ "
                  "are estimated like any candidate; BIC: their BIC minus that of the selected formula. The lack-of-fit test of a form that the first step nests has no degrees of freedom, and its $p$-value is then given as 1. Lower part: the expenditure elasticity at $x = 1$ by the formula, "
-                 "with its bootstrap interval; by the spline with less smoothing, with its interval; by the first step; and by the GMM selection. Intervals at 95\\%.",
+                 "with its bootstrap interval; by the spline with less smoothing, with its interval; by the first step; and by the GMM selection. Intervals at 95\\%; the lengths are computed from the endpoints before rounding.",
                  "@{}lrrlrrrrrrrrr@{}", head, top + mid + bot, TALL)
 
 
