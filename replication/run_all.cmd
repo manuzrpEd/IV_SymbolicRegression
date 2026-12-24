@@ -589,7 +589,7 @@ rem home, phase36-enigh-constants-boot their 100 resamples (neither timed), phas
 rem control-function condition with a test of the moments alone (148 s), and phase36-enigh-weights the first step fitted
 rem with the survey weights and a bootstrap of the sampling units (497 s; the committed run used --boot 99, the script's
 rem default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 9 of the paper and Tables
-rem S11 to S14 of the supplement.
+rem S13 to S16 of the supplement.
 %PY% -u experiments\phase36_pcf.py --part run --workers 2 --max-priority 3 >> %LOGS%\phase36-pcf-run.out.log 2>> %LOGS%\phase36-pcf-run.err.log
 %PY% -u experiments\phase36_pcf.py --part report > %LOGS%\phase36-pcf-report.out.log 2> %LOGS%\phase36-pcf-report.err.log
 %PY% -u experiments\phase36_pcf_lf.py --part run --workers 2 >> %LOGS%\phase36-lf-run.out.log 2>> %LOGS%\phase36-lf-run.err.log
@@ -632,7 +632,7 @@ rem that have a record in experiments\phase37\cfdev\checkn.jsonl, which clear_re
 rem aside by hand to start from scratch. The development on the 971 samples (phase37_cfdev.py, then phase37_splinej.py;
 rem 12.4 worker-hours with 3 workers, then 534 s; no search) is not a step of this chain: it was computed after the
 rem results had been read, by the jobs of REPLICATION.md, section 5.4, step 31. Its records are committed in the same
-rem folder; where they are present, phase37-cfdev-tables writes Tables S9, S10 and S16 of the supplement from them (about
+rem folder; where they are present, phase37-cfdev-tables writes Tables S9, S10 and S18 of the supplement from them (about
 rem 11 s), and otherwise the step is skipped and the committed tables are kept. After a rerun of the searches, run the
 rem development again first, or move the folder aside.
 if not exist experiments\phase37\laws.json git checkout -- experiments/phase37/laws.json experiments/phase37/laws_d1.json experiments/phase37/laws_d2.json experiments/phase37/laws_d3.json
@@ -665,7 +665,7 @@ rem (d = 2, law a4, design hfs5, seed index 0) fails in every pass, in the step 
 rem further computations (extras.jsonl; REPLICATION.md, section 5.4, step 32), so phase38-run tries it twice and ends with an
 rem error code, which this script does not test, and the analysis scores the other 791; run the chain again only if
 rem other samples are missing. phase38-tables, written after the results had been read, writes the tables of the
-rem paper from the samples that have all their records (Tables 5 to 8 of the paper and S17 to S24 of the
+rem paper from the samples that have all their records (Tables 5 to 8 of the paper and S19 to S26 of the
 rem supplement; not timed).
 if not exist experiments\phase38\laws.json git checkout -- experiments/phase38/laws.json experiments/phase38/laws_d1.json experiments/phase38/laws_d2.json experiments/phase38/laws_d3.json
 %PY% -u experiments\phase38.py --part count > %LOGS%\phase38-count.out.log 2> %LOGS%\phase38-count.err.log

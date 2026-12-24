@@ -1,0 +1,367 @@
+2026-12-23 20:01:27  323 samples to do (1 done), 3 workers
+[1/323] d=1 a4 base1000 index=0 44s same=True overlap=40  48s elapsed, about 4.3 h left
+[2/323] d=1 a2 base1000 index=0 49s same=True overlap=40  53s elapsed, about 2.4 h left
+[3/323] d=1 a3 base1000 index=0 50s same=True overlap=40  54s elapsed, about 1.6 h left
+[4/323] d=1 a5 base1000 index=0 50s same=True overlap=40  99s elapsed, about 2.2 h left
+[5/323] d=1 b1 base1000 index=0 66s same=True overlap=40  120s elapsed, about 2.1 h left
+[6/323] d=1 a6 base1000 index=0 73s same=True overlap=40  126s elapsed, about 1.8 h left
+[7/323] d=1 b2 base1000 index=0 56s same=True overlap=40  154s elapsed, about 1.9 h left
+[8/323] d=1 b3 base1000 index=0 55s same=True overlap=40  175s elapsed, about 1.9 h left
+[9/323] d=1 b4 base1000 index=0 56s same=True overlap=40  182s elapsed, about 1.8 h left
+[10/323] d=1 b5 base1000 index=0 56s same=True overlap=40  210s elapsed, about 1.8 h left
+[11/323] d=1 b6 base1000 index=0 51s same=True overlap=40  226s elapsed, about 1.8 h left
+[12/323] d=1 c1 base1000 index=0 54s same=True overlap=40  236s elapsed, about 1.7 h left
+[13/323] d=1 c2 base1000 index=0 44s same=True overlap=40  254s elapsed, about 1.7 h left
+[14/323] d=1 c3 base1000 index=0 50s same=True overlap=40  276s elapsed, about 1.7 h left
+[15/323] d=1 c4 base1000 index=0 60s same=True overlap=40  296s elapsed, about 1.7 h left
+[16/323] d=1 c5 base1000 index=0 46s same=True overlap=40  300s elapsed, about 1.6 h left
+[17/323] d=1 c6 base1000 index=0 72s same=True overlap=40  348s elapsed, about 1.7 h left
+[18/323] d=2 a2 base1000 index=0 80s same=True overlap=40  381s elapsed, about 1.8 h left
+[19/323] d=2 a1 base1000 index=0 105s same=True overlap=40  401s elapsed, about 1.8 h left
+[20/323] d=2 a3 base1000 index=0 92s same=True overlap=40  440s elapsed, about 1.9 h left
+[21/323] d=2 a5 base1000 index=0 65s same=True overlap=40  466s elapsed, about 1.9 h left
+[22/323] d=2 a4 base1000 index=0 129s same=True overlap=40  510s elapsed, about 1.9 h left
+[23/323] d=2 a6 base1000 index=0 83s same=True overlap=40  523s elapsed, about 1.9 h left
+[24/323] d=2 b1 base1000 index=0 76s same=True overlap=40  542s elapsed, about 1.9 h left
+[25/323] d=2 b2 base1000 index=0 73s same=True overlap=40  583s elapsed, about 1.9 h left
+[26/323] d=2 b4 base1000 index=0 65s same=True overlap=40  607s elapsed, about 1.9 h left
+[27/323] d=2 b3 base1000 index=0 100s same=True overlap=40  623s elapsed, about 1.9 h left
+[28/323] d=2 b5 base1000 index=0 68s same=True overlap=40  650s elapsed, about 1.9 h left
+[29/323] d=2 b6 base1000 index=0 88s same=True overlap=40  695s elapsed, about 2.0 h left
+[30/323] d=2 c1 base1000 index=0 84s same=True overlap=40  707s elapsed, about 1.9 h left
+[31/323] d=2 c2 base1000 index=0 91s same=True overlap=40  741s elapsed, about 1.9 h left
+[32/323] d=2 c3 base1000 index=0 89s same=True overlap=40  784s elapsed, about 2.0 h left
+[33/323] d=2 c4 base1000 index=0 79s same=True overlap=40  786s elapsed, about 1.9 h left
+[34/323] d=2 c5 base1000 index=0 109s same=True overlap=40  850s elapsed, about 2.0 h left
+[35/323] d=2 c6 base1000 index=0 102s same=True overlap=40  886s elapsed, about 2.0 h left
+[36/323] d=3 a2 base1000 index=0 142s same=True overlap=40  992s elapsed, about 2.2 h left
+[37/323] d=3 a1 base1000 index=0 325s same=True overlap=40  1111s elapsed, about 2.4 h left
+[38/323] d=3 a3 base1000 index=0 296s same=True overlap=40  1183s elapsed, about 2.5 h left
+[39/323] d=3 a4 base1000 index=0 267s same=True overlap=40  1260s elapsed, about 2.5 h left
+[40/323] d=3 a6 base1000 index=0 204s same=True overlap=40  1387s elapsed, about 2.7 h left
+[41/323] d=3 a5 base1000 index=0 279s same=True overlap=40  1390s elapsed, about 2.7 h left
+[42/323] d=3 b1 base1000 index=0 170s same=True overlap=40  1429s elapsed, about 2.7 h left
+[43/323] d=3 b2 base1000 index=0 102s same=True overlap=40  1488s elapsed, about 2.7 h left
+[44/323] d=3 b3 base1000 index=0 113s same=True overlap=40  1503s elapsed, about 2.6 h left
+[45/323] d=3 b4 base1000 index=0 146s same=True overlap=40  1575s elapsed, about 2.7 h left
+[46/323] d=3 b6 base1000 index=0 94s same=True overlap=40  1597s elapsed, about 2.7 h left
+[47/323] d=3 b5 base1000 index=0 114s same=True overlap=40  1602s elapsed, about 2.6 h left
+[48/323] d=3 c1 base1000 index=0 164s same=True overlap=40  1739s elapsed, about 2.8 h left
+[49/323] d=3 c3 base1000 index=0 147s same=True overlap=40  1749s elapsed, about 2.7 h left
+[50/323] d=3 c2 base1000 index=0 236s same=True overlap=40  1833s elapsed, about 2.8 h left
+[51/323] d=3 c5 base1000 index=0 128s same=True overlap=40  1877s elapsed, about 2.8 h left
+[52/323] d=3 c4 base1000 index=0 154s same=True overlap=40  1893s elapsed, about 2.7 h left
+[53/323] d=1 a1 weak index=0 56s same=True overlap=40  1933s elapsed, about 2.7 h left
+[54/323] d=1 a2 weak index=0 70s same=True overlap=40  1963s elapsed, about 2.7 h left
+[55/323] d=1 a3 weak index=0 50s same=True overlap=40  1984s elapsed, about 2.7 h left
+[56/323] d=1 a4 weak index=0 61s same=True overlap=40  2024s elapsed, about 2.7 h left
+[57/323] d=1 a5 weak index=0 44s same=True overlap=40  2028s elapsed, about 2.6 h left
+[58/323] d=1 b1 weak index=0 62s same=True overlap=40  2090s elapsed, about 2.7 h left
+[59/323] d=1 a6 weak index=0 78s same=True overlap=40  2102s elapsed, about 2.6 h left
+[60/323] d=1 b2 weak index=0 56s same=True overlap=40  2146s elapsed, about 2.6 h left
+[61/323] d=1 b3 weak index=0 74s same=True overlap=40  2176s elapsed, about 2.6 h left
+[62/323] d=3 c6 base1000 index=0 358s same=True overlap=40  2191s elapsed, about 2.6 h left
+[63/323] d=1 b4 weak index=0 58s same=True overlap=40  2204s elapsed, about 2.5 h left
+[64/323] d=1 b5 weak index=0 56s same=True overlap=40  2232s elapsed, about 2.5 h left
+[65/323] d=1 b6 weak index=0 50s same=True overlap=40  2241s elapsed, about 2.5 h left
+[66/323] d=1 c1 weak index=0 54s same=True overlap=40  2258s elapsed, about 2.4 h left
+[67/323] d=1 c2 weak index=0 54s same=True overlap=40  2286s elapsed, about 2.4 h left
+[68/323] d=1 c3 weak index=0 55s same=True overlap=40  2297s elapsed, about 2.4 h left
+[69/323] d=1 c4 weak index=0 71s same=True overlap=40  2329s elapsed, about 2.4 h left
+[70/323] d=1 c5 weak index=0 66s same=True overlap=40  2353s elapsed, about 2.4 h left
+[71/323] d=1 c6 weak index=0 94s same=True overlap=40  2390s elapsed, about 2.4 h left
+[72/323] d=2 a1 weak index=0 100s same=True overlap=40  2429s elapsed, about 2.4 h left
+[73/323] d=2 a2 weak index=0 87s same=True overlap=40  2440s elapsed, about 2.3 h left
+[74/323] d=2 a3 weak index=0 84s same=True overlap=40  2474s elapsed, about 2.3 h left
+[75/323] d=2 a5 weak index=0 87s same=True overlap=40  2527s elapsed, about 2.3 h left
+[76/323] d=2 a4 weak index=0 130s same=True overlap=40  2559s elapsed, about 2.3 h left
+[77/323] d=2 a6 weak index=0 114s same=True overlap=40  2588s elapsed, about 2.3 h left
+[78/323] d=2 b1 weak index=0 98s same=True overlap=40  2625s elapsed, about 2.3 h left
+[79/323] d=2 b2 weak index=0 91s same=True overlap=40  2651s elapsed, about 2.3 h left
+[80/323] d=2 b3 weak index=0 94s same=True overlap=40  2682s elapsed, about 2.3 h left
+[81/323] d=2 b4 weak index=0 89s same=True overlap=40  2714s elapsed, about 2.3 h left
+[82/323] d=2 b5 weak index=0 106s same=True overlap=40  2757s elapsed, about 2.3 h left
+[83/323] d=2 b6 weak index=0 82s same=True overlap=40  2765s elapsed, about 2.2 h left
+[84/323] d=2 c1 weak index=0 94s same=True overlap=40  2808s elapsed, about 2.2 h left
+[85/323] d=2 c3 weak index=0 100s same=True overlap=40  2865s elapsed, about 2.2 h left
+[86/323] d=2 c2 weak index=0 124s same=True overlap=40  2880s elapsed, about 2.2 h left
+[87/323] d=2 c4 weak index=0 100s same=True overlap=40  2908s elapsed, about 2.2 h left
+[88/323] d=2 c5 weak index=0 78s same=True overlap=40  2943s elapsed, about 2.2 h left
+[89/323] d=2 c6 weak index=0 119s same=True overlap=40  3000s elapsed, about 2.2 h left
+[90/323] d=3 a1 weak index=0 149s same=True overlap=40  3056s elapsed, about 2.2 h left
+[91/323] d=3 a2 weak index=0 139s same=True overlap=40  3082s elapsed, about 2.2 h left
+[92/323] d=3 a3 weak index=0 211s same=True overlap=40  3210s elapsed, about 2.2 h left
+[93/323] d=3 a5 weak index=0 166s same=True overlap=40  3249s elapsed, about 2.2 h left
+[94/323] d=3 a4 weak index=0 300s same=True overlap=40  3357s elapsed, about 2.3 h left
+[95/323] d=3 a6 weak index=0 222s same=True overlap=40  3433s elapsed, about 2.3 h left
+[96/323] d=3 b1 weak index=0 209s same=True overlap=40  3458s elapsed, about 2.3 h left
+[97/323] d=3 b2 weak index=0 117s same=True overlap=40  3474s elapsed, about 2.2 h left
+[98/323] d=3 b4 weak index=0 107s same=True overlap=40  3565s elapsed, about 2.3 h left
+[99/323] d=3 b5 weak index=0 114s same=True overlap=40  3588s elapsed, about 2.3 h left
+[100/323] d=3 b3 weak index=0 185s same=True overlap=40  3618s elapsed, about 2.2 h left
+[101/323] d=3 b6 weak index=0 110s same=True overlap=40  3674s elapsed, about 2.2 h left
+[102/323] d=3 c1 weak index=0 127s same=True overlap=40  3715s elapsed, about 2.2 h left
+[103/323] d=3 c3 weak index=0 93s same=True overlap=40  3768s elapsed, about 2.2 h left
+[104/323] d=3 c2 weak index=0 175s same=True overlap=40  3793s elapsed, about 2.2 h left
+[105/323] d=3 c4 weak index=0 145s same=True overlap=40  3860s elapsed, about 2.2 h left
+[106/323] d=3 c5 weak index=0 115s same=True overlap=40  3883s elapsed, about 2.2 h left
+[107/323] d=1 a2 base1000 index=1 38s same=True overlap=40  3921s elapsed, about 2.2 h left
+[108/323] d=1 a1 base1000 index=1 65s same=True overlap=40  3925s elapsed, about 2.2 h left
+[109/323] d=1 a4 base1000 index=1 49s same=True overlap=40  3974s elapsed, about 2.2 h left
+[110/323] d=1 a3 base1000 index=1 68s same=True overlap=40  3989s elapsed, about 2.1 h left
+[111/323] d=1 a5 base1000 index=1 56s same=True overlap=40  4030s elapsed, about 2.1 h left
+[112/323] d=1 a6 base1000 index=1 62s same=True overlap=40  4051s elapsed, about 2.1 h left
+[113/323] d=1 b1 base1000 index=1 68s same=True overlap=40  4098s elapsed, about 2.1 h left
+[114/323] d=1 b2 base1000 index=1 63s same=True overlap=40  4114s elapsed, about 2.1 h left
+[115/323] d=3 c6 weak index=0 325s same=True overlap=40  4118s elapsed, about 2.1 h left
+[116/323] d=1 b3 base1000 index=1 52s same=True overlap=40  4150s elapsed, about 2.1 h left
+[117/323] d=1 b4 base1000 index=1 40s same=True overlap=40  4154s elapsed, about 2.0 h left
+[118/323] d=1 b5 base1000 index=1 57s same=True overlap=40  4175s elapsed, about 2.0 h left
+[119/323] d=1 b6 base1000 index=1 55s same=True overlap=40  4204s elapsed, about 2.0 h left
+[120/323] d=1 c1 base1000 index=1 50s same=True overlap=40  4204s elapsed, about 2.0 h left
+[121/323] d=1 c2 base1000 index=1 43s same=True overlap=40  4218s elapsed, about 2.0 h left
+[122/323] d=1 c5 base1000 index=1 42s same=True overlap=40  4261s elapsed, about 1.9 h left
+[123/323] d=1 c3 base1000 index=1 67s same=True overlap=40  4271s elapsed, about 1.9 h left
+[124/323] d=1 c4 base1000 index=1 83s same=True overlap=40  4287s elapsed, about 1.9 h left
+[125/323] d=1 c6 base1000 index=1 62s same=True overlap=40  4322s elapsed, about 1.9 h left
+[126/323] d=2 a1 base1000 index=1 100s same=True overlap=40  4371s elapsed, about 1.9 h left
+[127/323] d=2 a2 base1000 index=1 86s same=True overlap=40  4373s elapsed, about 1.9 h left
+[128/323] d=2 a3 base1000 index=1 92s same=True overlap=40  4414s elapsed, about 1.9 h left
+[129/323] d=2 a5 base1000 index=1 91s same=True overlap=40  4464s elapsed, about 1.9 h left
+[130/323] d=2 a4 base1000 index=1 152s same=True overlap=40  4523s elapsed, about 1.9 h left
+[131/323] d=2 b1 base1000 index=1 75s same=True overlap=40  4539s elapsed, about 1.8 h left
+[132/323] d=2 a6 base1000 index=1 138s same=True overlap=40  4553s elapsed, about 1.8 h left
+[133/323] d=2 b2 base1000 index=1 69s same=True overlap=40  4592s elapsed, about 1.8 h left
+[134/323] d=2 b3 base1000 index=1 67s same=True overlap=40  4606s elapsed, about 1.8 h left
+[135/323] d=2 b4 base1000 index=1 96s same=True overlap=40  4649s elapsed, about 1.8 h left
+[136/323] d=2 b5 base1000 index=1 71s same=True overlap=40  4664s elapsed, about 1.8 h left
+[137/323] d=2 b6 base1000 index=1 86s same=True overlap=40  4692s elapsed, about 1.8 h left
+[138/323] d=2 c1 base1000 index=1 96s same=True overlap=40  4745s elapsed, about 1.8 h left
+[139/323] d=2 c2 base1000 index=1 92s same=True overlap=40  4756s elapsed, about 1.7 h left
+[140/323] d=2 c3 base1000 index=1 105s same=True overlap=40  4797s elapsed, about 1.7 h left
+[141/323] d=2 c4 base1000 index=1 87s same=True overlap=40  4832s elapsed, about 1.7 h left
+[142/323] d=2 c5 base1000 index=1 101s same=True overlap=40  4857s elapsed, about 1.7 h left
+[143/323] d=2 c6 base1000 index=1 109s same=True overlap=40  4906s elapsed, about 1.7 h left
+[144/323] d=3 a2 base1000 index=1 91s same=True overlap=40  4948s elapsed, about 1.7 h left
+[145/323] d=3 a1 base1000 index=1 148s same=True overlap=40  4980s elapsed, about 1.7 h left
+[146/323] d=3 a3 base1000 index=1 188s same=True overlap=40  5094s elapsed, about 1.7 h left
+[147/323] d=3 a4 base1000 index=1 208s same=True overlap=40  5156s elapsed, about 1.7 h left
+[148/323] d=3 a5 base1000 index=1 303s same=True overlap=40  5283s elapsed, about 1.7 h left
+[149/323] d=3 a6 base1000 index=1 249s same=True overlap=40  5343s elapsed, about 1.7 h left
+[150/323] d=3 b1 base1000 index=1 187s same=True overlap=40  5343s elapsed, about 1.7 h left
+[151/323] d=3 b2 base1000 index=1 138s same=True overlap=40  5420s elapsed, about 1.7 h left
+[152/323] d=3 b3 base1000 index=1 114s same=True overlap=40  5457s elapsed, about 1.7 h left
+[153/323] d=3 b4 base1000 index=1 138s same=True overlap=40  5481s elapsed, about 1.7 h left
+[154/323] d=3 b5 base1000 index=1 115s same=True overlap=40  5536s elapsed, about 1.7 h left
+[155/323] d=3 b6 base1000 index=1 121s same=True overlap=40  5578s elapsed, about 1.7 h left
+[156/323] d=3 c1 base1000 index=1 131s same=True overlap=40  5612s elapsed, about 1.7 h left
+[157/323] d=3 c3 base1000 index=1 98s same=True overlap=40  5676s elapsed, about 1.7 h left
+[158/323] d=3 c2 base1000 index=1 148s same=True overlap=40  5684s elapsed, about 1.6 h left
+[159/323] d=3 c4 base1000 index=1 100s same=True overlap=40  5712s elapsed, about 1.6 h left
+[160/323] d=1 a1 weak index=1 56s same=True overlap=40  5769s elapsed, about 1.6 h left
+[161/323] d=3 c5 base1000 index=1 114s same=True overlap=40  5790s elapsed, about 1.6 h left
+[162/323] d=1 a2 weak index=1 49s same=True overlap=40  5817s elapsed, about 1.6 h left
+[163/323] d=1 a3 weak index=1 41s same=True overlap=40  5831s elapsed, about 1.6 h left
+[164/323] d=1 a4 weak index=1 49s same=True overlap=40  5867s elapsed, about 1.6 h left
+[165/323] d=1 a5 weak index=1 53s same=True overlap=40  5884s elapsed, about 1.6 h left
+[166/323] d=1 b1 weak index=1 86s same=True overlap=40  5970s elapsed, about 1.6 h left
+[167/323] d=3 c6 base1000 index=1 289s same=True overlap=40  5974s elapsed, about 1.6 h left
+[168/323] d=1 a6 weak index=1 107s same=True overlap=40  5974s elapsed, about 1.5 h left
+[169/323] d=1 b4 weak index=1 53s same=True overlap=40  6027s elapsed, about 1.5 h left
+[170/323] d=1 b2 weak index=1 65s same=True overlap=40  6036s elapsed, about 1.5 h left
+[171/323] d=1 b3 weak index=1 62s same=True overlap=40  6036s elapsed, about 1.5 h left
+[172/323] d=1 b6 weak index=1 53s same=True overlap=40  6089s elapsed, about 1.5 h left
+[173/323] d=1 c1 weak index=1 59s same=True overlap=40  6095s elapsed, about 1.5 h left
+[174/323] d=1 b5 weak index=1 75s same=True overlap=40  6102s elapsed, about 1.5 h left
+[175/323] d=1 c3 weak index=1 66s same=True overlap=40  6161s elapsed, about 1.4 h left
+[176/323] d=1 c2 weak index=1 82s same=True overlap=40  6171s elapsed, about 1.4 h left
+[177/323] d=1 c4 weak index=1 74s same=True overlap=40  6176s elapsed, about 1.4 h left
+[178/323] d=1 c5 weak index=1 78s same=True overlap=40  6239s elapsed, about 1.4 h left
+[179/323] d=1 c6 weak index=1 99s same=True overlap=40  6270s elapsed, about 1.4 h left
+[180/323] d=2 a1 weak index=1 127s same=True overlap=40  6303s elapsed, about 1.4 h left
+[181/323] d=2 a2 weak index=1 87s same=True overlap=40  6326s elapsed, about 1.4 h left
+[182/323] d=2 a3 weak index=1 96s same=True overlap=40  6366s elapsed, about 1.4 h left
+[183/323] d=2 a5 weak index=1 128s same=True overlap=40  6454s elapsed, about 1.4 h left
+[184/323] d=2 a4 weak index=1 173s same=True overlap=40  6476s elapsed, about 1.4 h left
+[185/323] d=2 a6 weak index=1 113s same=True overlap=40  6479s elapsed, about 1.3 h left
+[186/323] d=2 b3 weak index=1 68s same=True overlap=40  6547s elapsed, about 1.3 h left
+[187/323] d=2 b1 weak index=1 93s same=True overlap=40  6547s elapsed, about 1.3 h left
+[188/323] d=2 b2 weak index=1 91s same=True overlap=40  6566s elapsed, about 1.3 h left
+[189/323] d=2 b4 weak index=1 88s same=True overlap=40  6635s elapsed, about 1.3 h left
+[190/323] d=2 b6 weak index=1 94s same=True overlap=40  6660s elapsed, about 1.3 h left
+[191/323] d=2 b5 weak index=1 145s same=True overlap=40  6692s elapsed, about 1.3 h left
+[192/323] d=2 c1 weak index=1 115s same=True overlap=40  6750s elapsed, about 1.3 h left
+[193/323] d=2 c2 weak index=1 120s same=True overlap=40  6780s elapsed, about 1.3 h left
+[194/323] d=2 c4 weak index=1 109s same=True overlap=40  6859s elapsed, about 1.3 h left
+[195/323] d=2 c3 weak index=1 173s same=True overlap=40  6865s elapsed, about 1.3 h left
+[196/323] d=2 c5 weak index=1 125s same=True overlap=40  6905s elapsed, about 1.2 h left
+[197/323] d=2 c6 weak index=1 120s same=True overlap=40  6978s elapsed, about 1.2 h left
+[198/323] d=3 a2 weak index=1 111s same=True overlap=40  7016s elapsed, about 1.2 h left
+[199/323] d=3 a1 weak index=1 150s same=True overlap=40  7016s elapsed, about 1.2 h left
+[200/323] d=3 a4 weak index=1 151s same=True overlap=40  7167s elapsed, about 1.2 h left
+[201/323] d=3 a5 weak index=1 168s same=True overlap=40  7184s elapsed, about 1.2 h left
+[202/323] d=3 a3 weak index=1 214s same=True overlap=40  7193s elapsed, about 1.2 h left
+[203/323] d=3 b2 weak index=1 128s same=True overlap=40  7321s elapsed, about 1.2 h left
+[204/323] d=3 b1 weak index=1 183s same=True overlap=40  7367s elapsed, about 1.2 h left
+[205/323] d=3 b4 weak index=1 96s same=True overlap=40  7463s elapsed, about 1.2 h left
+[206/323] d=3 a6 weak index=1 307s same=True overlap=40  7474s elapsed, about 1.2 h left
+[207/323] d=3 b3 weak index=1 190s same=True overlap=40  7510s elapsed, about 1.2 h left
+[208/323] d=3 b5 weak index=1 121s same=True overlap=40  7585s elapsed, about 1.2 h left
+[209/323] d=3 b6 weak index=1 126s same=True overlap=40  7600s elapsed, about 1.2 h left
+[210/323] d=3 c1 weak index=1 160s same=True overlap=40  7671s elapsed, about 1.1 h left
+[211/323] d=3 c3 weak index=1 122s same=True overlap=40  7722s elapsed, about 1.1 h left
+[212/323] d=3 c2 weak index=1 193s same=True overlap=40  7777s elapsed, about 1.1 h left
+[213/323] d=3 c4 weak index=1 117s same=True overlap=40  7788s elapsed, about 1.1 h left
+[214/323] d=3 c5 weak index=1 118s same=True overlap=40  7840s elapsed, about 1.1 h left
+[215/323] d=1 a1 base1000 index=2 62s same=True overlap=40  7850s elapsed, about 1.1 h left
+[216/323] d=1 a2 base1000 index=2 65s same=True overlap=40  7905s elapsed, about 1.1 h left
+[217/323] d=1 a3 base1000 index=2 65s same=True overlap=40  7915s elapsed, about 1.1 h left
+[218/323] d=1 a4 base1000 index=2 58s same=True overlap=40  7963s elapsed, about 1.1 h left
+[219/323] d=1 a5 base1000 index=2 56s same=True overlap=40  7972s elapsed, about 1.1 h left
+[220/323] d=1 b1 base1000 index=2 53s same=True overlap=40  8024s elapsed, about 1.0 h left
+[221/323] d=1 a6 base1000 index=2 67s same=True overlap=40  8030s elapsed, about 1.0 h left
+[222/323] d=3 c6 weak index=1 279s same=True overlap=40  8056s elapsed, about 1.0 h left
+[223/323] d=1 b2 base1000 index=2 49s same=True overlap=40  8074s elapsed, about 1.0 h left
+[224/323] d=1 b3 base1000 index=2 78s same=True overlap=40  8108s elapsed, about 1.0 h left
+[225/323] d=1 b4 base1000 index=2 64s same=True overlap=40  8120s elapsed, about 1.0 h left
+[226/323] d=1 b5 base1000 index=2 67s same=True overlap=40  8141s elapsed, about 1.0 h left
+[227/323] d=1 b6 base1000 index=2 58s same=True overlap=40  8167s elapsed, about 1.0 h left
+[228/323] d=1 c1 base1000 index=2 63s same=True overlap=40  8183s elapsed, about 0.9 h left
+[229/323] d=1 c2 base1000 index=2 65s same=True overlap=40  8206s elapsed, about 0.9 h left
+[230/323] d=1 c3 base1000 index=2 75s same=True overlap=40  8242s elapsed, about 0.9 h left
+[231/323] d=1 c4 base1000 index=2 69s same=True overlap=40  8251s elapsed, about 0.9 h left
+[232/323] d=1 c5 base1000 index=2 67s same=True overlap=40  8273s elapsed, about 0.9 h left
+[233/323] d=1 c6 base1000 index=2 77s same=True overlap=40  8319s elapsed, about 0.9 h left
+[234/323] d=2 a1 base1000 index=2 117s same=True overlap=40  8368s elapsed, about 0.9 h left
+[235/323] d=2 a2 base1000 index=2 138s same=True overlap=40  8411s elapsed, about 0.9 h left
+[236/323] d=2 a3 base1000 index=2 93s same=True overlap=40  8411s elapsed, about 0.9 h left
+[237/323] d=2 a5 base1000 index=2 92s same=True overlap=40  8503s elapsed, about 0.9 h left
+[238/323] d=2 a6 base1000 index=2 117s same=True overlap=40  8528s elapsed, about 0.8 h left
+[239/323] d=2 a4 base1000 index=2 169s same=True overlap=40  8537s elapsed, about 0.8 h left
+[240/323] d=2 b1 base1000 index=2 93s same=True overlap=40  8596s elapsed, about 0.8 h left
+[241/323] d=2 b2 base1000 index=2 79s same=True overlap=40  8607s elapsed, about 0.8 h left
+[242/323] d=2 b3 base1000 index=2 83s same=True overlap=40  8620s elapsed, about 0.8 h left
+[243/323] d=2 b4 base1000 index=2 96s same=True overlap=40  8692s elapsed, about 0.8 h left
+[244/323] d=2 b5 base1000 index=2 100s same=True overlap=40  8708s elapsed, about 0.8 h left
+[245/323] d=2 b6 base1000 index=2 114s same=True overlap=40  8734s elapsed, about 0.8 h left
+[246/323] d=2 c3 base1000 index=2 85s same=True overlap=40  8819s elapsed, about 0.8 h left
+[247/323] d=2 c2 base1000 index=2 115s same=True overlap=40  8822s elapsed, about 0.8 h left
+[248/323] d=2 c1 base1000 index=2 162s same=True overlap=40  8854s elapsed, about 0.7 h left
+[249/323] d=2 c4 base1000 index=2 105s same=True overlap=40  8924s elapsed, about 0.7 h left
+[250/323] d=2 c5 base1000 index=2 109s same=True overlap=40  8931s elapsed, about 0.7 h left
+[251/323] d=2 c6 base1000 index=2 112s same=True overlap=40  8967s elapsed, about 0.7 h left
+[252/323] d=3 a2 base1000 index=2 102s same=True overlap=40  9033s elapsed, about 0.7 h left
+[253/323] d=3 a1 base1000 index=2 174s same=True overlap=40  9098s elapsed, about 0.7 h left
+[254/323] d=3 a3 base1000 index=2 218s same=True overlap=40  9185s elapsed, about 0.7 h left
+[255/323] d=3 a4 base1000 index=2 258s same=True overlap=40  9291s elapsed, about 0.7 h left
+[256/323] d=3 a5 base1000 index=2 260s same=True overlap=40  9358s elapsed, about 0.7 h left
+[257/323] d=3 a6 base1000 index=2 189s same=True overlap=40  9374s elapsed, about 0.7 h left
+[258/323] d=3 b2 base1000 index=2 121s same=True overlap=40  9479s elapsed, about 0.7 h left
+[259/323] d=3 b3 base1000 index=2 150s same=True overlap=40  9524s elapsed, about 0.7 h left
+[260/323] d=3 b1 base1000 index=2 248s same=True overlap=40  9539s elapsed, about 0.6 h left
+[261/323] d=3 b5 base1000 index=2 140s same=True overlap=40  9664s elapsed, about 0.6 h left
+[262/323] d=3 b4 base1000 index=2 187s same=True overlap=40  9665s elapsed, about 0.6 h left
+[263/323] d=3 b6 base1000 index=2 185s same=True overlap=40  9724s elapsed, about 0.6 h left
+[264/323] d=3 c3 base1000 index=2 119s same=True overlap=40  9843s elapsed, about 0.6 h left
+[265/323] d=3 c1 base1000 index=2 183s same=True overlap=40  9847s elapsed, about 0.6 h left
+[266/323] d=3 c2 base1000 index=2 227s same=True overlap=40  9892s elapsed, about 0.6 h left
+[267/323] d=3 c4 base1000 index=2 115s same=True overlap=40  9959s elapsed, about 0.6 h left
+[268/323] d=3 c5 base1000 index=2 154s same=True overlap=40  10001s elapsed, about 0.6 h left
+[269/323] d=1 a1 weak index=2 68s same=True overlap=40  10026s elapsed, about 0.6 h left
+[270/323] d=1 a2 weak index=2 59s same=True overlap=40  10060s elapsed, about 0.5 h left
+[271/323] d=1 a3 weak index=2 49s same=True overlap=40  10075s elapsed, about 0.5 h left
+[272/323] d=1 a4 weak index=2 58s same=True overlap=40  10118s elapsed, about 0.5 h left
+[273/323] d=1 a5 weak index=2 60s same=True overlap=40  10136s elapsed, about 0.5 h left
+[274/323] d=1 b1 weak index=2 58s same=True overlap=40  10193s elapsed, about 0.5 h left
+[275/323] d=1 a6 weak index=2 77s same=True overlap=40  10195s elapsed, about 0.5 h left
+[276/323] d=3 c6 base1000 index=2 319s same=True overlap=40  10211s elapsed, about 0.5 h left
+[277/323] d=1 b2 weak index=2 46s same=True overlap=40  10239s elapsed, about 0.5 h left
+[278/323] d=1 b3 weak index=2 56s same=True overlap=40  10252s elapsed, about 0.5 h left
+[279/323] d=1 b4 weak index=2 63s same=True overlap=40  10274s elapsed, about 0.5 h left
+[280/323] d=1 b5 weak index=2 87s same=True overlap=40  10326s elapsed, about 0.4 h left
+[281/323] d=1 c1 weak index=2 73s same=True overlap=40  10347s elapsed, about 0.4 h left
+[282/323] d=1 b6 weak index=2 98s same=True overlap=40  10350s elapsed, about 0.4 h left
+[283/323] d=1 c2 weak index=2 66s same=True overlap=40  10392s elapsed, about 0.4 h left
+[284/323] d=1 c3 weak index=2 65s same=True overlap=40  10412s elapsed, about 0.4 h left
+[285/323] d=1 c4 weak index=2 70s same=True overlap=40  10420s elapsed, about 0.4 h left
+[286/323] d=1 c5 weak index=2 68s same=True overlap=40  10460s elapsed, about 0.4 h left
+[287/323] d=1 c6 weak index=2 69s same=True overlap=40  10482s elapsed, about 0.4 h left
+[288/323] d=2 a1 weak index=2 123s same=True overlap=40  10543s elapsed, about 0.4 h left
+[289/323] d=2 a2 weak index=2 87s same=True overlap=40  10547s elapsed, about 0.3 h left
+[290/323] d=2 a3 weak index=2 96s same=True overlap=40  10578s elapsed, about 0.3 h left
+[291/323] d=2 a5 weak index=2 120s same=True overlap=40  10667s elapsed, about 0.3 h left
+[292/323] d=2 a4 weak index=2 139s same=True overlap=40  10682s elapsed, about 0.3 h left
+[293/323] d=2 a6 weak index=2 164s same=True overlap=40  10741s elapsed, about 0.3 h left
+[294/323] d=2 b1 weak index=2 87s same=True overlap=40  10754s elapsed, about 0.3 h left
+[295/323] d=2 b2 weak index=2 90s same=True overlap=40  10771s elapsed, about 0.3 h left
+[296/323] d=2 b3 weak index=2 78s same=True overlap=40  10820s elapsed, about 0.3 h left
+[297/323] d=2 b4 weak index=2 99s same=True overlap=40  10853s elapsed, about 0.3 h left
+[298/323] d=2 b5 weak index=2 85s same=True overlap=40  10856s elapsed, about 0.3 h left
+[299/323] d=2 b6 weak index=2 83s same=True overlap=40  10902s elapsed, about 0.2 h left
+[300/323] d=2 c1 weak index=2 130s same=True overlap=40  10983s elapsed, about 0.2 h left
+[301/323] d=2 c2 weak index=2 132s same=True overlap=40  10989s elapsed, about 0.2 h left
+[302/323] d=2 c3 weak index=2 128s same=True overlap=40  11031s elapsed, about 0.2 h left
+[303/323] d=2 c5 weak index=2 76s same=True overlap=40  11064s elapsed, about 0.2 h left
+[304/323] d=2 c4 weak index=2 97s same=True overlap=40  11080s elapsed, about 0.2 h left
+[305/323] d=2 c6 weak index=2 135s same=True overlap=40  11166s elapsed, about 0.2 h left
+[306/323] d=3 a2 weak index=2 114s same=True overlap=40  11194s elapsed, about 0.2 h left
+[307/323] d=3 a1 weak index=2 233s same=True overlap=40  11297s elapsed, about 0.2 h left
+[308/323] d=3 a3 weak index=2 267s same=True overlap=40  11433s elapsed, about 0.2 h left
+[309/323] d=3 a4 weak index=2 242s same=True overlap=40  11436s elapsed, about 0.1 h left
+[310/323] d=3 a5 weak index=2 248s same=True overlap=40  11545s elapsed, about 0.1 h left
+[311/323] d=3 b1 weak index=2 144s same=True overlap=40  11580s elapsed, about 0.1 h left
+[312/323] d=3 a6 weak index=2 228s same=True overlap=40  11660s elapsed, about 0.1 h left
+[313/323] d=3 b2 weak index=2 146s same=True overlap=40  11691s elapsed, about 0.1 h left
+[314/323] d=3 b3 weak index=2 137s same=True overlap=40  11717s elapsed, about 0.1 h left
+[315/323] d=3 b4 weak index=2 177s same=True overlap=40  11837s elapsed, about 0.1 h left
+[316/323] d=3 b6 weak index=2 122s same=True overlap=40  11839s elapsed, about 0.1 h left
+[317/323] d=3 b5 weak index=2 185s same=True overlap=40  11876s elapsed, about 0.1 h left
+[318/323] d=3 c1 weak index=2 178s same=True overlap=40  12014s elapsed, about 0.1 h left
+[319/323] d=3 c3 weak index=2 138s same=True overlap=40  12015s elapsed, about 0.0 h left
+[320/323] d=3 c2 weak index=2 218s same=True overlap=40  12057s elapsed, about 0.0 h left
+[321/323] d=3 c4 weak index=2 112s same=True overlap=40  12127s elapsed, about 0.0 h left
+[322/323] d=3 c5 weak index=2 120s same=True overlap=40  12135s elapsed, about 0.0 h left
+[323/323] d=3 c6 weak index=2 249s same=True overlap=40  12306s elapsed, about 0.0 h left
+2026-12-23 23:26:32  pass done: 323 written, 0 failed, crashed=False
+# Phase 37, post hoc: sensitivity of the procedure to three of its fixed choices
+
+Written by `experiments/phase37_sens.py --part report` on 324 samples (cells base1000, weak). The refit selects the formula of the record in 324; of the best 40 forms of the recomputed library ranking, the median number among the library forms of the run is 40.000.
+
+## Candidates: formulas reported, within 0.2, and median errors of what is reported (function; elasticity)
+
+| variant | group | samples | reported | reported within 0.2 | function | elasticity |
+|---|---|---:|---:|---:|---:|---:|
+| base | A | 108 | 102 | 76 | 0.112 | 0.045 |
+| base | B | 108 | 80 | 69 | 0.100 | 0.077 |
+| base | C | 108 | 10 | 8 | 0.133 | 0.456 |
+| lib20 | A | 108 | 101 | 75 | 0.115 | 0.045 |
+| lib20 | B | 108 | 80 | 69 | 0.100 | 0.077 |
+| lib20 | C | 108 | 10 | 8 | 0.133 | 0.456 |
+| lib80 | A | 108 | 102 | 77 | 0.112 | 0.045 |
+| lib80 | B | 108 | 80 | 69 | 0.100 | 0.077 |
+| lib80 | C | 108 | 10 | 8 | 0.133 | 0.456 |
+| size10 | A | 108 | 99 | 76 | 0.105 | 0.049 |
+| size10 | B | 108 | 63 | 55 | 0.136 | 0.118 |
+| size10 | C | 108 | 9 | 7 | 0.133 | 0.456 |
+
+Paired against the procedure as in Phase 37 (function error of what is reported): closer / farther, by more than 1e-9.
+
+| variant | A | B | C |
+|---|---|---|---|
+| lib20 | 4 / 7 | 0 / 0 | 0 / 0 |
+| lib80 | 2 / 1 | 0 / 0 | 0 / 0 |
+| size10 | 17 / 15 | 16 / 20 | 1 / 3 |
+
+## The bootstrap: coverage of the 95% intervals for the elasticities at the median point, samples with a reported formula
+
+| forms | group | intervals | coverage | median length |
+|---|---|---:|---:|---:|
+| 3 | A | 197 | 85% | 0.109 |
+| 3 | B | 137 | 73% | 0.116 |
+| 5 | A | 197 | 88% | 0.119 |
+| 5 | B | 137 | 77% | 0.134 |
+| 10 | A | 197 | 90% | 0.131 |
+| 10 | B | 137 | 79% | 0.170 |
+
+Compute: 10.2 worker-hours, median 96 s per sample.
+

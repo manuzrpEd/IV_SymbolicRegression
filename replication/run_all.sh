@@ -599,7 +599,7 @@ step phase36-inference-report   experiments/phase36_inference.py --part report
 # control-function condition with a test of the moments alone (148 s), and phase36-enigh-weights the first step fitted
 # with the survey weights and a bootstrap of the sampling units (497 s; the committed run used --boot 99, the script's
 # default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 9 of the paper and Tables
-# S11 to S14 of the supplement.
+# S13 to S16 of the supplement.
 step phase36-pcf-run            experiments/phase36_pcf.py --part run --workers 2 --max-priority 3
 step phase36-pcf-report         experiments/phase36_pcf.py --part report
 step phase36-lf-run             experiments/phase36_pcf_lf.py --part run --workers 2
@@ -642,7 +642,7 @@ log "phase 36 done"
 # aside by hand to start from scratch. The development on the 971 samples (phase37_cfdev.py, then phase37_splinej.py;
 # 12.4 worker-hours with 3 workers, then 534 s; no search) is not a step of this chain: it was computed after the
 # results had been read, by the jobs of REPLICATION.md, section 5.4, step 31. Its records are committed in the same
-# folder; where they are present, phase37-cfdev-tables writes Tables S9, S10 and S16 of the supplement from them (about
+# folder; where they are present, phase37-cfdev-tables writes Tables S9, S10 and S18 of the supplement from them (about
 # 11 s), and otherwise the step is skipped and the committed tables are kept. After a rerun of the searches, run the
 # development again first, or move the folder aside.
 [ -f experiments/phase37/laws.json ] || git checkout -- experiments/phase37/laws.json experiments/phase37/laws_d1.json \
@@ -677,7 +677,7 @@ log "phase 37 done"
 # further computations (extras.jsonl; REPLICATION.md, section 5.4, step 32), so phase38-run tries it twice and ends with an
 # error code (logged as FAILED: phase38-run), and the analysis scores the other 791; run the chain again only if
 # other samples are missing. phase38-tables, written after the results had been read, writes the tables of the
-# paper from the samples that have all their records (Tables 5 to 8 of the paper and S17 to S24 of the
+# paper from the samples that have all their records (Tables 5 to 8 of the paper and S19 to S26 of the
 # supplement; not timed).
 [ -f experiments/phase38/laws.json ] || git checkout -- experiments/phase38/laws.json experiments/phase38/laws_d1.json \
     experiments/phase38/laws_d2.json experiments/phase38/laws_d3.json || log "phase38: restore experiments/phase38/laws*.json"
