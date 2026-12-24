@@ -1,0 +1,4 @@
+{"name": "phase40_size: size and power of the tests at fixed forms (238 cells, one process)",
+ "done": "experiments/phase40/size/logs/chain_done.txt",
+ "match": "phase40_size_chain",
+ "cmd": "jobs/phase40_size_chain.cmd"}
