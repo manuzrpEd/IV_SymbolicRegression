@@ -62,3 +62,25 @@ Forms in the bootstrap & Laws & Intervals & Coverage & Length & \\
 \end{table}
 
 The number of library forms hardly matters: with 20 or with 80 forms what is reported changes in 11 and in 3 of the 324 samples, all of listed laws, and no count of the table moves by more than one. The larger formulas matter for the laws that are in the class and on no list: without the formulas of more than 10 nodes a formula is reported in 63 of those 108 samples instead of 80, and the median errors rise from 0.100 to 0.136 for the function and from 0.077 to 0.118 for the elasticities; for the listed laws, which the library proposes, little changes. In the bootstrap, more forms give longer intervals that cover more often: from three to ten forms the coverage rises from 85\% to 90\% for the listed laws and from 73\% to 79\% for the others, and the median length by a fifth and by a half. With ten forms the coverage for the laws on no list is still far below the nominal level, so the shortfall of those intervals does not come from the number of forms alone.
+
+\paragraph{After the results: the searches run again.} A search runs on several threads and is not reproducible from its seed, so what the procedure reports depends on the run of its three searches. On the 54 samples of the base design with $n = 1{,}000$ and the first seed, one per law, the three searches were run twice more with new seeds on the same data, the same first step and the same library forms, and the procedure was fitted again (\code{experiments/phase37\_seeds.py}); with the run of the evaluation that gives three runs per sample. Table~\ref{tab:seeds} compares them.
+
+\begin{table}[ht]
+\centering
+\caption{The procedure with its searches run three times on the same sample: 54 samples of the first evaluation, one per law. Laws are listed, in the class on no list, or outside the class. Same form: the selected formulas have the same form, constants apart. The form is compared over the three runs and over pairs of runs. Same verdict: a formula is reported in all three runs or in none. Range of the error: largest minus smallest error of the selected formula for the function, median over samples. Spread: the standard deviation of the estimated elasticity over the three runs, divided by the half-length of the bootstrap interval of the run of the evaluation, median over elasticities. Computed after the results.}
+\label{tab:seeds}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Laws & Samples & \multicolumn{2}{c}{Same form} & Same & Range of & Spread / \\
+ & & 3 runs & pairs & verdict & the error & half-length \\
+\midrule
+Listed & 18 & 5 & 23 of 54 & 15 & 0.006 & 0.03 \\
+On no list & 18 & 4 & 19 of 54 & 15 & 0.008 & 0.12 \\
+Outside & 18 & 1 & 7 of 54 & 18 & 0.026 & 0.54 \\
+All & 54 & 10 & 49 of 162 & 48 & 0.011 & 0.18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The form of the selected formula is not stable over runs of the searches: the three runs select the same form in 10 of the 54 samples, and two runs in 49 of 162 pairs. What the formula says is much more stable. The verdict is the same in 48 of the 54 samples, the error for the function moves by a median of 0.011 standard deviations of the law between the best and the worst run, and for laws in the class the elasticities move over runs by a small fraction of the half-length of their interval, 3\% for listed laws and 12\% for the others at the median. Outside the class the fraction is one half. The intervals repeat the selection and not the searches, so this variation is not in them; for laws in the class it is small beside what they do contain. A reader should therefore take the numbers that a reported formula gives, and not its written form, as the result of the procedure. For the application the same exercise is in Section~\ref{sec:cf-app} of the paper.
