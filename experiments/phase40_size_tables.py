@@ -147,7 +147,7 @@ def size_forms(by, C, done) -> str:
               "replications in which that test has no direction left (its $p$-value is then one). Richer: against the richer basis, the test of the procedure. "
               "Either: the richer test or the $J$ test rejects. Check: the check of the control-function condition. Coverage: of the delta-method 95\\% interval of the "
               "elasticity at the median point. Noise: the scale of the structural error.}",
-              f"\\label{{tab:size-{f}}}", "\\begin{tabular}{@{}lrrrrrrrrrr@{}}", "\\toprule",
+              f"\\label{{tab:size-{f}}}", "\\setlength{\\tabcolsep}{4.5pt}", "\\begin{tabular}{@{}lrrrrrrrrrr@{}}", "\\toprule",
               "$R^2$ & Noise & $n$ & Replications & First step & No direction & Richer & $J$ & Either & Check & Coverage \\\\", "\\midrule"]
         for pi in S.PIS:
             for c, g in get(by, C, done, kind="size", form=f, pi=pi):
@@ -192,7 +192,7 @@ def size_fail(by, C, done) -> str:
          "\\caption{The true form is fitted and the control-function condition fails, first-stage $R^2$ of 0.50: rejection rates at 5\\% in percent, 500 replications a cell. "
          "Richer: the lack-of-fit test against the richer basis. Coverage: of the delta-method 95\\% interval of the elasticity at the median point of the true form. "
          "The four failures are those of the second simulation study.}",
-         "\\label{tab:size-fail}", "\\begin{tabular}{@{}llrrrrrr@{}}", "\\toprule", "Failure & Form & $n$ & Replications & Richer & $J$ & Check & Coverage \\\\", "\\midrule"]
+         "\\label{tab:size-fail}", "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{4.2cm}lrrrrrr@{}}", "\\toprule", "Failure & Form & $n$ & Replications & Richer & $J$ & Check & Coverage \\\\", "\\midrule"]
     last = None
     for c, g in get(by, C, done, kind="fail"):
         lab = (fail_label(c), c["form"])
@@ -269,6 +269,32 @@ def facts(by, C, done) -> list[str]:
     rows = get(by, C, done, kind="quad") + get(by, C, done, kind="mix")
     L.append(f"check under a wrong form with the condition true (quad and mix cells): {rng(rows, lambda g: rej(g, 'chk'))}; at R2 0.50 and 0.18 only: "
              f"{rng([(c, g) for c, g in rows if c['pi'] != 0.2], lambda g: rej(g, 'chk'))}")
+    v = [(100 * float(np.mean(g["df"] == 0)), 100 * float(np.mean(g["lof"][g["df"] > 0] < 0.05))) for _, g in get(by, C, done, kind="size", form="wl")]
+    L.append(f"Working-Leser by cell: no direction in {min(x for x, _ in v):.1f}-{max(x for x, _ in v):.1f}%; rejection where there is one {min(y for _, y in v):.1f}-{max(y for _, y in v):.1f}%")
+    L.append("replications with a function error of 0.1 to 0.3 (cells with a wrong or a true form pooled): share that passes, coverage of the delta interval if it passes")
+    for pi in S.PIS:
+        for kind in ("quad", "mix"):
+            n_b = n_p = tot = 0
+            hit = 0.0
+            for _, g in get(by, C, done, kind=kind, pi=pi):
+                ok, ps = passed(g)
+                band = ok & (g["err"] >= 0.1) & (g["err"] <= 0.3)
+                n_b += int(band.sum())
+                n_p += int((band & ps).sum())
+                x = cov(g, band & ps)
+                hit += x[0] * x[1] if x[1] else 0.0
+                tot += x[1]
+            if n_b:
+                L.append(f"    {kind}, R2 {R2[pi]}: {n_p} of {n_b} pass ({100 * n_p / n_b:.1f}%); coverage {hit / max(tot, 1):.1f}% of {tot}")
+    rows = get(by, C, done, kind="fail")
+    for f in ("wl", "cd"):
+        r = [g for c, g in rows if c["form"] == f]
+        if r:
+            L.append(f"condition fails, {f}: J {min(rej(g, 'J') for g in r):.1f}-{max(rej(g, 'J') for g in r):.1f}; LF2 {min(rej(g, 'lof2') for g in r):.1f}-{max(rej(g, 'lof2') for g in r):.1f}")
+    for n in S.NS:
+        r = [g for c, g in rows if c["n"] == n]
+        if r:
+            L.append(f"condition fails, n {n}: check {min(rej(g, 'chk') for g in r):.1f}-{max(rej(g, 'chk') for g in r):.1f}; LF2 {min(rej(g, 'lof2') for g in r):.1f}-{max(rej(g, 'lof2') for g in r):.1f}")
     L.append("condition fails: check / LF2 / J / coverage")
     for c, g in get(by, C, done, kind="fail"):
         L.append(f"    {fail_label(c)}, {c['form']}, n {c['n']}: check {rej(g, 'chk'):.1f}, LF2 {rej(g, 'lof2'):.1f}, J {rej(g, 'J'):.1f}, coverage {cov(g)[0]:.0f}% ({g['n']} replications)")
