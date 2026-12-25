@@ -1,7 +1,7 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
 What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 38 pages) and
-a supplement (`supplement.pdf`, 66 pages, numbered with an S), which refer to each other by section, table and
+a supplement (`supplement.pdf`, 69 pages, numbered with an S), which refer to each other by section, table and
 result number. The record of the earlier evaluations (`record.pdf`, 72 pages, and `record-supplement.pdf`, 176 pages:
 the working paper of 19 December 2026 with a new title page) is built with them; the paper refers to it as part of the
 replication package in the repository. Read `main.pdf` first: at least the abstract, the steps of the procedure
@@ -120,7 +120,7 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 
 The author is unchanged; the title, the abstract, the keywords and the JEL codes are new (Section 1); the title page of the
 paper gives the earlier titles next to the date of the first version. Paste the abstract of Section 1 on every
-platform. The paper is now two files: `paper/main.pdf` has 38 pages and `paper/supplement.pdf` has 66; the record of the
+platform. The paper is now two files: `paper/main.pdf` has 38 pages and `paper/supplement.pdf` has 69; the record of the
 earlier evaluations (`paper/record.pdf`, 72 pages, and `paper/record-supplement.pdf`, 176) is in the repository. The
 tables and results of the supplement carry an S (`REPLICATION.md` section 6.2 has the results of the paper and, for
 the record, the correspondence with the earlier versions; section 6.1 has the tables and figures of all four).
