@@ -1,0 +1,7 @@
+# Phase 40: size and power of the tests at fixed forms
+
+Written by `experiments/phase40_size.py --part report` from 238 of 238 cells (160400 replications, 0 failed; 11.1 hours of one process). Rates in percent with the Monte Carlo standard error in parentheses. LF: lack of fit against the basis of the first step; LF2: against the richer basis; J; check: the check of the control-function condition; 'not passed': LF or J rejects at 5%.
+
+## Size: the true form `wl` is fitted
+
+-> C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\experiments\phase40\size\report.md

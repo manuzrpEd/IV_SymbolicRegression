@@ -1,0 +1,8 @@
+size: 90 cells, 86400 replications, bootstraps in 0 cells
+quad: 72 cells, 36000 replications, bootstraps in 12 cells
+mix: 48 cells, 24000 replications, bootstraps in 0 cells
+fail: 28 cells, 14000 replications, bootstraps in 0 cells
+all: 238 cells, 160400 replications, 3208 chunks
+pi = 1.0: first-stage R2 = 0.500; quad c = 0.0000, 0.0250, 0.0503, 0.1021, 0.1572, 0.2887
+pi = 0.4685: first-stage R2 = 0.180; quad c = 0.0000, 0.0321, 0.0644, 0.1307, 0.2014, 0.3697
+pi = 0.2: first-stage R2 = 0.038; quad c = 0.0000, 0.0347, 0.0697, 0.1415, 0.2181, 0.4003
