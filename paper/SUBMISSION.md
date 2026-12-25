@@ -1,11 +1,13 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
-What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 53 pages) and
-a supplement (`supplement.pdf`, 29 pages, numbered with an S), which refer to each other by section, table and
+What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 38 pages) and
+a supplement (`supplement.pdf`, 65 pages, numbered with an S), which refer to each other by section, table and
 result number. The record of the earlier evaluations (`record.pdf`, 72 pages, and `record-supplement.pdf`, 176 pages:
 the working paper of 19 December 2026 with a new title page) is built with them; the paper refers to it as part of the
-replication package in the repository. Read `main.pdf` first: at least the abstract, the statements of the results
-(Section 2.4), the tables of expectations (Tables 1, 5 and 9) and the application of Section 7. Then tag the release and post. Everything below is done
+replication package in the repository. Read `main.pdf` first: at least the abstract, the steps of the procedure
+(Section 2.2), the statements of the results (Section 2.5), the comparison made after the two studies (Section 5), the
+study of the tests (Section 6) and the application of Section 8. The study of Section 7 and the rerun of the application
+with the procedure have no results yet; the paper says so where they belong, and it is not ready to post until they are in. Then tag the release and post. Everything below is done
 by you in a browser; nothing is automated. Sections 2 to 4 describe a first posting; the first version was
 posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6.
 
@@ -22,32 +24,31 @@ posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6
 
 ## 1. Metadata to paste (identical on every platform)
 
-**Title.** Symbolic IV: Selecting Economic Functional Forms under Endogeneity
+**Title.** Tested Closed Forms for Structural Functions under Endogeneity: A Control-Function Procedure with Symbolic Search
 
-**Earlier titles.** The first version, 11 October 2026, posted on SSRN and archived on Zenodo: Symbolic IV: Discovering Structural Equations under Endogeneity. Drafts of 6 to 19 December 2026, in the repository only: Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity
+**Earlier titles.** The first version, 11 October 2026, posted on SSRN and archived on Zenodo: Symbolic IV: Discovering Structural Equations under Endogeneity. Drafts of 6 to 19 December 2026, in the repository only: Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity. Later drafts of December 2026, in the repository only: Symbolic IV: Selecting Economic Functional Forms under Endogeneity
 
-**Supplement.** Supplement to "Symbolic IV: Selecting Economic Functional Forms under Endogeneity"
-(`supplement.pdf`): the laws of the evaluation, the draws of their generator by outcome, how the comparisons are
-tuned, the results for each law, five tables made after the results had been read and development results on the
-same samples; the earlier application in more detail, with the textbook forms, the half samples, the effect of household
-size, the survey weights and a check of the control-function condition; where each number of the paper's summary of
-the earlier evaluations is printed; the check of the condition on simulated samples; the laws and fuller tables of the second evaluation; and the other units of the application to Engel curves. The paper cites it by
-section and table number, so the two files belong together; how each platform takes a second file is noted in
-Section 6.
+**Supplement.** Supplement to "Tested Closed Forms for Structural Functions under Endogeneity"
+(`supplement.pdf`): the two simulation studies of the single-formula version in full (design, results, laws, draws,
+tuning of the comparisons, tables made after the results had been read, the check of the condition on simulated
+samples); the study of the tests at fixed forms, cell by cell; the application to Engel curves in more detail and an
+earlier application to Mexican households; how the procedure was arrived at and where each number of that summary is
+printed; remarks on the assumptions; and the proofs. The paper cites it by section and table number, so the two files
+belong together; how each platform takes a second file is noted in Section 6.
 
 **Author.** Manuel Sanchez, Independent researcher, manuzrp@gmail.com
 
 **Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Applied work takes elasticities from functional forms chosen in advance, and under endogeneity the form cannot be chosen by fit. We propose a procedure that chooses it under a control-function condition. Candidate formulas from a library of economic forms, textbook templates and symbolic-regression searches are estimated by least squares beside a spline in the first-stage residuals and compared by BIC; two tests then decide whether the selected formula is reported or a nonparametric estimate in its place. For a fixed list of candidates that contains a true form, and a correctly specified control function, the selection is consistent and its elasticities converge at the parametric rate; this theory does not cover candidates proposed from the data, the choice between the formula and the spline, or the reported intervals. Two simulation studies and an application were specified in public before they were run. In the first study, on 54 laws with one to three regressors, all ten expectations were met: the errors of the elasticities are a half to a third of those of the spline, though hardly smaller for unlisted laws with three regressors, and bootstrap intervals that repeat the selection cover in 92% and 85% of cases for listed and unlisted laws. In the second, on 72 further laws and harder designs, seven of fourteen were met: the base design reproduces the first, but with more noise or a weak first stage the gain over the spline shrinks or disappears for listed laws and the intervals cover in 82% and 76% of cases. In the application, food Engel curves on three household samples, six of seven were met: a formula with two constants is reported on each, with an interval for the expenditure elasticity about half as long as the spline's. Its written form is not reproduced on half samples, while its elasticities change little, as in simulations when the searches are run again; and on the two British samples the Working–Leser form passes the same tests.
+Applied work takes elasticities from functional forms chosen in advance, and under endogeneity a form cannot be chosen by fit. We propose a procedure that, under a control-function condition, estimates formulas from a library of economic forms and symbolic-regression searches, and puts the five best by BIC to two tests that allow for the estimated first stage. It reports the average of the forms that pass, or a nonparametric estimate when none does, with a bootstrap interval that repeats the tests. It makes no claim to the form: the written form of a selected formula is not reproduced across runs of the searches or half samples, while its elasticities are. Its theory covers a fixed list of candidates only. Two simulation studies, specified in public before they were run, evaluate the single-formula version from which the procedure derives. With a strong first stage its elasticity errors are a half to a third of the spline's; with more noise or weak instruments the gains shrink or vanish and its intervals cover too rarely. After the fact, on those samples, the average is at least as accurate, simpler rivals with the same control function are less accurate beyond one regressor, and the interval that repeats the tests covers in 85 to 96% of cases at two to three times the length. On food Engel curves from three household samples that version gives intervals half as long as the spline's and, on two, a formula that cannot be told from the Working–Leser form.
 
 **Keywords.** functional form; control function; symbolic regression; instrumental variables; model
-selection; elasticities; Engel curves
+averaging; specification tests; elasticities; Engel curves
 
 **JEL codes.** C14 (semiparametric and nonparametric methods), C26 (instrumental variables), C52 (model
-evaluation, validation and selection)
+evaluation, validation and selection), C63 (computational techniques; simulation modeling)
 
-**Date.** This version 21 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
+**Date.** This version 25 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
 says the same date); first version 11 October 2026. **Status.** Working paper, preliminary draft.
 
 **Code and data statement.** Code, run records and replication guide at
@@ -117,9 +118,9 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 
 ## 6. Posting the revised version (December 2026)
 
-The author, keywords and JEL codes are unchanged. The title is new (Section 1); the title page of the paper gives
-the earlier title next to the date of the first version. The abstract is new: paste the one in Section 1 on every
-platform. The paper is now two files: `paper/main.pdf` has 53 pages and `paper/supplement.pdf` has 29; the record of the
+The author is unchanged; the title, the abstract, the keywords and the JEL codes are new (Section 1); the title page of the
+paper gives the earlier titles next to the date of the first version. Paste the abstract of Section 1 on every
+platform. The paper is now two files: `paper/main.pdf` has 38 pages and `paper/supplement.pdf` has 65; the record of the
 earlier evaluations (`paper/record.pdf`, 72 pages, and `paper/record-supplement.pdf`, 176) is in the repository. The
 tables and results of the supplement carry an S (`REPLICATION.md` section 6.2 has the results of the paper and, for
 the record, the correspondence with the earlier versions; section 6.1 has the tables and figures of all four).

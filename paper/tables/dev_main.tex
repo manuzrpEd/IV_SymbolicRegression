@@ -1,0 +1,32 @@
+% Written by experiments/phase40_tables.py from experiments/phase40/dev/records_37.jsonl and records_38.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{What should be reported: a comparison computed after the results of both simulation studies were known, on their samples, in the designs in which the control-function condition holds (five designs of the first study, three of the second). Function and elasticity: median errors as in Table~\ref{tab:new-main}. Reported: samples in which the estimator returns a formula or an average and not the spline. Closer, farther: samples in which the estimator is closer to the law than the control-function spline, and farther. The three last estimators are linear in their coefficients and use the control columns of the procedure; they always return their fit.}
+\label{tab:dev-main}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Listed laws} & \multicolumn{5}{c}{In the class, on no list} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+& Function & Elasticity & Reported & Closer & Farther & Function & Elasticity & Reported & Closer & Farther \\
+\midrule
+\multicolumn{11}{@{}l}{\emph{First study (270 and 270 samples)}} \\
+Control-function spline & 0.124 & 0.088 & -- & -- & -- & 0.176 & 0.176 & -- & -- & -- \\
+Single-formula version & 0.072 & 0.040 & 257 & 222 & 35 & 0.065 & 0.062 & 201 & 188 & 13 \\
+Tested average (the procedure) & 0.072 & 0.040 & 261 & 234 & 27 & 0.064 & 0.052 & 209 & 198 & 11 \\
+\quad listed candidates only & 0.068 & 0.035 & 250 & 226 & 24 & 0.159 & 0.128 & 124 & 101 & 23 \\
+Polynomial in logs, BIC & 0.165 & 0.103 & -- & 55 & 196 & 0.366 & 0.269 & -- & 3 & 263 \\
+Fractional polynomials & 0.135 & 0.084 & -- & 88 & 181 & 0.371 & 0.208 & -- & 57 & 213 \\
+Stepwise from a dictionary & 0.100 & 0.057 & -- & 191 & 78 & 0.118 & 0.096 & -- & 165 & 105 \\
+\addlinespace
+\multicolumn{11}{@{}l}{\emph{Second study (108 and 108 samples)}} \\
+Control-function spline & 0.171 & 0.120 & -- & -- & -- & 0.286 & 0.208 & -- & -- & -- \\
+Single-formula version & 0.148 & 0.081 & 103 & 77 & 25 & 0.141 & 0.119 & 86 & 73 & 13 \\
+Tested average (the procedure) & 0.138 & 0.072 & 100 & 83 & 17 & 0.136 & 0.103 & 90 & 79 & 11 \\
+\quad listed candidates only & 0.119 & 0.072 & 102 & 85 & 17 & 0.200 & 0.194 & 62 & 39 & 23 \\
+Polynomial in logs, BIC & 0.223 & 0.120 & -- & 25 & 53 & 0.569 & 0.386 & -- & 10 & 93 \\
+Fractional polynomials & 0.229 & 0.120 & -- & 44 & 58 & 0.575 & 0.434 & -- & 12 & 95 \\
+Stepwise from a dictionary & 0.189 & 0.098 & -- & 56 & 47 & 0.286 & 0.190 & -- & 60 & 48 \\
+\bottomrule
+\end{tabular}}
+\end{table}

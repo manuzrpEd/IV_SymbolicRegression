@@ -1,0 +1,23 @@
+% Written by experiments/phase40_size_tables.py from experiments/phase40/size/records.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The true form is fitted and the control-function condition fails, first-stage $R^2$ of 0.50: rejection rates at 5\% in percent, 500 replications a cell. Richer: the lack-of-fit test against the richer basis. Coverage: of the delta-method 95\% interval of the elasticity at the median point of the true form. The four failures are those of the second simulation study.}
+\label{tab:size-fail}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Failure & Form & $n$ & Replications & Richer & $J$ & Check & Coverage \\
+\midrule
+Heteroskedastic first stage{,} 0.2 & Working--Leser & 500 & 500 & 67.0 & 4.2 & 65.0 & 95\% \\
+ &  & 1{,}000 & 500 & 97.2 & 2.8 & 95.6 & 95\% \\
+ &  & 2{,}000 & 500 & 100.0 & 4.0 & 100.0 & 94\% \\
+ &  & 4{,}000 & 500 & 100.0 & 4.8 & 100.0 & 95\% \\
+\addlinespace
+Heteroskedastic first stage{,} 0.2 & Cobb--Douglas & 500 & 500 & 13.8 & 38.2 & 40.4 & 92\% \\
+ &  & 1{,}000 & 500 & 47.2 & 74.2 & 75.2 & 90\% \\
+ &  & 2{,}000 & 500 & 93.8 & 98.8 & 93.0 & 89\% \\
+ &  & 4{,}000 & 500 & 100.0 & 100.0 & 99.2 & 81\% \\
+\addlinespace
+Heteroskedastic first stage{,} 0.5 & Working--Leser & 500 & 500 & 97.4 & 5.0 & 92.8 & 96\% \\
+\bottomrule
+\end{tabular}
+\end{table}

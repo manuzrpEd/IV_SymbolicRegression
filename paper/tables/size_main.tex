@@ -1,0 +1,50 @@
+% Written by experiments/phase40_size_tables.py from experiments/phase40/size/records.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The two tests and the check at fixed forms: no search and no selection. Rejection rates at the 5\% level, in percent. Panel A: the true form is fitted; five forms (Working--Leser, a power, a hyperbola, a kinked line, a Cobb--Douglas form of two regressors) and $n = 500$, 1,000, 2,000 and 4,000 at the base noise, $n = 1{,}000$ and 2,000 with three times the noise; 1,000 replications a cell (800 for two regressors); the mean over the cells of the row with the smallest and the largest cell in parentheses. Either: the form does not pass. Coverage: of the delta-method 95\% interval of the elasticity at the median point, the four smooth forms. Panel B: Working--Leser is fitted and the law has a term in $(\log x)^2$ that puts the best Working--Leser form at the distance shown, in standard deviations of the law; the share of 500 replications in which the form passes both tests. Panel C: the true form is fitted and the control-function condition fails; rejection rate of the check, 500 replications a cell, first-stage $R^2$ of 0.50. The lack-of-fit test is the one against the richer basis. Specified before it was run.}
+\label{tab:size-main}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\emph{A. The true form is fitted}} \\
+First-stage $R^2$ & Noise & Lack of fit & $J$ & Either & Check & Coverage \\
+\midrule
+0.50 & base & 3.2 (2.0--4.7) & 4.3 (2.9--5.5) & 7.1 (5.1--8.6) & 4.5 (3.2--6.1) & 94 (93--95) \\
+0.18 & base & 3.4 (2.2--5.6) & 4.4 (3.6--5.5) & 7.5 (5.7--10.1) & 3.9 (2.8--5.7) & 93 (89--95) \\
+0.04 & base & 4.6 (2.8--6.6) & 6.1 (3.6--9.9) & 9.9 (6.9--12.4) & 7.8 (6.4--9.4) & 83 (70--95) \\
+0.50 & three times & 3.5 (2.7--4.4) & 3.9 (2.9--4.8) & 7.1 (5.4--8.4) & 3.2 (1.8--4.7) & 94 (92--95) \\
+0.18 & three times & 3.8 (2.3--5.4) & 3.7 (2.3--4.6) & 7.3 (4.6--8.8) & 3.0 (2.2--4.1) & 93 (90--94) \\
+0.04 & three times & 4.0 (2.5--5.1) & 4.5 (3.4--5.4) & 7.9 (5.8--8.9) & 3.7 (3.0--4.6) & 91 (88--94) \\
+\midrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\multicolumn{13}{@{}l}{\emph{B. A wrong form is fitted: share that passes both tests}} \\
+& \multicolumn{4}{c}{$R^2 = 0.50$} & \multicolumn{4}{c}{$R^2 = 0.18$} & \multicolumn{4}{c}{$R^2 = 0.04$} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-13}
+Distance & 500 & 1{,}000 & 2{,}000 & 4{,}000 & 500 & 1{,}000 & 2{,}000 & 4{,}000 & 500 & 1{,}000 & 2{,}000 & 4{,}000 \\
+\midrule
+0 & 94 & 94 & 95 & 93 & 94 & 93 & 92 & 91 & 89 & 90 & 89 & 91 \\
+0.05 & 79 & 56 & 15 & 0 & 89 & 81 & 62 & 28 & 89 & 86 & 84 & 77 \\
+0.1 & 24 & 2 & 0 & 0 & 73 & 35 & 4 & 0 & 84 & 81 & 65 & 29 \\
+0.2 & 0 & 0 & 0 & 0 & 14 & 0 & 0 & 0 & 69 & 42 & 8 & 0 \\
+0.3 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 49 & 11 & 1 & 0 \\
+0.5 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 24 & 2 & 0 & 0 \\
+\midrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}llrrrr@{}}
+\multicolumn{6}{@{}l}{\emph{C. The condition fails: rejection rate of the check}} \\
+Failure & Form & $n = 500$ & $n = 1{,}000$ & $n = 2{,}000$ & $n = 4{,}000$ \\
+\midrule
+Heteroskedastic first stage, 0.2 & Working--Leser & 65 & 96 & 100 & 100 \\
+Heteroskedastic first stage, 0.2 & Cobb--Douglas & 40 & 75 & 93 & 99 \\
+Heteroskedastic first stage, 0.5 & Working--Leser & 93 & -- & -- & -- \\
+Heteroskedastic first stage, 0.5 & Cobb--Douglas & -- & -- & -- & -- \\
+Error depends on the instrument & Working--Leser & -- & -- & -- & -- \\
+Error depends on the instrument & Cobb--Douglas & -- & -- & -- & -- \\
+Interaction of the control & Cobb--Douglas & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
