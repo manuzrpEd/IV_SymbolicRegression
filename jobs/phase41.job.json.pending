@@ -1,4 +1,0 @@
-{"name": "phase41 (draft; pending its specification): Monte Carlo calibrated to the Engel samples and the application again",
- "done": "experiments/phase41/logs/chain_done.txt",
- "match": "phase41_chain",
- "cmd": "jobs/phase41_chain.cmd"}

@@ -1,26 +1,29 @@
-"""Phase 41 (DRAFT, NOT YET A SPECIFICATION): a Monte Carlo calibrated to the three Engel samples of Phase 39, and the
-application run again with rivals, other units of x and a covariate.
+"""Phase 41 (SPECIFICATION, committed before any replication of the design and before any unit of the application was run):
+a Monte Carlo calibrated to the three Engel samples of Phase 39, and the application run again with rivals, other units of x
+and a covariate.
 
     python experiments/phase41.py --part count                       # the cells, the units, the seeds; fits nothing
     python experiments/phase41.py --part calib                       # fits the truths on the samples -> phase41/trial/calibration.md
     python experiments/phase41.py --part trial --cell E95:wl:base --reps-ns 3 --reps-s 1 [--fast]   # -> phase41/trial/
-    python experiments/phase41.py --part run --workers 3             # REFUSED while SPECIFIED is False -> phase41/mc.jsonl
-    python experiments/phase41.py --part app --workers 3             # REFUSED while SPECIFIED is False -> phase41/app.jsonl
+    python experiments/phase41.py --part app --workers 3             # -> phase41/app.jsonl
+    python experiments/phase41.py --part run --workers 3             # -> phase41/mc.jsonl
     python experiments/phase41.py --part report [--trial]            # -> phase41/report.md (records only)
 
-STATUS. This file is a draft written while the development run of Phase 40 (`phase40_dev.py`) was still running. The design
-below is proposed; the estimator that the paper will deliver ("the deliverable") is not chosen, and the expectations are not
-written. `SPECIFIED = False` makes `--part run` and `--part app` stop. Before the first replication of the design: choose the
-deliverable (DELIVERABLE below), fill the section EXPECTATIONS, fix the numbers of replications, set SPECIFIED = True, and
-commit and push; that commit is the specification. Trials use replication numbers from 900000, which are not in the design.
+STATUS. The design, the deliverable and the expectations below were fixed after the development run of Phase 40
+(`phase40/dev/report.md`, post hoc, on the samples of Phases 37 and 38) and after trials of this script (`phase41/trial/`:
+a handful of replications with numbers from 900000, which are not in the design, in the cells E95 wl base, E95 kink base, BDP wl cov,
+SHIW quad cov and SHIW lib base, and one unit of the application on the development sample GAS, which is not one of the three samples). Nothing else of
+this design had been run when this file was committed with SPECIFIED = True. What the trials showed is said where an
+expectation leans on it.
 
 A. The Monte Carlo. For each sample S in {E95, BDP, SHIW} (the food share on all rows; `phase39.data`, with x divided by its
 median) and each truth, `symiv.dgp.engel_calib.calibrate` keeps the instruments of the sample row by row, its first-stage
 fitted values, and resamples the first-stage residuals v and the errors e of the fit of the truth jointly (for SHIW: cluster
 means over the 83 clusters and deviations from them, each level drawn jointly); the outcome is f0(x*) + g(v*) + e*, g the
 control function estimated with the truth. For BDP x* is rounded to 10 pounds, as in its file. The first-stage R-squared and F,
-the sample size, the instrument and the noise are therefore those of the sample (first-stage R-squared about 0.18, 0.18 and
-0.05, where the simulations of Phases 37 and 38 have 0.5). Truths f0, fixed by rule:
+the sample size, the instrument and the noise are therefore those of the sample (`phase41/trial/calibration.md`: first-stage
+R-squared 0.29, 0.27 and 0.18, where the simulations of Phases 37 and 38 have 0.5; sd(f0) / sd(noise) 0.34, 0.56 and 1.0).
+Truths f0, fixed by rule:
   wl      Working-Leser, a + b log x, estimated on the sample with the control function (`pcf.fit_pcf`);
   quad    the quadratic in log x, estimated the same way;
   spline  the control-function spline of the sample with less smoothing (two steps up the grid of columns: "u2"), held
@@ -33,14 +36,15 @@ the sample size, the instrument and the noise are therefore those of the sample 
 Variants: base; cov (truths wl and quad): one covariate W enters additively (E95: children; BDP: two children; SHIW: more
 than one child), in the first stage (the instruments are (z, W)) and in the outcome (W gamma, gamma estimated on the sample);
 every estimator then works on y minus W gamma-hat, gamma-hat from the regression of y on a cubic in log x, W and the control
-columns (`partial_out`), with the instruments (z, W); hetero (truth wl): the first-stage residual keeps its
-heteroskedasticity in the instruments, so the control-function condition can fail as in the data.
-Cells: 3 x 5 base + 3 x 2 cov + 3 hetero = 24.
+columns (`partial_out`), with the instruments (z, W); the resamples of the intervals hold gamma-hat (a shortcut whose cost in
+coverage expectation E11 measures); hetero (truth wl): the first-stage residual keeps its heteroskedasticity in the
+instruments, so the control-function condition can fail as in the data.
+Cells: 3 x 5 base + 3 x 2 cov + 3 hetero = 24. "In-class cells": the 9 base cells with the truths wl, quad and lib.
 
 Arms. "ns": no search: the library forms and the templates (`fit_formula` with no fronts); every replication. "s": with the
-three searches of the procedure on the first step (40 iterations, as Phase 39), on the first R_S replications of each cell.
+three searches of the procedure on the first step (40 iterations, as Phase 39), on the first R_S replications of each base cell.
 
-Estimators (`estimators`; a list, to be cut once the deliverable is chosen), each from the candidates of the arm:
+Estimators (`estimators`), each from the candidates of the arm:
   cf, cf_u2        the control-function spline (cross-validated) and the spline with less smoothing;
   F_cv, F_u2       the formula with the smallest BIC if the two tests pass (the lack of fit against the basis cv of the
                    first step: the procedure of Phase 39 without its check; or against the richer basis u2), else cf;
@@ -53,20 +57,25 @@ Estimators (`estimators`; a list, to be cut once the deliverable is chosen), eac
                    from the dictionary of `phase40_dev.py`, with the control columns; `*_g`: the rival if it passes gate g;
   tests            for the selected formula, wl and quad: the p-values of the lack of fit against cv and u2 and of J; the
                    check `symiv.cfcheck.spline_j`.
-Intervals (95%), on the replications with BOOT (all of arm ns up to R_BOOT, all of arm s):
-  F                the bootstrap of the procedure (`reselection_draws`, the selection repeated among five forms);
+Intervals (95%, percentile, 99 resamples of the rows or of the clusters), on the first R_BOOT replications of each cell in
+arm ns and on all of arm s:
+  F                the bootstrap of the procedure of Phase 39 (`reselection_draws`, the selection repeated among five forms);
   wl, quad         the delta method with the covariance of `symiv.lackfit.formula_tests` (first stage accounted for), and
-                   the pairs bootstrap (rows, or clusters; the first stage, the control columns and the fit repeated);
+                   the pairs bootstrap (the first stage, the control columns and the fit repeated);
   pl, fp           the pairs bootstrap with the choice repeated;
   cf_u2            the percentile interval of the spline with less smoothing, tuning held (the "u2" of Phase 38);
-  W5_g, WL5_g, W10_g
-                   the gated average with the gate of the sample held and the weights repeated (`phase40_dev.py`: a gate
-                   repeated in a resample that is not recentred rejects too often); the spline of the resample if no
-                   candidate passes in the sample. DRAFT of the interval of the deliverable.
+  B5_u2, BL5_u2    the gated average of the five best (of the five best listed) computed again in every resample: the forms
+                   estimated again, the two tests computed again (the basis u2 of the sample at the resampled rows; clusters
+                   of the resample), the weights computed again; if no candidate passes in the resample, the spline of the
+                   resample with the tuning of cross-validation (as the estimator does). `fell`: the share of resamples in
+                   which none passed. Bu5_u2: the same with the spline with less smoothing in those resamples.
+  W5_u2, WL5_u2    the gate of the sample held and the weights repeated (the spline u2 of the resample if no candidate
+                   passes in the sample).
 Outcomes per replication and estimator: the function error RMS(f_hat - f0) / sd(f0) over the rows; the root mean square,
-over the rows with x between its 5th and 95th percentiles, of the error of the expenditure elasticity 1 + (dw/dlog x)/w;
-the functional (the share and the elasticity at the quartiles of x of the sample, and the mean elasticity over 25 points
-between the 5th and 95th percentiles of x of the sample) with its truth; whether a formula is reported; the intervals.
+over the rows with x between its 5th and 95th percentiles, of the error of the expenditure elasticity 1 + (dw/dlog x)/w
+("elasticity error"); the functional (indices 0-2: the share at the quartiles of x of the sample; 3-5: the elasticity at
+them; 6: the mean elasticity over 25 points between the 5th and 95th percentiles of x of the sample) with its truth; whether
+a formula is reported; the intervals.
 
 B. The application again (`--part app`), on the food share of the three samples, all rows:
   units    x divided by its median (Phase 39), x as in the file (pounds, euros), x divided by its mean, x of the file
@@ -77,19 +86,82 @@ B. The application again (`--part app`), on the food share of the three samples,
   The intervals of wl and quad (delta method and pairs bootstrap) are the user's counterfactual for the interval of the
   formula and of the deliverable.
 
-DELIVERABLE: not chosen. (To be set from `experiments/phase40/dev/report.md`: one of the estimators above.)
+DELIVERABLE (chosen from `phase40/dev/report.md`, before this design was run). The estimator D = G5_u2 of arm s: among the
+five distinct candidates with the smallest BIC (library, templates and the three searches), those that pass both tests at 5%
+(the lack of fit against the basis u2, which always has degrees of freedom, and J) are averaged with BIC weights; if none
+passes, the control-function spline. Its interval I = B5_u2. The output has three states: "the control-function condition is
+rejected" (the check `spline_j` at 5%; the estimate is then given with that warning; here D is scored whatever the check says,
+and the rejections of the check are recorded), "an average of k formulas" (the formula when k = 1), "the spline". Why this one:
+on the samples of Phases 37 and 38 the gated average was closer to the truth than the single formula in 157 against 104
+samples (listed laws), 123 against 72 (unlisted) in Phase 37 and 68 against 33, 51 against 32 in Phase 38, with the same
+medians; gate u2 because the lack of fit against cv has no degrees of freedom when cross-validation takes one column; the
+interval B because it alone covered near the level (95% and 92% over the listed and unlisted laws of Phases 37 and 38, where
+the bootstrap of the procedure covered 80% and 80% and the gate held 85% and 80%), at two to three times the length. The rivals pl,
+fp and sw had 1.4 to 6 times the median error of D there (two or three regressors mostly); the listed candidates alone (GL5)
+were as good as D on listed laws and close to the spline on unlisted ones. In arm ns no search enters, so G5_u2 there is
+the average over listed candidates (D-ns); the expectations name the arm.
 
-EXPECTATIONS: NOT WRITTEN. To be filled before SPECIFIED is set to True, and before any replication of the design or any
-unit of `--part app` is run. (Candidates, to be given thresholds: coverage of the interval of the deliverable by truth and
-sample; its error against cf, wl, pl and fp by truth; the rejection rates of the tests cv and u2 under wl, quad and lib; how
-often a formula or an average is reported under spline and kink and how far it then is; whether the verdict and the
-elasticities of the application are the same in the four units of x.)
+EXPECTATIONS (predictions of the author, written before the run; "met" as defined; medians over the replications of a cell;
+arm ns unless said; an expectation that predicts no gain or a loss is met when the loss occurs). To be scored by
+`experiments/phase41_expect.py`, written after this commit, from the records only, with these definitions.
+  E1  Size of the tests at the noise of the application. In the 6 base cells (S, wl) and (S, quad) the true form fitted as
+      the fixed rival (wl in the wl cells, quad in the quad cells) is rejected at 5% by the lack of fit against u2 in
+      between 2% and 9% of the 400 replications, and by J in between 2% and 10%. Met: at least 5 of the 6 cells, for each test.
+  E2  The test of the earlier procedure is often not a test. In the cells (E95, wl, base) and (BDP, wl, base) the lack of
+      fit against cv has no degrees of freedom (`lof_df.cv == 0`) in more than 40% of the replications; the lack of fit
+      against u2 has degrees of freedom in every replication of every cell. Met: both.
+  E3  Against the spline with less smoothing. In the 9 in-class cells D-ns (G5_u2 of arm ns) has a smaller median function
+      error than cf_u2 and a smaller median elasticity error. Met: at least 16 of the 18 comparisons.
+  E4  Against the cross-validated spline: no general gain is predicted (on the two British samples cross-validation often
+      takes one column in log x, and the spline is then Working-Leser). (a) The median function error of D-ns is at most 1.3
+      times that of cf in at least 8 of the 9 in-class cells. (b) It is smaller than that of cf in at least 2 of the 3
+      in-class cells of SHIW. (c) A predicted loss: it is larger than that of cf in the cells (E95, wl) and (BDP, wl).
+  E5  Against the textbook form. (a) Where Working-Leser is true (3 cells) the median function error of D-ns is at most 1.75
+      times that of the fixed rival wl. (b) Where it is false and the sample can tell, (SHIW, quad) and (SHIW, lib), it is
+      smaller than that of wl. Met: (a) in all three cells; (b) in both.
+  E6  Against the polynomial in logs chosen by BIC (pl): neither dominates with one regressor and forms this close to
+      polynomials in logs. Pooled over the 9 in-class cells (3,600 replications), D-ns is closer to the truth (function
+      error) than pl in between 35% and 65% of the replications in which they differ. Met: inside the band.
+  E7  Coverage of I. For each of the truths wl, quad and lib, pooled over the three samples (360 intervals of arm ns), I
+      covers the true elasticity at the median (index 4) in at least 90%. Met: the three truths. Also recorded per cell
+      (prediction: at least 85% in at least 8 of the 9 cells).
+  E8  The gate held is not enough. Pooled over the 9 in-class cells, W5_u2 covers the elasticity at the median less often
+      than I, and in less than 92%. Met: both.
+  E9  Length. (a) The median length of I (index 4) is smaller than that of the interval cf_u2 in at least 8 of the 9
+      in-class cells. (b) The price of not assuming the form: in at least 2 of the 3 cells with truth wl it is at least the
+      median length of the pairs interval of wl.
+  E10 The interval of a wrong textbook form. In the cells (SHIW, quad) and (SHIW, lib) the pairs interval of wl covers the
+      true elasticity, averaged over the three quartile points (indices 3 to 5), in less than 85%, and I in at least 88%.
+      Met: both cells. (The trial does not support the first half: in two replications of (SHIW, lib) the interval of wl
+      covered at the median both times. The prediction rests on the rejection of Working-Leser on SHIW in Phase 39.)
+  E11 The covariate. In the 6 cells of the variant cov, pooled per truth (360), I covers the elasticity at the median in at
+      least 88%, although the resamples hold gamma-hat. Met: both truths.
+  E12 Off the class. In the 6 base cells with the truths spline and kink the median function error of D-ns is at most 1.25
+      times that of cf (met: at least 5 of 6), and I covers the true elasticity (spline: at the median; kink: averaged over
+      the first and third quartiles, indices 3 and 5, the kink being at the median) in at least 80%, pooled per truth (met:
+      both truths). Predicted and recorded: below 90% under kink (the cost of the pretest); how often an average is reported.
+  E13 The check. In the 15 base cells, where the control-function condition holds by construction, the check rejects at 5%
+      in between 2% and 10% of the replications. Met: at least 12 of the 15 cells. The cells hetero: recorded, no expectation.
+  E14 The searches. On the 40 replications with searches of each in-class cell (360), the ratio of the function error of
+      G5_u2 in arm s to that in arm ns has a median between 0.9 and 1.1: with one regressor and a listed truth the searches
+      neither help nor hurt. Met: inside the band. The cells spline and kink: recorded, no expectation.
+  Application:
+  A1  Units. With x divided by its mean in place of its median, the verdict of the rule of Phase 39 is the same on the
+      three samples and the elasticity of D at the median household (index 4) moves by less than 0.05. With x as in the file
+      or the file divided by 10 the result is predicted NOT to be invariant (the constants are bounded by 10 and the library
+      forms are not scale invariant; the trial on GAS in file units took a quadratic with a constant at the bound): on at
+      least one sample the elasticity of D moves by more than 0.05 or its state changes. Met: both halves. (The procedure
+      divides x by its median; this is why.)
+  A2  The covariate. On at least 2 of the 3 samples the elasticity of D at the median household with the covariate lies
+      inside the interval I of the run without it.
+  A3  The fair comparison of intervals (median units, index 4). On E95 and BDP the length of I is between 0.8 and 2.0 times
+      that of the pairs interval of wl; on the three samples it is smaller than that of the interval cf_u2. Met: all five.
+  A4  D reports an average or a formula (not the spline) on the three samples in median units.
 
-Proposed numbers, NOT FIXED: R_NS = 500, R_BOOT = 200, R_S = 60, REPS = 99. Times measured in the trial (one process, the
-machine fully loaded by other jobs; trial/mc.jsonl): a replication of arm ns with the intervals 43 s on E95 and 53 s on SHIW
-with the covariate (about 10 s of it the first step and the library ranking, about 33 s the estimators and the 99
-resamples); the three searches 36 to 55 s each after the first of a process (222 s, with the start of Julia), and arm s
-30 s more. With these numbers the 24 cells cost about 87 worker-hours for arm ns and about 60 for arm s.
+Numbers: R_NS = 400 replications per cell, intervals on the first R_BOOT = 120, searches on the first R_S = 40 of the base
+cells, 99 resamples. Times measured in the trials (one process beside other jobs): a replication of arm ns with the intervals
+36 to 57 s, without them about 10 s; the three searches 36 to 55 s each after the first of a process, and arm s about 50 s
+more: about 95 worker-hours, 32 hours with three workers.
 Seeds: SHA-256 of `phase41|sample|truth|variant|replication|purpose`, first four bytes (eight for the draws and the bootstraps).
 """
 from __future__ import annotations
@@ -128,8 +200,9 @@ from symiv.gated import Tester, form_tests, passes  # noqa: E402
 from symiv.lackfit import formula_tests  # noqa: E402
 from symiv.metrics_multi import log_gradient  # noqa: E402
 
-SPECIFIED = False  # set to True in the commit that is the specification
-DELIVERABLE = None
+SPECIFIED = True  # the commit that sets this is the specification
+DELIVERABLE = "G5_u2"  # the estimator; its interval: INTERVAL
+INTERVAL = "B5_u2"
 
 P26, DEV, SCI, C = P39.P26, P39.DEV, P39.SCI, P39.C
 OUT = Path(__file__).parent / "phase41"
@@ -143,7 +216,7 @@ COVARIATE = {"E95": "kids1", "BDP": "nk2", "SHIW": "morekids"}  # groups of `pha
 KINK = 0.2
 CELLS = ([(s, t, "base") for s in SAMPLES for t in TRUTHS] + [(s, t, "cov") for s in SAMPLES for t in ("wl", "quad")]
          + [(s, "wl", "hetero") for s in SAMPLES])
-R_NS, R_BOOT, R_S = 500, 200, 60
+R_NS, R_BOOT, R_S = 400, 120, 40  # R_S: the base cells only
 SET = dict(niterations=P26.NITERATIONS, reps=99, spline_reps=99)
 GATES = D40.GATES
 LEVEL, H_STEP, N_INTERIOR = 0.95, 1e-3, 25
@@ -305,6 +378,21 @@ def delta_interval(form, th: np.ndarray, V: np.ndarray, F) -> tuple[np.ndarray, 
     return est - half, est + half
 
 
+def resample_labelled(cl, n: int):
+    """As `phase39.resample_rows` (the same use of the generator, so the same rows), with the cluster label of every drawn row:
+    a cluster drawn twice is two clusters of the resample."""
+    if cl is None:
+        return lambda rng: (rng.integers(0, n, n), None)
+    codes = np.unique(cl, return_inverse=True)[1]
+    rows = np.split(np.argsort(codes, kind="stable"), np.cumsum(np.bincount(codes))[:-1])
+
+    def draw(rng):
+        gs = rng.integers(0, len(rows), len(rows))
+        return np.concatenate([rows[g] for g in gs]), np.concatenate([np.full(len(rows[g]), j) for j, g in enumerate(gs)])
+
+    return draw
+
+
 FIXED = {"wl": (1, 2), "quad": (2, 3)}  # the fixed rivals: degree in log x, columns
 
 
@@ -398,14 +486,17 @@ def estimators(X, y, Z, cl, fit, F, errs, sd: dict, boot: bool) -> dict:
         lo, hi = delta_interval(form, th, V, F)
         ci[f"{name}_delta"] = dict(lo=num(lo), hi=num(hi))
     # the pairs bootstrap
-    okS = {(a, g): [k for k in sets[a] if ok[g][k]] for a in ("5", "L5", "10") for g in GATES}
-    U = sorted({k for ks in okS.values() for k in ks})
-    names = [*BOOT_RIVALS, "cf_u2"] + [f"W{a}_{g}" for a, g in okS]
+    AV = ("5", "L5")  # the averages with intervals: of the five best, of the five best listed; gate u2
+    okS = {a: [k for k in sets[a] if ok["u2"][k]] for a in AV}
+    U = sorted({k for a in AV for k in sets[a]})
+    names = [*BOOT_RIVALS, "cf_u2"] + [f"{h}{a}_u2" for a in AV for h in ("W", "B", "Bu")]
     m = len(F(fit.first_step))
     draws = {k: np.full((SET["reps"], m), np.nan) for k in names}
-    rng, draw = np.random.default_rng(sd["pairs"]), P39.resample_rows(cl, n)
+    fell = {f"B{a}_u2": 0 for a in AV}
+    rng, draw = np.random.default_rng(sd["pairs"]), resample_labelled(cl, n)
+    basis_u2 = cfu.basis
     for b in range(SET["reps"]):
-        idx = draw(rng)
+        idx, clb = draw(rng)
         try:
             Xb, yb, Zb = X[idx], y[idx], Z[idx]
             ctb = pcf.control(Xb, multi_criterion(Zb))
@@ -417,25 +508,49 @@ def estimators(X, y, Z, cl, fit, F, errs, sd: dict, boot: bool) -> dict:
                     pass
             spl = F(DEV.cf_fixed(Xb, yb, Zb, Ju, q))
             draws["cf_u2"][b] = spl
+            tb = Tester(ctb, P39.criterion(Zb, clb), {"u2": basis_u2(np.log(Xb))})
             fb = {}
             for k in U:
                 _, form, th = forms[k]
-                g = pcf.fit_pcf(form, Xb, yb, ctb, [th], bound=BOUND, max_nfev=MAX_NFEV)
-                if np.isfinite(g.bic):
-                    fb[k] = (float(g.bic), form, np.asarray(g.theta, dtype=float))
-            for (a, g), ks in okS.items():
-                if not ks:
-                    draws[f"W{a}_{g}"][b] = spl
-                    continue
-                ks = [k for k in ks if k in fb]
+                try:
+                    g = pcf.fit_pcf(form, Xb, yb, ctb, [th], bound=BOUND, max_nfev=MAX_NFEV)
+                    if np.isfinite(g.bic):
+                        thb = np.asarray(g.theta, dtype=float)
+                        fb[k] = (float(g.bic), form, thb, passes(form_tests(tb, form, thb, Xb, yb, BOUND), "u2"))
+                except Exception:
+                    pass
+            spl_cv = []
+
+            def cv_spline():
+                if not spl_cv:
+                    spl_cv.append(F(DEV.cf_fixed(Xb, yb, Zb, J, q)))
+                return spl_cv[0]
+
+            def avg(ks):
+                w = D40.weights([fb[k][0] for k in ks])
+                return F(D40.Average([(wi, fb[k][1], fb[k][2]) for wi, k in zip(w, ks)]))
+
+            for a in AV:
+                # W: the gate of the sample held
+                if not okS[a]:
+                    draws[f"W{a}_u2"][b] = spl
+                else:
+                    ks = [k for k in okS[a] if k in fb]
+                    if ks:
+                        draws[f"W{a}_u2"][b] = avg(ks)
+                # B, Bu: the gate repeated in the resample; if no candidate passes, the spline of the resample
+                # (B: with the tuning of cross-validation, as the estimator; Bu: with less smoothing)
+                ks = [k for k in sets[a] if k in fb and fb[k][3]]
                 if ks:
-                    w = D40.weights([fb[k][0] for k in ks])
-                    draws[f"W{a}_{g}"][b] = F(D40.Average([(wi, fb[k][1], fb[k][2]) for wi, k in zip(w, ks)]))
+                    draws[f"B{a}_u2"][b] = draws[f"Bu{a}_u2"][b] = avg(ks)
+                else:
+                    draws[f"B{a}_u2"][b], draws[f"Bu{a}_u2"][b] = cv_spline(), spl
+                    fell[f"B{a}_u2"] += 1
         except Exception:
             continue
     for k in names:
         lo, hi = D40.interval(draws[k], LEVEL)
-        ci[k] = dict(lo=num(lo), hi=num(hi), defined=int(np.all(np.isfinite(draws[k]), axis=1).sum()))
+        ci[k] = dict(lo=num(lo), hi=num(hi), defined=int(np.all(np.isfinite(draws[k]), axis=1).sum())) | ({"fell": fell[k] / SET["reps"]} if k in fell else {})
     out["ci"] = ci
     return out
 
@@ -552,7 +667,7 @@ def out_dir(trial: bool) -> Path:
 
 
 def mc_units() -> list[dict]:
-    return [dict(kind="mc", sample=s, truth=t, variant=v, r=r, search=r < R_S, boot=r < R_BOOT, trial=False) for r in range(R_NS) for s, t, v in CELLS]
+    return [dict(kind="mc", sample=s, truth=t, variant=v, r=r, search=r < R_S and v == "base", boot=r < R_BOOT, trial=False) for r in range(R_NS) for s, t, v in CELLS]
 
 
 def app_units(trial: bool = False) -> list[dict]:
@@ -609,7 +724,7 @@ def run(units: list[dict], workers: int, trial: bool) -> int:
 
 def count() -> None:
     us = mc_units()
-    print(f"cells {len(CELLS)}; replications {len(us)} (per cell {R_NS}: with intervals {R_BOOT}, with searches {R_S}); searches {3 * R_S * len(CELLS)}; "
+    print(f"cells {len(CELLS)}; replications {len(us)} (per cell {R_NS}: with intervals {R_BOOT}, with searches {R_S} in the base cells); searches {3 * sum(u['search'] for u in us)}; "
           f"units of the application {len(app_units())}")
     s = [seed(u["sample"], u["truth"], u["variant"], u["r"], p) for u in us for p in WIDE]
     s += [seed(u["sample"], u["truth"], u["variant"], u["r"], g) for u in us if u["search"] for g in P26.SRC_C]
@@ -617,7 +732,7 @@ def count() -> None:
     print(f"seeds of the draws, the bootstraps and the searches {len(s)}, distinct {len(set(s)) == len(s)}; work seeds (four bytes: folds and starts) {len(w)}, repeated {len(w) - len(set(w))}")
     if len(set(s)) != len(s):
         raise SystemExit("THE SEEDS ARE NOT DISTINCT")
-    print(f"SPECIFIED = {SPECIFIED}; DELIVERABLE = {DELIVERABLE}")
+    print(f"SPECIFIED = {SPECIFIED}; DELIVERABLE = {DELIVERABLE}; INTERVAL = {INTERVAL}")
 
 
 def calib() -> None:
@@ -642,14 +757,15 @@ def calib() -> None:
 # ------------------------------------------------------------------ the report (records only)
 
 SHOW = ("cf", "cf_u2", "F_cv", "F_u2", "G5_u2", "GL5_u2", "G10_u2", "A5", "wl", "quad", "pl", "fp", "sw")
-CI_OF = {"F_cv": "F", "wl": "wl", "quad": "quad", "pl": "pl", "fp": "fp", "cf_u2": "cf_u2", "G5_u2": "W5_u2", "GL5_u2": "WL5_u2", "G10_u2": "W10_u2"}
+CI_OF = {"F_cv": "F", "wl": "wl", "quad": "quad", "pl": "pl", "fp": "fp", "cf_u2": "cf_u2", "G5_u2": "B5_u2", "GL5_u2": "BL5_u2"}
+MORE_CI = ("W5_u2", "Bu5_u2", "WL5_u2", "wl_delta", "quad_delta")  # intervals shown beside those of CI_OF
 
 
 def report(trial: bool) -> None:
     od = out_dir(trial)
     R = [r for r in P26.read(od / FILE["mc"]) if "error" not in r]
     med = lambda v: "-" if not len(v) else f"{np.median(v):.3f}"  # noqa: E731
-    L = ["# Phase 41 (draft): the Monte Carlo calibrated to the Engel samples", "", f"Written by `experiments/phase41.py --part report` from {len(R)} replications"
+    L = ["# Phase 41: the Monte Carlo calibrated to the Engel samples", "", f"Written by `experiments/phase41.py --part report` from {len(R)} replications"
          + (" of the TRIAL (replication numbers outside the design; a test of the code)." if trial else "."), ""]
     for arm in ("ns", "s"):
         cells = sorted({(r["sample"], r["truth"], r["variant"]) for r in R if arm in r["arms"]})
@@ -659,36 +775,37 @@ def report(trial: bool) -> None:
         for cell in cells:
             rs = [r for r in R if (r["sample"], r["truth"], r["variant"]) == cell and arm in r["arms"]]
             L += [f"### {' '.join(cell)} ({len(rs)} replications)", "", "| estimator | function | elasticity | reported | coverage | length |", "|---|---:|---:|---:|---:|---:|"]
-            for name in SHOW:
+            for name in (*SHOW, *MORE_CI):
+                ci_name = CI_OF.get(name, name if name in MORE_CI else None)
                 es = [r["arms"][arm]["est"][name] for r in rs if name in r["arms"][arm]["est"]]
-                if not es:
+                if not es and name not in MORE_CI:
                     continue
                 fe, ee = [e["E"]["error"] for e in es if e["E"]["error"] is not None], [e["E"]["elast_rms"] for e in es if e["E"]["elast_rms"] is not None]
                 rep = [e.get("rep") for e in es if e.get("rep") is not None]
                 hits, lens = [], []
-                if name in CI_OF:
+                if ci_name:
                     for r in rs:
-                        ci = r["arms"][arm].get("ci", {}).get(CI_OF[name])
+                        ci = r["arms"][arm].get("ci", {}).get(ci_name)
                         if ci and "lo" in ci:
                             j = 4  # the elasticity at the median point: (3 shares, 3 elasticities, the mean elasticity)
                             lo, hi, tr = ci["lo"][j], ci["hi"][j], r["truth_f"][j]
                             if lo is not None and hi is not None:
                                 hits.append(lo <= tr <= hi)
                                 lens.append(hi - lo)
-                L.append(f"| {name} | {med(fe)} | {med(ee)} | {'-' if not rep else f'{np.mean(rep):.2f}'} | {'-' if not hits else f'{np.mean(hits):.2f} ({len(hits)})'} | {med(lens)} |")
+                L.append(f"| {name if es else 'interval ' + name} | {med(fe)} | {med(ee)} | {'-' if not rep else f'{np.mean(rep):.2f}'} | {'-' if not hits else f'{np.mean(hits):.2f} ({len(hits)})'} | {med(lens)} |")
             t5 = [np.mean([r["arms"][arm]["est"][k]["t"][g][2] < 0.05 for r in rs if k in r["arms"][arm]["est"]]) for k in ("F_sel", "wl", "quad") for g in ("cv", "u2", "J")]
             L += ["", "Rejection at 5% (cv, u2, J): selected formula " + ", ".join(f"{x:.2f}" for x in t5[:3]) + "; wl " + ", ".join(f"{x:.2f}" for x in t5[3:6])
                   + "; quad " + ", ".join(f"{x:.2f}" for x in t5[6:]) + f"; check {np.mean([r['arms'][arm]['check']['p'] < 0.05 for r in rs]):.2f}; "
                   f"lack of fit against cv without degrees of freedom {np.mean([r['arms'][arm]['lof_df']['cv'] == 0 for r in rs]):.2f}", ""]
     A = [r for r in P26.read(od / FILE["app"]) if "error" not in r]
     if A:
-        L += ["## The application again", "", "| sample | units | cov | verdict (Phase 39 rule) | selected | elasticity at the median: formula [bootstrap] | wl [delta] [pairs] | quad [pairs] | G5_u2 [W5_u2] |", "|---|---|---|---|---|---|---|---|---|"]
+        L += ["## The application again", "", "| sample | units | cov | verdict (Phase 39 rule) | selected | elasticity at the median: formula [bootstrap] | wl [delta] [pairs] | quad [pairs] | G5_u2 [B5_u2] | cf_u2 [interval] |", "|---|---|---|---|---|---|---|---|---|---|"]
         iv = lambda c, j: "-" if not c or "lo" not in c or c["lo"][j] is None else f"[{c['lo'][j]:.3f}, {c['hi'][j]:.3f}]"  # noqa: E731
         for r in A:
             a, j = r["arms"]["s"], 4
             e, ci = a["est"], a["ci"]
             L.append(f"| {r['sample']} | {r['units']} | {r['cov']} | {r['phase39']['verdict']} | `{r['phase39']['selected']['expr'][:50]}` | {e['F_sel']['f'][j]:.3f} {iv(ci.get('F'), j)} | "
-                     f"{e['wl']['f'][j]:.3f} {iv(ci.get('wl_delta'), j)} {iv(ci.get('wl'), j)} | {e['quad']['f'][j]:.3f} {iv(ci.get('quad'), j)} | {e['G5_u2']['f'][j]:.3f} {iv(ci.get('W5_u2'), j)} |")
+                     f"{e['wl']['f'][j]:.3f} {iv(ci.get('wl_delta'), j)} {iv(ci.get('wl'), j)} | {e['quad']['f'][j]:.3f} {iv(ci.get('quad'), j)} | {e['G5_u2']['f'][j]:.3f} {iv(ci.get('B5_u2'), j)} | {e['cf_u2']['f'][j]:.3f} {iv(ci.get('cf_u2'), j)} |")
         L.append("")
     (od / "report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
@@ -728,5 +845,5 @@ if __name__ == "__main__":
         sys.exit(code)
     else:
         if not SPECIFIED:
-            raise SystemExit("phase41.py is a draft: the deliverable and the expectations are not fixed (SPECIFIED is False). Nothing of the design is run.")
+            raise SystemExit("SPECIFIED is False: nothing of the design is run.")
         sys.exit(run(mc_units() if a.part == "run" else app_units(), a.workers, False))

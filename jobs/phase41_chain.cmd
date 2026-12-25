@@ -1,9 +1,8 @@
 @echo off
-rem Phase 41 (DRAFT): the Monte Carlo calibrated to the three Engel samples and the application again
-rem (experiments\phase41.py). Start it only after the specification is committed (SPECIFIED = True in the script;
-rem until then the script refuses the parts run and app, and this chain ends as failed without running anything).
+rem Phase 41: the Monte Carlo calibrated to the three Engel samples and the application again
+rem (experiments\phase41.py; its docstring is the specification, committed before this chain was first started).
 rem Resumable: each part skips the units whose records are on disk; the searches of the application are saved.
-rem To be started by jobs\resume_all.ps1 once jobs\phase41.job.json.pending is renamed to jobs\phase41.job.json.
+rem Restarted at logon by jobs\resume_all.ps1 (jobs\phase41.job.json).
 cd /d "%~dp0.."
 set PYTHONUTF8=1
 set PY=.venv\Scripts\python.exe
