@@ -692,4 +692,24 @@ if %P39%==1 %PY% -u experiments\phase39.py --part run --workers 3 >> %LOGS%\phas
 if %P39%==1 %PY% -u experiments\phase39.py --part analysis > %LOGS%\phase39-analysis.out.log 2> %LOGS%\phase39-analysis.err.log
 if %P39%==1 %PY% -u experiments\phase39_tables.py > %LOGS%\phase39-tables.out.log 2> %LOGS%\phase39-tables.err.log
 if %P39%==0 echo %date% %time% phase 39 skipped: its data files are not in data\candidates >> %LOGS%\run_all.out.log
-echo %date% %time% phase 39 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 39 done >> %LOGS%\run_all.out.log
+
+rem Phase 40, after the results of Phases 37 and 38 had been read (README, sections 12.37 and 12.38). The development
+rem comparison (post hoc; not evidence) draws the samples of the two phases again, reads their saved fronts and refits
+rem every variant of what could be reported, with the rivals and the intervals: 18.1 worker-hours with 2 workers in the
+rem committed run. The study of the two tests and the check at fixed forms was specified before it was run (commit
+rem ab7031f): 238 cells, 160,400 replications, 11.1 hours of one process. Neither makes a search. Both skip what has
+rem a record. The tables scripts write Tables 2 to 4 of the paper and S29 to S39 of the supplement; phase39-shape and
+rem phase37-figures-se are post hoc diagnostics from records.
+%PY% -u experiments\phase40_dev.py --design 37 --part run --workers 2 >> %LOGS%\phase40-dev37.out.log 2>> %LOGS%\phase40-dev37.err.log
+%PY% -u experiments\phase40_dev.py --design 38 --part run --workers 2 >> %LOGS%\phase40-dev38.out.log 2>> %LOGS%\phase40-dev38.err.log
+%PY% -u experiments\phase40_dev.py --design 37 --part pooled --workers 2 >> %LOGS%\phase40-pooled.out.log 2>> %LOGS%\phase40-pooled.err.log
+%PY% -u experiments\phase40_dev.py --part report > %LOGS%\phase40-dev-report.out.log 2> %LOGS%\phase40-dev-report.err.log
+%PY% -u experiments\phase40_size.py --part count > %LOGS%\phase40-size-count.out.log 2> %LOGS%\phase40-size-count.err.log
+%PY% -u experiments\phase40_size.py --part run >> %LOGS%\phase40-size-run.out.log 2>> %LOGS%\phase40-size-run.err.log
+%PY% -u experiments\phase40_size.py --part report > %LOGS%\phase40-size-report.out.log 2> %LOGS%\phase40-size-report.err.log
+%PY% -u experiments\phase40_tables.py > %LOGS%\phase40-tables.out.log 2> %LOGS%\phase40-tables.err.log
+%PY% -u experiments\phase40_size_tables.py > %LOGS%\phase40-size-tables.out.log 2> %LOGS%\phase40-size-tables.err.log
+%PY% -u experiments\phase39_shape.py > %LOGS%\phase39-shape.out.log 2> %LOGS%\phase39-shape.err.log
+%PY% -u experiments\phase37_figures_se.py > %LOGS%\phase37-figures-se.out.log 2> %LOGS%\phase37-figures-se.err.log
+echo %date% %time% phase 40 done; all done >> %LOGS%\run_all.out.log

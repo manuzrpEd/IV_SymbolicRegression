@@ -707,4 +707,24 @@ if [ -f data/candidates/engel95_bck2007/engel95.csv ] && [ -f data/candidates/en
 else
     log "phase 39 skipped: its data files are not in data/candidates"
 fi
-log "phase 39 done; all done"
+log "phase 39 done"
+
+# Phase 40, after the results of Phases 37 and 38 had been read (README, sections 12.37 and 12.38). The development
+# comparison (post hoc; not evidence) draws the samples of the two phases again, reads their saved fronts and refits
+# every variant of what could be reported, with the rivals and the intervals: 18.1 worker-hours with 2 workers in the
+# committed run. The study of the two tests and the check at fixed forms was specified before it was run (commit
+# ab7031f): 238 cells, 160,400 replications, 11.1 hours of one process. Neither makes a search. Both skip what has
+# a record. The tables scripts write Tables 2 to 4 of the paper and S29 to S39 of the supplement; phase39-shape and
+# phase37-figures-se are post hoc diagnostics from records.
+step phase40-dev37          experiments/phase40_dev.py --design 37 --part run --workers 2
+step phase40-dev38          experiments/phase40_dev.py --design 38 --part run --workers 2
+step phase40-pooled         experiments/phase40_dev.py --design 37 --part pooled --workers 2
+step phase40-dev-report     experiments/phase40_dev.py --part report
+step phase40-size-count     experiments/phase40_size.py --part count
+step phase40-size-run       experiments/phase40_size.py --part run
+step phase40-size-report    experiments/phase40_size.py --part report
+step phase40-tables         experiments/phase40_tables.py
+step phase40-size-tables    experiments/phase40_size_tables.py
+step phase39-shape          experiments/phase39_shape.py
+step phase37-figures-se     experiments/phase37_figures_se.py
+log "phase 40 done; all done"
