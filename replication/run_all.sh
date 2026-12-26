@@ -697,7 +697,7 @@ log "phase 38 done"
 # from their seeds). The committed run took 66 minutes with 3 workers for its 36 units, with no error, and six of
 # its seven expectations hold (README, section 12.36). Its records are written to experiments/phase39/.
 # phase39-tables, written after the results had been read, writes the tables of the paper from the 36 records
-# (Tables 9 and 10 of the paper and S27 to S32 of the supplement; not timed).
+# (Tables S49 to S56 of the supplement; not timed).
 if [ -f data/candidates/engel95_bck2007/engel95.csv ] && [ -f data/candidates/engel_bdp1998/bdp-data.asc ] \
     && [ -f data/candidates/engel_shiw_bn2015/bn-data.csv ]; then
     step phase39-count          experiments/phase39.py --part count
@@ -714,8 +714,8 @@ log "phase 39 done"
 # every variant of what could be reported, with the rivals and the intervals: 18.1 worker-hours with 2 workers in the
 # committed run. The study of the two tests and the check at fixed forms was specified before it was run (commit
 # ab7031f): 238 cells, 160,400 replications, 11.1 hours of one process. Neither makes a search. Both skip what has
-# a record. The tables scripts write Tables 2 to 4 of the paper and S29 to S39 of the supplement; phase39-shape and
-# phase37-figures-se are post hoc diagnostics from records.
+# a record. The tables scripts write Tables 5 and 6 of the paper and S8, S9 and S38 to S48 of the supplement;
+# phase39-shape and phase37-figures-se are post hoc diagnostics from records.
 step phase40-dev37          experiments/phase40_dev.py --design 37 --part run --workers 2
 step phase40-dev38          experiments/phase40_dev.py --design 38 --part run --workers 2
 step phase40-pooled         experiments/phase40_dev.py --design 37 --part pooled --workers 2
@@ -725,6 +725,36 @@ step phase40-size-run       experiments/phase40_size.py --part run
 step phase40-size-report    experiments/phase40_size.py --part report
 step phase40-tables         experiments/phase40_tables.py
 step phase40-size-tables    experiments/phase40_size_tables.py
+step phase40-region-tables  experiments/phase40_region_tables.py
 step phase39-shape          experiments/phase39_shape.py
 step phase37-figures-se     experiments/phase37_figures_se.py
-log "phase 40 done; all done"
+log "phase 40 done"
+
+# Phase 41, the Monte Carlo study calibrated to the three household samples of Phase 39 and the application again
+# (README, section 12.39), specified before any replication of its design was run (commit d66de54). It needs the
+# three data files of Phase 39 and, for the searches, Julia; where a file is missing the steps are skipped. The
+# committed run took 38 minutes for the 15 units of the application and 25.4 hours for the 9,600 replications, with
+# 3 workers; none failed. The run skips what has a record. The records of the Monte Carlo are committed compressed
+# (experiments/phase41/mc.jsonl.gz): where the plain file is absent and the compressed one is there, the first step
+# restores it, so that with the committed records in place nothing is run again; clear_results.py removes both.
+# The fronts of the searches of the application are read from experiments/phase41/app_cache where they are.
+# phase41-expect scores the 18 expectations; phase41-shape (not part of the specification) fits the units of the
+# application again from the saved fronts; phase41-tables, written after the results had been read, writes Tables
+# 1 to 4 of the paper and S3 to S6 of the supplement.
+if [ -f data/candidates/engel95_bck2007/engel95.csv ] && [ -f data/candidates/engel_bdp1998/bdp-data.asc ] \
+    && [ -f data/candidates/engel_shiw_bn2015/bn-data.csv ]; then
+    if [ ! -f experiments/phase41/mc.jsonl ] && [ -f experiments/phase41/mc.jsonl.gz ]; then
+        "$PY" -c "import gzip,shutil; shutil.copyfileobj(gzip.open('experiments/phase41/mc.jsonl.gz','rb'), open('experiments/phase41/mc.jsonl','wb'))" \
+            >> "$LOGS/phase41-restore.out.log" 2>> "$LOGS/phase41-restore.err.log"
+    fi
+    step phase41-count          experiments/phase41.py --part count
+    step phase41-app            experiments/phase41.py --part app --workers 3
+    step phase41-run            experiments/phase41.py --part run --workers 3
+    step phase41-report         experiments/phase41.py --part report
+    step phase41-expect         experiments/phase41_expect.py
+    step phase41-shape          experiments/phase41_shape.py --workers 3
+    step phase41-tables         experiments/phase41_tables.py
+else
+    log "phase 41 skipped: its data files are not in data/candidates"
+fi
+log "phase 41 done; all done"

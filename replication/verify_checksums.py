@@ -11,7 +11,9 @@ the same answer.
 
 The files are those that `replication/clear_results.py` lists (every `*.jsonl`, `*.json`, `*.md` and `*.png` directly
 under a folder `experiments/phase*`) that are committed (`git ls-files`), so that the records of a job that is still
-writing are left out.
+writing are left out; they include the compressed records of Phase 41, `mc.jsonl.gz`, which is hashed as it is. To
+them the list adds the records and reports of Phase 40, which lie in subfolders (`EXTRA`); `clear_results.py` does not
+remove those.
 """
 
 from __future__ import annotations
@@ -25,6 +27,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIST = ROOT / "replication" / "checksums.sha256"
 TEXT = {".jsonl", ".json", ".md"}
+EXTRA = [
+    "experiments/phase40/dev/pooled.jsonl",
+    "experiments/phase40/dev/records_37.jsonl",
+    "experiments/phase40/dev/records_38.jsonl",
+    "experiments/phase40/dev/report.md",
+    "experiments/phase40/size/records.jsonl",
+    "experiments/phase40/size/report.md",
+]
 
 sys.path.insert(0, str(ROOT / "replication"))
 from clear_results import result_files  # noqa: E402
@@ -43,7 +53,7 @@ def committed(paths: list[str]) -> list[str]:
 
 
 def write() -> None:
-    names = committed([p.relative_to(ROOT).as_posix() for p in result_files()])
+    names = committed([p.relative_to(ROOT).as_posix() for p in result_files()] + EXTRA)
     LIST.write_text("".join(f"{digest(ROOT / n)} *{n}\n" for n in names), encoding="ascii", newline="\n")
     print(f"{len(names)} files -> {LIST.relative_to(ROOT)}")
 

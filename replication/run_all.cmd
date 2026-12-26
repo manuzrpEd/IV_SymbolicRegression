@@ -684,7 +684,7 @@ rem everything but the searches; move that folder aside for the searches to be m
 rem from their seeds). The committed run took 66 minutes with 3 workers for its 36 units, with no error, and six of
 rem its seven expectations hold (README, section 12.36). Its records are written to experiments\phase39\.
 rem phase39-tables, written after the results had been read, writes the tables of the paper from the 36 records
-rem (Tables 9 and 10 of the paper and S27 to S32 of the supplement; not timed).
+rem (Tables S49 to S56 of the supplement; not timed).
 set P39=0
 if exist data\candidates\engel95_bck2007\engel95.csv if exist data\candidates\engel_bdp1998\bdp-data.asc if exist data\candidates\engel_shiw_bn2015\bn-data.csv set P39=1
 if %P39%==1 %PY% -u experiments\phase39.py --part count > %LOGS%\phase39-count.out.log 2> %LOGS%\phase39-count.err.log
@@ -699,8 +699,8 @@ rem comparison (post hoc; not evidence) draws the samples of the two phases agai
 rem every variant of what could be reported, with the rivals and the intervals: 18.1 worker-hours with 2 workers in the
 rem committed run. The study of the two tests and the check at fixed forms was specified before it was run (commit
 rem ab7031f): 238 cells, 160,400 replications, 11.1 hours of one process. Neither makes a search. Both skip what has
-rem a record. The tables scripts write Tables 2 to 4 of the paper and S29 to S39 of the supplement; phase39-shape and
-rem phase37-figures-se are post hoc diagnostics from records.
+rem a record. The tables scripts write Tables 5 and 6 of the paper and S8, S9 and S38 to S48 of the supplement;
+rem phase39-shape and phase37-figures-se are post hoc diagnostics from records.
 %PY% -u experiments\phase40_dev.py --design 37 --part run --workers 2 >> %LOGS%\phase40-dev37.out.log 2>> %LOGS%\phase40-dev37.err.log
 %PY% -u experiments\phase40_dev.py --design 38 --part run --workers 2 >> %LOGS%\phase40-dev38.out.log 2>> %LOGS%\phase40-dev38.err.log
 %PY% -u experiments\phase40_dev.py --design 37 --part pooled --workers 2 >> %LOGS%\phase40-pooled.out.log 2>> %LOGS%\phase40-pooled.err.log
@@ -710,6 +710,29 @@ rem phase37-figures-se are post hoc diagnostics from records.
 %PY% -u experiments\phase40_size.py --part report > %LOGS%\phase40-size-report.out.log 2> %LOGS%\phase40-size-report.err.log
 %PY% -u experiments\phase40_tables.py > %LOGS%\phase40-tables.out.log 2> %LOGS%\phase40-tables.err.log
 %PY% -u experiments\phase40_size_tables.py > %LOGS%\phase40-size-tables.out.log 2> %LOGS%\phase40-size-tables.err.log
+%PY% -u experiments\phase40_region_tables.py > %LOGS%\phase40-region-tables.out.log 2> %LOGS%\phase40-region-tables.err.log
 %PY% -u experiments\phase39_shape.py > %LOGS%\phase39-shape.out.log 2> %LOGS%\phase39-shape.err.log
 %PY% -u experiments\phase37_figures_se.py > %LOGS%\phase37-figures-se.out.log 2> %LOGS%\phase37-figures-se.err.log
-echo %date% %time% phase 40 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 40 done >> %LOGS%\run_all.out.log
+
+rem Phase 41, the Monte Carlo study calibrated to the three household samples of Phase 39 and the application again
+rem (README, section 12.39), specified before any replication of its design was run (commit d66de54). It needs the
+rem three data files of Phase 39 and, for the searches, Julia; where a file is missing the steps are skipped. The
+rem committed run took 38 minutes for the 15 units of the application and 25.4 hours for the 9,600 replications, with
+rem 3 workers; none failed. The run skips what has a record. The records of the Monte Carlo are committed compressed
+rem (experiments/phase41/mc.jsonl.gz): where the plain file is absent and the compressed one is there, the first step
+rem restores it, so that with the committed records in place nothing is run again; clear_results.py removes both.
+rem The fronts of the searches of the application are read from experiments/phase41/app_cache where they are.
+rem phase41-expect scores the 18 expectations; phase41-shape (not part of the specification) fits the units of the
+rem application again from the saved fronts; phase41-tables, written after the results had been read, writes Tables
+rem 1 to 4 of the paper and S3 to S6 of the supplement.
+if %P39%==1 if not exist experiments\phase41\mc.jsonl if exist experiments\phase41\mc.jsonl.gz %PY% -c "import gzip,shutil; shutil.copyfileobj(gzip.open('experiments/phase41/mc.jsonl.gz','rb'), open('experiments/phase41/mc.jsonl','wb'))" > %LOGS%\phase41-restore.out.log 2> %LOGS%\phase41-restore.err.log
+if %P39%==1 %PY% -u experiments\phase41.py --part count > %LOGS%\phase41-count.out.log 2> %LOGS%\phase41-count.err.log
+if %P39%==1 %PY% -u experiments\phase41.py --part app --workers 3 >> %LOGS%\phase41-app.out.log 2>> %LOGS%\phase41-app.err.log
+if %P39%==1 %PY% -u experiments\phase41.py --part run --workers 3 >> %LOGS%\phase41-run.out.log 2>> %LOGS%\phase41-run.err.log
+if %P39%==1 %PY% -u experiments\phase41.py --part report > %LOGS%\phase41-report.out.log 2> %LOGS%\phase41-report.err.log
+if %P39%==1 %PY% -u experiments\phase41_expect.py > %LOGS%\phase41-expect.out.log 2> %LOGS%\phase41-expect.err.log
+if %P39%==1 %PY% -u experiments\phase41_shape.py --workers 3 > %LOGS%\phase41-shape.out.log 2> %LOGS%\phase41-shape.err.log
+if %P39%==1 %PY% -u experiments\phase41_tables.py > %LOGS%\phase41-tables.out.log 2> %LOGS%\phase41-tables.err.log
+if %P39%==0 echo %date% %time% phase 41 skipped: its data files are not in data\candidates >> %LOGS%\run_all.out.log
+echo %date% %time% phase 41 done; all done >> %LOGS%\run_all.out.log

@@ -17,12 +17,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PATTERNS = ("*.jsonl", "*.json", "*.md", "*.png")
 # Not results: the rule that names the method was written before the results of Phase 12 and no script regenerates it.
-KEEP = {"experiments/phase12/DECISION.md"}
+# Nor is the note on how to restore the compressed records of Phase 41.
+KEEP = {"experiments/phase12/DECISION.md", "experiments/phase41/README.md"}
+# The records of the Monte Carlo of Phase 41 are committed compressed, and the chain restores the plain file from the
+# compressed one where it is there: it is removed with the rest.
+ALSO = ("experiments/phase41/mc.jsonl.gz",)
 
 
 def result_files() -> list[Path]:
     dirs = sorted(d for d in ROOT.glob("experiments/phase*") if d.is_dir())
     files = sorted(p for d in dirs for pat in PATTERNS for p in d.glob(pat))
+    files = sorted(files + [ROOT / a for a in ALSO if (ROOT / a).exists()])
     return [p for p in files if p.relative_to(ROOT).as_posix() not in KEEP]
 
 
