@@ -432,12 +432,12 @@ def tab_engel2_units(A: list[dict]) -> str:
     SH = shape_records()
     L = ["% Written by experiments/phase41_tables.py from experiments/phase41/app.jsonl and shape.jsonl", "\\begin{table}[tbp]", "\\centering\\footnotesize",
          "\\caption{The food share on the three samples: the tested average with expenditure in four units, and with a covariate (children; expenditure divided by its median). "
-         "Elasticity at the median household with the interval of the procedure; $k$ forms averaged; the Working--Leser estimate with its pairs interval, which does not depend on the units but for the resamples drawn. "
+         "Elasticity at the median household with the interval of the procedure; $k$ forms averaged; the Working--Leser estimate with its pairs interval, which does not depend on the units but for the resamples drawn; the interval of the richer spline (two sizes above the tuning of cross-validation), which does not assume a curve in the class. "
          "Shape, which the specification did not include, at every household between the 1st and the 99th percentile of expenditure: whether the share decreases throughout, the range of the elasticity, and the share of those households at which it is negative or above one. "
          "The intervals of the procedure are conditional on a curve in or near the class of the candidates (Section~\\ref{sec:calib}).}",
-         "\\label{tab:engel2-units}", "\\fittable{%", "\\begin{tabular}{@{}llrrlrlllrr@{}}", "\\toprule",
-         "& & & \\multicolumn{2}{c}{Procedure} & \\multicolumn{2}{c}{Working--Leser} & \\multicolumn{4}{c}{Shape of the average} \\\\", "\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-11}",
-         "Sample & Expenditure divided by & $k$ & est. & interval & est. & interval & decreasing & elasticity & negative & above one \\\\", "\\midrule"]
+         "\\label{tab:engel2-units}", "\\fittable{%", "\\begin{tabular}{@{}llrrlrlrllrr@{}}", "\\toprule",
+         "& & & \\multicolumn{2}{c}{Procedure} & \\multicolumn{2}{c}{Working--Leser} & Spline, richer & \\multicolumn{4}{c}{Shape of the average} \\\\", "\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-8}\\cmidrule(lr){9-12}",
+         "Sample & Expenditure divided by & $k$ & est. & interval & est. & interval & interval & decreasing & elasticity & negative & above one \\\\", "\\midrule"]
     m = lambda v: f"{v:.2f}".replace("-", "$-$")  # noqa: E731
     for s in SAMPLES:
         for ux, cv in (("median", False), ("mean", False), ("file", False), ("file10", False), ("median", True)):
@@ -445,7 +445,7 @@ def tab_engel2_units(A: list[dict]) -> str:
             e, c = a["est"], a["ci"]
             sh = shape_summary(SH[(s, ux, cv)]) if (s, ux, cv) in SH else None
             shape = "& & & " if sh is None else f"{'yes' if sh['decreasing'] else 'no'} & {m(sh['el_min'])} to {m(sh['el_max'])} & {100 * sh['neg']:.0f}\\% & {100 * sh['above1']:.0f}\\%"
-            L.append(f"{SNAME[s] if (ux, cv) == ('median', False) else ''} & {UNAME[ux]}{', covariate' if cv else ''} & {e[D]['k']} & {e[D]['f'][4]:.2f} & {iv(c[I])} & {e['wl']['f'][4]:.2f} & {iv(c['wl'])} & {shape} \\\\")
+            L.append(f"{SNAME[s] if (ux, cv) == ('median', False) else ''} & {UNAME[ux]}{', covariate' if cv else ''} & {e[D]['k']} & {e[D]['f'][4]:.2f} & {iv(c[I])} & {e['wl']['f'][4]:.2f} & {iv(c['wl'])} & {iv(c['cf_u2'])} & {shape} \\\\")
         L.append("\\addlinespace")
     L[-1] = "\\bottomrule"
     L += ["\\end{tabular}}", "\\end{table}", ""]
