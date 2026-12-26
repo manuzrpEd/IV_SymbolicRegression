@@ -1,0 +1,197 @@
+Sat Dec 26 16:03:30 RST 2026
+[1/9] mc translog 2000 base 900101 39s  42s elapsed, about 6 min left
+[2/9] mc translog 2000 base 900102 39s  43s elapsed, about 2 min left
+[3/9] mc translog 2000 base 900100 40s  44s elapsed, about 1 min left
+[4/9] mc translog 2000 base 900103 37s  79s elapsed, about 2 min left
+[5/9] mc translog 2000 base 900104 37s  79s elapsed, about 1 min left
+[6/9] mc translog 2000 base 900105 40s  84s elapsed, about 1 min left
+[7/9] mc translog 2000 base 900107 36s  115s elapsed, about 1 min left
+[8/9] mc translog 2000 base 900106 37s  116s elapsed, about 0 min left
+[9/9] mc translog 2000 base 900108 37s  121s elapsed, about 0 min left
+2026-12-26 16:05:36  pass done: 9 written, 0 failed twice, crashed=False
+[1/9] mc pli3 2000 base 900101 38s  41s elapsed, about 6 min left
+[2/9] mc pli3 2000 base 900100 39s  42s elapsed, about 2 min left
+[3/9] mc pli3 2000 base 900102 40s  43s elapsed, about 1 min left
+[4/9] mc pli3 2000 base 900103 34s  76s elapsed, about 2 min left
+[5/9] mc pli3 2000 base 900104 35s  78s elapsed, about 1 min left
+[6/9] mc pli3 2000 base 900105 35s  78s elapsed, about 1 min left
+[7/9] mc pli3 2000 base 900108 35s  113s elapsed, about 1 min left
+[8/9] mc pli3 2000 base 900107 35s  113s elapsed, about 0 min left
+[9/9] mc pli3 2000 base 900106 38s  114s elapsed, about 0 min left
+2026-12-26 16:07:33  pass done: 9 written, 0 failed twice, crashed=False
+[1/9] mc rbf 2000 base 900100 39s  42s elapsed, about 6 min left
+[2/9] mc rbf 2000 base 900102 39s  43s elapsed, about 3 min left
+[3/9] mc rbf 2000 base 900101 39s  43s elapsed, about 1 min left
+[4/9] mc rbf 2000 base 900103 35s  77s elapsed, about 2 min left
+[5/9] mc rbf 2000 base 900105 37s  81s elapsed, about 1 min left
+[6/9] mc rbf 2000 base 900104 39s  82s elapsed, about 1 min left
+[7/9] mc rbf 2000 base 900106 37s  114s elapsed, about 1 min left
+[8/9] mc rbf 2000 base 900107 36s  116s elapsed, about 0 min left
+[9/9] mc rbf 2000 base 900108 37s  118s elapsed, about 0 min left
+2026-12-26 16:09:35  pass done: 9 written, 0 failed twice, crashed=False
+[1/9] mc sr 2000 base 900100 37s  41s elapsed, about 5 min left
+[2/9] mc sr 2000 base 900101 39s  43s elapsed, about 2 min left
+[3/9] mc sr 2000 base 900102 40s  44s elapsed, about 1 min left
+[4/9] mc sr 2000 base 900105 30s  74s elapsed, about 2 min left
+[5/9] mc sr 2000 base 900103 35s  76s elapsed, about 1 min left
+[6/9] mc sr 2000 base 900104 36s  79s elapsed, about 1 min left
+[7/9] mc sr 2000 base 900106 35s  109s elapsed, about 1 min left
+[8/9] mc sr 2000 base 900107 35s  111s elapsed, about 0 min left
+[9/9] mc sr 2000 base 900108 36s  115s elapsed, about 0 min left
+2026-12-26 16:11:35  pass done: 9 written, 0 failed twice, crashed=False
+[1/3] mc translog 2000 base 900000 135s  140s elapsed, about 5 min left
+[2/3] mc translog 2000 base 900002 140s  145s elapsed, about 1 min left
+[3/3] mc translog 2000 base 900001 159s  164s elapsed, about 0 min left
+2026-12-26 16:14:23  pass done: 3 written, 0 failed twice, crashed=False
+[1/3] mc rbf 2000 base 900002 144s  149s elapsed, about 5 min left
+[2/3] mc rbf 2000 base 900001 144s  149s elapsed, about 1 min left
+[3/3] mc rbf 2000 base 900000 147s  151s elapsed, about 0 min left
+2026-12-26 16:16:58  pass done: 3 written, 0 failed twice, crashed=False
+[1/3] mc sr 2000 base 900000 125s  129s elapsed, about 4 min left
+[2/3] mc sr 2000 base 900002 158s  162s elapsed, about 1 min left
+[3/3] mc sr 2000 base 900001 171s  175s elapsed, about 0 min left
+2026-12-26 16:19:58  pass done: 3 written, 0 failed twice, crashed=False
+[1/6] mc translog 2000 endo 900100 40s  44s elapsed, about 4 min left
+[2/6] mc translog 2000 endo 900102 40s  44s elapsed, about 1 min left
+[3/6] mc translog 2000 endo 900101 40s  44s elapsed, about 1 min left
+[4/6] mc translog 2000 endo 900104 34s  78s elapsed, about 1 min left
+[5/6] mc translog 2000 endo 900105 34s  78s elapsed, about 0 min left
+[6/6] mc translog 2000 endo 900103 36s  80s elapsed, about 0 min left
+2026-12-26 16:21:23  pass done: 6 written, 0 failed twice, crashed=False
+[1/6] mc translog 2000 cfout 900101 35s  39s elapsed, about 3 min left
+[2/6] mc translog 2000 cfout 900100 36s  40s elapsed, about 1 min left
+[3/6] mc translog 2000 cfout 900102 40s  44s elapsed, about 1 min left
+[4/6] mc translog 2000 cfout 900104 39s  79s elapsed, about 1 min left
+[5/6] mc translog 2000 cfout 900103 41s  80s elapsed, about 0 min left
+[6/6] mc translog 2000 cfout 900105 40s  84s elapsed, about 0 min left
+2026-12-26 16:22:51  pass done: 6 written, 0 failed twice, crashed=False
+[1/1] mc rbf 8000 base 900000 329s  335s elapsed, about 0 min left
+2026-12-26 16:28:31  pass done: 1 written, 0 failed twice, crashed=False
+[1/1] mc translog 8000 base 900000 345s  350s elapsed, about 0 min left
+2026-12-26 16:28:46  pass done: 1 written, 0 failed twice, crashed=False
+[1/1] mc sr 8000 base 900000 351s  357s elapsed, about 0 min left
+2026-12-26 16:28:52  pass done: 1 written, 0 failed twice, crashed=False
+[1/3] mc sr 2000 base 900200 334s  338s elapsed, about 11 min left
+[2/3] mc sr 2000 base 900201 370s  375s elapsed, about 3 min left
+[3/3] mc sr 2000 base 900202 387s  391s elapsed, about 0 min left
+2026-12-26 16:35:28  pass done: 3 written, 0 failed twice, crashed=False
+[1/3] sens sr 2000 base 900000 jv4 30s  35s elapsed, about 1 min left
+[2/3] sens sr 2000 base 900002 jv4 36s  42s elapsed, about 0 min left
+[3/3] sens sr 2000 base 900001 jv4 37s  42s elapsed, about 0 min left
+2026-12-26 16:36:14  pass done: 3 written, 0 failed twice, crashed=False
+[1/3] sens sr 2000 base 900000 jv7 30s  35s elapsed, about 1 min left
+[2/3] sens sr 2000 base 900002 jv7 36s  41s elapsed, about 0 min left
+[3/3] sens sr 2000 base 900001 jv7 39s  44s elapsed, about 0 min left
+2026-12-26 16:37:01  pass done: 3 written, 0 failed twice, crashed=False
+[1/3] sens sr 2000 base 900000 starts5 43s  48s elapsed, about 2 min left
+[2/3] sens sr 2000 base 900002 starts5 55s  60s elapsed, about 1 min left
+[3/3] sens sr 2000 base 900001 starts5 59s  64s elapsed, about 0 min left
+2026-12-26 16:38:10  pass done: 3 written, 0 failed twice, crashed=False
+[1/1] b399 translog 2000 base 900000 68s  72s elapsed, about 0 min left
+2026-12-26 16:39:27  pass done: 1 written, 0 failed twice, crashed=False
+[1/1] app enigh food_home 3000 320s  324s elapsed, about 0 min left
+2026-12-26 16:44:55  pass done: 1 written, 0 failed twice, crashed=False
+[1/1] app engel GAS None 56s  60s elapsed, about 0 min left
+2026-12-26 16:46:00  pass done: 1 written, 0 failed twice, crashed=False
+Sat Dec 26 16:46:01 RST 2026
+ALLDONE
+second batch
+Sat Dec 26 16:48:20 RST 2026
+[1/9] mc addlog 2000 base 900101 38s  42s elapsed, about 6 min left
+[2/9] mc addlog 2000 base 900100 40s  44s elapsed, about 3 min left
+[3/9] mc addlog 2000 base 900102 40s  44s elapsed, about 1 min left
+[4/9] mc addlog 2000 base 900105 33s  77s elapsed, about 2 min left
+[5/9] mc addlog 2000 base 900103 36s  78s elapsed, about 1 min left
+[6/9] mc addlog 2000 base 900104 37s  81s elapsed, about 1 min left
+[7/9] mc addlog 2000 base 900106 37s  115s elapsed, about 1 min left
+[8/9] mc addlog 2000 base 900107 37s  115s elapsed, about 0 min left
+[9/9] mc addlog 2000 base 900108 39s  119s elapsed, about 0 min left
+2026-12-26 16:50:23  pass done: 9 written, 0 failed twice, crashed=False
+[1/9] mc quaids 2000 base 900100 37s  41s elapsed, about 6 min left
+[2/9] mc quaids 2000 base 900102 40s  44s elapsed, about 3 min left
+[3/9] mc quaids 2000 base 900101 40s  45s elapsed, about 2 min left
+[4/9] mc quaids 2000 base 900104 31s  76s elapsed, about 2 min left
+[5/9] mc quaids 2000 base 900103 36s  77s elapsed, about 1 min left
+[6/9] mc quaids 2000 base 900105 37s  82s elapsed, about 1 min left
+[7/9] mc quaids 2000 base 900106 35s  111s elapsed, about 1 min left
+[8/9] mc quaids 2000 base 900107 36s  113s elapsed, about 0 min left
+[9/9] mc quaids 2000 base 900108 36s  118s elapsed, about 0 min left
+2026-12-26 16:52:25  pass done: 9 written, 0 failed twice, crashed=False
+[1/9] mc lib 2000 base 900100 38s  42s elapsed, about 6 min left
+[2/9] mc lib 2000 base 900101 38s  42s elapsed, about 2 min left
+[3/9] mc lib 2000 base 900102 39s  43s elapsed, about 1 min left
+[4/9] mc lib 2000 base 900103 31s  72s elapsed, about 2 min left
+[5/9] mc lib 2000 base 900105 35s  78s elapsed, about 1 min left
+[6/9] mc lib 2000 base 900104 36s  78s elapsed, about 1 min left
+[7/9] mc lib 2000 base 900106 34s  106s elapsed, about 1 min left
+[8/9] mc lib 2000 base 900107 36s  113s elapsed, about 0 min left
+[9/9] mc lib 2000 base 900108 36s  114s elapsed, about 0 min left
+2026-12-26 16:54:24  pass done: 9 written, 0 failed twice, crashed=False
+[1/1] mc pli3 2000 base 900300 113s  117s elapsed, about 0 min left
+2026-12-26 16:56:27  pass done: 1 written, 0 failed twice, crashed=False
+[1/1] mc rbf 32000 base 900100 120s  124s elapsed, about 0 min left
+2026-12-26 16:56:34  pass done: 1 written, 0 failed twice, crashed=False
+[1/1] mc pli3 8000 base 900300 250s  254s elapsed, about 0 min left
+2026-12-26 16:58:44  pass done: 1 written, 0 failed twice, crashed=False
+[1/1] mc sr 32000 base 900100 107s  112s elapsed, about 0 min left
+2026-12-26 17:00:42  pass done: 1 written, 0 failed twice, crashed=False
+[1/1] mc translog 32000 base 900100 109s  113s elapsed, about 0 min left
+2026-12-26 17:00:43  pass done: 1 written, 0 failed twice, crashed=False
+[1/6] mc rbf 2000 cfout 900100 41s  45s elapsed, about 4 min left
+[2/6] mc rbf 2000 cfout 900101 39s  85s elapsed, about 3 min left
+[3/6] mc rbf 2000 cfout 900102 34s  118s elapsed, about 2 min left
+[4/6] mc rbf 2000 cfout 900103 31s  149s elapsed, about 1 min left
+[5/6] mc rbf 2000 cfout 900104 29s  177s elapsed, about 1 min left
+[6/6] mc rbf 2000 cfout 900105 30s  207s elapsed, about 0 min left
+2026-12-26 17:02:17  pass done: 6 written, 0 failed twice, crashed=False
+Sat Dec 26 17:02:17 RST 2026
+ALLDONE2
+third batch
+Sat Dec 26 17:02:25 RST 2026
+[1/6] mc translog 8000 base 900100 50s  55s elapsed, about 5 min left
+[2/6] mc translog 8000 base 900101 50s  56s elapsed, about 2 min left
+[3/6] mc translog 8000 base 900102 55s  60s elapsed, about 1 min left
+[4/6] mc translog 8000 base 900104 45s  101s elapsed, about 1 min left
+[5/6] mc translog 8000 base 900103 47s  102s elapsed, about 0 min left
+[6/6] mc translog 8000 base 900105 49s  109s elapsed, about 0 min left
+2026-12-26 17:04:17  pass done: 6 written, 0 failed twice, crashed=False
+[1/6] mc rbf 8000 base 900101 50s  54s elapsed, about 4 min left
+[2/6] mc rbf 8000 base 900102 55s  59s elapsed, about 2 min left
+[3/6] mc rbf 8000 base 900100 58s  61s elapsed, about 1 min left
+[4/6] mc rbf 8000 base 900103 49s  103s elapsed, about 1 min left
+[5/6] mc rbf 8000 base 900104 47s  106s elapsed, about 0 min left
+[6/6] mc rbf 8000 base 900105 46s  107s elapsed, about 0 min left
+2026-12-26 17:06:10  pass done: 6 written, 0 failed twice, crashed=False
+[1/6] mc sr 8000 base 900102 49s  53s elapsed, about 4 min left
+[2/6] mc sr 8000 base 900100 50s  54s elapsed, about 2 min left
+[3/6] mc sr 8000 base 900101 52s  56s elapsed, about 1 min left
+[4/6] mc sr 8000 base 900103 47s  100s elapsed, about 1 min left
+[5/6] mc sr 8000 base 900104 46s  100s elapsed, about 0 min left
+[6/6] mc sr 8000 base 900105 49s  105s elapsed, about 0 min left
+2026-12-26 17:08:01  pass done: 6 written, 0 failed twice, crashed=False
+[1/6] mc pli3 8000 base 900100 53s  57s elapsed, about 5 min left
+[2/6] mc pli3 8000 base 900102 57s  61s elapsed, about 2 min left
+[3/6] mc pli3 8000 base 900101 57s  62s elapsed, about 1 min left
+[4/6] mc pli3 8000 base 900103 48s  105s elapsed, about 1 min left
+[5/6] mc pli3 8000 base 900104 50s  111s elapsed, about 0 min left
+[6/6] mc pli3 8000 base 900105 54s  116s elapsed, about 0 min left
+2026-12-26 17:10:01  pass done: 6 written, 0 failed twice, crashed=False
+Sat Dec 26 17:10:02 RST 2026
+ALLDONE3
+fourth batch
+Sat Dec 26 17:10:09 RST 2026
+[1/3] mc translog 2000 endo 900401 120s  125s elapsed, about 4 min left
+[2/3] mc translog 2000 endo 900400 143s  147s elapsed, about 1 min left
+[3/3] mc translog 2000 endo 900402 151s  157s elapsed, about 0 min left
+2026-12-26 17:12:49  pass done: 3 written, 0 failed twice, crashed=False
+[1/2] mc sr 32000 base 900200 123s  128s elapsed, about 2 min left
+[2/2] mc sr 32000 base 900201 110s  239s elapsed, about 0 min left
+2026-12-26 17:16:52  pass done: 2 written, 0 failed twice, crashed=False
+[1/2] mc translog 32000 base 900200 126s  131s elapsed, about 2 min left
+[2/2] mc translog 32000 base 900201 118s  249s elapsed, about 0 min left
+2026-12-26 17:17:03  pass done: 2 written, 0 failed twice, crashed=False
+[1/2] mc rbf 32000 base 900200 132s  137s elapsed, about 2 min left
+[2/2] mc rbf 32000 base 900201 120s  257s elapsed, about 0 min left
+2026-12-26 17:17:11  pass done: 2 written, 0 failed twice, crashed=False
+Sat Dec 26 17:17:12 RST 2026
+ALLDONE4

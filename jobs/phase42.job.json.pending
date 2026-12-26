@@ -1,0 +1,4 @@
+{"name": "phase42: Monte Carlo calibrated to the Mexican survey (two regressors) and the applications with 999 resamples",
+ "done": "experiments/phase42/logs/chain_done.txt",
+ "match": "phase42_chain",
+ "cmd": "jobs/phase42_chain.cmd"}
