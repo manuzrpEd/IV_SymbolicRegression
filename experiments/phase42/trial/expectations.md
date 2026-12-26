@@ -15,10 +15,11 @@ Written by `experiments/phase42_expect.py` from 134 replications.
 - **E11**: NOT met. median share of the resamples in which no form passes: addlog nan, translog 0.73, quaids nan, lib nan; coverage pooled over the listed truths: I 100.0%, tests held 100.0%
 - **E12**: met. n = 8,000: translog: an average reported in 100%, D closer than pli 6 of 7 (85.7%), error over pli's 0.968, over the spline's 1.371, I covers 1 of 1 (100.0%), length over pli's 1.53; pli3: an average reported in 29%, D closer than pli 5 of 7 (71.4%), error over pli's 0.896, over the spline's 1.494, I covers 1 of 1 (100.0%), length over pli's 0.68; rbf: an average reported in 71%, D closer than pli 7 of 7 (100.0%), error over pli's 0.947, over the spline's 1.085, I covers 1 of 1 (100.0%), length over pli's 0.68; sr: an average reported in 86%, D closer than pli 7 of 7 (100.0%), error over pli's 0.548, over the spline's 0.900, I covers 1 of 1 (100.0%), length over pli's 1.72; rbf, the size effect: I covers 0 of 1 (0.0%)
 - **E13**: NOT met. endo: I covers 3 of 3 (100.0%), the OLS interval 0 of 3 (0.0%), error of D over that of pli translog 1.06, rbf nan; cfout (a predicted loss): error of D over that of pli translog 3.52, rbf 2.64; the check rejects in 0.0%
-- **E14**: NOT met. with the searches over without: listed truths, median ratio nan (0 replications); sr: closer with the searches in 2 of 3 (66.7%)
+- **E14**: NOT met. with the searches over without: listed truths, median ratio nan (0 replications); sr: closer with the searches in 2 of 3 (66.7%) at n = 2,000 and - at n = 8,000
 - **E15**: NOT met. median function error, the procedure 0.109; 3 forms 0.109, 10 forms 0.108, level 1% 0.105, level 10% 0.111, offset 1 0.103, offset 3 0.103, jv4 0.091, jv7 0.091, starts5 0.091
 - **E16**: NOT met. I with 99 resamples covers 1 of 1 (100.0%), median length 0.102; with 399 0 of 1 (0.0%), 0.090
 - **E17**: met. n = 32,000, median function error: translog: D 0.025, pli 0.025, fixed translog 0.025, spline 0.043; rbf: D 0.055, pli 0.073, fixed translog 0.073, spline 0.055; sr: D 0.045, pli 0.039, fixed translog 0.100, spline 0.045
+- **E18**: not yet. cfout1: error of D over that of pli nan, over that of D in the base cell nan; I covers -; the check rejects in nan%
 
 ## The applications
 

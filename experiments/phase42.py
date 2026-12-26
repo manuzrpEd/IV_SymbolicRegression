@@ -1,4 +1,4 @@
-"""Phase 42 (DRAFT, not yet the specification: SPECIFIED is False and nothing of the design can be run): the procedure of
+"""Phase 42 (the specification: committed with SPECIFIED = True before any replication of the design): the procedure of
 Phase 41, unchanged, with two regressors on fresh ground: a Monte Carlo calibrated to the Mexican household survey, the
 procedure on that survey, and the three Engel samples again with 999 resamples.
 
@@ -11,8 +11,9 @@ procedure on that survey, and the three Engel samples again with 999 resamples.
     python experiments/phase42.py --part app --workers 3                         # -> phase42/app.jsonl
     python experiments/phase42.py --part report [--trial]                        # -> phase42/report.md (records only)
 
-STATUS. A draft. The trials (`phase42/trial/`) use replication numbers from 900000, which are not in the design, a random
-subsample of 3,000 households of the survey for the application, and the development sample GAS for the Engel part.
+STATUS. The specification. When it was committed nothing of the design had been run: only the trials (`phase42/trial/`),
+which use replication numbers from 900000, not in the design, a random subsample of 3,000 households of the survey for
+the application, and the development sample GAS for the Engel part.
 
 THE PROCEDURE is that of Phase 41 and is not changed: D = G5_u2 (among the five distinct candidates with the smallest BIC,
 those that pass at 5% the lack of fit against the richer basis u2 and the J test, averaged with BIC weights; the
@@ -40,7 +41,8 @@ the control function estimated with the truth on the survey (the four columns of
 construction (the estimators are not clustered in the Monte Carlo) and v* is independent of the instruments.
 Variants: base; endo: g multiplied by ENDO = 3 (the endogeneity of the survey is small: `calibration.md`); cfout: g
 replaced by a function that the four columns cannot represent, sd(3 g) * sin(3 v / sd(v)) standardised (the control-function
-condition holds, the control spline of the procedure is misspecified).
+condition holds, the control spline of the procedure is misspecified); cfout1: the same function with the sd of g of
+the survey itself (one cell; no trial of it was run).
 Truths f0 (fixed by `phase42/calibration.json`, written by `--part calib` from the whole survey with the control columns;
 "listed": the form is a template or a library form):
   addlog    a + b log x0 + c log x1                           Working-Leser with a size shift          listed (template)
@@ -60,7 +62,11 @@ reading as a demand form. What the survey says about these truths (`calibration.
 against 0.14 of the error) and every truth is close to the additive form in logs, so that at n = 2,000 a simulated sample
 can hardly tell the truths apart; the larger samples are in the design for that reason.
 Cells: the seven truths at n = 2,000 (base); translog, pli3, rbf and sr at n = 8,000 (base); translog and rbf at n = 2,000
-in the variants endo and cfout; translog, rbf and sr at n = 32,000 (base; estimates only, no interval): 18 cells.
+in the variants endo and cfout; translog at n = 2,000 in the variant cfout1; translog, rbf and sr at n = 32,000 (base;
+estimates only, no interval): 19 cells. The bed is taken as the survey gives it: the curvature of the truths is not scaled
+up, and at n = 2,000 the fitted truths are near the additive form in logs.
+The searches (arm s, beside arm ns) are run in the first 40 replications of the base cells at n = 2,000 and of the cell sr
+at n = 8,000; nowhere at n = 32,000.
 
 Estimators, on the same samples (all with the control columns of the procedure unless said):
   D (G5_u2), also G3_u2, G10_u2 and D at the levels 1% and 10%; F_u2 (the first-ranked formula if it passes, else the
@@ -95,7 +101,8 @@ and five starts in place of one, on the same samples. B399: the intervals of D w
 the first replications of one cell.
 
 B. THE APPLICATIONS. (i) The eight shares of the survey, all households, resamples of whole sampling units: D and I
-with the searches (deterministic, seeds recorded), every rival and interval above with 999 resamples, the check, the shape
+with the searches (deterministic, seeds recorded), every rival and interval above with 999 resamples for food at home
+and 399 for the other seven shares, the check, the shape
 of D (share within [0, 1], elasticity range over the interior); D without the searches as an estimate, with no interval. (ii) The three Engel samples of Phase 41 in median units, with the fronts of
 Phase 41 (read, not changed; D is then the D of Phase 41, checked), and 999 resamples for every interval.
 
@@ -143,7 +150,7 @@ from symiv.procedure import TEMPLATE  # noqa: E402
 P39, D40 = P41.P39, P41.D40
 P26, SCI, C = P39.P26, P39.SCI, P39.C
 
-SPECIFIED = False  # the commit that sets this to True is the specification
+SPECIFIED = True  # the commit that sets this to True is the specification
 DELIVERABLE, INTERVAL = P41.DELIVERABLE, P41.INTERVAL  # "G5_u2", "B5_u2": not changed
 
 OUT = Path(__file__).parent / "phase42"
@@ -155,15 +162,16 @@ LISTED = ("addlog", "translog", "quaids", "lib")  # the form is a template or a 
 SR_EXPR = "1/(x1**0.455101321757145*(x0 + (x0 + x1 - 0.875283941374923)**(-0.337490168780027)))"  # phase36/enigh/runs.jsonl, food_home, full
 ENDO, OMEGA = 3.0, 3.0
 CELLS = ([(t, 2000, "base") for t in TRUTHS] + [(t, 8000, "base") for t in ("translog", "pli3", "rbf", "sr")]
-         + [(t, 2000, v) for v in ("endo", "cfout") for t in ("translog", "rbf")] + [(t, 32000, "base") for t in ("translog", "rbf", "sr")])
+         + [(t, 2000, v) for v in ("endo", "cfout") for t in ("translog", "rbf")] + [("translog", 2000, "cfout1")] + [(t, 32000, "base") for t in ("translog", "rbf", "sr")])
 R_NS = {2000: 250, 8000: 120, 32000: 60}  # replications per cell
-R_BOOT = {("base", 2000): 200, ("base", 8000): 60, ("endo", 2000): 100, ("cfout", 2000): 100, ("base", 32000): 0}  # with intervals (the first of the cell)
+R_BOOT = {("base", 2000): 200, ("base", 8000): 60, ("endo", 2000): 100, ("cfout", 2000): 100, ("cfout1", 2000): 100, ("base", 32000): 0}  # with intervals (the first of the cell)
 R_TUNE = {2000: 60, 8000: 30, 32000: 0}  # with the tuning of the spline chosen again in every resample (the first of the cell)
 R_S = {2000: 40, 8000: 0, 32000: 0}  # with the searches (base cells)
 SENS_CELL, R_SENS, SENS = ("sr", 2000, "base"), 100, ("jv4", "jv7", "starts5")
 B399_CELL, R_399 = ("translog", 2000, "base"), 60
 SET = dict(niterations=P26.NITERATIONS, reps=99)
-APP_REPS = 999
+APP_REPS, APP_REPS_OTHER = 999, 399  # food at home and the Engel samples; the other seven shares
+R_SX = {("sr", 8000, "base"): 40}  # with the searches, beside R_S
 GATES = ("cv", "u2")
 LEVEL, H, N_INN = 0.95, 1e-3, 50
 SIZE_Q = (0.25, 0.9)  # the points of household size beside its median (the 75th percentile is the median, 4)
@@ -175,24 +183,31 @@ LASSO_DEG = 4
 
 BUDGET = """Numbers. Replications per cell: 250 at n = 2,000, 120 at n = 8,000, 60 at n = 32,000. With intervals (99 resamples), the
 first 200 of a base cell at n = 2,000 (a coverage rate near 95% then has a standard error of 1.5 points; the seven truths
-pooled 0.6), the first 100 of a cell endo or cfout, the first 60 at n = 8,000, none at n = 32,000; with the tuning chosen
+pooled 0.6), the first 100 of a cell endo, cfout or cfout1, the first 60 at n = 8,000, none at n = 32,000; with the tuning chosen
 again in every resample, the first 60 (n = 2,000) and 30 (n = 8,000); with the searches, the first 40 of a base cell at
-n = 2,000. SENS: 100 replications x 3 variants; B399: 60 replications. The applications: 999 resamples.
+n = 2,000 and of the cell sr at n = 8,000. SENS: 100 replications x 3 variants; B399: 60 replications. The applications:
+999 resamples for food at home and the Engel samples, 399 for the other seven shares.
 Times, measured in the trials on this machine with three workers (seconds of one worker, `trial/trial.log`): a replication
 at n = 2,000 without intervals 35-40 (30 of them the first pass over the 245 library forms), with intervals about 115, with
 the tuning chosen again 125-170, with the searches and both arms 200-260 after the first compilation; at n = 8,000 about 250
 with intervals and 330-350 with the tuning chosen again; at n = 32,000 110-125 without intervals; a sensitivity unit 30-60; a
 unit with 399 resamples 70. On the whole survey one resample costs 10-12 (`trial/timing.log`), so a share with 999
-resamples takes about 3 hours of one worker. Sum: the Monte Carlo about 115 worker-hours, the applications about 27;
-with three workers about 47 hours of wall time if the three run at the speed of the trials (the trials ran three at a time beside the
+resamples takes about 3 hours of one worker and one with 399 about 1.2. The searches at n = 8,000 were not timed (taken
+as 250 a replication). Sum: the Monte Carlo about 123 worker-hours, the applications about 13; with three workers about 45
+hours of wall time if the three run at the speed of the trials (the trials ran three at a time beside the
 other work of the machine)."""
 
-EXPECTATIONS = """EXPECTATIONS (draft; fixed by the commit that sets SPECIFIED = True). Written from the trials alone (replication numbers
+EXPECTATIONS = """EXPECTATIONS (fixed by this commit). Written from the trials alone (replication numbers
 from 900000, 3 to 15 per cell and one to three with intervals: `trial/`), so several rest on very few replications; the
 bands are narrow on purpose and losses are predicted where the trials show them. "Error": the median over the replications
 of a cell of the function error; "ratio": the error of D over that of the rival; arm ns and n = 2,000 (base) unless said;
 pli: the polynomial in the two logs with products, degree by BIC; I: the interval of D for the elasticity at the median
 household unless said. Scored by `phase42_expect.py`.
+Resting on fewer than ten trial replications of the quantity predicted: E1 at n = 8,000, E2, E4 for lib, E6 at n = 8,000,
+E8-E11 and E16 (one to six replications with intervals a truth; none under addlog, quaids and lib), E12, E13, E14 (three
+replications with searches, under sr at n = 2,000 only), E15 for the control columns and the starts, E17 (three a truth),
+A1-A5 (one subsample of 3,000 households; nothing on the Engel samples with 999 resamples). E18 and the part of E14 at
+n = 8,000 rest on no trial at all.
   E1  Size of the tests: the true textbook form (addlog under addlog; translog under translog at n = 2,000 and 8,000) is
       rejected at 5% by the lack-of-fit test against u2 in 2-8% of the replications and by the J test in 2-8%.
   E2  A predicted LOSS where the simplest forms are true: under addlog D is closer than pli in at most 40% of the
@@ -226,15 +241,18 @@ household unless said. Scored by `phase42_expect.py`.
       the spline many pieces and the fallback is far off), and the check rejects in at most 25% (it does not warn).
   E14 The searches (the 40 replications with them): under the listed truths the error with the searches over the error
       without has a median of 0.97-1.03; under sr D with the searches is closer than without in at least 55% of the
-      replications in which the two differ.
+      replications in which the two differ, at n = 2,000 and (no trial) at n = 8,000.
   E15 The constants (cell sr, n = 2,000): with 3 or 10 forms, the level 1% or 10%, the offset 1 or 3, 3 or 6 columns of the
       control spline, or five starts, the error is within 8% of that of the procedure, each.
   E16 Resamples: on the same samples I with 399 resamples covers within 5 points of I with 99, and its median length is
       0.95-1.10 of that with 99.
-  E17 n = 32,000 (no searches, no intervals; three trial replications a truth): under translog the error of D is at most
+  E17 n = 32,000 (the arm without searches: there is no other at this n; no intervals; three trial replications a truth): under translog the error of D is at most
       1.15 times that of the fixed translog; under rbf at most 0.90 of that of pli; under sr, a predicted LOSS, at least
       1.05 times that of pli (without the searches no form of the lists passes and the spline is reported, while pli
       takes a higher degree); under each of the three at most 1.05 times that of cf.
+  E18 cfout1 (the control function outside the control spline, at the sd of the survey; no trial): the ratio to pli is
+      0.92-1.20 and the error of D at most 1.3 times that in the base cell of translog (the loss of cfout is one of scale);
+      I covers in at least 88%; the check rejects in at most 15%.
   A1  The survey: D reports an average for at most 3 of the 8 shares and the check rejects for at least 5.
   A2  Food at home: the elasticity of D at the median household is in 0.41-0.47 and within 0.03 of that of the spline.
   A3  The Engel samples: D is that of Phase 41 in the three; the length of I with 999 resamples is within 15% of that with
@@ -387,8 +405,8 @@ class Cal:
         g = (self.vb(v[:, None]) - self.mean) @ t["delta"]
         if variant == "endo":
             g = ENDO * g
-        elif variant == "cfout":
-            g = self.g_out(v, ENDO * t["sd_g"])
+        elif variant in ("cfout", "cfout1"):
+            g = self.g_out(v, (ENDO if variant == "cfout" else 1.0) * t["sd_g"])
         return X, t["f0"](X) + g + e, self.Z[i]
 
 
@@ -940,7 +958,7 @@ def out_dir(trial: bool) -> Path:
 
 
 def mc_units() -> list[dict]:
-    us = [dict(kind="mc", truth=t, n=n, variant=v, r=r, search=r < R_S[n] and v == "base", boot=r < R_BOOT[(v, n)], retune=r < R_TUNE[n], offsets=(t, n, v) == SENS_CELL, trial=False)
+    us = [dict(kind="mc", truth=t, n=n, variant=v, r=r, search=(r < R_S[n] and v == "base") or r < R_SX.get((t, n, v), 0), boot=r < R_BOOT[(v, n)], retune=r < R_TUNE[n], offsets=(t, n, v) == SENS_CELL, trial=False)
           for r in range(max(R_NS.values())) for t, n, v in CELLS if r < R_NS[n]]
     t, n, v = SENS_CELL
     us += [dict(kind="sens", truth=t, n=n, variant=v, r=r, sens=s, trial=False) for r in range(R_SENS) for s in SENS]
@@ -966,7 +984,7 @@ TASK = {"mc": mc_task, "b399": mc_task, "sens": sens_task, "app": app_task}
 
 
 def settings_of(u: dict) -> dict:
-    return dict(SET) | (dict(reps=399) if u["kind"] == "b399" and not u["trial"] else {}) | (dict(reps=APP_REPS) if u["kind"] == "app" and not u["trial"] else {})
+    return dict(SET) | (dict(reps=399) if u["kind"] == "b399" and not u["trial"] else {}) | (dict(reps=APP_REPS if u["data"] == "engel" or u["unit"] == SHARE else APP_REPS_OTHER) if u["kind"] == "app" and not u["trial"] else {})
 
 
 def run(units: list[dict], workers: int, trial: bool) -> int:

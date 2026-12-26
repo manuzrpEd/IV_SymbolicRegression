@@ -181,8 +181,11 @@ def main() -> None:
     d = [(err(r, "G5_u2", arm="s"), err(r, "G5_u2")) for r in cell("sr", arm="s")]
     d = [(x, y) for x, y in d if x != y]
     ws = sum(x < y for x, y in d)
-    say("E14", None if not ok_all([(t,) for t in (*LISTED, "sr")]) else (0.97 <= m <= 1.03 and len(d) > 0 and ws / len(d) >= 0.55),
-        f"with the searches over without: listed truths, median ratio {m:.3f} ({k} replications); sr: closer with the searches in {rate(ws, len(d))}")
+    d8 = [(err(r, "G5_u2", arm="s"), err(r, "G5_u2")) for r in cell("sr", 8000, arm="s")]
+    d8 = [(x, y) for x, y in d8 if x != y]
+    ws8 = sum(x < y for x, y in d8)
+    say("E14", None if not ok_all([(t,) for t in (*LISTED, "sr")] + [("sr", 8000)]) else (0.97 <= m <= 1.03 and len(d) > 0 and ws / len(d) >= 0.55 and len(d8) > 0 and ws8 / len(d8) >= 0.55),
+        f"with the searches over without: listed truths, median ratio {m:.3f} ({k} replications); sr: closer with the searches in {rate(ws, len(d))} at n = 2,000 and {rate(ws8, len(d8))} at n = 8,000")
 
     # E15 the constants
     S = P.records(OD, "sens")
@@ -209,6 +212,15 @@ def main() -> None:
             and all(q[t]["G5_u2"] <= 1.05 * q[t]["cf"] for t in N32))
     say("E17", None if not ok_all([(t, 32000) for t in N32]) else ok32,
         "n = 32,000, median function error: " + "; ".join(f"{t}: D {q[t]['G5_u2']:.3f}, pli {q[t]['pli']:.3f}, fixed translog {q[t]['translog']:.3f}, spline {q[t]['cf']:.3f}" for t in N32))
+
+    # E18 the control function outside the control spline, at the sd of the survey
+    o1, b0 = cell("translog", 2000, "cfout1"), cell("translog")
+    r1 = med(o1, "G5_u2") / med(o1, "pli") if o1 else float("nan")
+    rb = med(o1, "G5_u2") / med(b0, "G5_u2") if o1 and b0 else float("nan")
+    c1 = cov(cell("translog", 2000, "cfout1", boot=True), "B5_u2", J_EL)
+    k1 = [r["arms"]["ns"]["check"].get("p", 1.0) < 0.05 for r in o1]
+    say("E18", None if not o1 or not ok_all([("translog", 2000, "cfout1"), ("translog",)]) else (0.92 <= r1 <= 1.20 and rb <= 1.3 and c1[1] > 0 and c1[0] / c1[1] >= 0.88 and np.mean(k1) <= 0.15),
+        f"cfout1: error of D over that of pli {r1:.3f}, over that of D in the base cell {rb:.3f}; I covers {rate(*c1[:2])}; the check rejects in {100 * np.mean(k1) if k1 else float('nan'):.1f}%")
 
     # the applications
     A = P.records(OD, "app")
