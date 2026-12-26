@@ -64,3 +64,6 @@ paper/tables/trial/
 
 # Phase 39: saved searches of the trial (those of the run are committed)
 experiments/phase39/trial/search_cache/
+
+# restored from mc.jsonl.gz (too large for the host)
+experiments/phase41/mc.jsonl

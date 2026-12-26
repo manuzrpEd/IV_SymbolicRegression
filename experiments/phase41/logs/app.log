@@ -1,0 +1,19 @@
+2026-12-25 03:07:01  15 units to do (0 done), 2 workers, settings {'niterations': 40, 'reps': 99, 'spline_reps': 99}
+[1/15] E95 median False 342s  346s elapsed, about 81 min left
+[2/15] E95 file False 424s  429s elapsed, about 46 min left
+[3/15] E95 mean False 257s  603s elapsed, about 40 min left
+[4/15] E95 file10 False 278s  708s elapsed, about 32 min left
+[5/15] BDP median False 225s  828s elapsed, about 28 min left
+[6/15] BDP file False 292s  999s elapsed, about 25 min left
+[7/15] BDP mean False 215s  1042s elapsed, about 20 min left
+[8/15] BDP file10 False 286s  1286s elapsed, about 19 min left
+[9/15] SHIW median False 348s  1391s elapsed, about 15 min left
+[10/15] SHIW file False 299s  1585s elapsed, about 13 min left
+[11/15] SHIW mean False 324s  1715s elapsed, about 10 min left
+[12/15] E95 median True 228s  1942s elapsed, about 8 min left
+[13/15] SHIW file10 False 362s  1946s elapsed, about 5 min left
+[14/15] BDP median True 231s  2173s elapsed, about 3 min left
+[15/15] SHIW median True 334s  2281s elapsed, about 0 min left
+2026-12-25 03:45:01  pass done: 15 written, 0 failed twice, crashed=False
+2026-12-25 03:45:13  0 units to do (15 done), 3 workers, settings {'niterations': 40, 'reps': 99, 'spline_reps': 99}
+2026-12-25 03:45:13  pass done: 0 written, 0 failed twice, crashed=False

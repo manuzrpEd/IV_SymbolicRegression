@@ -1,0 +1,3 @@
+cells 24; replications 9600 (per cell 400: with intervals 120, with searches 40 in the base cells); searches 1800; units of the application 15
+seeds of the draws, the bootstraps and the searches 30600, distinct True; work seeds (four bytes: folds and starts) 9600, repeated 0
+SPECIFIED = True; DELIVERABLE = G5_u2; INTERVAL = B5_u2
