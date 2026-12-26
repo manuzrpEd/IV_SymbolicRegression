@@ -6,7 +6,7 @@
 Reads `phase40/dev/records_37.jsonl`, `records_38.jsonl` and `pooled.jsonl` (written by `phase40_dev.py`) and, for the size
 tables, `phase40/size/records.jsonl` (written by `phase40_size.py`). Fits nothing. The loading, the medians, the paired counts
 and the coverage are those of `phase40_dev_report.py`, imported and not changed; the size tables are in `size_tables` below.
-Names of the paper: the single-formula version = F_cv; the procedure = G5_u2; listed candidates only = GL5_u2.
+Names of the paper: the single-formula rule = F_cv; the procedure = G5_u2; listed candidates only = GL5_u2.
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ TAB = Path(__file__).resolve().parents[1] / "paper" / "tables"
 ROWS = (("cf", "Control-function spline"), ("F_cv", "Single-formula version"), ("G5_u2", "Tested average (the procedure)"),
         ("GL5_u2", "\\quad listed candidates only"), ("pl", "Polynomial in logs, BIC"), ("fp", "Fractional polynomials"), ("sw", "Stepwise from a dictionary"))
 GROUP = {"A": "Listed laws", "B": "In the class, on no list", "C": "Outside the class", "N": "Near the class"}
-CI_ROWS = (("R5", "Selection repeated (single-formula version)"), ("W5_u2", "Average, tests of the sample held"), ("G5_u2", "Average, tests repeated (the procedure)"))
+CI_ROWS = (("R5", "Selection repeated (single-formula rule)"), ("W5_u2", "Average, tests of the sample held"), ("G5_u2", "Average, tests repeated (the procedure)"))
 
 
 def holds(design: str) -> list[dict]:

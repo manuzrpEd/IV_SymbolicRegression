@@ -290,7 +290,9 @@ def tab_cover(M: MC) -> str:
          "\\caption{The calibrated study: coverage and median length of 95\\% intervals for the expenditure elasticity at the median household, over the 120 replications of each cell that have intervals (99 resamples). "
          "Procedure: the bootstrap that repeats the two tests. Spline, richer: the interval of the control-function spline two sizes above the tuning of cross-validation. "
          "Working--Leser and quadratic: pairs bootstrap of the form taken as given, with the control function. Polynomial in logs: bootstrap that repeats the choice of the degree. "
-         "For the kinked truth, whose change of slope is at the median, the coverage is averaged over the first and third quartiles and the length is that at the first.}",
+         "For the kinked truth, whose change of slope is at the median, the coverage is averaged over the first and third quartiles and the length is that at the first. "
+         "Standard errors of the coverage rates, in percentage points: with 120 replications 2.0 at 95\\%, 2.7 at 90\\% and 4.5 at 40\\%; in the three last rows, 0.7 for the 1{,}080 replications in the class and "
+         "2.6 and 2.0 for the 360 of each truth off the class (binomial, for the procedure). The spline truth is the richer spline of each sample, so that it lies in the family of the richer spline.}",
          "\\label{tab:calib-cover}", "\\begin{tabular}{@{}ll" + "r" * (2 * k) + "@{}}", "\\toprule",
          "& & \\multicolumn{" + str(k) + "}{c}{Coverage} & \\multicolumn{" + str(k) + "}{c}{Median length} \\\\", f"\\cmidrule(lr){{3-{2 + k}}}\\cmidrule(lr){{{3 + k}-{2 + 2 * k}}}",
          "Sample & Truth & " + " & ".join(h for _, h in COVER_COLS) + " & " + " & ".join(h for _, h in COVER_COLS) + " \\\\", "\\midrule"]
@@ -406,7 +408,9 @@ def tab_engel2(A: list[dict]) -> str:
          "\\caption{The food share on the three samples, all households, expenditure divided by its median: the expenditure elasticity of food at the median household. Procedure: the tested average, with the number $k$ of forms averaged, "
          "the largest weight, and the interval that repeats the two tests (99 resamples). Working--Leser and quadratic in $\\log x$: least squares with the control columns of the procedure, with a pairs-bootstrap interval; "
          "fit and $J$ are the $p$-values of the lack-of-fit test against the richer basis and of the $J$ test. Spline, richer: the control-function spline two sizes above the tuning of cross-validation, with its interval; "
-         "first step: the spline with the tuning of cross-validation. Check: $p$-value of the check of the control-function condition. Lengths of the intervals in brackets below them.}",
+         "first step: the spline with the tuning of cross-validation. Check: $p$-value of the check of the control-function condition. Lengths of the intervals in brackets below them. "
+         "In the calibrated study the interval of the procedure, like those of the two textbook forms, has its level only for curves in or near the class of the candidates (Section~\\ref{sec:calib}); "
+         "the interval of the richer spline does not assume that. With 99 resamples the endpoints carry resampling noise.}",
          "\\label{tab:engel2-main}", "\\fittable{%", "\\begin{tabular}{@{}lrrlrrlrrlrlrr@{}}", "\\toprule",
          "& \\multicolumn{3}{c}{Procedure} & \\multicolumn{4}{c}{Working--Leser} & \\multicolumn{3}{c}{Quadratic in logs} & \\multicolumn{2}{c}{Spline, richer} & First \\\\",
          "\\cmidrule(lr){2-4}\\cmidrule(lr){5-8}\\cmidrule(lr){9-11}\\cmidrule(lr){12-13}",
@@ -429,7 +433,8 @@ def tab_engel2_units(A: list[dict]) -> str:
     L = ["% Written by experiments/phase41_tables.py from experiments/phase41/app.jsonl and shape.jsonl", "\\begin{table}[tbp]", "\\centering\\footnotesize",
          "\\caption{The food share on the three samples: the tested average with expenditure in four units, and with a covariate (children; expenditure divided by its median). "
          "Elasticity at the median household with the interval of the procedure; $k$ forms averaged; the Working--Leser estimate with its pairs interval, which does not depend on the units but for the resamples drawn. "
-         "Shape, which the specification did not include, at every household between the 1st and the 99th percentile of expenditure: whether the share decreases throughout, the range of the elasticity, and the share of those households at which it is negative or above one.}",
+         "Shape, which the specification did not include, at every household between the 1st and the 99th percentile of expenditure: whether the share decreases throughout, the range of the elasticity, and the share of those households at which it is negative or above one. "
+         "The intervals of the procedure are conditional on a curve in or near the class of the candidates (Section~\\ref{sec:calib}).}",
          "\\label{tab:engel2-units}", "\\fittable{%", "\\begin{tabular}{@{}llrrlrlllrr@{}}", "\\toprule",
          "& & & \\multicolumn{2}{c}{Procedure} & \\multicolumn{2}{c}{Working--Leser} & \\multicolumn{4}{c}{Shape of the average} \\\\", "\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-11}",
          "Sample & Expenditure divided by & $k$ & est. & interval & est. & interval & decreasing & elasticity & negative & above one \\\\", "\\midrule"]

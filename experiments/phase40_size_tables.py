@@ -96,7 +96,8 @@ def size_main(by, C, done) -> str:
          "of the elasticity at the median point, the four smooth forms. Panel B: Working--Leser is fitted and the law has a term in $(\\log x)^2$ that puts the best "
          "Working--Leser form at the distance shown, in standard deviations of the law; the share of 500 replications in which the form passes both tests. "
          "Panel C: the true form is fitted and the control-function condition fails; rejection rate of the check, 500 replications a cell, first-stage $R^2$ of 0.50. "
-         "The lack-of-fit test is the one against the richer basis. Specified before it was run.}",
+         "The lack-of-fit test is the one against the richer basis. Specified before it was run. Standard errors, in percentage points: for a cell of 1,000 replications, 0.7 for a rejection rate of 5\\% "
+         "or a coverage of 95\\% and 1.3 for a coverage of 80\\%; for a cell of 500, 1.0 at 5\\% and 2.2 at 50\\%.}",
          "\\label{tab:size-main}", "\\begin{tabular}{@{}llrrrrr@{}}", "\\toprule",
          "\\multicolumn{7}{@{}l}{\\emph{A. The true form is fitted}} \\\\",
          "First-stage $R^2$ & Noise & Lack of fit & $J$ & Either & Check & Coverage \\\\", "\\midrule"]
