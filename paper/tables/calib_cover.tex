@@ -1,0 +1,35 @@
+% Written by experiments/phase41_tables.py from experiments/phase41/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The calibrated study: coverage and median length of 95\% intervals for the expenditure elasticity at the median household, over the 120 replications of each cell that have intervals (99 resamples). Procedure: the bootstrap that repeats the two tests. Spline, richer: the interval of the control-function spline two sizes above the tuning of cross-validation. Working--Leser and quadratic: pairs bootstrap of the form taken as given, with the control function. Polynomial in logs: bootstrap that repeats the choice of the degree. For the kinked truth, whose change of slope is at the median, the coverage is averaged over the first and third quartiles and the length is that at the first.}
+\label{tab:calib-cover}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{5}{c}{Coverage} & \multicolumn{5}{c}{Median length} \\
+\cmidrule(lr){3-7}\cmidrule(lr){8-12}
+Sample & Truth & Procedure & \shortstack{Spline\\richer} & \shortstack{Working--\\Leser} & \shortstack{Quadr.\\in logs} & \shortstack{Polyn.\\in logs} & Procedure & \shortstack{Spline\\richer} & \shortstack{Working--\\Leser} & \shortstack{Quadr.\\in logs} & \shortstack{Polyn.\\in logs} \\
+\midrule
+UK 1995 & Working--Leser & 96\% & 96\% & 95\% & 95\% & 96\% & 0.204 & 0.392 & 0.177 & 0.212 & 0.203 \\
+ & Quadratic in logs & 92\% & 99\% & 92\% & 92\% & 94\% & 0.212 & 0.436 & 0.179 & 0.204 & 0.228 \\
+ & Library form & 99\% & 94\% & 97\% & 96\% & 98\% & 0.203 & 0.387 & 0.178 & 0.209 & 0.207 \\
+ & Spline & 39\% & 94\% & 1\% & 8\% & 33\% & 0.230 & 0.719 & 0.179 & 0.212 & 0.240 \\
+ & Kinked & 77\% & 96\% & 37\% & 80\% & 81\% & 0.236 & 0.612 & 0.155 & 0.258 & 0.281 \\
+\addlinespace
+UK 1980--82 & Working--Leser & 97\% & 96\% & 96\% & 95\% & 98\% & 0.154 & 0.305 & 0.137 & 0.150 & 0.160 \\
+ & Quadratic in logs & 93\% & 94\% & 93\% & 94\% & 95\% & 0.152 & 0.296 & 0.139 & 0.149 & 0.161 \\
+ & Library form & 99\% & 97\% & 98\% & 99\% & 99\% & 0.151 & 0.309 & 0.135 & 0.142 & 0.158 \\
+ & Spline & 40\% & 82\% & 31\% & 39\% & 24\% & 0.231 & 0.653 & 0.138 & 0.147 & 0.228 \\
+ & Kinked & 82\% & 95\% & 9\% & 79\% & 86\% & 0.189 & 0.473 & 0.120 & 0.179 & 0.226 \\
+\addlinespace
+Italy 2010 & Working--Leser & 96\% & 94\% & 95\% & 95\% & 96\% & 0.457 & 0.530 & 0.424 & 0.416 & 0.448 \\
+ & Quadratic in logs & 91\% & 97\% & 88\% & 92\% & 91\% & 0.451 & 0.706 & 0.399 & 0.408 & 0.431 \\
+ & Library form & 92\% & 96\% & 82\% & 84\% & 90\% & 0.471 & 0.656 & 0.407 & 0.423 & 0.444 \\
+ & Spline & 93\% & 94\% & 72\% & 80\% & 88\% & 0.477 & 0.722 & 0.415 & 0.427 & 0.465 \\
+ & Kinked & 91\% & 98\% & 33\% & 78\% & 85\% & 0.379 & 0.560 & 0.289 & 0.312 & 0.352 \\
+\addlinespace
+All three & In the class & 95\% & 96\% & 93\% & 94\% & 95\% &  &  &  &  &  \\
+All three & Spline & 58\% & 90\% & 35\% & 42\% & 48\% &  &  &  &  &  \\
+All three & Kinked & 83\% & 96\% & 26\% & 79\% & 84\% &  &  &  &  &  \\
+\bottomrule
+\end{tabular}}
+\end{table}

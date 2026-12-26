@@ -1,0 +1,25 @@
+% Written by experiments/phase41_tables.py from experiments/phase41/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The calibrated study, the cells with a covariate (the presence of children, partialled out and added to the instruments) and with the heteroskedasticity of the first-stage residual kept: median function errors, and coverage and median length of the interval of the procedure and of the pairs interval of the Working--Leser form for the elasticity at the median household.}
+\label{tab:calib-variants}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{6}{c}{Median function error} & \multicolumn{2}{c}{Procedure} & \multicolumn{2}{c}{Working--Leser} \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+Sample & Cell & Proc. & \shortstack{Spline\\first} & \shortstack{Spline\\richer} & \shortstack{W.--\\Leser} & Quadr. & \shortstack{Polyn.\\logs} & Cover & Length & Cover & Length \\
+\midrule
+UK 1995 & Working--Leser, covariate & 0.127 & 0.123 & 0.191 & 0.095 & 0.124 & 0.095 & 98\% & 0.197 & 98\% & 0.168 \\
+ & Quadratic, covariate & 0.123 & 0.140 & 0.194 & 0.106 & 0.123 & 0.106 & 95\% & 0.193 & 94\% & 0.166 \\
+ & Working--Leser, heteroskedastic & 0.160 & 0.150 & 0.233 & 0.127 & 0.162 & 0.128 & 98\% & 0.198 & 97\% & 0.180 \\
+\addlinespace
+UK 1980--82 & Working--Leser, covariate & 0.096 & 0.093 & 0.152 & 0.070 & 0.102 & 0.073 & 97\% & 0.146 & 95\% & 0.133 \\
+ & Quadratic, covariate & 0.104 & 0.140 & 0.165 & 0.123 & 0.101 & 0.125 & 96\% & 0.153 & 94\% & 0.133 \\
+ & Working--Leser, heteroskedastic & 0.107 & 0.102 & 0.165 & 0.080 & 0.113 & 0.080 & 98\% & 0.150 & 98\% & 0.139 \\
+\addlinespace
+Italy 2010 & Working--Leser, covariate & 0.140 & 0.145 & 0.165 & 0.121 & 0.137 & 0.130 & 93\% & 0.399 & 91\% & 0.382 \\
+ & Quadratic, covariate & 0.143 & 0.162 & 0.161 & 0.171 & 0.134 & 0.154 & 98\% & 0.425 & 95\% & 0.374 \\
+ & Working--Leser, heteroskedastic & 0.142 & 0.146 & 0.158 & 0.123 & 0.135 & 0.132 & 91\% & 0.429 & 89\% & 0.407 \\
+\bottomrule
+\end{tabular}}
+\end{table}

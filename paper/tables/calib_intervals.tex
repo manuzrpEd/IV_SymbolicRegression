@@ -1,0 +1,26 @@
+% Written by experiments/phase41_tables.py from experiments/phase41/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The calibrated study: coverage of eleven 95\% intervals for the expenditure elasticity, by truth, the three samples together (360 replications with intervals for each truth, 99 resamples). Median: the elasticity at the median household. Quartiles: the average over the first and the third quartile. WL, Q, Lib: the Working--Leser, quadratic and library truths; Spl, Kink: the two truths off the class. The last column is the median length at the median household over the nine cells in the class, relative to that of the procedure.}
+\label{tab:calib-intervals}
+\fittable{%
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Median} & \multicolumn{5}{c}{Quartiles} & \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+& WL & Q & Lib & Spl & Kink & WL & Q & Lib & Spl & Kink & Length \\
+\midrule
+Procedure: tests repeated, first-step spline if none passes & 96\% & 92\% & 97\% & 58\% & 93\% & 95\% & 92\% & 94\% & 82\% & 83\% & 1.00 \\
+\quad richer spline if none passes & 98\% & 98\% & 98\% & 90\% & 98\% & 98\% & 96\% & 97\% & 96\% & 97\% & 1.87 \\
+\quad tests of the sample held & 95\% & 92\% & 95\% & 46\% & 93\% & 95\% & 90\% & 93\% & 76\% & 78\% & 0.97 \\
+First-ranked formula, selection repeated & 95\% & 92\% & 96\% & 44\% & 92\% & 94\% & 93\% & 95\% & 76\% & 81\% & 0.98 \\
+Spline, richer & 95\% & 97\% & 96\% & 90\% & 97\% & 96\% & 95\% & 96\% & 95\% & 96\% & 1.92 \\
+Working--Leser, pairs & 95\% & 91\% & 92\% & 35\% & 93\% & 95\% & 84\% & 88\% & 56\% & 26\% & 0.88 \\
+Working--Leser, delta method & 92\% & 91\% & 93\% & 32\% & 90\% & 92\% & 84\% & 85\% & 54\% & 23\% & 0.80 \\
+Quadratic in logs, pairs & 95\% & 93\% & 93\% & 42\% & 94\% & 95\% & 94\% & 95\% & 76\% & 79\% & 0.97 \\
+Quadratic in logs, delta method & 92\% & 92\% & 93\% & 35\% & 92\% & 92\% & 92\% & 93\% & 73\% & 75\% & 0.88 \\
+Polynomial in logs, choice repeated & 97\% & 93\% & 96\% & 48\% & 95\% & 96\% & 93\% & 94\% & 82\% & 84\% & 1.02 \\
+Fractional polynomials, choice repeated & 97\% & 92\% & 94\% & 45\% & 93\% & 96\% & 94\% & 95\% & 77\% & 79\% & 1.03 \\
+\bottomrule
+\end{tabular}}
+\end{table}

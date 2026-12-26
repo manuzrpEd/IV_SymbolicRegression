@@ -1,0 +1,32 @@
+% Written by experiments/phase41_tables.py from experiments/phase41/app.jsonl and shape.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The food share on the three samples: the tested average with expenditure in four units, and with a covariate (children; expenditure divided by its median). Elasticity at the median household with the interval of the procedure; $k$ forms averaged; the Working--Leser estimate with its pairs interval, which does not depend on the units but for the resamples drawn. Shape, which the specification did not include, at every household between the 1st and the 99th percentile of expenditure: whether the share decreases throughout, the range of the elasticity, and the share of those households at which it is negative or above one.}
+\label{tab:engel2-units}
+\fittable{%
+\begin{tabular}{@{}llrrlrlllrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{Procedure} & \multicolumn{2}{c}{Working--Leser} & \multicolumn{4}{c}{Shape of the average} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-11}
+Sample & Expenditure divided by & $k$ & est. & interval & est. & interval & decreasing & elasticity & negative & above one \\
+\midrule
+UK 1995 & its median & 5 & 0.68 & [0.56, 0.79] & 0.68 & [0.60, 0.80] & yes & 0.34 to 0.89 & 0\% & 0\% \\
+ & its mean & 5 & 0.65 & [0.56, 0.75] & 0.68 & [0.61, 0.78] & no & 0.43 to 1.10 & 0\% & 2\% \\
+ & units of the file & 5 & 0.70 & [0.56, 0.74] & 0.68 & [0.59, 0.76] & yes & 0.51 to 0.78 & 0\% & 0\% \\
+ & units of the file over ten & 5 & 0.68 & [0.57, 0.76] & 0.68 & [0.60, 0.79] & no & 0.47 to 1.08 & 0\% & 1\% \\
+ & its median, covariate & 4 & 0.57 & [0.06, 0.74] & 0.61 & [0.53, 0.68] & yes & 0.30 to 0.91 & 0\% & 0\% \\
+\addlinespace
+UK 1980--82 & its median & 5 & 0.66 & [0.59, 0.77] & 0.63 & [0.57, 0.69] & yes & $-$0.04 to 0.76 & 2\% & 0\% \\
+ & its mean & 5 & 0.66 & [0.58, 0.77] & 0.63 & [0.57, 0.70] & yes & 0.06 to 0.75 & 0\% & 0\% \\
+ & units of the file & 5 & 0.64 & [0.57, 0.80] & 0.63 & [0.58, 0.69] & yes & 0.50 to 0.66 & 0\% & 0\% \\
+ & units of the file over ten & 5 & 0.65 & [0.59, 0.81] & 0.63 & [0.57, 0.71] & yes & 0.20 to 0.72 & 0\% & 0\% \\
+ & its median, covariate & 5 & 0.62 & [0.55, 0.80] & 0.62 & [0.55, 0.69] & yes & 0.45 to 0.62 & 0\% & 0\% \\
+\addlinespace
+Italy 2010 & its median & 5 & 0.11 & [$-$0.04, 0.28] & 0.20 & [0.04, 0.34] & yes & $-$0.05 to 0.57 & 22\% & 0\% \\
+ & its mean & 5 & 0.12 & [$-$0.01, 0.30] & 0.20 & [0.10, 0.37] & yes & $-$0.25 to 0.57 & 28\% & 0\% \\
+ & units of the file & 4 & 0.15 & [0.02, 0.33] & 0.20 & [0.10, 0.36] & yes & $-$0.07 to 0.48 & 18\% & 0\% \\
+ & units of the file over ten & 4 & 0.14 & [$-$0.00, 0.35] & 0.20 & [0.11, 0.38] & yes & $-$0.03 to 0.50 & 15\% & 0\% \\
+ & its median, covariate & 5 & 0.23 & [0.08, 0.38] & 0.28 & [0.17, 0.42] & yes & $-$0.02 to 0.57 & 3\% & 0\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
