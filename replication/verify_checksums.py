@@ -31,6 +31,7 @@ EXTRA = [
     "experiments/phase40/dev/pooled.jsonl",
     "experiments/phase40/dev/records_37.jsonl",
     "experiments/phase40/dev/records_38.jsonl",
+    "experiments/phase40/dev/region_se.md",
     "experiments/phase40/dev/report.md",
     "experiments/phase40/size/records.jsonl",
     "experiments/phase40/size/report.md",

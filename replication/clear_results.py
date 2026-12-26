@@ -17,8 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PATTERNS = ("*.jsonl", "*.json", "*.md", "*.png")
 # Not results: the rule that names the method was written before the results of Phase 12 and no script regenerates it.
-# Nor is the note on how to restore the compressed records of Phase 41.
-KEEP = {"experiments/phase12/DECISION.md", "experiments/phase41/README.md"}
+# Nor is the note on how to restore the compressed records of Phase 41, the calibration that the specification of Phase 42
+# was committed with (its run is not part of the chain yet), or the scoping note of Phase 43 with its numbers (its data
+# are fetched by hand).
+KEEP = {"experiments/phase12/DECISION.md", "experiments/phase41/README.md", "experiments/phase42/calibration.json",
+        "experiments/phase43/scope.md", "experiments/phase43/scope_numbers.json", "experiments/phase43/scope_smoke.jsonl"}
 # The records of the Monte Carlo of Phase 41 are committed compressed, and the chain restores the plain file from the
 # compressed one where it is there: it is removed with the rest.
 ALSO = ("experiments/phase41/mc.jsonl.gz",)

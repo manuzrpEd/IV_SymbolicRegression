@@ -711,6 +711,7 @@ rem phase39-shape and phase37-figures-se are post hoc diagnostics from records.
 %PY% -u experiments\phase40_tables.py > %LOGS%\phase40-tables.out.log 2> %LOGS%\phase40-tables.err.log
 %PY% -u experiments\phase40_size_tables.py > %LOGS%\phase40-size-tables.out.log 2> %LOGS%\phase40-size-tables.err.log
 %PY% -u experiments\phase40_region_tables.py > %LOGS%\phase40-region-tables.out.log 2> %LOGS%\phase40-region-tables.err.log
+%PY% -u experiments\phase40_region_se.py > %LOGS%\phase40-region-se.out.log 2> %LOGS%\phase40-region-se.err.log
 %PY% -u experiments\phase39_shape.py > %LOGS%\phase39-shape.out.log 2> %LOGS%\phase39-shape.err.log
 %PY% -u experiments\phase37_figures_se.py > %LOGS%\phase37-figures-se.out.log 2> %LOGS%\phase37-figures-se.err.log
 echo %date% %time% phase 40 done >> %LOGS%\run_all.out.log

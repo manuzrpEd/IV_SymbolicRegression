@@ -726,6 +726,7 @@ step phase40-size-report    experiments/phase40_size.py --part report
 step phase40-tables         experiments/phase40_tables.py
 step phase40-size-tables    experiments/phase40_size_tables.py
 step phase40-region-tables  experiments/phase40_region_tables.py
+step phase40-region-se      experiments/phase40_region_se.py
 step phase39-shape          experiments/phase39_shape.py
 step phase37-figures-se     experiments/phase37_figures_se.py
 log "phase 40 done"
