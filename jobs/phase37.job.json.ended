@@ -1,0 +1,4 @@
+{"name": "phase37: one procedure on new laws and designs (972 samples)",
+ "done": "experiments/phase37/logs/chain_done.txt",
+ "match": "phase37",
+ "cmd": "jobs/phase37_chain.cmd"}

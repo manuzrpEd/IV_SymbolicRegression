@@ -2517,6 +2517,8 @@ This is the replication: every search and every analysis, from an empty results 
    it. `--part run` ends with an error if a sample failed, and the same command then repeats only the samples without a
    record; `phase37_tables.py` refuses an incomplete run. The job is `jobs/phase37.job.json` (chain
    `jobs/phase37_chain.cmd`: the check, the run, the analysis), which continues from the records after an interruption.
+   In the repository its description is named `jobs/phase37.job.json.ended`: one sample fails in the same way at every
+   attempt, so the chain ends as failed and the logon script would start it again; rename it to run the job.
 
    One sample of the design fails in every pass: $d$ = 1, law a4, design `hfs`, seed index 2, one of whose 1,000
    observations has $x$ = 49,065, where exp(0.14 x) in the law overflows, so its outcome is infinite and the first step
