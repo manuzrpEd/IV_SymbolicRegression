@@ -1,0 +1,4 @@
+{"name": "phase42: the seven other shares of the application, then the report and the expectations",
+ "done": "experiments/phase42/logs/chain_done.txt",
+ "match": "phase42_shares",
+ "cmd": "jobs/phase42_shares_chain.cmd"}
