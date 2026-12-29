@@ -1,0 +1,30 @@
+% Written by experiments/phase42_tables.py from experiments/phase42/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study: the degree that BIC chooses, in percent of the replications of a cell, for the polynomial in the two logs with all products (total degree one to three) and for the polynomial without products, and the median number of terms that the post-lasso keeps. Without the searches. The degree of the cubic truth is three and that of the translog two. Recorded by the pre-specified program; the table is not in its specification.}
+\label{tab:multi-degree}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Polynomial with products, degree} & \multicolumn{3}{c}{Polynomial without products, degree} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Truth & $n$ & 1 & 2 & 3 & 1 & 2 & 3 & \shortstack{Post-lasso\\terms} \\
+\midrule
+Additive in logs & 2{,}000 & 100 & 0 & 0 & 100 & 0 & 0 & 4 \\
+Translog & 2{,}000 & 99 & 1 & 0 & 99 & 1 & 0 & 3 \\
+Quadratic in log expenditure & 2{,}000 & 100 & 0 & 0 & 98 & 2 & 0 & 4 \\
+Cubic in logs with products & 2{,}000 & 98 & 2 & 0 & 97 & 2 & 1 & 4 \\
+Gaussian bumps & 2{,}000 & 99 & 1 & 0 & 98 & 2 & 0 & 3 \\
+Library form & 2{,}000 & 100 & 0 & 0 & 98 & 1 & 1 & 4 \\
+Searched formula & 2{,}000 & 98 & 2 & 0 & 97 & 2 & 1 & 4 \\
+\addlinespace
+Translog & 8{,}000 & 72 & 28 & 0 & 90 & 10 & 0 & 4 \\
+Cubic in logs with products & 8{,}000 & 68 & 30 & 2 & 74 & 12 & 13 & 5 \\
+Gaussian bumps & 8{,}000 & 94 & 6 & 0 & 97 & 3 & 0 & 4 \\
+Searched formula & 8{,}000 & 64 & 34 & 2 & 47 & 20 & 33 & 5 \\
+\addlinespace
+Translog & 32{,}000 & 0 & 100 & 0 & 10 & 90 & 0 & 6 \\
+Gaussian bumps & 32{,}000 & 22 & 58 & 20 & 18 & 8 & 73 & 6 \\
+Searched formula & 32{,}000 & 0 & 8 & 92 & 0 & 0 & 98 & 7 \\
+\bottomrule
+\end{tabular}}
+\end{table}

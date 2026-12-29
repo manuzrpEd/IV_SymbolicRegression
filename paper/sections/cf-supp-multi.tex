@@ -7,13 +7,27 @@ This section belongs to the study of Section~\ref{sec:multi} of the paper and to
 
 \input{tables/multi_expect}
 
-\paragraph{Expectations.} Table~\ref{tab:multi-expect} gives the eighteen expectations for the Monte Carlo and the five for the applications, each a band written from a few trial replications, with what was found. Nine and four were met. Of the nine that were not, three are coverage rates below their bands (E8, E9 and E13), one is the sample of 8{,}000 households, where the procedure did better against the polynomial under two truths than its band and tied the spline under the translog, where a loss was predicted (E12), one is the searches, which raised the error under the listed truths by more than the band (E14), one is the rejection rate of the true translog at 8{,}000 households (E1), one is the length of the interval, slightly above its bands against the polynomial and against the spline with its tuning held (E10), one is a predicted loss under the quadratic truth that turned out a tie (E2), and one is the interval with 399 resamples, shorter than the band allowed (E16). In the applications the interval for food at home was 2.9 times as long as the polynomial's, where the band was 0.8 to 1.3 (A5).
+\paragraph{Expectations.} Table~\ref{tab:multi-expect} gives the eighteen expectations for the Monte Carlo and the five for the applications, each a band written from a few trial replications, with what was found. Nine and four were met. The bands were set from those trials by the author of the procedure, so that the count of expectations met measures how well the trials predicted the study and is not a measure of how good the procedure is; what matters is which failed. Of the nine that were not, three are coverage rates below their bands (E8, E9 and E13), one is the sample of 8{,}000 households, where the procedure did better against the polynomial under two truths than its band and tied the spline under the translog, where a loss was predicted (E12), one is the searches, which raised the error under the listed truths by more than the band (E14), one is the rejection rate of the true translog at 8{,}000 households (E1), one is the length of the interval, slightly above its bands against the polynomial and against the spline with its tuning held (E10), one is a predicted loss under the quadratic truth that turned out a tie (E2), and one is the interval with 399 resamples, shorter than the band allowed (E16). In the applications the interval for food at home was 2.9 times as long as the polynomial's, where the band was 0.8 to 1.3 (A5).
 
 \input{tables/multi_variants}
 
 \input{tables/multi_search}
 
 \input{tables/multi_sens}
+
+\paragraph{Further tables from the same records.} The tables that follow were not in the specification; they are computed from what its program recorded. Table~\ref{tab:multi-ratios} gives the ratios of median errors that the paper quotes with intervals from 2{,}000 paired resamples of the replications, the same resampled replications for the two estimators of a ratio (seed 20261229). Table~\ref{tab:multi-points} gives the coverage of five intervals away from the median household. Table~\ref{tab:multi-degree} gives the degree that BIC chooses for the polynomials: the first in 98 to 100\% of samples of 2{,}000 households under every truth, so that the polynomial with products is there the form additive in the two logs, also under the translog and the cubic, whose degrees are two and three; at 8{,}000 households the first in 64 to 94\%; and at 32{,}000 the second under the translog and the third in 92\% under the searched formula. Table~\ref{tab:multi-risk} gives means, root mean squares and 90th percentiles of the function errors, and Table~\ref{tab:multi-tests} the rejection rates of the tests inside the procedure. Two coincidences in the paper were checked against the records. The interval of the procedure and that of the post-lasso for the effect of household size under the bumps both cover in 115 of 200 replications, on different samples: both cover in 81, and one and not the other in 68. The 57.5\% of Section~\ref{sec:calib} of the paper is 207 of 360 replications of another study.
+
+\paragraph{What the records do not hold.} With the searches among the candidates the records hold the errors and the interval of the procedure on the first 40 replications of eight cells, and nothing at 32{,}000 households or in the designs with another control function. The seconds are recorded for the whole of a replication without the searches, which includes every rival and every interval, and for the three searches, and not for a rival by itself: at 2{,}000 households the medians are 12 seconds without intervals, 89 with them and 92 for the searches; at 8{,}000 households 20, 259 and 170; at 32{,}000 households 75 without intervals. No polynomial with its degree chosen by another criterion than BIC or averaged over degrees was run, and no average of the five forms without the tests. In the application, Hansen's test of the sieve was not computed.
+
+\input{tables/multi_ratios}
+
+\input{tables/multi_points}
+
+\input{tables/multi_degree}
+
+\input{tables/multi_risk}
+
+\input{tables/multi_tests}
 
 \section{The Engel samples: units, a covariate and shape}
 \label{sec:supp-engel-more}

@@ -9,6 +9,8 @@ Reads `phase42/mc.jsonl`, `sens.jsonl`, `b399.jsonl`, `app.jsonl` and `expectati
 Written after the results were known; the expectations of the specification are scored by `phase42_expect.py`, which was
 committed before the run: this script takes "met / not met" from `expectations.md` and repeats none of its decisions.
 The definitions (records without an error, coverage, the functionals) are those of `phase42.py`, imported.
+The intervals of the ratios of median errors are percentile intervals from 2,000 resamples of the replications of a cell
+(the same replications for the two estimators, seed fixed here); a ratio "ties" when its interval contains one.
 Names of the paper: the procedure = G5_u2 with the interval B5_u2; the spline of the first step = cf (tuning by
 cross-validation; its interval with the tuning chosen again in every resample = cf_rep); the richer spline = cf_u2;
 polynomial with products = pli; post-lasso = lasso; 2SLS and OLS = iv_translog and ols_translog.
@@ -85,6 +87,34 @@ def rej(rs, name, g) -> float:
     return float(np.mean(v)) if v else float("nan")
 
 
+NB, SEED = 2000, 20261229
+
+
+def ratio_ci(rs, a, b, k="error", arm_a="ns", arm_b="ns") -> tuple[float, float, float]:
+    """Ratio of the median error of a to that of b with a paired percentile interval over the replications."""
+    x = np.array([err(r, a, k, arm_a) for r in rs], float)
+    y = np.array([err(r, b, k, arm_b) for r in rs], float)
+    if not len(x) or not np.isfinite(x).any() or not np.isfinite(y).any():
+        return float("nan"), float("nan"), float("nan")
+    idx = np.random.default_rng(SEED).integers(0, len(x), (NB, len(x)))
+    d = np.nanmedian(x[idx], axis=1) / np.nanmedian(y[idx], axis=1)
+    return float(np.nanmedian(x) / np.nanmedian(y)), float(np.quantile(d, 0.025)), float(np.quantile(d, 0.975))
+
+
+def rci(t, d=2) -> str:
+    return "--" if not np.isfinite(t[0]) else f"{t[0]:.{d}f} [{t[1]:.{d}f}, {t[2]:.{d}f}]"
+
+
+def tie(t) -> str:
+    return "tie" if t[1] <= 1 <= t[2] else ("below" if t[2] < 1 else "above")
+
+
+def degree(r, name) -> int | None:
+    lab = r["arms"]["ns"]["est"].get(name, {}).get("label", "")
+    m = re.search(r"(\d+)$", lab)
+    return int(m.group(1)) if m else None
+
+
 def f3(x) -> str:
     return "--" if x is None or not np.isfinite(x) else f"{x:.3f}"
 
@@ -133,7 +163,8 @@ def write(name: str, text: str) -> None:
 
 # -------------------------------------------------------------------------------------------------------------- tables
 ACC = (("G5_u2", "Proc."), ("cf", "\\shortstack{Spline\\\\first step}"), ("cf_u2", "\\shortstack{Spline\\\\richer}"), ("pli", "\\shortstack{Polyn.\\\\products}"),
-       ("lasso", "\\shortstack{Post-\\\\lasso}"), ("translog", "\\shortstack{Translog\\\\fixed}"), ("iv_translog", "\\shortstack{2SLS\\\\translog}"),
+       ("lasso", "\\shortstack{Post-\\\\lasso}"), ("T", "\\shortstack{Textbook\\\\by BIC}"), ("addlog", "\\shortstack{Additive\\\\fixed}"), ("translog", "\\shortstack{Translog\\\\fixed}"),
+       ("fp", "\\shortstack{Fract.\\\\polyn.}"), ("sw", "\\shortstack{Step-\\\\wise}"), ("iv_translog", "\\shortstack{2SLS\\\\translog}"),
        ("ols_translog", "\\shortstack{OLS\\\\translog}"), ("npiv", "\\shortstack{Sieve\\\\2SLS}"))
 
 
@@ -142,17 +173,19 @@ def tab_accuracy() -> str:
     for t in P.TRUTHS:
         rs = cell(t)
         w, n = closer(rs, D, "pli")
-        rows.append(f"{TNAME[t]} & " + " & ".join(f3(med(rs, e)) for e, _ in ACC) + f" & {pc(w, n)} \\\\")
+        rows.append(f"{TNAME[t]} & " + " & ".join(f3(med(rs, e)) for e, _ in ACC) + f" & {rci(ratio_ci(rs, D, 'pli'))} & {pc(w, n)} \\\\")
     k = sorted({len(cell(t)) for t in P.TRUTHS})
     cap = ("The study calibrated to the Mexican survey, two regressors (per-capita expenditure, endogenous; household size, exogenous), $n = 2{,}000$: median function error, "
-           "$\\mathrm{RMS}(\\hat f - f_0)/\\mathrm{sd}(f_0)$, over " + " or ".join(map(str, k)) + " replications of each truth, without the searches. Procedure: the tested average. "
+           "$\\mathrm{RMS}(\\hat f - f_0)/\\mathrm{sd}(f_0)$, over " + " or ".join(map(str, k)) + " replications of each truth. \\emph{The procedure is run without the symbolic searches}: its candidates are the library and the templates. "
            "Spline, first step: the control-function spline with the tuning of cross-validation; richer: two sizes above. Polynomial with products: in the two logs, total degree one to three by BIC. "
-           "Post-lasso: over the products of powers of the two logs up to the fourth. These and the fixed translog use the control columns of the procedure; 2SLS and the sieve 2SLS use the instruments alone; "
-           "OLS ignores the endogeneity. Last column: the share of replications in which the procedure is closer to the truth than the polynomial with products.")
-    return table("mc.jsonl", cap, "tab:multi-accuracy", "@{}l" + "r" * (len(ACC) + 1) + "@{}", ["Truth & " + " & ".join(h for _, h in ACC) + " & \\shortstack{Closer\\\\than polyn.} \\\\"], rows)
+           "Post-lasso: over the products of powers of the two logs up to the fourth. Textbook by BIC: the choice by BIC among the eight textbook templates. Additive and translog, fixed: those forms imposed. "
+           "Fractional polynomials and stepwise: additive families. All of these use the control columns of the procedure; 2SLS and the sieve 2SLS use the instruments alone; "
+           "OLS ignores the endogeneity. Ratio: the median error of the procedure over that of the polynomial with products, with a 95\\% interval from 2{,}000 paired resamples of the replications. "
+           "Last column: the share of replications in which the procedure is closer to the truth than that polynomial. Pre-specified design and estimators; the intervals of the ratios are not.")
+    return table("mc.jsonl", cap, "tab:multi-accuracy", "@{}l" + "r" * (len(ACC) + 2) + "@{}", ["Truth & " + " & ".join(h for _, h in ACC) + " & \\shortstack{Ratio to\\\\polyn.} & \\shortstack{Closer\\\\than polyn.} \\\\"], rows)
 
 
-COV = ((I, "Procedure"), ("pli", "Polyn., products"), ("lasso", "Post-lasso"), ("translog", "Translog, fixed"), ("cf_rep", "Spline, tuning repeated"), ("cf_u2", "Spline, richer"))
+COV = ((I, "Procedure"), ("pli", "Polyn., products"), ("lasso", "Post-lasso"), ("T", "Textbook by BIC"), ("translog", "Translog, fixed"), ("cf_rep", "Spline, tuning repeated"), ("cf_u2", "Spline, richer"))
 
 
 def tab_coverage() -> str:
@@ -160,18 +193,19 @@ def tab_coverage() -> str:
     for t in P.TRUTHS:
         rs = cell(t, boot=True)
         cs = [cov(rs, c) for c, _ in COV]
-        sz = [cov(rs, c, J_SZ) for c in (I, "pli")]
+        sz = [cov(rs, c, J_SZ) for c in (I, "pli", "lasso")]
         allc += [c for (name, _), c in zip(COV, cs) if name != "cf_rep"] + sz
-        rep.append(cs[4])
+        rep.append(cs[5])
         rows.append(f"{TNAME[t]} & " + " & ".join(f"{cv(c)} & {f3(c[2])}" for c in cs) + " & " + " & ".join(cv(c) for c in sz) + " \\\\")
     cap = ("The same study, $n = 2{,}000$: coverage in percent of the nominal 95\\% intervals for the expenditure elasticity at the median household (Monte Carlo standard error in parentheses) and their median length; "
            f"{counts(allc)} replications with intervals for each truth, {counts(rep)} for the spline with its tuning chosen again by cross-validation in every resample. "
-           "Every interval is a percentile interval from the same 99 resamples of the rows, with the first stage computed again; the polynomial and the post-lasso repeat their choice in every resample. "
-           "Last two columns: coverage for the effect of household size on the share, $\\partial w/\\partial \\log x_1$, at the median household.")
-    head = ["& " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{h}}}" for _, h in COV) + " & \\multicolumn{2}{c}{Size effect} \\\\",
-            "".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(len(COV) + 1)),
-            "Truth & " + " & ".join("cov. & length" for _ in COV) + " & Proc. & Polyn. \\\\"]
-    return table("mc.jsonl", cap, "tab:multi-coverage", "@{}l" + "rr" * len(COV) + "rr@{}", head, rows)
+           "\\emph{The procedure is run without the symbolic searches.} "
+           "Every interval is a percentile interval from the same 99 resamples of the rows, with the first stage computed again; the polynomial, the post-lasso and the choice among the textbook templates repeat their choice in every resample. "
+           "Last three columns: coverage for the effect of household size on the share, $\\partial w/\\partial \\log x_2$, at the median household. Pre-specified.")
+    head = ["& " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{h}}}" for _, h in COV) + " & \\multicolumn{3}{c}{Size effect} \\\\",
+            "".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(len(COV))) + f"\\cmidrule(lr){{{2 + 2 * len(COV)}-{4 + 2 * len(COV)}}}",
+            "Truth & " + " & ".join("cov. & length" for _ in COV) + " & Proc. & Polyn. & Lasso \\\\"]
+    return table("mc.jsonl", cap, "tab:multi-coverage", "@{}l" + "rr" * len(COV) + "rrr@{}", head, rows)
 
 
 def tab_n() -> str:
@@ -190,7 +224,7 @@ def tab_n() -> str:
         rows.append("\\addlinespace")
     cap = ("The same study by sample size: median function error of the procedure, the polynomial with products, the post-lasso, the spline of the first step and the fixed translog, without the searches; "
            "the share of replications in which the procedure is closer than the polynomial; the share in which it reports an average of forms and not the spline; "
-           "coverage of its interval for the elasticity at the median household (standard error; number of intervals) with its median length. No interval was computed at $n = 32{,}000$.")
+           "coverage of its interval for the elasticity at the median household (standard error; number of intervals) with its median length. No interval was computed at $n = 32{,}000$. Pre-specified.")
     head = ["Truth & $n$ & Repl. & Proc. & \\shortstack{Polyn.\\\\products} & \\shortstack{Post-\\\\lasso} & \\shortstack{Spline\\\\first step} & \\shortstack{Translog\\\\fixed} & "
             "\\shortstack{Closer\\\\than polyn.} & \\shortstack{Average\\\\reported} & Coverage & Length \\\\"]
     return table("mc.jsonl", cap, "tab:multi-n", "@{}lrrrrrrrrrrr@{}", head, rows[:-1])
@@ -212,7 +246,7 @@ def tab_variants() -> str:
            "the BIC choice among the textbook forms and OLS translog (250 replications a cell, without the searches); coverage of the intervals of the procedure, the polynomial and OLS for the elasticity at the median household "
            "(standard error; number of intervals); the share of replications in which the check of the control-function condition rejects at 5\\%; the share in which the procedure reports an average of forms. "
            "Endogeneity $\\times 3$: the control function of the survey multiplied by three. Control function outside: a sine of the first-stage residual that the four control columns cannot represent, "
-           "with three times the standard deviation of the control function of the survey, or with that standard deviation.")
+           "with three times the standard deviation of the control function of the survey, or with that standard deviation. Pre-specified.")
     head = ["& & \\multicolumn{4}{c}{Median function error} & \\multicolumn{3}{c}{Coverage, elasticity} & & \\\\", "\\cmidrule(lr){3-6}\\cmidrule(lr){7-9}",
             "Truth & Variant & Proc. & \\shortstack{Polyn.\\\\products} & \\shortstack{Textbook\\\\by BIC} & \\shortstack{OLS\\\\translog} & Proc. & Polyn. & OLS & \\shortstack{Check\\\\rejects} & \\shortstack{Average\\\\reported} \\\\"]
     return table("mc.jsonl", cap, "tab:multi-variants", "@{}llrrrrrrrrr@{}", head, rows)
@@ -232,14 +266,211 @@ def tab_search() -> str:
         rs, ms, mn, ratio, w, k = search_row(t, n)
         if not rs:
             continue
-        rows.append(f"{TNAME[t]} & {n:,}".replace(",", "{,}") + f" & {len(rs)} & {f3(ms)} & {f3(mn)} & {f3(ratio)} & {w} of {k} & {100 * reported(rs, 's'):.0f}\\% & {100 * reported(rs):.0f}\\% \\\\")
+        cs, cn = cov(rs, I, arm="s"), cov(rs, I)
+        rows.append(f"{TNAME[t]} & {n:,}".replace(",", "{,}") + f" & {len(rs)} & {f3(ms)} & {f3(mn)} & {rci(ratio_ci(rs, D, D, arm_a='s'))} & {f3(ratio)} & {w} of {k} & {rci(ratio_ci(rs, D, 'pli', arm_a='s'))} & "
+                    f"{cs[0]} of {cs[1]} & {cn[0]} of {cn[1]} & {100 * reported(rs, 's'):.0f}\\% & {100 * reported(rs):.0f}\\% \\\\")
     v = [err(r, D, arm="s") / err(r, D) for t in LISTED for r in cell(t, arm="s")]
     cap = ("The same study: the procedure with the three symbolic-regression searches among its candidates against the procedure without them, on the same replications (the first 40 of a cell; the searches are deterministic given their seeds). "
-           "Median function error with and without; the median over the replications of the ratio of the two errors; the number of replications in which the procedure with the searches is closer to the truth, among those in which the two differ; "
-           f"the share in which an average of forms is reported. Pooled over the four truths that are textbook or library forms, the median ratio is {np.median(v):.3f} ({len(v)} replications).")
-    head = ["& & & \\multicolumn{2}{c}{Median function error} & & & \\multicolumn{2}{c}{Average reported} \\\\", "\\cmidrule(lr){4-5}\\cmidrule(lr){8-9}",
-            "Truth & $n$ & Repl. & with & without & \\shortstack{Median\\\\ratio} & \\shortstack{Closer\\\\with} & with & without \\\\"]
-    return table("mc.jsonl", cap, "tab:multi-search", "@{}lrrrrrrrr@{}", head, rows, fit=False)
+           "Median function error with and without; the ratio of the two medians with a 95\\% interval from 2{,}000 paired resamples of the replications; the median over the replications of the ratio of the two errors; "
+           "the number of replications in which the procedure with the searches is closer to the truth, among those in which the two differ; the ratio of the median error with the searches to that of the polynomial with products on the same replications, with its interval; "
+           "the number of replications in which the interval of the procedure covers the elasticity at the median household, with the searches among the candidates and without (the resamples do not repeat the searches); "
+           f"the share in which an average of forms is reported. Pooled over the four truths that are textbook or library forms, the median ratio is {np.median(v):.3f} ({len(v)} replications). "
+           "Pre-specified design; the intervals of the ratios are not.")
+    head = ["& & & \\multicolumn{2}{c}{Median function error} & & & & & \\multicolumn{2}{c}{Interval covers} & \\multicolumn{2}{c}{Average reported} \\\\", "\\cmidrule(lr){4-5}\\cmidrule(lr){10-11}\\cmidrule(lr){12-13}",
+            "Truth & $n$ & Repl. & with & without & \\shortstack{Ratio of\\\\medians} & \\shortstack{Median\\\\ratio} & \\shortstack{Closer\\\\with} & \\shortstack{With, over\\\\polynomial} & with & without & with & without \\\\"]
+    return table("mc.jsonl", cap, "tab:multi-search", "@{}lrrrrrrrrrrrr@{}", head, rows)
+
+
+BASE = [(t, 2000) for t in P.TRUTHS] + [(t, 8000) for t in ("translog", "pli3", "rbf", "sr")] + [(t, 32000) for t in ("translog", "rbf", "sr")]
+POINTS = ((3, "lower quartile"), (J_EL, "median"), (5, "upper quartile"), (J_MEL, "mean, interior"))
+PCI = ((I, "Proc."), ("pli", "Polyn."), ("lasso", "Lasso"), ("T", "Textb."), ("cf_u2", "Richer"))
+
+
+def nfmt(n) -> str:
+    return f"{n:,}".replace(",", "{,}")
+
+
+def tab_points() -> str:
+    """Coverage away from the median household: the elasticity at the quartiles of expenditure and its mean over the interior households."""
+    rows = []
+    groups = [(TNAME[t], [t]) for t in P.TRUTHS] + [("Listed truths, pooled", list(LISTED)), ("Truths on no list, pooled", ["pli3", "rbf", "sr"])]
+    for i, (lab, ts) in enumerate(groups):
+        rs = [r for t in ts for r in cell(t, boot=True)]
+        if i == len(P.TRUTHS):
+            rows.append("\\addlinespace")
+        rows.append(f"{lab} & " + " & ".join(f"{100 * c[0] / c[1]:.1f}" for j, _ in POINTS for c in [cov(rs, ci, j) for ci, _ in PCI]) + " \\\\")
+    cap = ("The same study, $n = 2{,}000$, without the searches: coverage in percent of the nominal 95\\% intervals for the expenditure elasticity at the lower quartile, the median and the upper quartile of expenditure per head "
+           "(household size at its median) and for the mean elasticity over 50 interior households; 200 replications of each truth, so that the standard error of an entry is 1.5 points at 95\\% and 3.5 at 50\\%. "
+           "Intervals of the procedure, the polynomial with products, the post-lasso, the choice by BIC among the textbook templates and the richer spline. The functionals were recorded by the pre-specified program; "
+           "the specification stated its expectations for the median household only.")
+    head = ["& " + " & ".join(f"\\multicolumn{{{len(PCI)}}}{{c}}{{Elasticity, {h}}}" for _, h in POINTS) + " \\\\",
+            "".join(f"\\cmidrule(lr){{{2 + len(PCI) * i}-{1 + len(PCI) * (i + 1)}}}" for i in range(len(POINTS))),
+            "Truth & " + " & ".join(h for _ in POINTS for _, h in PCI) + " \\\\"]
+    return table("mc.jsonl", cap, "tab:multi-points", "@{}l" + "r" * (len(PCI) * len(POINTS)) + "@{}", head, rows)
+
+
+def tab_degree() -> str:
+    rows, last = [], None
+    for t, n in BASE:
+        rs = cell(t, n)
+        if last is not None and last != n:
+            rows.append("\\addlinespace")
+        last = n
+        sh = lambda name, k: 100 * np.mean([degree(r, name) == k for r in rs])  # noqa: E731
+        terms = float(np.median([degree(r, "lasso") or 0 for r in rs]))
+        rows.append(f"{TNAME[t]} & {nfmt(n)} & " + " & ".join(f"{sh('pli', k):.0f}" for k in (1, 2, 3)) + " & " + " & ".join(f"{sh('pl', k):.0f}" for k in (1, 2, 3)) + f" & {terms:.0f} \\\\")
+    cap = ("The same study: the degree that BIC chooses, in percent of the replications of a cell, for the polynomial in the two logs with all products (total degree one to three) and for the polynomial without products, "
+           "and the median number of terms that the post-lasso keeps. Without the searches. The degree of the cubic truth is three and that of the translog two. Recorded by the pre-specified program; the table is not in its specification.")
+    head = ["& & \\multicolumn{3}{c}{Polynomial with products, degree} & \\multicolumn{3}{c}{Polynomial without products, degree} & \\\\", "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}",
+            "Truth & $n$ & 1 & 2 & 3 & 1 & 2 & 3 & \\shortstack{Post-lasso\\\\terms} \\\\"]
+    return table("mc.jsonl", cap, "tab:multi-degree", "@{}lrrrrrrrr@{}", head, rows)
+
+
+RISK = ((D, "Proc."), ("pli", "Polyn."), ("lasso", "Lasso"), ("cf", "Spline"))
+
+
+def risk(rs, name) -> tuple[float, float, float]:
+    v = np.array([err(r, name) for r in rs], float)
+    v = v[np.isfinite(v)]
+    return float(v.mean()), float(np.sqrt((v ** 2).mean())), float(np.quantile(v, 0.9))
+
+
+def tab_risk() -> str:
+    rows, last = [], None
+    for t, n in BASE:
+        rs = cell(t, n)
+        if last is not None and last != n:
+            rows.append("\\addlinespace")
+        last = n
+        q = [risk(rs, e) for e, _ in RISK]
+        rows.append(f"{TNAME[t]} & {nfmt(n)} & " + " & ".join(f3(x[k]) for k in range(3) for x in q) + " \\\\")
+    cap = ("The same study: the mean, the root mean square and the 90th percentile over the replications of the function error, for the procedure (without the searches), the polynomial with products, the post-lasso "
+           "and the spline of the first step. The medians are in Tables~\\ref{tab:multi-accuracy} and~\\ref{tab:multi-n} of the paper. Not in the specification.")
+    head = ["& & " + " & ".join(f"\\multicolumn{{{len(RISK)}}}{{c}}{{{h}}}" for h in ("Mean", "Root mean square", "90th percentile")) + " \\\\",
+            "".join(f"\\cmidrule(lr){{{3 + len(RISK) * i}-{2 + len(RISK) * (i + 1)}}}" for i in range(3)),
+            "Truth & $n$ & " + " & ".join(h for _ in range(3) for _, h in RISK) + " \\\\"]
+    return table("mc.jsonl", cap, "tab:multi-risk", "@{}lr" + "r" * (3 * len(RISK)) + "@{}", head, rows)
+
+
+def tab_ratios() -> str:
+    rows, last = [], None
+    for t, n in BASE:
+        rs = cell(t, n)
+        if last is not None and last != n:
+            rows.append("\\addlinespace")
+        last = n
+        rows.append(f"{TNAME[t]} & {nfmt(n)} & {len(rs)} & " + " & ".join(rci(ratio_ci(rs, D, b)) for b in ("pli", "cf", "lasso", "T", "translog")) + " \\\\")
+    cap = ("The same study: the median function error of the procedure (without the searches) over that of the polynomial with products, the spline of the first step, the post-lasso, the choice by BIC among the textbook templates "
+           "and the fixed translog, with 95\\% percentile intervals from 2{,}000 resamples of the replications of a cell, the same replications for the two estimators. A ratio whose interval contains one is called a tie in the paper. "
+           "Not in the specification.")
+    head = ["Truth & $n$ & Repl. & Polynomial, products & Spline, first step & Post-lasso & Textbook by BIC & Translog, fixed \\\\"]
+    return table("mc.jsonl", cap, "tab:multi-ratios", "@{}lrrrrrrr@{}", head, rows)
+
+
+TRUE_FORM = {"addlog": "addlog", "translog": "translog"}
+
+
+def rate(v) -> str:
+    v = list(v)
+    return "--" if not v else f"{100 * np.mean(v):.1f}"
+
+
+def tab_tests() -> str:
+    rows, last = [], None
+    for t, n in BASE:
+        rs = cell(t, n)
+        if last is not None and last != n:
+            rows.append("\\addlinespace")
+        last = n
+        f = TRUE_FORM.get(t)
+        tf = [r["arms"]["ns"]["est"][f]["t"] for r in rs] if f else []
+        fs = [r["arms"]["ns"]["est"]["F_sel"]["t"] for r in rs]
+        rows.append(f"{TNAME[t]} & {nfmt(n)} & {len(rs)} & {rate(x['u2'][2] < 0.05 for x in tf)} & {rate(x['J'][2] < 0.05 for x in tf)} & {rate(x['u2'][2] < 0.05 or x['J'][2] < 0.05 for x in tf)} & "
+                    f"{rate(x['u2'][2] < 0.05 for x in fs)} & {rate(x['J'][2] < 0.05 for x in fs)} & {100 * (1 - reported(rs)):.1f} & {100 * check_rate(rs):.1f} \\\\")
+    cap = ("The same study, the tests inside the procedure (without the searches), in percent of the replications of a cell at the 5\\% level. True form: the rejection of the true textbook form fitted directly, by the lack-of-fit test "
+           "against the richer basis, by the $J$ test, and by either, where the truth is the additive form or the translog. First-ranked: the rejection of the formula with the smallest BIC. No form passes: the samples in which all five forms "
+           "are rejected and the spline is reported. Check: the rejection of the control-function condition, which holds in these cells. The number of instrument functions is 19, 26 and 36 at the three sample sizes. "
+           "The standard error of a rate of 5\\% is 1.4 points with 250 replications, 2.0 with 120 and 2.8 with 60. Recorded by the pre-specified program; the table is not in its specification.")
+    head = ["& & & \\multicolumn{3}{c}{True form rejected} & \\multicolumn{2}{c}{First-ranked rejected} & & \\\\", "\\cmidrule(lr){4-6}\\cmidrule(lr){7-8}",
+            "Truth & $n$ & Repl. & lack of fit & $J$ & either & lack of fit & $J$ & \\shortstack{No form\\\\passes} & \\shortstack{Check\\\\rejects} \\\\"]
+    return table("mc.jsonl", cap, "tab:multi-tests", "@{}lrrrrrrrrr@{}", head, rows)
+
+
+def figure() -> None:
+    """Ratios of median errors by sample size with their paired intervals (paper/figures/multi_ratio_n.pdf)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#e5e5e5", "grid.linewidth": 0.6,
+                         "axes.axisbelow": True, "legend.frameon": False, "pdf.fonttype": 42})
+    style = {"translog": ("#257de0", "o"), "pli3": ("#f47230", "s"), "rbf": ("#00b894", "^"), "sr": ("#6a4ce2", "D")}
+    ns = (2000, 8000, 32000)
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 2.7), sharey=True)
+    for ax, (b, title) in zip(axes, (("pli", "Procedure over the polynomial with products"), ("cf", "Procedure over the spline of the first step"))):
+        ax.axhline(1.0, color="#7a7a7a", lw=1.0, ls="--", zorder=1)
+        for k, t in enumerate(("translog", "pli3", "rbf", "sr")):
+            xs, ys, lo, hi = [], [], [], []
+            for i, n in enumerate(ns):
+                rs = cell(t, n)
+                if not rs:
+                    continue
+                r = ratio_ci(rs, D, b)
+                xs.append(i + (k - 1.5) * 0.07), ys.append(r[0]), lo.append(r[0] - r[1]), hi.append(r[2] - r[0])
+            c, m = style[t]
+            ax.errorbar(xs, ys, yerr=[lo, hi], color=c, marker=m, ms=4, lw=1.1, capsize=2, label=TNAME[t], zorder=3)
+        ax.set_xticks(range(len(ns)))
+        ax.set_xticklabels([f"{n:,}" for n in ns])
+        ax.set_xlabel("households")
+        ax.set_title(title, fontsize=8)
+        ax.set_yscale("log")
+        ax.set_yticks([0.5, 0.6, 0.8, 1.0, 1.25, 1.5])
+        ax.set_yticklabels(["0.5", "0.6", "0.8", "1", "1.25", "1.5"])
+        ax.minorticks_off()
+    axes[0].set_ylabel("ratio of median function errors")
+    axes[1].legend(title="Truth", fontsize=7, title_fontsize=7, loc="upper left", bbox_to_anchor=(1.0, 1.0))
+    out = TAB.parent / "figures" / "multi_ratio_n.pdf"
+    fig.savefig(out, bbox_inches="tight")
+    fig.savefig(OD / "multi_ratio_n.png", bbox_inches="tight", dpi=110)
+    plt.close(fig)
+    print("wrote", out)
+
+
+def figure_cover() -> None:
+    """Coverage of four 95% intervals for the elasticity at the median household by truth, n = 2,000 (paper/figures/multi_cover.pdf)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#e5e5e5", "grid.linewidth": 0.6,
+                         "axes.axisbelow": True, "legend.frameon": False, "pdf.fonttype": 42})
+    arms = (("B5_u2", "Procedure", "#257de0", "o"), ("pli", "Polynomial with products", "#f47230", "s"), ("lasso", "Post-lasso", "#00b894", "^"), ("T", "Textbook form by BIC", "#6a4ce2", "D"))
+    truths = ("addlog", "translog", "quaids", "lib", "pli3", "rbf", "sr")
+    short = {"addlog": "Additive", "translog": "Translog", "quaids": "Quadratic", "lib": "Library", "pli3": "Cubic", "rbf": "Bumps", "sr": "Searched"}
+    fig, ax = plt.subplots(figsize=(6.2, 2.5))
+    ax.axhline(95.0, color="#7a7a7a", lw=1.0, ls="--", zorder=1)
+    ax.axvline(3.5, color="#b0b0b0", lw=0.8, zorder=1)
+    for k, (ci, name, c, m) in enumerate(arms):
+        xs, ys, es = [], [], []
+        for i, t in enumerate(truths):
+            h, n, _ = cov(cell(t, 2000), ci)
+            p = h / n
+            xs.append(i + (k - 1.5) * 0.15), ys.append(100 * p), es.append(196 * (p * (1 - p) / n) ** 0.5)
+        ax.errorbar(xs, ys, yerr=es, color=c, marker=m, ms=4, lw=0, elinewidth=1.0, capsize=2, label=name, zorder=3)
+    ax.set_xticks(range(len(truths)))
+    ax.set_xticklabels([short[t] for t in truths])
+    ax.set_ylabel("coverage of the 95% interval, %")
+    ax.set_ylim(25, 101)
+    ax.text(1.5, 27, "listed forms", ha="center", fontsize=7, color="#555555")
+    ax.text(5.0, 27, "on no list", ha="center", fontsize=7, color="#555555")
+    ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.0, 1.0))
+    out = TAB.parent / "figures" / "multi_cover.pdf"
+    fig.savefig(out, bbox_inches="tight")
+    fig.savefig(OD / "multi_cover.png", bbox_inches="tight", dpi=110)
+    plt.close(fig)
+    print("wrote", out)
 
 
 SENS_ROWS = (("The procedure (5 forms, level 5\\%, richer basis two sizes above)", "G5_u2"), ("3 forms tested", "G3_u2"), ("10 forms tested", "G10_u2"), ("Level 1\\%", "G5_u2@0.01"),
@@ -269,12 +500,12 @@ def b399():
 def tab_sens() -> str:
     rows = [f"{lab} & {f3(a)} & {f3(b)} & {100 * c:.0f}\\% & {n} \\\\" for lab, a, b, c, n in sens_lines()]
     cap = ("The same study, sensitivity to the constants of the procedure (truth: the searched formula; $n = 2{,}000$; without the searches; no intervals): median function error, "
-           "median error of the elasticity over the interior households, and the share of replications in which an average of forms is reported. The first eight rows are computed on the same 100 samples.")
-    a = table("mc.jsonl and sens.jsonl", cap, "tab:multi-sens", "@{}lrrrr@{}", ["Variant & \\shortstack{Function\\\\error} & \\shortstack{Elasticity\\\\error} & \\shortstack{Average\\\\reported} & Repl. \\\\"], rows, fit=False)
+           "median error of the elasticity over the interior households, and the share of replications in which an average of forms is reported. The first eight rows are computed on the same 100 samples. Pre-specified.")
+    a = table("mc.jsonl and sens.jsonl", cap, "tab:multi-sens", "@{}lrrrr@{}", ["Setting & \\shortstack{Function\\\\error} & \\shortstack{Elasticity\\\\error} & \\shortstack{Average\\\\reported} & Repl. \\\\"], rows, fit=False)
     q = b399()
     rows = [f"{lab} & {cv(q[lab][J_EL], True)} & {f3(q[lab][J_EL][2])} & {cv(q[lab][J_SZ], True)} & {f3(q[lab][J_SZ][2])} \\\\" for lab in ("99", "399")]
     cap = ("The same study: the interval of the procedure with 99 and with 399 resamples on the same samples (truth: translog; $n = 2{,}000$). Coverage in percent (standard error; number of intervals) and median length, "
-           "for the elasticity and for the size effect at the median household.")
+           "for the elasticity and for the size effect at the median household. Pre-specified.")
     b = table("mc.jsonl and b399.jsonl", cap, "tab:multi-b399", "@{}lrrrr@{}", ["& \\multicolumn{2}{c}{Elasticity} & \\multicolumn{2}{c}{Size effect} \\\\", "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
                                                                                  "Resamples & coverage & length & coverage & length \\\\"], rows, fit=False)
     return a + "\n" + b
@@ -299,7 +530,7 @@ def tab_app() -> str:
     cap = (f"The Mexican survey ({n:,} households in {cl:,} sampling units)".replace(",", "{,}") + ": the expenditure elasticity of eight budget shares at the median household, with the searches among the candidates. "
            "Average: whether the procedure reports an average of forms that pass the two tests ($k$ forms) or, when none passes, the spline of the first step. Intervals: 95\\%, from resamples of whole sampling units "
            "(999 for food at home, 399 for the other shares); that of the spline chooses its tuning again in every resample; 2SLS and OLS: delta method, clustered. "
-           "Check: the $p$-value of the check of the control-function condition.")
+           "Check: the $p$-value of the check of the control-function condition, which cannot tell a failure of the condition from a basis too small for the function. Pre-specified.")
     head = ["& & & \\multicolumn{2}{c}{Procedure} & \\multicolumn{2}{c}{Spline, first step} & \\multicolumn{2}{c}{Polyn., products} & \\multicolumn{2}{c}{Translog, control f.} & \\multicolumn{2}{c}{2SLS translog} & \\multicolumn{2}{c}{OLS translog} & \\\\",
             "".join(f"\\cmidrule(lr){{{4 + 2 * i}-{5 + 2 * i}}}" for i in range(6)),
             "Share & Average & $k$ & " + " & ".join("est. & interval" for _ in range(6)) + " & Check \\\\"]
@@ -323,8 +554,8 @@ def tab_app_engel() -> str:
         rows.append(f"{SNAME[s]} & {r['n']:,}".replace(",", "{,}") + f" & {e[D].get('k', 0)} & {v(D)} & {iv(ci.get(I), j)} & {iv(c41, j)} & {100 * ci[I]['fell']:.0f}\\% & {v('cf_u2')} & {iv(ci.get('cf_u2'), j)} & "
                     f"{v('pli')} & {iv(ci.get('pli'), j)} & {v('cf')} & {iv(ci.get('cf_rep'), j)} \\\\")
     cap = ("The food share on the three Engel samples with 999 resamples: the expenditure elasticity at the median household. Procedure: the tested average ($k$ forms) with its interval from 999 resamples and, beside it, "
-           "the interval from 99 resamples of Section~\\ref{sec:cf-engel}; fell: the share of the 999 resamples in which no form passed and the spline of the resample was used. "
-           "Richer spline, polynomial in logs by BIC (its choice repeated in every resample) and the spline of the first step with its tuning chosen again in every resample: from the same 999 resamples.")
+           "the interval from 99 resamples (supplement, Table~\\ref{tab:engel2-main}); fell: the share of the 999 resamples in which no form passed and the spline of the resample was used. "
+           "Richer spline, polynomial in logs by BIC (its choice repeated in every resample) and the spline of the first step with its tuning chosen again in every resample: from the same 999 resamples. Pre-specified.")
     head = ["& & & \\multicolumn{4}{c}{Procedure} & \\multicolumn{2}{c}{Spline, richer} & \\multicolumn{2}{c}{Polynomial in logs} & \\multicolumn{2}{c}{Spline, first step} \\\\",
             "\\cmidrule(lr){4-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-11}\\cmidrule(lr){12-13}",
             "Sample & $n$ & $k$ & est. & interval, 999 & interval, 99 & fell & est. & interval & est. & interval & est. & interval \\\\"]
@@ -387,7 +618,7 @@ def results() -> dict:
     fell = [float(np.median([r["arms"]["ns"]["ci"][I]["fell"] for r in cell(t, boot=True)])) for t in LISTED]
     hb = [cov(cell(t, boot=True), I)[:2] for t in LISTED]
     hw = [cov(cell(t, boot=True), "W5_u2")[:2] for t in LISTED]
-    o["E11"] = f"{100 * min(fell):.0f}--{100 * max(fell):.0f}\\%; {100 * sum(h for h, _ in hb) / sum(n for _, n in hb):.1f}\\% against {100 * sum(h for h, _ in hw) / sum(n for _, n in hw):.1f}\\%"
+    o["E11"] = f"{100 * min(fell):.0f}--{100 * max(fell):.0f}\\% under the listed truths; {100 * sum(h for h, _ in hb) / sum(n for _, n in hb):.1f}\\% against {100 * sum(h for h, _ in hw) / sum(n for _, n in hw):.1f}\\%"
     r8 = {t: med(cell(t, 8000), D) / med(cell(t, 8000), "pli") for t in ("translog", "pli3", "rbf", "sr")}
     c8 = {t: med(cell(t, 8000), D) / med(cell(t, 8000), "cf") for t in ("translog", "pli3")}
     o["E12"] = f"ratio to polynomial {r8['sr']:.2f}; {r8['translog']:.2f}, {r8['pli3']:.2f}, {r8['rbf']:.2f}; to spline {c8['translog']:.2f}, {c8['pli3']:.2f}"
@@ -542,6 +773,79 @@ def facts() -> str:
     v = [err(r, D, arm="s") / err(r, D) for t in LISTED for r in cell(t, arm="s")]
     P_(f"- listed truths pooled: median ratio {np.median(v):.3f} ({len(v)} replications)")
     P_("")
+    P_("## Ratios of median function errors with paired 95% intervals (2,000 resamples of the replications); arm ns")
+    P_("")
+    for t, n in BASE:
+        rs = cell(t, n)
+        P_(f"- {t}, n = {n}: " + "; ".join(f"D/{b} {rci(ratio_ci(rs, D, b), 3)} ({tie(ratio_ci(rs, D, b))})" for b in ("pli", "pl", "cf", "cf_u2", "lasso", "T", "addlog", "translog", "fp", "sw", "iv_translog", "npiv"))
+           + f"; elasticity error D/pli {rci(ratio_ci(rs, D, 'pli', 'elast_rms'), 3)}; ols_translog/D {rci(ratio_ci(rs, 'ols_translog', D), 2)}")
+    for t, v in VCELLS:
+        if v != "base":
+            rs = cell(t, 2000, v)
+            P_(f"- {t}, {VPLAIN[v]}: " + "; ".join(f"D/{b} {rci(ratio_ci(rs, D, b), 3)}" for b in ("pli", "cf", "T", "translog", "lasso", "ols_translog", "iv_translog")))
+    P_("")
+    P_("## The searches: ratios with paired intervals, the procedure with the searches against the rivals, coverage with the searches")
+    P_("")
+    for t, n in [(t, 2000) for t in P.TRUTHS] + [("sr", 8000)]:
+        rs = cell(t, n, arm="s")
+        cs, cn = cov(rs, I, arm="s"), cov(rs, I)
+        P_(f"- {t}, n = {n} ({len(rs)} replications): ratio of medians with/without {rci(ratio_ci(rs, D, D, arm_a='s'), 3)} ({tie(ratio_ci(rs, D, D, arm_a='s'))}); with the searches over pli {rci(ratio_ci(rs, D, 'pli', arm_a='s'), 3)}, "
+           f"over cf {rci(ratio_ci(rs, D, 'cf', arm_a='s'), 3)}, over lasso {rci(ratio_ci(rs, D, 'lasso', arm_a='s'), 3)}; without, on the same replications, over pli {rci(ratio_ci(rs, D, 'pli'), 3)}; "
+           f"I covers with the searches {cs[0]} of {cs[1]} (length {cs[2]:.3f}), without {cn[0]} of {cn[1]} (length {cn[2]:.3f}); size effect with {cov(rs, I, J_SZ, 's')[0]} of {cov(rs, I, J_SZ, 's')[1]}, without {cov(rs, I, J_SZ)[0]} of {cov(rs, I, J_SZ)[1]}")
+    for name, ts in (("listed truths", LISTED), ("truths on no list", ("pli3", "rbf", "sr")), ("all seven", P.TRUTHS)):
+        rs = [r for t in ts for r in cell(t, arm="s")]
+        cs, cn = cov(rs, I, arm="s"), cov(rs, I)
+        P_(f"- pooled, {name}, n = 2,000: I covers with the searches {cv(cs, True)}, without on the same replications {cv(cn, True)}")
+    P_("")
+    P_("## Coverage away from the median household (n = 2,000, base, arm ns): elasticity at the lower quartile (3), the median (4), the upper quartile (5) of expenditure, at the two other household sizes (6, 7), mean over interior households (11)")
+    P_("")
+    CIS = (I, "W5_u2", "pli", "pl", "lasso", "T", "addlog", "translog", "cf_rep", "cf_u2", "cf_big", "iv_translog")
+    groups = [(t, [t]) for t in P.TRUTHS] + [("listed pooled", list(LISTED)), ("no list pooled", ["pli3", "rbf", "sr"])]
+    for lab, ts in groups:
+        rs = [r for t in ts for r in cell(t, boot=True)]
+        for j in (3, 4, 5, 6, 7, 11):
+            P_(f"- {lab}, functional {j}: " + "; ".join(f"{c} {cv(cov(rs, c, j), True)} {cov(rs, c, j)[2]:.3f}" for c in CIS))
+        P_(f"- {lab}, size effect (8): " + "; ".join(f"{c} {cv(cov(rs, c, J_SZ), True)}" for c in CIS) + "; mean size effect (12): " + "; ".join(f"{c} {cv(cov(rs, c, 12), True)}" for c in (I, "pli", "lasso", "T", "cf_u2")))
+    for n in (8000,):
+        for t in ("translog", "pli3", "rbf", "sr"):
+            rs = cell(t, n, boot=True)
+            for j in (3, 4, 5, 11):
+                P_(f"- {t}, n = {n}, functional {j}: " + "; ".join(f"{c} {cv(cov(rs, c, j), True)}" for c in (I, "pli", "lasso", "T", "cf_u2")))
+    P_("")
+    P_("## The degree chosen by BIC (share of replications with degree 1 / 2 / 3) and the terms of the post-lasso (median)")
+    P_("")
+    for t, n in BASE:
+        rs = cell(t, n)
+        sh = lambda name: " / ".join(f"{100 * np.mean([degree(r, name) == k for r in rs]):.0f}%" for k in (1, 2, 3))  # noqa: E731
+        P_(f"- {t}, n = {n}: pli {sh('pli')}; pl {sh('pl')}; lasso terms {np.median([degree(r, 'lasso') or 0 for r in rs]):.0f}")
+    P_("")
+    P_("## The tests inside the procedure (arm ns, 5%)")
+    P_("")
+    for t, n in BASE:
+        rs = cell(t, n)
+        f = TRUE_FORM.get(t)
+        tf = [r["arms"]["ns"]["est"][f]["t"] for r in rs] if f else []
+        fs = [r["arms"]["ns"]["est"]["F_sel"]["t"] for r in rs]
+        P_(f"- {t}, n = {n} ({len(rs)} replications): true form rejected: lack of fit {rate(x['u2'][2] < 0.05 for x in tf)}%, J {rate(x['J'][2] < 0.05 for x in tf)}%, either {rate(x['u2'][2] < 0.05 or x['J'][2] < 0.05 for x in tf)}%; "
+           f"first-ranked rejected: lack of fit {rate(x['u2'][2] < 0.05 for x in fs)}%, J {rate(x['J'][2] < 0.05 for x in fs)}%; no form passes {100 * (1 - reported(rs)):.1f}%; check rejects {100 * check_rate(rs):.1f}%; "
+           f"forms averaged (median) {np.median([r['arms']['ns']['est'][D].get('k', 0) for r in rs]):.0f}")
+    P_("")
+    P_("## Mean, root mean square and 90th percentile of the function error (arm ns)")
+    P_("")
+    for t, n in BASE:
+        rs = cell(t, n)
+        P_(f"- {t}, n = {n}: " + "; ".join(f"{e} {risk(rs, e)[0]:.3f} / {risk(rs, e)[1]:.3f} / {risk(rs, e)[2]:.3f}" for e in (D, "pli", "lasso", "cf", "T", "translog")))
+    P_("")
+    P_("## Seconds per replication (median); the arm without the searches includes every rival and every interval")
+    P_("")
+    for n in (2000, 8000, 32000):
+        rs = [r for r in R if r["n"] == n and r["variant"] == "base"]
+        ns_b = [r["secs"]["ns"] for r in rs if "ci" in r["arms"]["ns"] and isinstance(r["secs"], dict)]
+        ns_n = [r["secs"]["ns"] for r in rs if "ci" not in r["arms"]["ns"] and isinstance(r["secs"], dict)]
+        se = [sum(r["secs"]["searches"]) for r in rs if isinstance(r["secs"], dict) and r["secs"].get("searches")]
+        P_(f"- n = {n}: without the searches, with intervals {np.median(ns_b) if ns_b else float('nan'):.0f} s ({len(ns_b)}), without intervals {np.median(ns_n) if ns_n else float('nan'):.0f} s ({len(ns_n)}); "
+           f"the three searches {np.median(se) if se else float('nan'):.0f} s ({len(se)})")
+    P_("")
     P_("## Sensitivity and the number of resamples")
     P_("")
     for lab, a, b, c, n in sens_lines():
@@ -583,7 +887,10 @@ def facts() -> str:
 if __name__ == "__main__":
     if "--facts" not in sys.argv[1:]:
         for name, f in (("multi_accuracy.tex", tab_accuracy), ("multi_coverage.tex", tab_coverage), ("multi_n.tex", tab_n), ("multi_variants.tex", tab_variants), ("multi_search.tex", tab_search),
-                        ("multi_sens.tex", tab_sens), ("multi_app.tex", tab_app), ("multi_app_engel.tex", tab_app_engel), ("multi_expect.tex", tab_expect)):
+                        ("multi_sens.tex", tab_sens), ("multi_app.tex", tab_app), ("multi_app_engel.tex", tab_app_engel), ("multi_expect.tex", tab_expect),
+                        ("multi_points.tex", tab_points), ("multi_degree.tex", tab_degree), ("multi_risk.tex", tab_risk), ("multi_ratios.tex", tab_ratios), ("multi_tests.tex", tab_tests)):
             write(name, f())
+        figure()
+        figure_cover()
     (OD / "facts.md").write_text(facts(), encoding="utf-8", newline="\n")
     print("wrote", OD / "facts.md")

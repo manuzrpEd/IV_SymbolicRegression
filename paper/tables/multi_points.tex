@@ -1,0 +1,24 @@
+% Written by experiments/phase42_tables.py from experiments/phase42/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study, $n = 2{,}000$, without the searches: coverage in percent of the nominal 95\% intervals for the expenditure elasticity at the lower quartile, the median and the upper quartile of expenditure per head (household size at its median) and for the mean elasticity over 50 interior households; 200 replications of each truth, so that the standard error of an entry is 1.5 points at 95\% and 3.5 at 50\%. Intervals of the procedure, the polynomial with products, the post-lasso, the choice by BIC among the textbook templates and the richer spline. The functionals were recorded by the pre-specified program; the specification stated its expectations for the median household only.}
+\label{tab:multi-points}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Elasticity, lower quartile} & \multicolumn{5}{c}{Elasticity, median} & \multicolumn{5}{c}{Elasticity, upper quartile} & \multicolumn{5}{c}{Elasticity, mean, interior} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}\cmidrule(lr){12-16}\cmidrule(lr){17-21}
+Truth & Proc. & Polyn. & Lasso & Textb. & Richer & Proc. & Polyn. & Lasso & Textb. & Richer & Proc. & Polyn. & Lasso & Textb. & Richer & Proc. & Polyn. & Lasso & Textb. & Richer \\
+\midrule
+Additive in logs & 94.5 & 96.0 & 97.5 & 97.0 & 96.5 & 95.5 & 95.5 & 97.0 & 94.0 & 96.0 & 92.0 & 95.5 & 97.0 & 94.5 & 95.0 & 95.0 & 96.0 & 94.5 & 96.5 & 95.0 \\
+Translog & 80.5 & 74.0 & 91.5 & 91.5 & 98.0 & 92.0 & 88.0 & 97.0 & 89.5 & 96.0 & 94.5 & 95.5 & 97.5 & 97.5 & 94.0 & 91.5 & 88.5 & 95.5 & 89.5 & 95.5 \\
+Quadratic in log expenditure & 88.0 & 80.0 & 94.0 & 94.0 & 97.5 & 93.0 & 92.5 & 96.0 & 93.0 & 97.5 & 96.0 & 96.5 & 98.0 & 94.5 & 98.0 & 93.5 & 93.5 & 94.0 & 94.0 & 95.0 \\
+Cubic in logs with products & 85.5 & 76.5 & 93.5 & 90.5 & 96.5 & 86.5 & 75.0 & 95.5 & 68.5 & 96.5 & 93.5 & 92.0 & 98.0 & 89.5 & 97.0 & 90.0 & 82.5 & 96.0 & 81.5 & 94.5 \\
+Gaussian bumps & 93.5 & 93.5 & 99.0 & 99.0 & 94.5 & 90.0 & 69.0 & 92.0 & 69.0 & 97.5 & 86.5 & 76.0 & 92.0 & 76.0 & 94.0 & 90.0 & 80.5 & 93.5 & 81.0 & 94.0 \\
+Library form & 87.5 & 73.0 & 93.5 & 88.5 & 97.0 & 89.0 & 69.5 & 96.0 & 73.0 & 96.5 & 95.5 & 92.0 & 99.5 & 90.0 & 98.0 & 94.5 & 88.0 & 97.0 & 84.5 & 98.0 \\
+Searched formula & 79.5 & 60.5 & 87.5 & 85.5 & 91.5 & 79.5 & 52.5 & 93.5 & 46.5 & 95.0 & 95.5 & 90.5 & 97.5 & 83.0 & 96.5 & 85.0 & 67.5 & 93.5 & 66.0 & 91.5 \\
+\addlinespace
+Listed truths, pooled & 87.6 & 80.8 & 94.1 & 92.8 & 97.2 & 92.4 & 86.4 & 96.5 & 87.4 & 96.5 & 94.5 & 94.9 & 98.0 & 94.1 & 96.2 & 93.6 & 91.5 & 95.2 & 91.1 & 95.9 \\
+Truths on no list, pooled & 86.2 & 76.8 & 93.3 & 91.7 & 94.2 & 85.3 & 65.5 & 93.7 & 61.3 & 96.3 & 91.8 & 86.2 & 95.8 & 82.8 & 95.8 & 88.3 & 76.8 & 94.3 & 76.2 & 93.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}

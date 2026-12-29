@@ -1,7 +1,7 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
-What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 35 pages) and
-a supplement (`supplement.pdf`, 74 pages, numbered with an S), which refer to each other by section, table and
+What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 37 pages) and
+a supplement (`supplement.pdf`, 77 pages, numbered with an S), which refer to each other by section, table and
 result number. The record of the earlier evaluations (`record.pdf`, 72 pages, and `record-supplement.pdf`, 176 pages:
 the working paper of 19 December 2026 with a new title page) is built with them; the paper refers to it as part of the
 replication package in the repository. Read `main.pdf` first: at least the abstract, the steps of the procedure
@@ -24,7 +24,7 @@ posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6
 
 ## 1. Metadata to paste (identical on every platform)
 
-**Title.** Do Searched Closed Forms Help under Endogeneity? Tested Functional Forms with a Control Function in Two Pre-specified Studies
+**Title.** Do Searched Closed Forms Help under Endogeneity? Specification Tests and a Benchmark with a Control Function
 
 **Earlier titles.** The first version, 11 October 2026, posted on SSRN and archived on Zenodo: Symbolic IV: Discovering Structural Equations under Endogeneity. Drafts of 6 to 19 December 2026, in the repository only: Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity. Later drafts of December 2026, in the repository only: Symbolic IV: Selecting Economic Functional Forms under Endogeneity
 
@@ -41,7 +41,7 @@ section and table number, so the two files belong together; how each platform ta
 
 **Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Applied work takes elasticities from functional forms chosen in advance, and under endogeneity a form cannot be chosen by fit. We ask whether searching for closed forms helps. Under a control-function condition, a procedure estimates forms from a library of economic forms and symbolic regression, puts the five best by BIC to two tests that allow for the estimated first stage, and reports the average of the forms that pass, or a spline when none does, with a bootstrap interval that repeats the tests. At fixed forms the tests hold their level and have power. Two Monte Carlo studies specified publicly in advance, calibrated to a Mexican household survey with two regressors and to three Engel samples with one, give a mixed answer. With 2,000 households the procedure ties a polynomial in logs chosen by BIC (0.85 to 1.16 of its median error) and beats a spline; with 8,000 it beats the polynomial and ties the spline. Its interval covers in 92% for listed forms and 85% for others, against 86% and 66% for the polynomial's; a post-lasso's covers in 97% and 94%. The symbolic search does not help when the truth is a listed form and helps when it is a compact formula on no list. The procedure fails when the control function lies outside its spline, and its check does not detect this. On the full survey the tests reject every form for six of eight budget shares. Nine of eighteen pre-specified expectations were met.
+Applied work takes elasticities from functional forms chosen in advance, and under endogeneity a form cannot be chosen by fit. We ask whether searching for closed forms helps. Under a control-function condition, our procedure estimates forms from a library and from symbolic regression, puts the five best by BIC to two specification tests whose variances allow for the estimated first stage, and reports the average of those that pass, or a spline when none does, with a bootstrap interval that repeats the tests. At fixed forms, with a first-stage R-squared of at least 0.18 and 500 to 4,000 observations, the tests reject a true form in 2 to 6% of samples at the 5% level. In a Monte Carlo study calibrated to a Mexican household survey and specified in advance, the procedure without the searches has 0.85 to 1.16 of the median error of a polynomial in logs chosen by BIC with 2,000 households and less error than a spline; with 8,000 it has less error than the polynomial and up to 27% more than the spline. Its interval for an elasticity covers in 92% of replications for listed forms and 85% for others; the polynomial's in 86% and 66%, a post-lasso's in 97% and 94%. With the searches, on 40 replications a cell, the error is unchanged or higher for listed forms and lower for a compact formula on no list. When the control function lies outside its spline the procedure does worse than least squares, and its check does not detect this. On the full survey the tests reject every form for six of eight budget shares.
 
 **Keywords.** functional form; control function; symbolic regression; specification tests; model
 averaging; instrumental variables; elasticities; Engel curves; pre-specified simulation
@@ -121,7 +121,7 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 
 The author is unchanged; the title, the abstract, the keywords and the JEL codes are new (Section 1); the title page of the
 paper gives the earlier titles next to the date of the first version. Paste the abstract of Section 1 on every
-platform. The paper is now two files: `paper/main.pdf` has 35 pages and `paper/supplement.pdf` has 74; the record of the
+platform. The paper is now two files: `paper/main.pdf` has 37 pages and `paper/supplement.pdf` has 77; the record of the
 earlier evaluations (`paper/record.pdf`, 72 pages, and `paper/record-supplement.pdf`, 176) is in the repository. The
 tables and results of the supplement carry an S (`REPLICATION.md` section 6.2 has the results of the paper and, for
 the record, the correspondence with the earlier versions; section 6.1 has the tables and figures of all four).

@@ -1,19 +1,19 @@
 % Written by experiments/phase42_tables.py from experiments/phase42/mc.jsonl
 \begin{table}[tbp]
 \centering\footnotesize
-\caption{The study calibrated to the Mexican survey, two regressors (per-capita expenditure, endogenous; household size, exogenous), $n = 2{,}000$: median function error, $\mathrm{RMS}(\hat f - f_0)/\mathrm{sd}(f_0)$, over 250 replications of each truth, without the searches. Procedure: the tested average. Spline, first step: the control-function spline with the tuning of cross-validation; richer: two sizes above. Polynomial with products: in the two logs, total degree one to three by BIC. Post-lasso: over the products of powers of the two logs up to the fourth. These and the fixed translog use the control columns of the procedure; 2SLS and the sieve 2SLS use the instruments alone; OLS ignores the endogeneity. Last column: the share of replications in which the procedure is closer to the truth than the polynomial with products.}
+\caption{The study calibrated to the Mexican survey, two regressors (per-capita expenditure, endogenous; household size, exogenous), $n = 2{,}000$: median function error, $\mathrm{RMS}(\hat f - f_0)/\mathrm{sd}(f_0)$, over 250 replications of each truth. \emph{The procedure is run without the symbolic searches}: its candidates are the library and the templates. Spline, first step: the control-function spline with the tuning of cross-validation; richer: two sizes above. Polynomial with products: in the two logs, total degree one to three by BIC. Post-lasso: over the products of powers of the two logs up to the fourth. Textbook by BIC: the choice by BIC among the eight textbook templates. Additive and translog, fixed: those forms imposed. Fractional polynomials and stepwise: additive families. All of these use the control columns of the procedure; 2SLS and the sieve 2SLS use the instruments alone; OLS ignores the endogeneity. Ratio: the median error of the procedure over that of the polynomial with products, with a 95\% interval from 2{,}000 paired resamples of the replications. Last column: the share of replications in which the procedure is closer to the truth than that polynomial. Pre-specified design and estimators; the intervals of the ratios are not.}
 \label{tab:multi-accuracy}
-\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
 \toprule
-Truth & Proc. & \shortstack{Spline\\first step} & \shortstack{Spline\\richer} & \shortstack{Polyn.\\products} & \shortstack{Post-\\lasso} & \shortstack{Translog\\fixed} & \shortstack{2SLS\\translog} & \shortstack{OLS\\translog} & \shortstack{Sieve\\2SLS} & \shortstack{Closer\\than polyn.} \\
+Truth & Proc. & \shortstack{Spline\\first step} & \shortstack{Spline\\richer} & \shortstack{Polyn.\\products} & \shortstack{Post-\\lasso} & \shortstack{Textbook\\by BIC} & \shortstack{Additive\\fixed} & \shortstack{Translog\\fixed} & \shortstack{Fract.\\polyn.} & \shortstack{Step-\\wise} & \shortstack{2SLS\\translog} & \shortstack{OLS\\translog} & \shortstack{Sieve\\2SLS} & \shortstack{Ratio to\\polyn.} & \shortstack{Closer\\than polyn.} \\
 \midrule
-Additive in logs & 0.066 & 0.083 & 0.125 & 0.057 & 0.094 & 0.086 & 0.104 & 0.302 & 0.093 & 14\% \\
-Translog & 0.102 & 0.111 & 0.134 & 0.100 & 0.109 & 0.079 & 0.098 & 0.334 & 0.114 & 55\% \\
-Quadratic in log expenditure & 0.076 & 0.086 & 0.119 & 0.072 & 0.088 & 0.077 & 0.095 & 0.321 & 0.086 & 50\% \\
-Cubic in logs with products & 0.101 & 0.110 & 0.131 & 0.106 & 0.111 & 0.104 & 0.129 & 0.316 & 0.126 & 66\% \\
-Gaussian bumps & 0.103 & 0.114 & 0.138 & 0.099 & 0.113 & 0.107 & 0.122 & 0.312 & 0.120 & 50\% \\
-Library form & 0.084 & 0.100 & 0.130 & 0.089 & 0.102 & 0.097 & 0.119 & 0.312 & 0.104 & 63\% \\
-Searched formula & 0.104 & 0.124 & 0.141 & 0.122 & 0.123 & 0.119 & 0.136 & 0.324 & 0.143 & 84\% \\
+Additive in logs & 0.066 & 0.083 & 0.125 & 0.057 & 0.094 & 0.064 & 0.057 & 0.086 & 0.067 & 0.155 & 0.104 & 0.302 & 0.093 & 1.16 [1.10, 1.21] & 14\% \\
+Translog & 0.102 & 0.111 & 0.134 & 0.100 & 0.109 & 0.105 & 0.099 & 0.079 & 0.104 & 0.192 & 0.098 & 0.334 & 0.114 & 1.02 [0.99, 1.05] & 55\% \\
+Quadratic in log expenditure & 0.076 & 0.086 & 0.119 & 0.072 & 0.088 & 0.075 & 0.072 & 0.077 & 0.078 & 0.160 & 0.095 & 0.321 & 0.086 & 1.05 [1.01, 1.10] & 50\% \\
+Cubic in logs with products & 0.101 & 0.110 & 0.131 & 0.106 & 0.111 & 0.109 & 0.106 & 0.104 & 0.112 & 0.168 & 0.129 & 0.316 & 0.126 & 0.95 [0.91, 0.98] & 66\% \\
+Gaussian bumps & 0.103 & 0.114 & 0.138 & 0.099 & 0.113 & 0.102 & 0.098 & 0.107 & 0.106 & 0.166 & 0.122 & 0.312 & 0.120 & 1.04 [1.02, 1.07] & 50\% \\
+Library form & 0.084 & 0.100 & 0.130 & 0.089 & 0.102 & 0.093 & 0.089 & 0.097 & 0.095 & 0.135 & 0.119 & 0.312 & 0.104 & 0.95 [0.92, 1.00] & 63\% \\
+Searched formula & 0.104 & 0.124 & 0.141 & 0.122 & 0.123 & 0.126 & 0.122 & 0.119 & 0.125 & 0.165 & 0.136 & 0.324 & 0.143 & 0.85 [0.83, 0.88] & 84\% \\
 \bottomrule
 \end{tabular}}
 \end{table}

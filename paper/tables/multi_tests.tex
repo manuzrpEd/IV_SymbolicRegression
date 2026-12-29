@@ -1,0 +1,30 @@
+% Written by experiments/phase42_tables.py from experiments/phase42/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study, the tests inside the procedure (without the searches), in percent of the replications of a cell at the 5\% level. True form: the rejection of the true textbook form fitted directly, by the lack-of-fit test against the richer basis, by the $J$ test, and by either, where the truth is the additive form or the translog. First-ranked: the rejection of the formula with the smallest BIC. No form passes: the samples in which all five forms are rejected and the spline is reported. Check: the rejection of the control-function condition, which holds in these cells. The number of instrument functions is 19, 26 and 36 at the three sample sizes. The standard error of a rate of 5\% is 1.4 points with 250 replications, 2.0 with 120 and 2.8 with 60. Recorded by the pre-specified program; the table is not in its specification.}
+\label{tab:multi-tests}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{True form rejected} & \multicolumn{2}{c}{First-ranked rejected} & & \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-8}
+Truth & $n$ & Repl. & lack of fit & $J$ & either & lack of fit & $J$ & \shortstack{No form\\passes} & \shortstack{Check\\rejects} \\
+\midrule
+Additive in logs & 2{,}000 & 250 & 4.8 & 1.2 & 6.0 & 4.8 & 1.2 & 3.2 & 1.2 \\
+Translog & 2{,}000 & 250 & 4.8 & 1.6 & 6.4 & 7.6 & 1.6 & 3.2 & 1.2 \\
+Quadratic in log expenditure & 2{,}000 & 250 & -- & -- & -- & 3.2 & 1.6 & 1.2 & 1.6 \\
+Cubic in logs with products & 2{,}000 & 250 & -- & -- & -- & 8.0 & 2.4 & 4.0 & 3.6 \\
+Gaussian bumps & 2{,}000 & 250 & -- & -- & -- & 16.0 & 2.4 & 6.4 & 1.6 \\
+Library form & 2{,}000 & 250 & -- & -- & -- & 4.8 & 5.2 & 3.2 & 1.6 \\
+Searched formula & 2{,}000 & 250 & -- & -- & -- & 4.0 & 2.4 & 1.6 & 2.0 \\
+\addlinespace
+Translog & 8{,}000 & 120 & 10.0 & 6.7 & 15.8 & 50.0 & 15.0 & 23.3 & 5.0 \\
+Cubic in logs with products & 8{,}000 & 120 & -- & -- & -- & 51.7 & 13.3 & 29.2 & 4.2 \\
+Gaussian bumps & 8{,}000 & 120 & -- & -- & -- & 76.7 & 17.5 & 51.7 & 3.3 \\
+Searched formula & 8{,}000 & 120 & -- & -- & -- & 32.5 & 9.2 & 23.3 & 1.7 \\
+\addlinespace
+Translog & 32{,}000 & 60 & 11.7 & 1.7 & 13.3 & 11.7 & 1.7 & 13.3 & 3.3 \\
+Gaussian bumps & 32{,}000 & 60 & -- & -- & -- & 100.0 & 41.7 & 100.0 & 5.0 \\
+Searched formula & 32{,}000 & 60 & -- & -- & -- & 93.3 & 26.7 & 90.0 & 0.0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

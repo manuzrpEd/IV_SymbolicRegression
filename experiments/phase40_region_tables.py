@@ -30,8 +30,8 @@ def table(DATA: dict) -> str:
          "\\caption{Two simulation studies with one to three regressors, in the designs in which the control-function condition holds (five designs of the first study, three of the second, "
          "which adds more noise and a weak first stage). Function and elasticity: median errors, $\\mathrm{RMS}(\\hat f - f_0)/\\mathrm{sd}(f_0)$ and the root mean square of the error of the "
          "elasticities over the interior observations. Reported: samples in which an average, or a formula, is returned and not the spline. Closer, farther: samples in which the estimator is "
-         "closer to the law than the control-function spline, and farther. The three last estimators are linear in their coefficients, use the control columns of the procedure and always return "
-         "their fit. The samples of these studies were also used to choose among variants of the procedure.}", "\\label{tab:region-main}", "\\fittable{%",
+         "closer to the law than the control-function spline, and farther; a sample in which the two fits coincide, because what is reported is the spline or because the fit is the first step itself, is in neither count, so that the two need not add up to the number of samples. The three last estimators are linear in their coefficients, use the control columns of the procedure and always return "
+         "their fit. The designs, laws and samples were specified before they were run, for the first-formula rule; the procedure of the first row was not, and the samples of these studies were also used to choose among variants of the procedure.}", "\\label{tab:region-main}", "\\fittable{%",
          "\\begin{tabular}{@{}lrrrrrrrrrr@{}}", "\\toprule", "& \\multicolumn{5}{c}{Listed laws} & \\multicolumn{5}{c}{In the class, on no list} \\\\", "\\cmidrule(lr){2-6}\\cmidrule(lr){7-11}",
          "& Function & Elasticity & Reported & Closer & Farther & Function & Elasticity & Reported & Closer & Farther \\\\", "\\midrule"]
     for design, title in (("37", "First study"), ("38", "Second study")):

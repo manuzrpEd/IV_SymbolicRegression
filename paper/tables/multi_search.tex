@@ -1,22 +1,22 @@
 % Written by experiments/phase42_tables.py from experiments/phase42/mc.jsonl
 \begin{table}[tbp]
 \centering\footnotesize
-\caption{The same study: the procedure with the three symbolic-regression searches among its candidates against the procedure without them, on the same replications (the first 40 of a cell; the searches are deterministic given their seeds). Median function error with and without; the median over the replications of the ratio of the two errors; the number of replications in which the procedure with the searches is closer to the truth, among those in which the two differ; the share in which an average of forms is reported. Pooled over the four truths that are textbook or library forms, the median ratio is 1.055 (160 replications).}
+\caption{The same study: the procedure with the three symbolic-regression searches among its candidates against the procedure without them, on the same replications (the first 40 of a cell; the searches are deterministic given their seeds). Median function error with and without; the ratio of the two medians with a 95\% interval from 2{,}000 paired resamples of the replications; the median over the replications of the ratio of the two errors; the number of replications in which the procedure with the searches is closer to the truth, among those in which the two differ; the ratio of the median error with the searches to that of the polynomial with products on the same replications, with its interval; the number of replications in which the interval of the procedure covers the elasticity at the median household, with the searches among the candidates and without (the resamples do not repeat the searches); the share in which an average of forms is reported. Pooled over the four truths that are textbook or library forms, the median ratio is 1.055 (160 replications). Pre-specified design; the intervals of the ratios are not.}
 \label{tab:multi-search}
-\begin{tabular}{@{}lrrrrrrrr@{}}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
 \toprule
-& & & \multicolumn{2}{c}{Median function error} & & & \multicolumn{2}{c}{Average reported} \\
-\cmidrule(lr){4-5}\cmidrule(lr){8-9}
-Truth & $n$ & Repl. & with & without & \shortstack{Median\\ratio} & \shortstack{Closer\\with} & with & without \\
+& & & \multicolumn{2}{c}{Median function error} & & & & & \multicolumn{2}{c}{Interval covers} & \multicolumn{2}{c}{Average reported} \\
+\cmidrule(lr){4-5}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+Truth & $n$ & Repl. & with & without & \shortstack{Ratio of\\medians} & \shortstack{Median\\ratio} & \shortstack{Closer\\with} & \shortstack{With, over\\polynomial} & with & without & with & without \\
 \midrule
-Additive in logs & 2{,}000 & 40 & 0.094 & 0.071 & 1.273 & 3 of 39 & 98\% & 100\% \\
-Translog & 2{,}000 & 40 & 0.109 & 0.105 & 0.956 & 23 of 40 & 98\% & 100\% \\
-Quadratic in log expenditure & 2{,}000 & 40 & 0.096 & 0.079 & 1.141 & 14 of 39 & 95\% & 95\% \\
-Cubic in logs with products & 2{,}000 & 40 & 0.098 & 0.100 & 0.876 & 29 of 40 & 100\% & 98\% \\
-Gaussian bumps & 2{,}000 & 40 & 0.110 & 0.105 & 0.999 & 22 of 40 & 100\% & 100\% \\
-Library form & 2{,}000 & 40 & 0.084 & 0.081 & 1.000 & 19 of 38 & 98\% & 98\% \\
-Searched formula & 2{,}000 & 40 & 0.094 & 0.106 & 0.909 & 27 of 38 & 98\% & 95\% \\
-Searched formula & 8{,}000 & 40 & 0.046 & 0.063 & 0.721 & 31 of 36 & 90\% & 75\% \\
+Additive in logs & 2{,}000 & 40 & 0.094 & 0.071 & 1.33 [1.20, 1.57] & 1.273 & 3 of 39 & 1.62 [1.35, 1.85] & 38 of 40 & 38 of 40 & 98\% & 100\% \\
+Translog & 2{,}000 & 40 & 0.109 & 0.105 & 1.04 [0.91, 1.14] & 0.956 & 23 of 40 & 1.14 [0.97, 1.22] & 38 of 40 & 36 of 40 & 98\% & 100\% \\
+Quadratic in log expenditure & 2{,}000 & 40 & 0.096 & 0.079 & 1.21 [1.06, 1.33] & 1.141 & 14 of 39 & 1.30 [1.15, 1.46] & 36 of 40 & 36 of 40 & 95\% & 95\% \\
+Cubic in logs with products & 2{,}000 & 40 & 0.098 & 0.100 & 0.97 [0.83, 1.17] & 0.876 & 29 of 40 & 0.95 [0.79, 1.10] & 34 of 40 & 32 of 40 & 100\% & 98\% \\
+Gaussian bumps & 2{,}000 & 40 & 0.110 & 0.105 & 1.05 [0.96, 1.16] & 0.999 & 22 of 40 & 1.09 [1.00, 1.21] & 36 of 40 & 39 of 40 & 100\% & 100\% \\
+Library form & 2{,}000 & 40 & 0.084 & 0.081 & 1.03 [0.93, 1.21] & 1.000 & 19 of 38 & 0.95 [0.84, 1.12] & 34 of 40 & 34 of 40 & 98\% & 98\% \\
+Searched formula & 2{,}000 & 40 & 0.094 & 0.106 & 0.89 [0.71, 0.98] & 0.909 & 27 of 38 & 0.79 [0.64, 0.89] & 35 of 40 & 35 of 40 & 98\% & 95\% \\
+Searched formula & 8{,}000 & 40 & 0.046 & 0.063 & 0.72 [0.64, 0.84] & 0.721 & 31 of 36 & 0.42 [0.39, 0.48] & 38 of 40 & 35 of 40 & 90\% & 75\% \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

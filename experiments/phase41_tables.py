@@ -292,7 +292,7 @@ def tab_cover(M: MC) -> str:
          "Working--Leser and quadratic: pairs bootstrap of the form taken as given, with the control function. Polynomial in logs: bootstrap that repeats the choice of the degree. "
          "For the kinked truth, whose change of slope is at the median, the coverage is averaged over the first and third quartiles and the length is that at the first. "
          "Standard errors of the coverage rates, in percentage points: with 120 replications 2.0 at 95\\%, 2.7 at 90\\% and 4.5 at 40\\%; in the three last rows, 0.7 for the 1{,}080 replications in the class and "
-         "2.6 and 2.0 for the 360 of each truth off the class (binomial, for the procedure). The spline truth is the richer spline of each sample, so that it lies in the family of the richer spline.}",
+         "2.6 and 2.0 for the 360 of each truth off the class (binomial, for the procedure). The spline truth is the richer spline of each sample, so that it lies in the family of the richer spline. Pre-specified.}",
          "\\label{tab:calib-cover}", "\\begin{tabular}{@{}ll" + "r" * (2 * k) + "@{}}", "\\toprule",
          "& & \\multicolumn{" + str(k) + "}{c}{Coverage} & \\multicolumn{" + str(k) + "}{c}{Median length} \\\\", f"\\cmidrule(lr){{3-{2 + k}}}\\cmidrule(lr){{{3 + k}-{2 + 2 * k}}}",
          "Sample & Truth & " + " & ".join(h for _, h in COVER_COLS) + " & " + " & ".join(h for _, h in COVER_COLS) + " \\\\", "\\midrule"]
