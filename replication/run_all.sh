@@ -714,7 +714,7 @@ log "phase 39 done"
 # every variant of what could be reported, with the rivals and the intervals: 18.1 worker-hours with 2 workers in the
 # committed run. The study of the two tests and the check at fixed forms was specified before it was run (commit
 # ab7031f): 238 cells, 160,400 replications, 11.1 hours of one process. Neither makes a search. Both skip what has
-# a record. The tables scripts write Tables 5 and 6 of the paper and S8, S9 and S38 to S48 of the supplement;
+# a record. The tables scripts write the tables dev_*.tex, size_*.tex and region_main.tex of paper/tables;
 # phase39-shape and phase37-figures-se are post hoc diagnostics from records.
 step phase40-dev37          experiments/phase40_dev.py --design 37 --part run --workers 2
 step phase40-dev38          experiments/phase40_dev.py --design 38 --part run --workers 2
@@ -740,8 +740,8 @@ log "phase 40 done"
 # restores it, so that with the committed records in place nothing is run again; clear_results.py removes both.
 # The fronts of the searches of the application are read from experiments/phase41/app_cache where they are.
 # phase41-expect scores the 18 expectations; phase41-shape (not part of the specification) fits the units of the
-# application again from the saved fronts; phase41-tables, written after the results had been read, writes Tables
-# 1 to 4 of the paper and S3 to S6 of the supplement.
+# application again from the saved fronts; phase41-tables, written after the results had been read, writes the
+# tables calib_*.tex and engel2_*.tex of paper/tables.
 if [ -f data/candidates/engel95_bck2007/engel95.csv ] && [ -f data/candidates/engel_bdp1998/bdp-data.asc ] \
     && [ -f data/candidates/engel_shiw_bn2015/bn-data.csv ]; then
     if [ ! -f experiments/phase41/mc.jsonl ] && [ -f experiments/phase41/mc.jsonl.gz ]; then
@@ -758,4 +758,31 @@ if [ -f data/candidates/engel95_bck2007/engel95.csv ] && [ -f data/candidates/en
 else
     log "phase 41 skipped: its data files are not in data/candidates"
 fi
-log "phase 41 done; all done"
+log "phase 41 done"
+
+# Phase 42, the Monte Carlo study with two regressors calibrated to the household survey of Phase 28 and the
+# applications with more resamples (README, section 12.40), specified before any replication of its design was run
+# (commit 3c68a7f). It needs data/enigh2022.csv (fetched above), the three data files of Phase 39, the fronts of the
+# application of Phase 41 (experiments/phase41/app_cache) and, for the searches, Julia; where a file is missing the
+# steps are skipped. The committed run took 41.5 hours of wall time for the 4,020 units of the Monte Carlo and 6.2 for
+# the 11 units of the applications, with 3 workers (the wall time includes pauses of the machine; the records sum to
+# 124.5 and 11.5 worker-hours); none failed in the Monte Carlo. Every part skips what has a record. phase42-app runs
+# the food share of the survey and the three Engel samples and ends with an error on the seven other shares (an error
+# of the code of the specification, which is kept as committed: a KeyError on the calibration file); phase42-shares
+# runs those seven with the same app_task (experiments/phase42_shares.py, committed before any result was read).
+# phase42-expect scores the 18 and 5 expectations; phase42-tables, written after the results had been read, writes
+# the tables of the paper (paper/tables/multi_*.tex) and experiments/phase42/facts.md.
+if [ -f data/enigh2022.csv ] && [ -f data/candidates/engel95_bck2007/engel95.csv ] \
+    && [ -f data/candidates/engel_bdp1998/bdp-data.asc ] && [ -f data/candidates/engel_shiw_bn2015/bn-data.csv ]; then
+    step phase42-count          experiments/phase42.py --part count
+    step phase42-run            experiments/phase42.py --part run --workers 3
+    step phase42-app            experiments/phase42.py --part app --workers 3
+    step phase42-shares-check   experiments/phase42_shares.py --check
+    step phase42-shares         experiments/phase42_shares.py --workers 3
+    step phase42-report         experiments/phase42.py --part report
+    step phase42-expect         experiments/phase42_expect.py
+    step phase42-tables         experiments/phase42_tables.py
+else
+    log "phase 42 skipped: data/enigh2022.csv or the data files of Phase 39 are missing"
+fi
+log "phase 42 done; all done"

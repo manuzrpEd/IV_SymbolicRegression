@@ -699,7 +699,7 @@ rem comparison (post hoc; not evidence) draws the samples of the two phases agai
 rem every variant of what could be reported, with the rivals and the intervals: 18.1 worker-hours with 2 workers in the
 rem committed run. The study of the two tests and the check at fixed forms was specified before it was run (commit
 rem ab7031f): 238 cells, 160,400 replications, 11.1 hours of one process. Neither makes a search. Both skip what has
-rem a record. The tables scripts write Tables 5 and 6 of the paper and S8, S9 and S38 to S48 of the supplement;
+rem a record. The tables scripts write the tables dev_*.tex, size_*.tex and region_main.tex of paper\tables;
 rem phase39-shape and phase37-figures-se are post hoc diagnostics from records.
 %PY% -u experiments\phase40_dev.py --design 37 --part run --workers 2 >> %LOGS%\phase40-dev37.out.log 2>> %LOGS%\phase40-dev37.err.log
 %PY% -u experiments\phase40_dev.py --design 38 --part run --workers 2 >> %LOGS%\phase40-dev38.out.log 2>> %LOGS%\phase40-dev38.err.log
@@ -725,8 +725,8 @@ rem (experiments/phase41/mc.jsonl.gz): where the plain file is absent and the co
 rem restores it, so that with the committed records in place nothing is run again; clear_results.py removes both.
 rem The fronts of the searches of the application are read from experiments/phase41/app_cache where they are.
 rem phase41-expect scores the 18 expectations; phase41-shape (not part of the specification) fits the units of the
-rem application again from the saved fronts; phase41-tables, written after the results had been read, writes Tables
-rem 1 to 4 of the paper and S3 to S6 of the supplement.
+rem application again from the saved fronts; phase41-tables, written after the results had been read, writes the
+rem tables calib_*.tex and engel2_*.tex of paper\tables.
 if %P39%==1 if not exist experiments\phase41\mc.jsonl if exist experiments\phase41\mc.jsonl.gz %PY% -c "import gzip,shutil; shutil.copyfileobj(gzip.open('experiments/phase41/mc.jsonl.gz','rb'), open('experiments/phase41/mc.jsonl','wb'))" > %LOGS%\phase41-restore.out.log 2> %LOGS%\phase41-restore.err.log
 if %P39%==1 %PY% -u experiments\phase41.py --part count > %LOGS%\phase41-count.out.log 2> %LOGS%\phase41-count.err.log
 if %P39%==1 %PY% -u experiments\phase41.py --part app --workers 3 >> %LOGS%\phase41-app.out.log 2>> %LOGS%\phase41-app.err.log
@@ -736,4 +736,29 @@ if %P39%==1 %PY% -u experiments\phase41_expect.py > %LOGS%\phase41-expect.out.lo
 if %P39%==1 %PY% -u experiments\phase41_shape.py --workers 3 > %LOGS%\phase41-shape.out.log 2> %LOGS%\phase41-shape.err.log
 if %P39%==1 %PY% -u experiments\phase41_tables.py > %LOGS%\phase41-tables.out.log 2> %LOGS%\phase41-tables.err.log
 if %P39%==0 echo %date% %time% phase 41 skipped: its data files are not in data\candidates >> %LOGS%\run_all.out.log
-echo %date% %time% phase 41 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 41 done >> %LOGS%\run_all.out.log
+
+rem Phase 42, the Monte Carlo study with two regressors calibrated to the household survey of Phase 28 and the
+rem applications with more resamples (README, section 12.40), specified before any replication of its design was run
+rem (commit 3c68a7f). It needs data\enigh2022.csv (fetched above), the three data files of Phase 39, the fronts of the
+rem application of Phase 41 (experiments\phase41\app_cache) and, for the searches, Julia; where a file is missing the
+rem steps are skipped. The committed run took 41.5 hours of wall time for the 4,020 units of the Monte Carlo and 6.2 for
+rem the 11 units of the applications, with 3 workers (the wall time includes pauses of the machine; the records sum to
+rem 124.5 and 11.5 worker-hours); none failed in the Monte Carlo. Every part skips what has a record. phase42-app runs
+rem the food share of the survey and the three Engel samples and ends with an error on the seven other shares (an error
+rem of the code of the specification, which is kept as committed: a KeyError on the calibration file); phase42-shares
+rem runs those seven with the same app_task (experiments\phase42_shares.py, committed before any result was read).
+rem phase42-expect scores the 18 and 5 expectations; phase42-tables, written after the results had been read, writes
+rem the tables of the paper (paper\tables\multi_*.tex) and experiments\phase42\facts.md.
+set P42=0
+if %P39%==1 if exist data\enigh2022.csv set P42=1
+if %P42%==1 %PY% -u experiments\phase42.py --part count > %LOGS%\phase42-count.out.log 2> %LOGS%\phase42-count.err.log
+if %P42%==1 %PY% -u experiments\phase42.py --part run --workers 3 >> %LOGS%\phase42-run.out.log 2>> %LOGS%\phase42-run.err.log
+if %P42%==1 %PY% -u experiments\phase42.py --part app --workers 3 >> %LOGS%\phase42-app.out.log 2>> %LOGS%\phase42-app.err.log
+if %P42%==1 %PY% -u experiments\phase42_shares.py --check > %LOGS%\phase42-shares-check.out.log 2> %LOGS%\phase42-shares-check.err.log
+if %P42%==1 %PY% -u experiments\phase42_shares.py --workers 3 >> %LOGS%\phase42-shares.out.log 2>> %LOGS%\phase42-shares.err.log
+if %P42%==1 %PY% -u experiments\phase42.py --part report > %LOGS%\phase42-report.out.log 2> %LOGS%\phase42-report.err.log
+if %P42%==1 %PY% -u experiments\phase42_expect.py > %LOGS%\phase42-expect.out.log 2> %LOGS%\phase42-expect.err.log
+if %P42%==1 %PY% -u experiments\phase42_tables.py > %LOGS%\phase42-tables.out.log 2> %LOGS%\phase42-tables.err.log
+if %P42%==0 echo %date% %time% phase 42 skipped: data\enigh2022.csv or the data files of Phase 39 are missing >> %LOGS%\run_all.out.log
+echo %date% %time% phase 42 done; all done >> %LOGS%\run_all.out.log
