@@ -1,0 +1,26 @@
+% Written by experiments/phase42_tables.py from experiments/phase42/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study by sample size: median function error of the procedure, the polynomial with products, the post-lasso, the spline of the first step and the fixed translog, without the searches; the share of replications in which the procedure is closer than the polynomial; the share in which it reports an average of forms and not the spline; coverage of its interval for the elasticity at the median household (standard error; number of intervals) with its median length. No interval was computed at $n = 32{,}000$.}
+\label{tab:multi-n}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Truth & $n$ & Repl. & Proc. & \shortstack{Polyn.\\products} & \shortstack{Post-\\lasso} & \shortstack{Spline\\first step} & \shortstack{Translog\\fixed} & \shortstack{Closer\\than polyn.} & \shortstack{Average\\reported} & Coverage & Length \\
+\midrule
+Translog & 2{,}000 & 250 & 0.102 & 0.100 & 0.109 & 0.111 & 0.079 & 55\% & 97\% & 92.0 (1.9; 200) & 0.133 \\
+ & 8{,}000 & 120 & 0.067 & 0.087 & 0.072 & 0.067 & 0.040 & 68\% & 77\% & 95.0 (2.8; 60) & 0.073 \\
+ & 32{,}000 & 60 & 0.021 & 0.019 & 0.032 & 0.028 & 0.019 & 40\% & 87\% & -- & -- \\
+\addlinespace
+Cubic in logs with products & 2{,}000 & 250 & 0.101 & 0.106 & 0.111 & 0.110 & 0.104 & 66\% & 96\% & 86.5 (2.4; 200) & 0.140 \\
+ & 8{,}000 & 120 & 0.078 & 0.098 & 0.063 & 0.061 & 0.085 & 92\% & 71\% & 88.3 (4.1; 60) & 0.078 \\
+\addlinespace
+Gaussian bumps & 2{,}000 & 250 & 0.103 & 0.099 & 0.113 & 0.114 & 0.107 & 50\% & 94\% & 90.0 (2.1; 200) & 0.139 \\
+ & 8{,}000 & 120 & 0.085 & 0.087 & 0.083 & 0.082 & 0.079 & 62\% & 48\% & 78.3 (5.3; 60) & 0.085 \\
+ & 32{,}000 & 60 & 0.053 & 0.071 & 0.063 & 0.053 & 0.070 & 93\% & 0\% & -- & -- \\
+\addlinespace
+Searched formula & 2{,}000 & 250 & 0.104 & 0.122 & 0.123 & 0.124 & 0.119 & 84\% & 98\% & 79.5 (2.9; 200) & 0.152 \\
+ & 8{,}000 & 120 & 0.065 & 0.110 & 0.067 & 0.069 & 0.101 & 98\% & 77\% & 90.0 (3.9; 60) & 0.078 \\
+ & 32{,}000 & 60 & 0.046 & 0.039 & 0.045 & 0.047 & 0.095 & 17\% & 10\% & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

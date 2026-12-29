@@ -1,0 +1,17 @@
+% Written by experiments/phase42_tables.py from experiments/phase42/app.jsonl and experiments/phase41/app.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The food share on the three Engel samples with 999 resamples: the expenditure elasticity at the median household. Procedure: the tested average ($k$ forms) with its interval from 999 resamples and, beside it, the interval from 99 resamples of Section~\ref{sec:cf-engel}; fell: the share of the 999 resamples in which no form passed and the spline of the resample was used. Richer spline, polynomial in logs by BIC (its choice repeated in every resample) and the spline of the first step with its tuning chosen again in every resample: from the same 999 resamples.}
+\label{tab:multi-app-engel}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrllrrlrlrl@{}}
+\toprule
+& & & \multicolumn{4}{c}{Procedure} & \multicolumn{2}{c}{Spline, richer} & \multicolumn{2}{c}{Polynomial in logs} & \multicolumn{2}{c}{Spline, first step} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+Sample & $n$ & $k$ & est. & interval, 999 & interval, 99 & fell & est. & interval & est. & interval & est. & interval \\
+\midrule
+UK 1995 & 1{,}655 & 5 & 0.683 & [0.541, 0.754] & [0.558, 0.787] & 28\% & 0.508 & [0.202, 0.861] & 0.684 & [0.589, 0.762] & 0.651 & [0.356, 0.761] \\
+UK 1980--82 & 1{,}519 & 5 & 0.662 & [0.581, 0.769] & [0.586, 0.771] & 23\% & 0.544 & [0.188, 0.896] & 0.635 & [0.572, 0.704] & 0.670 & [0.327, 0.796] \\
+Italy 2010 & 2{,}311 & 5 & 0.110 & [$-$0.028, 0.278] & [$-$0.041, 0.277] & 34\% & 0.094 & [$-$0.189, 0.400] & 0.117 & [$-$0.019, 0.327] & 0.117 & [$-$0.086, 0.363] \\
+\bottomrule
+\end{tabular}}
+\end{table}

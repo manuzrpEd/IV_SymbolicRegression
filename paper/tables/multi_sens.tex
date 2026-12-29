@@ -1,0 +1,40 @@
+% Written by experiments/phase42_tables.py from experiments/phase42/mc.jsonl and sens.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study, sensitivity to the constants of the procedure (truth: the searched formula; $n = 2{,}000$; without the searches; no intervals): median function error, median error of the elasticity over the interior households, and the share of replications in which an average of forms is reported. The first eight rows are computed on the same 100 samples.}
+\label{tab:multi-sens}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Variant & \shortstack{Function\\error} & \shortstack{Elasticity\\error} & \shortstack{Average\\reported} & Repl. \\
+\midrule
+The procedure (5 forms, level 5\%, richer basis two sizes above) & 0.103 & 0.065 & 97\% & 100 \\
+3 forms tested & 0.104 & 0.066 & 96\% & 100 \\
+10 forms tested & 0.103 & 0.065 & 98\% & 100 \\
+Level 1\% & 0.102 & 0.064 & 100\% & 100 \\
+Level 10\% & 0.103 & 0.065 & 91\% & 100 \\
+Richer basis one size above & 0.103 & 0.065 & 96\% & 100 \\
+Richer basis three sizes above & 0.103 & 0.065 & 97\% & 100 \\
+Spline of the first step alone & 0.122 & 0.073 & 0\% & 100 \\
+Control spline with 3 columns & 0.102 & 0.065 & 96\% & 100 \\
+Control spline with 6 columns & 0.103 & 0.064 & 99\% & 100 \\
+Five starts of each fit & 0.103 & 0.065 & 97\% & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Written by experiments/phase42_tables.py from experiments/phase42/mc.jsonl and b399.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study: the interval of the procedure with 99 and with 399 resamples on the same samples (truth: translog; $n = 2{,}000$). Coverage in percent (standard error; number of intervals) and median length, for the elasticity and for the size effect at the median household.}
+\label{tab:multi-b399}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Elasticity} & \multicolumn{2}{c}{Size effect} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Resamples & coverage & length & coverage & length \\
+\midrule
+99 & 86.7 (4.4; 60) & 0.126 & 96.7 (2.3; 60) & 0.061 \\
+399 & 83.3 (4.8; 60) & 0.115 & 96.7 (2.3; 60) & 0.057 \\
+\bottomrule
+\end{tabular}
+\end{table}
