@@ -1,13 +1,13 @@
-% Tested Closed Forms for Structural Functions under Endogeneity
+% Do Searched Closed Forms Help under Endogeneity?
 % Working paper. Build: paper\build.cmd (Windows) or bash paper/build.sh, which also build supplement.tex and the record.
 \documentclass[11pt,a4paper]{article}
 
 \input{preamble}
 \externaldocument{supplement}
 
-\title{Tested Closed Forms for Structural Functions under Endogeneity:\\ A Control-Function Procedure with Symbolic Search}
+\title{Do Searched Closed Forms Help under Endogeneity?\\ Tested Functional Forms with a Control Function in Two Pre-specified Studies}
 \author{Manuel Sanchez\thanks{Independent researcher. ORCID: \href{https://orcid.org/0000-0002-2976-2733}{0000-0002-2976-2733}. E-mail: \href{mailto:manuzrp@gmail.com}{manuzrp@gmail.com}. Code and a replication guide: \url{https://github.com/manuzrpEd/IV_SymbolicRegression}.}}
-\date{This version: 26 December 2026. First version: 11 October 2026, under the title ``Symbolic IV: Discovering Structural Equations under Endogeneity''; later ``Symbolic IV: Selecting Economic Functional Forms under Endogeneity''\\[4pt]\normalsize Preliminary draft. Comments welcome.}
+\date{This version: 29 December 2026. First version: 11 October 2026, under the title ``Symbolic IV: Discovering Structural Equations under Endogeneity''\\[4pt]\normalsize Preliminary draft. Comments welcome.}
 
 \begin{document}
 \maketitle
@@ -19,15 +19,16 @@
 \input{sections/cf-introduction}
 \input{sections/cf-procedure}
 \input{sections/cf-candidates}
+\input{sections/cf-size}
+\input{sections/cf-multi}
 \input{sections/cf-calibrated}
 \input{sections/cf-engel}
 \input{sections/cf-region}
-\input{sections/cf-size}
 \input{sections/cf-conclusion}
 
 \section*{Replication}
 \addcontentsline{toc}{section}{Replication}
-Every number in this paper is produced by the scripts in the repository \url{https://github.com/manuzrpEd/IV_SymbolicRegression} from the run records committed there. The file \code{REPLICATION.md} gives the software versions (Python 3.12, PySR 2.6.0, SymbolicRegression.jl 2.5.1, Julia 1.11), the provenance of the data with checksums, the runtime of every step, the seeds, and a map from each table and figure to the script and the file that produce it. The specifications are programs as they were committed before their runs: for the calibrated study and the application of Sections~\ref{sec:calib} and~\ref{sec:cf-engel}, for the study of the tests of Section~\ref{sec:size}, and for the two simulation studies of Section~\ref{sec:region}, whose specifications are for a rule that reports the first-ranked formula (supplement, Section~\ref{sec:new-results}). The numbers of Section~\ref{sec:region} for the procedure, their uncertainty over laws, the diagnostic of shape of Section~\ref{sec:cf-engel} and the programs that write the tables came after the results that they use. Table~\ref{tab:replication} of the supplement names the program and the records behind every table and figure. The first simulation study took 31 hours of wall time with three workers on a four-core laptop. The seeds fix the simulated data, the starting values and the resamples. The searches are given recorded seeds but run on several threads, so that a new run reproduces their results in distribution and not sample by sample; everything after the saved Pareto fronts, which are committed, is deterministic. The proofs, in Section~\ref{app:cf-proofs} of the supplement, are not machine-checked. They were derived with the assistant named in the acknowledgements and then read by separate instances of it that had no part in the derivation; no third party has checked them. The three samples of Section~\ref{sec:cf-engel} are public files, from the R package \code{np} and from the data archive of the \emph{Journal of Applied Econometrics}; they are not in the repository, and the replication guide says where each is downloaded. No confidential data were used.
+Every number in this paper is produced by the scripts in the repository \url{https://github.com/manuzrpEd/IV_SymbolicRegression} from the run records committed there. The file \code{REPLICATION.md} gives the software versions (Python 3.12, PySR 2.6.0, SymbolicRegression.jl 2.5.1, Julia 1.11), the provenance of the data with checksums, the runtime of every step, the seeds, and a map from each table and figure to the script and the file that produce it. The specifications are programs as they were committed before their runs: for the study of the tests of Section~\ref{sec:size}, for the two calibrated studies and the applications of Sections~\ref{sec:multi} to~\ref{sec:app}, and for the two simulation studies of Section~\ref{sec:region}, whose specifications are for a rule that reports the first-ranked formula (supplement, Section~\ref{sec:new-results}). The programs that score the expectations and write the tables read the records and decide nothing. Table~\ref{tab:replication} of the supplement names the program and the records behind every table and figure. The procedure is one call of the package, \code{symiv.tested\_average.fit\_tested\_average}, which returns what is reported, the forms with their weights and tests, the check, the estimate with its interval, the richer spline with its interval and a diagnostic of shape; it takes endogenous regressors only, and the study with an exogenous regressor of Section~\ref{sec:multi} uses the programs of that study. The study with two regressors took about two days of wall time with three workers on a four-core laptop, and the one with one regressor 25 hours. The seeds fix the simulated data, the starting values and the resamples. In the study of Section~\ref{sec:multi} the searches are run serially and are reproduced from their seeds; in the other studies they ran on several threads, so that a new run reproduces their results in distribution and not sample by sample, and everything after the saved Pareto fronts, which are committed, is deterministic. The proofs, in Section~\ref{app:cf-proofs} of the supplement, are not machine-checked. They were derived with the assistant named in the acknowledgements and then read by separate instances of it that had no part in the derivation; no third party has checked them. The Mexican survey is public microdata of INEGI, and the three Engel samples are public files, from the R package \code{np} and from the data archive of the \emph{Journal of Applied Econometrics}; they are not in the repository, and the replication guide says where each is downloaded. No confidential data were used.
 
 \section*{Acknowledgements}
 \addcontentsline{toc}{section}{Acknowledgements}

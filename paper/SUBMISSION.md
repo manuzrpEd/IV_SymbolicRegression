@@ -1,13 +1,13 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
 What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 35 pages) and
-a supplement (`supplement.pdf`, 92 pages, numbered with an S), which refer to each other by section, table and
+a supplement (`supplement.pdf`, 97 pages, numbered with an S), which refer to each other by section, table and
 result number. The record of the earlier evaluations (`record.pdf`, 72 pages, and `record-supplement.pdf`, 176 pages:
 the working paper of 19 December 2026 with a new title page) is built with them; the paper refers to it as part of the
 replication package in the repository. Read `main.pdf` first: at least the abstract, the steps of the procedure
-(Section 2.2), the statements of the results (Section 2.5), the study calibrated to the household samples (Section 4),
-the application (Section 5), the two simulation studies with one to three regressors (Section 6) and the study of the
-tests (Section 7). Then tag the release and post. Everything below is done
+(Section 2.2), the statements of the results (Section 2.5), the study of the tests (Section 4), the study with two
+regressors calibrated to the Mexican survey (Section 5), the study with one regressor (Section 6), the applications
+(Section 7) and the two simulation studies with one to three regressors (Section 8). Then tag the release and post. Everything below is done
 by you in a browser; nothing is automated. Sections 2 to 4 describe a first posting; the first version was
 posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6.
 
@@ -24,33 +24,32 @@ posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6
 
 ## 1. Metadata to paste (identical on every platform)
 
-**Title.** Tested Closed Forms for Structural Functions under Endogeneity: A Control-Function Procedure with Symbolic Search
+**Title.** Do Searched Closed Forms Help under Endogeneity? Tested Functional Forms with a Control Function in Two Pre-specified Studies
 
 **Earlier titles.** The first version, 11 October 2026, posted on SSRN and archived on Zenodo: Symbolic IV: Discovering Structural Equations under Endogeneity. Drafts of 6 to 19 December 2026, in the repository only: Symbolic IV: Selecting Formulas for Structural Functions under Endogeneity. Later drafts of December 2026, in the repository only: Symbolic IV: Selecting Economic Functional Forms under Endogeneity
 
-**Supplement.** Supplement to "Tested Closed Forms for Structural Functions under Endogeneity"
-(`supplement.pdf`): the expectations of the calibrated study and of the application with their outcomes, and further
-tables; the two simulation studies as they were specified, for the version of the procedure that reports the
-first-ranked formula, in full (design, results, laws, draws, tuning of the comparisons, the check of the condition on
-simulated samples), and the comparison on their samples that led to the average; the study of the tests at fixed
-forms, cell by cell; the application as it was first specified and an earlier application to Mexican households; how
-the procedure was arrived at and where each number of that summary is printed; remarks on the assumptions; the proofs;
-and a table of every table and figure with its program and records. The paper cites it by section and table number,
-so the two files belong together; how each platform takes a second file is noted in Section 6.
+**Supplement.** Supplement to "Do Searched Closed Forms Help under Endogeneity?"
+(`supplement.pdf`): for the study with two regressors, the design in detail, the expectations with their outcomes and
+the tables on the variants, the searches and the sensitivity; further results on the Engel samples (units, a covariate,
+shape); the expectations of the study with one regressor with their outcomes, and further tables; the two simulation
+studies of Section 8 as they were specified, for a rule that reports the first-ranked formula, in full; the study of the
+tests at fixed forms, cell by cell; the applications as first specified; how the procedure was arrived at; remarks on
+the assumptions; the proofs; and a table of every table and figure with its program and records. The paper cites it by
+section and table number, so the two files belong together; how each platform takes a second file is noted in Section 6.
 
 **Author.** Manuel Sanchez, Independent researcher, manuzrp@gmail.com
 
 **Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Applied work takes elasticities from functional forms chosen in advance, and under endogeneity a form cannot be chosen by fit. Under a control-function condition, we estimate closed forms from a library of economic forms and symbolic regression, test the five best by BIC allowing for the estimated first stage, and report the average of the forms that pass, or a spline when none does, with a bootstrap interval that repeats the tests. Selected forms change across runs and half samples; the median household's elasticity does not, and tail elasticities do. Inference for what is reported rests on simulation; the theory covers a fixed list of forms. In a pre-specified Monte Carlo study with one regressor, calibrated to three household-budget samples, the interval covers the median elasticity in 96, 92 and 97% for three curves in the candidates' class, at half the length of a richer spline's interval in the two British calibrations. A polynomial in logs chosen by BIC does as well in coverage, length and accuracy. For a curve off the class, which the tests seldom reject, coverage there is 39 and 40%. With a strong first stage, simulated elasticity errors are 0.59, 0.44 and 0.26 of the spline's with one, two and three regressors for listed laws and 0.46, 0.20 and 0.84 for unlisted ones. On food Engel curves the procedure agrees with the Working–Leser form in two samples of three.
+Applied work takes elasticities from functional forms chosen in advance, and under endogeneity a form cannot be chosen by fit. We ask whether searching for closed forms helps. Under a control-function condition, a procedure estimates forms from a library of economic forms and symbolic regression, puts the five best by BIC to two tests that allow for the estimated first stage, and reports the average of the forms that pass, or a spline when none does, with a bootstrap interval that repeats the tests. At fixed forms the tests hold their level and have power. Two Monte Carlo studies specified publicly in advance, calibrated to a Mexican household survey with two regressors and to three Engel samples with one, give a mixed answer. With 2,000 households the procedure ties a polynomial in logs chosen by BIC (0.85 to 1.16 of its median error) and beats a spline; with 8,000 it beats the polynomial and ties the spline. Its interval covers in 92% for listed forms and 85% for others, against 86% and 66% for the polynomial's; a post-lasso's covers in 97% and 94%. The symbolic search does not help when the truth is a listed form and helps when it is a compact formula on no list. The procedure fails when the control function lies outside its spline, and its check does not detect this. On the full survey the tests reject every form for six of eight budget shares. Nine of eighteen pre-specified expectations were met.
 
-**Keywords.** functional form; control function; symbolic regression; instrumental variables; model
-averaging; specification tests; elasticities; Engel curves
+**Keywords.** functional form; control function; symbolic regression; specification tests; model
+averaging; instrumental variables; elasticities; Engel curves; pre-specified simulation
 
 **JEL codes.** C14 (semiparametric and nonparametric methods), C26 (instrumental variables), C52 (model
 evaluation, validation and selection), C63 (computational techniques; simulation modeling)
 
-**Date.** This version 26 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
+**Date.** This version 29 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
 says the same date); first version 11 October 2026. **Status.** Working paper, preliminary draft.
 
 **Code and data statement.** Code, run records and replication guide at
@@ -122,7 +121,7 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 
 The author is unchanged; the title, the abstract, the keywords and the JEL codes are new (Section 1); the title page of the
 paper gives the earlier titles next to the date of the first version. Paste the abstract of Section 1 on every
-platform. The paper is now two files: `paper/main.pdf` has 35 pages and `paper/supplement.pdf` has 92; the record of the
+platform. The paper is now two files: `paper/main.pdf` has 35 pages and `paper/supplement.pdf` has 97; the record of the
 earlier evaluations (`paper/record.pdf`, 72 pages, and `paper/record-supplement.pdf`, 176) is in the repository. The
 tables and results of the supplement carry an S (`REPLICATION.md` section 6.2 has the results of the paper and, for
 the record, the correspondence with the earlier versions; section 6.1 has the tables and figures of all four).
