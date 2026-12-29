@@ -1,7 +1,7 @@
 \section{The tests at fixed forms}
 \label{sec:supp-size}
 
-This section gives every cell of the study of Section~\ref{sec:size} of the paper. The study was specified in the docstring of \code{experiments/phase40\_size.py}, committed before it was run, and nothing in it involves a search or a selection.
+This section gives every cell of the study of Section~\ref{sec:size} of the paper. The study was specified in its program, committed to the public repository before it was run, and nothing in it involves a search or a selection.
 
 \paragraph{Design.} A sample is drawn from the design of the second simulation study: one instrument for each regressor, $\log x_j = \pi z_j + v_j$, and a structural error $0.8$ times the confounder plus noise of scale $\sigma$. The first-stage coefficient $\pi$ is 1, 0.4685 or 0.2, which gives a first-stage $R^2$ of 0.50, 0.18 or 0.04; $\sigma$ is 0.5 (the base noise) or 1.5; $n$ is 500, 1{,}000, 2{,}000 or 4{,}000. The first step is the control-function spline with its basis chosen by five-fold cross-validation, as in the procedure. One form is then estimated as the procedure estimates a candidate, from one start at the true constants, with the constants bounded by ten in absolute value. Five forms are used: $a + b\log x$ with $(a, b) = (3, 1)$; $a x^{\theta}$ with $(2, 0.7)$; $a/(b + x)$ with $(6, 1)$; $a x + b\max(x - c, 0)$ with $(1, -0.8, 1.5)$; and $A x_1^{\alpha} x_2^{\beta}$ with $(1.5, 0.3, 0.5)$. The richer basis of the lack-of-fit test is the basis of the first step with its number of spline columns for each regressor raised by two steps of the grid $(1, 4, 6, 8, 10, 12)$, the order of the interactions held, and reduced to the largest step for which the basis and the control columns have at most $n/4$ columns.
 

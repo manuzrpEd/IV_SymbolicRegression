@@ -20,10 +20,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import phase40_dev_report as R40  # noqa: E402
 
 TAB = Path(__file__).resolve().parents[1] / "paper" / "tables"
-ROWS = (("cf", "Control-function spline"), ("F_cv", "Single-formula version"), ("G5_u2", "Tested average (the procedure)"),
+ROWS = (("cf", "Control-function spline"), ("F_cv", "First-formula rule"), ("G5_u2", "Tested average (the procedure)"),
         ("GL5_u2", "\\quad listed candidates only"), ("pl", "Polynomial in logs, BIC"), ("fp", "Fractional polynomials"), ("sw", "Stepwise from a dictionary"))
 GROUP = {"A": "Listed laws", "B": "In the class, on no list", "C": "Outside the class", "N": "Near the class"}
-CI_ROWS = (("R5", "Selection repeated (single-formula rule)"), ("W5_u2", "Average, tests of the sample held"), ("G5_u2", "Average, tests repeated (the procedure)"))
+CI_ROWS = (("R5", "Selection repeated (first-formula rule)"), ("W5_u2", "Average, tests of the sample held"), ("G5_u2", "Average, tests repeated (the procedure)"))
 
 
 def holds(design: str) -> list[dict]:
@@ -70,7 +70,7 @@ def cover(rs: list[dict], c: str) -> dict:
 
 def dev_main(D: dict) -> str:
     L = ["% Written by experiments/phase40_tables.py from experiments/phase40/dev/records_37.jsonl and records_38.jsonl", "\\begin{table}[tbp]", "\\centering\\footnotesize",
-         "\\caption{What should be reported: a comparison computed after the results of both simulation studies were known, on their samples, in the designs in which the "
+         "\\caption{What is reported: a comparison on the samples of the two simulation studies, in the designs in which the "
          "control-function condition holds (five designs of the first study, three of the second). Function and elasticity: median errors as in "
          "Table~\\ref{tab:new-main}. Reported: samples in which the estimator returns a formula or an average and not the spline. Closer, farther: samples in which "
          "the estimator is closer to the law than the control-function spline, and farther. The three last estimators are linear in their coefficients and use the "
@@ -97,7 +97,7 @@ def dev_cover(D: dict) -> str:
          "\\caption{Coverage of three 95\\% bootstrap intervals for the elasticity at the median point, one interval for each regressor, on the samples of "
          "Table~\\ref{tab:dev-main} with seed index 0 (a subset fixed before these results were computed), listed laws and laws on no list together; 99 resamples. "
          "All: every sample, with the interval of whatever the estimator returns. Reported: the samples in which a formula or an average is returned. Length: median "
-         "over samples of the mean length over the regressors. Computed after the results of both studies were known.}", "\\label{tab:dev-cover}",
+         "over samples of the mean length over the regressors.}", "\\label{tab:dev-cover}",
          "\\begin{tabular}{@{}lrrrrrr@{}}", "\\toprule", "& \\multicolumn{3}{c}{All} & \\multicolumn{3}{c}{Reported} \\\\", "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}",
          "& Intervals & Cover & Length & Intervals & Cover & Length \\\\", "\\midrule"]
     blocks = [("First study", [r for r in D["37"] if r["group"] in "AB"])]

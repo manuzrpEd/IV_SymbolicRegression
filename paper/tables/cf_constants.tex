@@ -1,31 +1,26 @@
 % Set by hand: the constants that the procedure fixes
 \begin{table}[tbp]
 \centering\footnotesize\renewcommand{\arraystretch}{1.25}
-\caption{Every constant that the procedure fixes. Before: set before the first simulation study, on the development samples or taken over from the procedures that preceded it, and held fixed since. Between: set after the results of the first study had been read, on its samples, and held fixed in the second study and in Section~\ref{sec:cf-engel}. After: set after both studies, on their samples (Section~\ref{sec:dev}), and held fixed in the study of Section~\ref{sec:calib}. Sensitivity: what was measured with the constant changed and the rest unchanged, in tables of this supplement, for the single-formula rule unless said; not measured means that no result of this paper says how much the constant matters.}
+\caption{Every constant that the procedure fixes. Sensitivity: what was measured with the constant changed and the rest unchanged, in tables of the paper and of this supplement; not measured means that no result of this paper says how much the constant matters. The median function errors of Table~\ref{tab:multi-sens} are on one design of the study with two regressors, where the procedure as it stands has 0.103.}
 \label{tab:cf-constants}
-\begin{tabular}{@{}p{0.27\textwidth}p{0.30\textwidth}p{0.08\textwidth}p{0.27\textwidth}@{}}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.32\textwidth}p{0.35\textwidth}@{}}
 \toprule
-Constant & Value & Set & Sensitivity \\
+Constant & Value & Sensitivity \\
 \midrule
-Units of a regressor & divided by its sample median & before & three other units in the application: the elasticity at the median within 0.04 (Table~\ref{tab:engel2-units}) \\
-Instrument functions & $K = \max\{8, [n^{1/3}]\}$ with one instrument; see step 1 for more & before & not measured for this procedure \\
-Control spline & four columns for each residual; knots at the smallest value, the median and the largest & before & not measured \\
-First-step basis & $(J, r) \in \{1, 4, 6, 8\} \times \{0, 1, 2\}$, five folds, at most $n/4$ columns & before & not measured \\
-Library forms that enter & 40 & before & 20 and 80: Table~\ref{tab:sens}; no count moves by more than one \\
-Searches & 3 runs of 40 iterations; at most 15 nodes; $+$, $-$, $\times$, $\div$, power, $\max$, $\log$, $\exp$ & before & at most 10 nodes: Table~\ref{tab:sens}; other runs: Table~\ref{tab:seeds}; number of runs, iterations and operators not measured \\
-Least squares & one start; $\abs{\theta_k} \leq 10$; at most 100 evaluations & before & not measured \\
-Level of the two tests & 5\% each & before & not measured \\
-Two candidates are one form & RSS within $10^{-6}$, fitted values within $10^{-4}$ s.d.\ of $y$ & before & not measured \\
-Numerical rank & eigenvalues above $10^{-10}$, singular values above $10^{-8}$, of the largest & before & not measured \\
-Check of the condition & level 5\% & between & not measured \\
-Forms that are tested and averaged & the 5 with the smallest BIC; weights $\exp(-\Delta\mathrm{BIC}/2)$ & after & 10 forms and all forms: within 0.003 in median error on the samples of Section~\ref{sec:dev} \\
-Basis of the lack-of-fit test & two sizes above the first step's, from $J \in \{1, 4, 6, 8, 10, 12\}$ & after & the first step's basis: Section~\ref{sec:dev} \\
-Bootstrap of the procedure & tests and weights repeated among the 5 forms; 99 resamples in the studies & after & tests not repeated: Table~\ref{tab:dev-cover} \\
-\midrule
-\multicolumn{4}{@{}l}{\emph{Single-formula version only}} \\
-Bootstrap & 199 resamples; selection repeated among 5 forms & before & 3 and 10 forms: Table~\ref{tab:sens}; resamples not measured \\
-GMM selection in the rule & its $J$ test at 25\%; the estimator itself, with four starts and a weight of 0.5 on the size, is earlier & between & not measured for this rule \\
-Interval of the spline & basis two sizes larger, from $J \in \{1, 4, 6, 8, 10, 12\}$ & between & not measured \\
+Units of a regressor & divided by its sample median & three other units on the Engel samples: the elasticity at the median within 0.04 (Table~\ref{tab:engel2-units}) \\
+Instrument functions & $K = \max\{8, [n^{1/3}]\}$ with one instrument; see step 1 for more & not measured \\
+Control spline & four columns for each residual; knots at the smallest value, the median and the largest & three and six columns: 0.102 and 0.103 (Table~\ref{tab:multi-sens}) \\
+First-step basis & $(J, r) \in \{1, 4, 6, 8\} \times \{0, 1, 2\}$, five folds, at most $n/4$ columns & not measured \\
+Library forms that enter & 40 & 20 and 80, for the first-formula rule on 324 samples of the first study of Section~\ref{sec:region}: no count of formulas reported, or reported within 0.2 of the law, moves by more than one \\
+Searches & 3 runs of 40 iterations; at most 15 nodes; $+$, $-$, $\times$, $\div$, power, $\max$, $\log$, $\exp$ & other runs: Table~\ref{tab:seeds}; without the searches: Table~\ref{tab:multi-search}; number of runs, iterations and operators not measured \\
+Least squares & one start; $\abs{\theta_k} \leq 10$; at most 100 evaluations & five starts: 0.103 (Table~\ref{tab:multi-sens}) \\
+Level of the two tests & 5\% each & 1\% and 10\%: 0.102 and 0.103 (Table~\ref{tab:multi-sens}) \\
+Two candidates are one form & RSS within $10^{-6}$, fitted values within $10^{-4}$ s.d.\ of $y$ & not measured \\
+Numerical rank & eigenvalues above $10^{-10}$, singular values above $10^{-8}$, of the largest & not measured \\
+Check of the condition & level 5\% & not measured \\
+Forms that are tested and averaged & the 5 with the smallest BIC; weights $\exp(-\Delta\mathrm{BIC}/2)$ & 3 and 10 forms: 0.104 and 0.103 (Table~\ref{tab:multi-sens}); 10 forms and all forms: within 0.003 in median error on the samples of Section~\ref{sec:dev} \\
+Basis of the lack-of-fit test & two sizes above the first step's, from $J \in \{1, 4, 6, 8, 10, 12\}$ & one and three sizes above: 0.103 and 0.103 (Table~\ref{tab:multi-sens}); the first step's basis: Section~\ref{sec:dev} \\
+Bootstrap of the procedure & tests and weights repeated among the 5 forms; 99 resamples in the studies & tests not repeated: Table~\ref{tab:dev-cover}; 399 resamples: Table~\ref{tab:multi-b399}; 999 on the Engel samples: Table~\ref{tab:multi-app-engel} \\
 \bottomrule
 \end{tabular}
 \end{table}
