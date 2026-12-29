@@ -1,0 +1,77 @@
+2026-12-28 11:00:44  11 units to do (0 done), 3 workers, settings {'niterations': 40, 'reps': 99}
+[1/11] app engel BDP None 282s  286s elapsed, about 48 min left
+[2/11] app engel E95 None 303s  307s elapsed, about 23 min left
+[2/11] app enigh food_away None ERROR KeyError: 'food_away'
+[2/11] app enigh clothing None ERROR KeyError: 'clothing'
+[2/11] app enigh energy None ERROR KeyError: 'energy'
+[2/11] app enigh public_transport None ERROR KeyError: 'public_transport'
+[2/11] app enigh vehicle_fuel None ERROR KeyError: 'vehicle_fuel'
+[2/11] app enigh communications None ERROR KeyError: 'communications'
+[2/11] app enigh leisure None ERROR KeyError: 'leisure'
+[2/11] app enigh food_away None ERROR KeyError: 'food_away'
+[2/11] app enigh clothing None ERROR KeyError: 'clothing'
+[2/11] app enigh energy None ERROR KeyError: 'energy'
+[2/11] app enigh public_transport None ERROR KeyError: 'public_transport'
+[2/11] app enigh vehicle_fuel None ERROR KeyError: 'vehicle_fuel'
+[2/11] app enigh communications None ERROR KeyError: 'communications'
+[2/11] app enigh leisure None ERROR KeyError: 'leisure'
+[3/11] app engel SHIW None 392s  396s elapsed, about 18 min left
+[4/11] app enigh food_home None 11329s  11616s elapsed, about 339 min left
+2026-12-28 14:14:19  pass done: 4 written, 7 failed twice, crashed=False
+2026-12-28 14:14:29  7 units to do (4 done), 3 workers, settings {'niterations': 40, 'reps': 99}
+[0/7] app enigh food_away None ERROR KeyError: 'food_away'
+[0/7] app enigh clothing None ERROR KeyError: 'clothing'
+[0/7] app enigh energy None ERROR KeyError: 'energy'
+[0/7] app enigh public_transport None ERROR KeyError: 'public_transport'
+[0/7] app enigh vehicle_fuel None ERROR KeyError: 'vehicle_fuel'
+[0/7] app enigh communications None ERROR KeyError: 'communications'
+[0/7] app enigh food_away None ERROR KeyError: 'food_away'
+[0/7] app enigh leisure None ERROR KeyError: 'leisure'
+[0/7] app enigh clothing None ERROR KeyError: 'clothing'
+[0/7] app enigh energy None ERROR KeyError: 'energy'
+[0/7] app enigh public_transport None ERROR KeyError: 'public_transport'
+[0/7] app enigh vehicle_fuel None ERROR KeyError: 'vehicle_fuel'
+[0/7] app enigh communications None ERROR KeyError: 'communications'
+[0/7] app enigh leisure None ERROR KeyError: 'leisure'
+2026-12-28 14:14:37  pass done: 0 written, 7 failed twice, crashed=False
+2026-12-28 14:14:44  7 units to do (4 done), 3 workers, settings {'niterations': 40, 'reps': 99}
+[0/7] app enigh clothing None ERROR KeyError: 'clothing'
+[0/7] app enigh energy None ERROR KeyError: 'energy'
+[0/7] app enigh food_away None ERROR KeyError: 'food_away'
+[0/7] app enigh public_transport None ERROR KeyError: 'public_transport'
+[0/7] app enigh vehicle_fuel None ERROR KeyError: 'vehicle_fuel'
+[0/7] app enigh communications None ERROR KeyError: 'communications'
+[0/7] app enigh leisure None ERROR KeyError: 'leisure'
+[0/7] app enigh clothing None ERROR KeyError: 'clothing'
+[0/7] app enigh energy None ERROR KeyError: 'energy'
+[0/7] app enigh food_away None ERROR KeyError: 'food_away'
+[0/7] app enigh public_transport None ERROR KeyError: 'public_transport'
+[0/7] app enigh vehicle_fuel None ERROR KeyError: 'vehicle_fuel'
+[0/7] app enigh communications None ERROR KeyError: 'communications'
+[0/7] app enigh leisure None ERROR KeyError: 'leisure'
+2026-12-28 14:14:50  pass done: 0 written, 7 failed twice, crashed=False
+2026-12-28 14:14:58  7 units to do (4 done), 3 workers, settings {'niterations': 40, 'reps': 99}
+[0/7] app enigh food_away None ERROR KeyError: 'food_away'
+[0/7] app enigh clothing None ERROR KeyError: 'clothing'
+[0/7] app enigh energy None ERROR KeyError: 'energy'
+[0/7] app enigh public_transport None ERROR KeyError: 'public_transport'
+[0/7] app enigh vehicle_fuel None ERROR KeyError: 'vehicle_fuel'
+[0/7] app enigh communications None ERROR KeyError: 'communications'
+[0/7] app enigh leisure None ERROR KeyError: 'leisure'
+[0/7] app enigh clothing None ERROR KeyError: 'clothing'
+[0/7] app enigh food_away None ERROR KeyError: 'food_away'
+[0/7] app enigh public_transport None ERROR KeyError: 'public_transport'
+[0/7] app enigh energy None ERROR KeyError: 'energy'
+[0/7] app enigh vehicle_fuel None ERROR KeyError: 'vehicle_fuel'
+[0/7] app enigh communications None ERROR KeyError: 'communications'
+[0/7] app enigh leisure None ERROR KeyError: 'leisure'
+2026-12-28 14:15:06  pass done: 0 written, 7 failed twice, crashed=False
+2026-12-28 22:12:20  7 units to do (0 done), 3 workers, settings {'niterations': 40, 'reps': 99}
+[1/7] app enigh food_away None 3497s  3502s elapsed, about 350 min left
+[2/7] app enigh energy None 4366s  4372s elapsed, about 182 min left
+[3/7] app enigh clothing None 4827s  4832s elapsed, about 107 min left
+[4/7] app enigh public_transport None 4195s  7697s elapsed, about 96 min left
+[5/7] app enigh vehicle_fuel None 4645s  9017s elapsed, about 60 min left
+[6/7] app enigh communications None 4538s  9371s elapsed, about 26 min left
+[7/7] app enigh leisure None 3157s  10854s elapsed, about 0 min left
+2026-12-29 01:13:14  pass done: 7 written, 0 failed twice, crashed=False

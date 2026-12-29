@@ -1,0 +1,7 @@
+restart 26/12/2026 17:23:58.80 
+restart 27/12/2026 18:49:49.25 
+app attempt 1 ended with units not done 28/12/2026 14:14:20.91 
+app attempt 2 ended with units not done 28/12/2026 14:14:37.64 
+app attempt 3 ended with units not done 28/12/2026 14:14:51.19 
+app attempt 4 ended with units not done 28/12/2026 14:15:07.23 
+restart of the seven shares 28/12/2026 22:12:08.61 
