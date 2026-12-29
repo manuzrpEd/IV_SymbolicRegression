@@ -597,8 +597,8 @@ step phase36-inference-report   experiments/phase36_inference.py --part report
 # home, phase36-enigh-constants-boot their 100 resamples (neither timed), phase36-enigh-check the check of the
 # control-function condition with a test of the moments alone (148 s), and phase36-enigh-weights the first step fitted
 # with the survey weights and a bootstrap of the sampling units (497 s; the committed run used --boot 99, the script's
-# default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 11 of the paper and Tables
-# S13 to S16 of the supplement.
+# default is 199); these four overwrite their records. Then phase36-enigh-table writes paper/tables/app_main.tex and
+# supp_app.tex, which the paper no longer prints.
 step phase36-pcf-run            experiments/phase36_pcf.py --part run --workers 2 --max-priority 3
 step phase36-pcf-report         experiments/phase36_pcf.py --part report
 step phase36-lf-run             experiments/phase36_pcf_lf.py --part run --workers 2
@@ -631,17 +631,17 @@ log "phase 36 done"
 # fronts: REPLICATION.md, section 5.5). One sample (d = 1, law a4, design hfs, seed index 2) fails in every pass, its
 # outcome being infinite (REPLICATION.md, section 5.4, step 31), so phase37-run ends with a failure in the log and the
 # analysis scores the other 971; run the chain again only if other samples are missing. phase37_tables.py refuses an
-# incomplete run: phase37-laws-table writes the tables of the laws (Tables S1 and S2 of the supplement), phase37-tables
-# the tables of the paper from the 971 samples (Tables 1 to 4 and S3), phase37-figures its Figures 1 and 2, and
-# phase37-posthoc the analysis after the fact (posthoc.md, Tables S4 to S7). None of these four was timed. Also post
-# hoc, phase37-snr the results by the signal-to-noise ratio of the law (snr.md, Table S8; about 10 s). Development,
+# incomplete run: phase37-laws-table writes the tables of the laws (supp_new_laws.tex), phase37-tables
+# the tables of the supplement from the 971 samples (new_*.tex, supp_new_bylaw.tex), phase37-figures its two figures, and
+# phase37-posthoc the analysis after the fact (posthoc.md; supp_new_posthoc.tex, no longer printed). None of these four was timed. Also post
+# hoc, phase37-snr the results by the signal-to-noise ratio of the law (snr.md, supp_snr.tex; about 10 s). Development,
 # post hoc: phase37-checkn draws one new sample of n = 32,000 per law with one or two regressors and per design (72) and
 # applies the check of the control-function condition and Hansen's J of the sieve (232 s, no search). It skips the samples
 # that have a record in experiments/phase37/cfdev/checkn.jsonl, which clear_results.py does not see: move that folder
 # aside by hand to start from scratch. The development on the 971 samples (phase37_cfdev.py, then phase37_splinej.py;
 # 12.4 worker-hours with 3 workers, then 534 s; no search) is not a step of this chain: it was computed after the
 # results had been read, by the jobs of REPLICATION.md, section 5.4, step 31. Its records are committed in the same
-# folder; where they are present, phase37-cfdev-tables writes Tables S9, S10 and S18 of the supplement from them (about
+# folder; where they are present, phase37-cfdev-tables writes supp_cfdev_*.tex (no longer printed in the supplement) from them (about
 # 11 s), and otherwise the step is skipped and the committed tables are kept. After a rerun of the searches, run the
 # development again first, or move the folder aside.
 [ -f experiments/phase37/laws.json ] || git checkout -- experiments/phase37/laws.json experiments/phase37/laws_d1.json \
@@ -676,7 +676,7 @@ log "phase 37 done"
 # further computations (extras.jsonl; REPLICATION.md, section 5.4, step 32), so phase38-run tries it twice and ends with an
 # error code (logged as FAILED: phase38-run), and the analysis scores the other 791; run the chain again only if
 # other samples are missing. phase38-tables, written after the results had been read, writes the tables of the
-# paper from the samples that have all their records (Tables 5 to 8 of the paper and S19 to S26 of the
+# paper from the samples that have all their records (second_*.tex and supp_second_*.tex, in the
 # supplement; not timed).
 [ -f experiments/phase38/laws.json ] || git checkout -- experiments/phase38/laws.json experiments/phase38/laws_d1.json \
     experiments/phase38/laws_d2.json experiments/phase38/laws_d3.json || log "phase38: restore experiments/phase38/laws*.json"
@@ -697,7 +697,7 @@ log "phase 38 done"
 # from their seeds). The committed run took 66 minutes with 3 workers for its 36 units, with no error, and six of
 # its seven expectations hold (README, section 12.36). Its records are written to experiments/phase39/.
 # phase39-tables, written after the results had been read, writes the tables of the paper from the 36 records
-# (Tables S49 to S56 of the supplement; not timed).
+# (engel_*.tex and supp_engel_*.tex, of which the supplement prints engel_main, engel_expectations and supp_engel_halves; not timed).
 if [ -f data/candidates/engel95_bck2007/engel95.csv ] && [ -f data/candidates/engel_bdp1998/bdp-data.asc ] \
     && [ -f data/candidates/engel_shiw_bn2015/bn-data.csv ]; then
     step phase39-count          experiments/phase39.py --part count

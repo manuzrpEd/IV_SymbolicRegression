@@ -587,8 +587,8 @@ rem the size step: phase36-enigh-distance the distances of the formulas from the
 rem home, phase36-enigh-constants-boot their 100 resamples (neither timed), phase36-enigh-check the check of the
 rem control-function condition with a test of the moments alone (148 s), and phase36-enigh-weights the first step fitted
 rem with the survey weights and a bootstrap of the sampling units (497 s; the committed run used --boot 99, the script's
-rem default is 199); these four overwrite their records. Then phase36-enigh-table writes Table 11 of the paper and Tables
-rem S13 to S16 of the supplement.
+rem default is 199); these four overwrite their records. Then phase36-enigh-table writes paper\tables\app_main.tex and
+rem supp_app.tex, which the paper no longer prints.
 %PY% -u experiments\phase36_pcf.py --part run --workers 2 --max-priority 3 >> %LOGS%\phase36-pcf-run.out.log 2>> %LOGS%\phase36-pcf-run.err.log
 %PY% -u experiments\phase36_pcf.py --part report > %LOGS%\phase36-pcf-report.out.log 2> %LOGS%\phase36-pcf-report.err.log
 %PY% -u experiments\phase36_pcf_lf.py --part run --workers 2 >> %LOGS%\phase36-lf-run.out.log 2>> %LOGS%\phase36-lf-run.err.log
@@ -621,17 +621,17 @@ rem but not search_cache\, which has to be moved aside for the searches to be ma
 rem fronts: REPLICATION.md, section 5.5). One sample (d = 1, law a4, design hfs, seed index 2) fails in every pass, its
 rem outcome being infinite (REPLICATION.md, section 5.4, step 31), so phase37-run ends with an error in its log and the
 rem analysis scores the other 971; run the chain again only if other samples are missing. phase37_tables.py refuses an
-rem incomplete run: phase37-laws-table writes the tables of the laws (Tables S1 and S2 of the supplement), phase37-tables
-rem the tables of the paper from the 971 samples (Tables 1 to 4 and S3), phase37-figures its Figures 1 and 2, and
-rem phase37-posthoc the analysis after the fact (posthoc.md, Tables S4 to S7). None of these four was timed. Also post
-rem hoc, phase37-snr the results by the signal-to-noise ratio of the law (snr.md, Table S8; about 10 s). Development,
+rem incomplete run: phase37-laws-table writes the tables of the laws (supp_new_laws.tex), phase37-tables
+rem the tables of the supplement from the 971 samples (new_*.tex, supp_new_bylaw.tex), phase37-figures its two figures, and
+rem phase37-posthoc the analysis after the fact (posthoc.md; supp_new_posthoc.tex, no longer printed). None of these four was timed. Also post
+rem hoc, phase37-snr the results by the signal-to-noise ratio of the law (snr.md, supp_snr.tex; about 10 s). Development,
 rem post hoc: phase37-checkn draws one new sample of n = 32,000 per law with one or two regressors and per design (72) and
 rem applies the check of the control-function condition and Hansen's J of the sieve (232 s, no search). It skips the samples
 rem that have a record in experiments\phase37\cfdev\checkn.jsonl, which clear_results.py does not see: move that folder
 rem aside by hand to start from scratch. The development on the 971 samples (phase37_cfdev.py, then phase37_splinej.py;
 rem 12.4 worker-hours with 3 workers, then 534 s; no search) is not a step of this chain: it was computed after the
 rem results had been read, by the jobs of REPLICATION.md, section 5.4, step 31. Its records are committed in the same
-rem folder; where they are present, phase37-cfdev-tables writes Tables S9, S10 and S18 of the supplement from them (about
+rem folder; where they are present, phase37-cfdev-tables writes supp_cfdev_*.tex (no longer printed in the supplement) from them (about
 rem 11 s), and otherwise the step is skipped and the committed tables are kept. After a rerun of the searches, run the
 rem development again first, or move the folder aside.
 if not exist experiments\phase37\laws.json git checkout -- experiments/phase37/laws.json experiments/phase37/laws_d1.json experiments/phase37/laws_d2.json experiments/phase37/laws_d3.json
@@ -664,7 +664,7 @@ rem (d = 2, law a4, design hfs5, seed index 0) fails in every pass, in the step 
 rem further computations (extras.jsonl; REPLICATION.md, section 5.4, step 32), so phase38-run tries it twice and ends with an
 rem error code, which this script does not test, and the analysis scores the other 791; run the chain again only if
 rem other samples are missing. phase38-tables, written after the results had been read, writes the tables of the
-rem paper from the samples that have all their records (Tables 5 to 8 of the paper and S19 to S26 of the
+rem paper from the samples that have all their records (second_*.tex and supp_second_*.tex, in the
 rem supplement; not timed).
 if not exist experiments\phase38\laws.json git checkout -- experiments/phase38/laws.json experiments/phase38/laws_d1.json experiments/phase38/laws_d2.json experiments/phase38/laws_d3.json
 %PY% -u experiments\phase38.py --part count > %LOGS%\phase38-count.out.log 2> %LOGS%\phase38-count.err.log
@@ -684,7 +684,7 @@ rem everything but the searches; move that folder aside for the searches to be m
 rem from their seeds). The committed run took 66 minutes with 3 workers for its 36 units, with no error, and six of
 rem its seven expectations hold (README, section 12.36). Its records are written to experiments\phase39\.
 rem phase39-tables, written after the results had been read, writes the tables of the paper from the 36 records
-rem (Tables S49 to S56 of the supplement; not timed).
+rem (engel_*.tex and supp_engel_*.tex, of which the supplement prints engel_main, engel_expectations and supp_engel_halves; not timed).
 set P39=0
 if exist data\candidates\engel95_bck2007\engel95.csv if exist data\candidates\engel_bdp1998\bdp-data.asc if exist data\candidates\engel_shiw_bn2015\bn-data.csv set P39=1
 if %P39%==1 %PY% -u experiments\phase39.py --part count > %LOGS%\phase39-count.out.log 2> %LOGS%\phase39-count.err.log

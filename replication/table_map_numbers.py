@@ -52,10 +52,8 @@ def main() -> None:
     def blocks(lo: int, hi: int):
         """The rows of a map as groups: a labelled row with the unlabelled rows after it; the lines before the first row."""
         first = next(i for i in range(lo, hi) if L[i].startswith("|---"))
-        head, groups, tail = L[lo:first + 1], [], []
-        rows = L[first + 1:hi]
-        while rows and not rows[-1].startswith("|"):
-            tail.insert(0, rows.pop())
+        end = next((i for i in range(first + 1, hi) if not L[i].startswith("|")), hi)  # the map ends at its first line that is not a row
+        head, groups, rows, tail = L[lo:first + 1], [], L[first + 1:end], L[end:hi]
         for r in rows:
             if ROW.match(r) or not groups:
                 groups.append([r])
