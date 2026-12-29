@@ -1,10 +1,10 @@
-cells 41; units 17400: b399 n=2000: 500; ctrl n=2000: 400; mc n=2000: 3400; mc n=8000: 600; size n=2000: 4000; size n=8000: 4000; size n=32000: 4000; survey n=2000: 400; survey n=8000: 100
+cells 52; units 17411: app n=0: 11; b399 n=2000: 500; ctrl n=2000: 400; mc n=2000: 3400; mc n=8000: 600; size n=2000: 4000; size n=8000: 4000; size n=32000: 4000; survey n=2000: 400; survey n=8000: 100
 new truths: srx_public_transport, srx_clothing, bump25, bump50, inter35, kink35, logis35, sizex35
-seeds of the draws, the resamples and the searches 45600, distinct True; work seeds 17400, repeated 0
-worker-hours (seconds a unit from SECS): b399 n=2000: 24; ctrl n=2000: 9; mc n=2000: 179; mc n=8000: 55; size n=2000: 3; size n=8000: 4; size n=32000: 7; survey n=2000: 8; survey n=8000: 3; sum 293 = 4.1 days with three workers
+seeds of the draws, the resamples and the searches 45622, distinct True; work seeds 17411, repeated 0
+worker-hours (seconds a unit from SECS): app n=0: 0; b399 n=2000: 24; ctrl n=2000: 9; mc n=2000: 179; mc n=8000: 55; size n=2000: 3; size n=8000: 4; size n=32000: 7; survey n=2000: 8; survey n=8000: 3; sum 294 = 4.1 days with three workers
 the intervals shared with phase42.estimators equal those of the frozen function on a trial sample: True; the statistics rebuilt from their parts equal those of Tester: True
 SPECIFIED = False
-EXPECTATIONS (a draft; fixed by the commit that sets SPECIFIED). Each is one statement with the direction that matters for
+EXPECTATIONS (fixed by this commit). Each is one statement with the direction that matters for
 what the paper says, and what follows if it is not met. "D with searches": arm s. Pooled: over the replications of the
 cells named. Elasticity: at the median household.
   H1  The searches cost under listed truths: pooled over addlog, translog, quaids and lib at n = 2,000, the median over
@@ -32,7 +32,8 @@ cells named. Elasticity: at the median household.
       If not met: the procedure does not gain where the truth is far from every polynomial of low degree either.
   H8  With the dependence of the survey: in the design hh at n = 2,000 the median error of D against the benchmark rbf is
       at most 1.10 times that of the polynomial by BIC, and I covers the benchmark's elasticity in at least 85%.
-      (Two numbers, one question: is the procedure usable on samples of the survey as they are.)
+      (Two numbers, one question: is the procedure usable on samples of the survey as they are. The same two numbers
+      are given against the other three benchmarks beside it; the paper reports the four.)
       If not met: the results of the designs that impose the condition do not carry to the survey.
   H9  The failure under the sine is one of the control spline's size: in the cells cfout the median error of D with 8
       control columns is below 0.7 of that with 4.
@@ -40,7 +41,7 @@ cells named. Elasticity: at the median household.
   H10 A check that sees it: LFv rejects at 5% in at least half of the samples of the cells cfout and in at most 10% of the
       samples of the base cells translog and rbf at n = 2,000.
       If not met: the paper has no check for a control function outside its spline.
-  H11 Resamples: over the 400 samples of B399, I with 399 resamples covers the elasticity within 3 points of I with 99, and
+  H11 Resamples: over the samples of B399, I with 399 resamples covers the elasticity within 3 points of I with 99, and
       its median length is at least 0.95 of that with 99.
       If not met: the coverage reported with 99 resamples overstates that of the interval a user computes.
   H12 Size at the n of the application: the true additive form under addlog and the true translog under translog are

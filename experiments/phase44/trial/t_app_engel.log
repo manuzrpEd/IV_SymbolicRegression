@@ -1,0 +1,64 @@
+2026-12-29 12:16:21  1 units to do (0 done), 1 workers, settings {'niterations': 40, 'reps': 199}
+[1/1] app engel 1000 SHIW 900001 1s  3s elapsed, about 0 min left
+2026-12-29 12:16:24  pass done: 1 written, 0 failed twice, crashed=False
+# Phase 44
+
+Written by `experiments/phase44.py --part report` from the records in `trial/`. Coverage in percent (Monte Carlo standard error; intervals). Elasticity at the median household unless a point is named.
+
+## b399: sr, n = 2000, base (1 replications)
+
+| estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| G5_u2 | ns | 0.078 | 100 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| F1 | ns | 0.096 | 100 | 0.0 (0.0; 1) | 0.100 | 0.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| A5 | ns | 0.078 | 100 | 100.0 (0.0; 1) | 0.135 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cf | ns | 0.112 | 0 | 100.0 (0.0; 1) | 0.145 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cf_u2 | ns | 0.139 | 0 | 100.0 (0.0; 1) | 0.418 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| T | ns | 0.096 | 100 | 0.0 (0.0; 1) | 0.102 | 0.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli | ns | 0.096 | 0 | 0.0 (0.0; 1) | 0.100 | 0.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_aic | ns | 0.096 | 0 | 100.0 (0.0; 1) | 0.155 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_cv | ns | 0.096 | 0 | 100.0 (0.0; 1) | 0.160 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cubic | ns | 0.113 | 0 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_bma | ns | 0.096 | 100 | 0.0 (0.0; 1) | 0.100 | 0.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_mma | ns | 0.079 | 100 | 100.0 (0.0; 1) | 0.134 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| lasso | ns | 0.095 | 100 | 100.0 (0.0; 1) | 0.170 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_add | ns | 0.096 | 100 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_tl | ns | 0.096 | 0 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_seq | ns | 0.096 | 100 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| addlog | ns | 0.096 | 100 | 0.0 (0.0; 1) | 0.100 | 0.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| translog | ns | 0.096 | 0 | 0.0 (0.0; 1) | 0.119 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| ols_translog | ns | 0.376 | 0 | 0.0 (0.0; 1) | 0.066 | 0.0 (0.0; 1) | 0.0 (0.0; 1) | 0.0 (0.0; 1) |
+| iv_translog | ns | 0.094 | 100 | 100.0 (0.0; 1) | 0.137 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| npiv | ns | 0.097 | 0 | - | - | - | - | - |
+| G5_u2 (tests held) | ns | - | - | 100.0 (0.0; 1) | 0.135 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli -; pli_aic -; pli_cv -; cubic -; pli_bma -; pli_mma -; lasso -; cf -; cf_u2 -; T -; F1 -; A5 -; PT_seq -; translog -; iv_translog -; npiv -
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.078 | 0.078 | 0.078 |
+| pli | ns | 0.096 | 0.096 | 0.096 |
+| pli_aic | ns | 0.096 | 0.096 | 0.096 |
+| pli_bma | ns | 0.096 | 0.096 | 0.096 |
+| lasso | ns | 0.095 | 0.095 | 0.095 |
+| cf | ns | 0.112 | 0.112 | 0.112 |
+| T | ns | 0.096 | 0.096 | 0.096 |
+| A5 | ns | 0.078 | 0.078 | 0.078 |
+Degree chosen (share of replications with 1, 2, 3): bic 1.00/0.00/0.00; aic 1.00/0.00/0.00; cv 1.00/0.00/0.00
+LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 0.000
+B5_u2: 99 resamples 100.0 (0.0; 1), length 0.168; 199 resamples 100.0 (0.0; 1), length 0.147; 399 resamples 100.0 (0.0; 1), length 0.147
+pli: 99 resamples 0.0 (0.0; 1), length 0.103; 199 resamples 0.0 (0.0; 1), length 0.103; 399 resamples 0.0 (0.0; 1), length 0.100
+lasso: 99 resamples 100.0 (0.0; 1), length 0.192; 199 resamples 100.0 (0.0; 1), length 0.180; 399 resamples 100.0 (0.0; 1), length 0.170
+cf_held: 99 resamples 100.0 (0.0; 1), length 0.168; 199 resamples 100.0 (0.0; 1), length 0.144; 399 resamples 100.0 (0.0; 1), length 0.145
+T: 99 resamples 0.0 (0.0; 1), length 0.100; 199 resamples 0.0 (0.0; 1), length 0.102; 399 resamples 0.0 (0.0; 1), length 0.102
+
+## mc: bump50, n = 2000, base (3 replications)
+
+| estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| G5_u2 | ns | 0.204 | 100 | 66.7 (27.2; 3) | 0.418 | 100.0 (0.0; 3) | 33.3 (27.2; 3) | 66.7 (27.2; 3) |
+| F1 | ns | 0.326 | 0 | 33.3 (27.2; 3) | 0.161 | 100.0 (0.0; 3) | 0.0 (0.0; 3) | 0.0 (0.0; 3) |
+| A5 | ns | 0.324 | 0 | 33.3 (27.2; 3) | 0.159 | 100.0 (0.0; 3) | 0.0 (0.0; 3) | 0.0 (0.0; 3) |
+| cf | ns | 0.204 | 100 | 66.7 (27.2; 3) | 0.418 | 100.0 (0.0; 3) | 33.3 (27.2; 3) | 66.7 (27.2; 3) |
+exit 0

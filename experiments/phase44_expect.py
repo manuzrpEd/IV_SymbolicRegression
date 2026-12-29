@@ -76,7 +76,8 @@ def main(trial: bool) -> None:
     d, q = [x for x in errs(rs, "ns", "G5_u2") if x is not None], [x for x in errs(rs, "ns", "pli") if x is not None]
     h, _ = P.cover(rs, "ns", "B5_u2", J, bench=P.BENCH[0])
     line("H8", None if not (d and q and h) else bool(np.median(d) <= 1.10 * np.median(q) and np.mean(h) >= 0.85),
-         f"error of D over that of pli {np.median(d) / np.median(q) if d and q else float('nan'):.3f}; I covers the benchmark in {share(h)}")
+         f"error of D over that of pli {np.median(d) / np.median(q) if d and q else float('nan'):.3f}; I covers the benchmark in {share(h)}; against the other benchmarks: "
+         + "; ".join(f"{b_}: {P.ratio_ci([P.err_of(r, 'ns', 'G5_u2', b_) for r in rs], [P.err_of(r, 'ns', 'pli', b_) for r in rs])}, {share(P.cover(rs, 'ns', 'B5_u2', J, bench=b_)[0])}" for b_ in P.BENCH[1:]))
 
     res, txt = [], []
     for t in P.CTRL_TRUTHS:

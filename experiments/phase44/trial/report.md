@@ -29,6 +29,19 @@ Written by `experiments/phase44.py --part report` from the records in `trial/`. 
 | npiv | ns | 0.097 | 0 | - | - | - | - | - |
 | G5_u2 (tests held) | ns | - | - | 100.0 (0.0; 1) | 0.135 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
 | G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli -; pli_aic -; pli_cv -; cubic -; pli_bma -; pli_mma -; lasso -; cf -; cf_u2 -; T -; F1 -; A5 -; PT_seq -; translog -; iv_translog -; npiv -
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.078 | 0.078 | 0.078 |
+| pli | ns | 0.096 | 0.096 | 0.096 |
+| pli_aic | ns | 0.096 | 0.096 | 0.096 |
+| pli_bma | ns | 0.096 | 0.096 | 0.096 |
+| lasso | ns | 0.095 | 0.095 | 0.095 |
+| cf | ns | 0.112 | 0.112 | 0.112 |
+| T | ns | 0.096 | 0.096 | 0.096 |
+| A5 | ns | 0.078 | 0.078 | 0.078 |
 Degree chosen (share of replications with 1, 2, 3): bic 1.00/0.00/0.00; aic 1.00/0.00/0.00; cv 1.00/0.00/0.00
 LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 0.000
 B5_u2: 99 resamples 100.0 (0.0; 1), length 0.168; 199 resamples 100.0 (0.0; 1), length 0.147; 399 resamples 100.0 (0.0; 1), length 0.147
@@ -73,6 +86,20 @@ T: 99 resamples 0.0 (0.0; 1), length 0.100; 199 resamples 0.0 (0.0; 1), length 0
 | G5_u2 (tests held) | s | - | - | 100.0 (0.0; 3) | 1.123 | 66.7 (27.2; 3) | 66.7 (27.2; 3) | 66.7 (27.2; 3) |
 | G5_u2 (recentred) | s | - | - | 66.7 (27.2; 3) | 0.418 | 100.0 (0.0; 3) | 33.3 (27.2; 3) | 66.7 (27.2; 3) |
 
+Ratio of median function errors, D (arm s) over each (paired 95% interval over the replications): pli 0.72 [0.70, 0.93]; pli_aic 0.72 [0.70, 0.93]; pli_cv 0.72 [0.70, 0.93]; cubic 0.72 [0.70, 0.93]; pli_bma 0.72 [0.70, 0.93]; pli_mma 0.72 [0.70, 0.93]; lasso 0.74 [0.74, 0.94]; cf 1.00 [1.00, 1.00]; cf_u2 1.01 [1.00, 1.13]; T 0.53 [0.53, 0.66]; F1 0.63 [0.58, 0.81]; A5 0.63 [0.58, 0.81]; PT_seq 1.00 [1.00, 1.00]; translog 0.53 [0.53, 0.66]; iv_translog 0.48 [0.44, 0.62]; npiv 0.63 [0.61, 0.79]; D without the searches 1.00 [1.00, 1.00]
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.222 | 0.224 | 0.251 |
+| G5_u2 | s | 0.222 | 0.224 | 0.251 |
+| pli | ns | 0.270 | 0.271 | 0.289 |
+| pli_aic | ns | 0.270 | 0.271 | 0.289 |
+| pli_bma | ns | 0.270 | 0.271 | 0.289 |
+| lasso | ns | 0.265 | 0.268 | 0.302 |
+| cf | ns | 0.222 | 0.224 | 0.251 |
+| T | ns | 0.379 | 0.379 | 0.396 |
+| A5 | ns | 0.325 | 0.326 | 0.344 |
+
 D with the searches over D without: median ratio 1.000 (3 replications); closer with the searches in 0 of the 0 in which they differ.
 Degree chosen (share of replications with 1, 2, 3): bic 0.00/0.00/1.00; aic 0.00/0.00/1.00; cv 0.00/0.00/1.00
 LFv rejects at 5%: first step 0.333, polynomial 0.333; the check 0.000
@@ -104,6 +131,19 @@ LFv rejects at 5%: first step 0.333, polynomial 0.333; the check 0.000
 | npiv | ns | 0.444 | 100 | - | - | - | - | - |
 | G5_u2 (tests held) | ns | - | - | 0.0 (0.0; 1) | 1.999 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 0.0 (0.0; 1) |
 | G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 1) | 1.002 | 0.0 (0.0; 1) | 0.0 (0.0; 1) | 0.0 (0.0; 1) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli -; pli_aic -; pli_cv -; cubic -; pli_bma -; pli_mma -; lasso -; cf -; cf_u2 -; T -; F1 -; A5 -; PT_seq -; translog -; iv_translog -; npiv -
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 1.571 | 1.571 | 1.571 |
+| pli | ns | 1.496 | 1.496 | 1.496 |
+| pli_aic | ns | 1.496 | 1.496 | 1.496 |
+| pli_bma | ns | 1.496 | 1.496 | 1.496 |
+| lasso | ns | 1.547 | 1.547 | 1.547 |
+| cf | ns | 1.571 | 1.571 | 1.571 |
+| T | ns | 1.246 | 1.246 | 1.246 |
+| A5 | ns | 1.440 | 1.440 | 1.440 |
 Degree chosen (share of replications with 1, 2, 3): bic 0.00/0.00/1.00; aic 0.00/0.00/1.00; cv 0.00/0.00/1.00
 LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 1.000
 
@@ -141,6 +181,20 @@ LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 1.000
 | cf_u2 | s | 0.224 | 100 | 100.0 (0.0; 1) | 1.406 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
 | G5_u2 (tests held) | s | - | - | 100.0 (0.0; 1) | 0.255 | 0.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
 | G5_u2 (recentred) | s | - | - | 100.0 (0.0; 1) | 0.450 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+
+Ratio of median function errors, D (arm s) over each (paired 95% interval over the replications): pli -; pli_aic -; pli_cv -; cubic -; pli_bma -; pli_mma -; lasso -; cf -; cf_u2 -; T -; F1 -; A5 -; PT_seq -; translog -; iv_translog -; npiv -; D without the searches -
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.214 | 0.214 | 0.214 |
+| G5_u2 | s | 0.159 | 0.159 | 0.159 |
+| pli | ns | 0.252 | 0.252 | 0.252 |
+| pli_aic | ns | 0.252 | 0.252 | 0.252 |
+| pli_bma | ns | 0.255 | 0.255 | 0.255 |
+| lasso | ns | 0.308 | 0.308 | 0.308 |
+| cf | ns | 0.214 | 0.214 | 0.214 |
+| T | ns | 0.335 | 0.335 | 0.335 |
+| A5 | ns | 0.395 | 0.395 | 0.395 |
 
 D with the searches over D without: median ratio 0.743 (1 replications); closer with the searches in 1 of the 1 in which they differ.
 Degree chosen (share of replications with 1, 2, 3): bic 0.00/0.00/1.00; aic 0.00/0.00/1.00; cv 0.00/0.00/1.00
@@ -181,11 +235,25 @@ LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 0.000
 | G5_u2 (tests held) | s | - | - | 100.0 (0.0; 1) | 0.080 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
 | G5_u2 (recentred) | s | - | - | 100.0 (0.0; 1) | 0.070 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
 
+Ratio of median function errors, D (arm s) over each (paired 95% interval over the replications): pli -; pli_aic -; pli_cv -; cubic -; pli_bma -; pli_mma -; lasso -; cf -; cf_u2 -; T -; F1 -; A5 -; PT_seq -; translog -; iv_translog -; npiv -; D without the searches -
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.052 | 0.052 | 0.052 |
+| G5_u2 | s | 0.061 | 0.061 | 0.061 |
+| pli | ns | 0.053 | 0.053 | 0.053 |
+| pli_aic | ns | 0.053 | 0.053 | 0.053 |
+| pli_bma | ns | 0.052 | 0.052 | 0.052 |
+| lasso | ns | 0.056 | 0.056 | 0.056 |
+| cf | ns | 0.062 | 0.062 | 0.062 |
+| T | ns | 0.053 | 0.053 | 0.053 |
+| A5 | ns | 0.053 | 0.053 | 0.053 |
+
 D with the searches over D without: median ratio 1.156 (1 replications); closer with the searches in 0 of the 1 in which they differ.
 Degree chosen (share of replications with 1, 2, 3): bic 0.00/1.00/0.00; aic 0.00/1.00/0.00; cv 0.00/1.00/0.00
 LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 0.000
 
-## survey: survey, n = 2000, psu (4 replications)
+## survey: survey, n = 2000, psu (4 replications), against the benchmark rbf
 
 | estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -212,11 +280,156 @@ LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 0.000
 | npiv | ns | 0.143 | 25 | - | - | - | - | - |
 | G5_u2 (tests held) | ns | - | - | 100.0 (0.0; 4) | 0.153 | 75.0 (21.7; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
 | G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 4) | 0.153 | 75.0 (21.7; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli 1.02 [0.90, 1.11]; pli_aic 0.76 [0.64, 0.97]; pli_cv 0.76 [0.64, 0.97]; cubic 0.86 [0.82, 0.94]; pli_bma 1.02 [0.91, 1.11]; pli_mma 0.95 [0.81, 1.12]; lasso 0.75 [0.63, 1.00]; cf 0.92 [0.80, 1.04]; cf_u2 0.67 [0.59, 0.97]; T 0.92 [0.80, 1.02]; F1 0.83 [0.71, 1.01]; A5 1.00 [1.00, 1.00]; PT_seq 1.02 [0.90, 1.11]; translog 0.76 [0.64, 0.97]; iv_translog 0.87 [0.78, 1.41]; npiv 0.65 [0.34, 2.10]
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.113 | 0.120 | 0.159 |
+| pli | ns | 0.116 | 0.124 | 0.160 |
+| pli_aic | ns | 0.134 | 0.138 | 0.172 |
+| pli_bma | ns | 0.111 | 0.117 | 0.148 |
+| lasso | ns | 0.134 | 0.138 | 0.170 |
+| cf | ns | 0.117 | 0.122 | 0.155 |
+| T | ns | 0.121 | 0.127 | 0.164 |
+| A5 | ns | 0.113 | 0.120 | 0.159 |
 Degree chosen (share of replications with 1, 2, 3): bic 0.75/0.25/0.00; aic 0.00/1.00/0.00; cv 0.00/1.00/0.00
 LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 0.000
 Median function error against each benchmark: rbf: D 0.093, pli 0.091; translog: D 0.118, pli 0.109; pli3: D 0.096, pli 0.118; sr: D 0.110, pli 0.128
 
-## survey: survey, n = 8000, hh (1 replications)
+## survey: survey, n = 2000, psu (4 replications), against the benchmark translog
+
+| estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| G5_u2 | ns | 0.118 | 25 | 100.0 (0.0; 4) | 0.148 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| F1 | ns | 0.122 | 0 | 100.0 (0.0; 4) | 0.139 | 50.0 (25.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| A5 | ns | 0.118 | 25 | 100.0 (0.0; 4) | 0.153 | 75.0 (21.7; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| cf | ns | 0.111 | 25 | 100.0 (0.0; 4) | 0.139 | 50.0 (25.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| cf_u2 | ns | 0.130 | 25 | 100.0 (0.0; 4) | 0.257 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 75.0 (21.7; 4) |
+| T | ns | 0.111 | 25 | 100.0 (0.0; 4) | 0.139 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| pli | ns | 0.109 | 0 | 100.0 (0.0; 1) | 0.150 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_aic | ns | 0.074 | 75 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_cv | ns | 0.074 | 75 | 100.0 (0.0; 1) | 0.142 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cubic | ns | 0.117 | 50 | 100.0 (0.0; 1) | 0.148 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_bma | ns | 0.105 | 100 | 100.0 (0.0; 1) | 0.140 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_mma | ns | 0.073 | 100 | 100.0 (0.0; 1) | 0.137 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| lasso | ns | 0.118 | 25 | 100.0 (0.0; 4) | 0.171 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| PT_add | ns | 0.109 | 75 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_tl | ns | 0.074 | 100 | 100.0 (0.0; 1) | 0.166 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_seq | ns | 0.109 | 75 | 100.0 (0.0; 1) | 0.166 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| addlog | ns | 0.092 | 75 | 100.0 (0.0; 4) | 0.125 | 50.0 (25.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| translog | ns | 0.074 | 100 | 100.0 (0.0; 4) | 0.140 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| ols_translog | ns | 0.332 | 0 | 0.0 (0.0; 4) | 0.070 | 0.0 (0.0; 4) | 0.0 (0.0; 4) | 0.0 (0.0; 4) |
+| iv_translog | ns | 0.096 | 50 | 100.0 (0.0; 4) | 0.124 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| npiv | ns | 0.168 | 25 | - | - | - | - | - |
+| G5_u2 (tests held) | ns | - | - | 100.0 (0.0; 4) | 0.153 | 75.0 (21.7; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 4) | 0.153 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli 1.08 [0.99, 1.14]; pli_aic 1.59 [1.07, 2.43]; pli_cv 1.59 [1.07, 2.43]; cubic 1.01 [0.85, 1.14]; pli_bma 1.12 [0.99, 1.24]; pli_mma 1.63 [1.16, 2.45]; lasso 1.00 [0.69, 1.45]; cf 1.07 [0.99, 1.11]; cf_u2 0.90 [0.62, 1.46]; T 1.06 [0.98, 1.11]; F1 0.96 [0.81, 1.01]; A5 1.00 [1.00, 1.00]; PT_seq 1.08 [0.99, 1.14]; translog 1.59 [1.07, 2.43]; iv_translog 1.22 [0.82, 1.87]; npiv 0.70 [0.39, 1.59]
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.118 | 0.120 | 0.141 |
+| pli | ns | 0.110 | 0.112 | 0.130 |
+| pli_aic | ns | 0.085 | 0.090 | 0.116 |
+| pli_bma | ns | 0.105 | 0.106 | 0.120 |
+| lasso | ns | 0.118 | 0.120 | 0.140 |
+| cf | ns | 0.112 | 0.113 | 0.129 |
+| T | ns | 0.113 | 0.114 | 0.131 |
+| A5 | ns | 0.118 | 0.120 | 0.141 |
+Degree chosen (share of replications with 1, 2, 3): bic 0.75/0.25/0.00; aic 0.00/1.00/0.00; cv 0.00/1.00/0.00
+LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 0.000
+Median function error against each benchmark: rbf: D 0.093, pli 0.091; translog: D 0.118, pli 0.109; pli3: D 0.096, pli 0.118; sr: D 0.110, pli 0.128
+
+## survey: survey, n = 2000, psu (4 replications), against the benchmark pli3
+
+| estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| G5_u2 | ns | 0.096 | 75 | 100.0 (0.0; 4) | 0.148 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| F1 | ns | 0.101 | 50 | 100.0 (0.0; 4) | 0.139 | 50.0 (25.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| A5 | ns | 0.096 | 75 | 100.0 (0.0; 4) | 0.153 | 75.0 (21.7; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| cf | ns | 0.124 | 50 | 75.0 (21.7; 4) | 0.139 | 50.0 (25.0; 4) | 100.0 (0.0; 4) | 75.0 (21.7; 4) |
+| cf_u2 | ns | 0.155 | 25 | 100.0 (0.0; 4) | 0.257 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| T | ns | 0.123 | 50 | 75.0 (21.7; 4) | 0.139 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| pli | ns | 0.118 | 0 | 100.0 (0.0; 1) | 0.150 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_aic | ns | 0.143 | 0 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_cv | ns | 0.143 | 0 | 100.0 (0.0; 1) | 0.142 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cubic | ns | 0.107 | 50 | 100.0 (0.0; 1) | 0.148 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_bma | ns | 0.118 | 75 | 100.0 (0.0; 1) | 0.140 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_mma | ns | 0.122 | 50 | 100.0 (0.0; 1) | 0.137 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| lasso | ns | 0.144 | 25 | 100.0 (0.0; 4) | 0.171 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| PT_add | ns | 0.118 | 75 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_tl | ns | 0.143 | 0 | 100.0 (0.0; 1) | 0.166 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_seq | ns | 0.118 | 50 | 100.0 (0.0; 1) | 0.166 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| addlog | ns | 0.087 | 75 | 75.0 (21.7; 4) | 0.125 | 50.0 (25.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| translog | ns | 0.143 | 0 | 100.0 (0.0; 4) | 0.140 | 100.0 (0.0; 4) | 75.0 (21.7; 4) | 100.0 (0.0; 4) |
+| ols_translog | ns | 0.315 | 0 | 0.0 (0.0; 4) | 0.070 | 0.0 (0.0; 4) | 0.0 (0.0; 4) | 0.0 (0.0; 4) |
+| iv_translog | ns | 0.114 | 25 | 100.0 (0.0; 4) | 0.124 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| npiv | ns | 0.122 | 25 | - | - | - | - | - |
+| G5_u2 (tests held) | ns | - | - | 100.0 (0.0; 4) | 0.153 | 75.0 (21.7; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 4) | 0.153 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli 0.82 [0.69, 1.14]; pli_aic 0.67 [0.50, 0.95]; pli_cv 0.67 [0.50, 0.95]; cubic 0.90 [0.81, 1.15]; pli_bma 0.82 [0.69, 1.14]; pli_mma 0.79 [0.58, 1.25]; lasso 0.67 [0.51, 1.00]; cf 0.78 [0.64, 1.04]; cf_u2 0.62 [0.47, 0.95]; T 0.78 [0.64, 1.03]; F1 0.95 [0.92, 1.01]; A5 1.00 [1.00, 1.00]; PT_seq 0.82 [0.69, 1.14]; translog 0.67 [0.50, 0.95]; iv_translog 0.84 [0.67, 1.38]; npiv 0.79 [0.47, 2.07]
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.112 | 0.117 | 0.150 |
+| pli | ns | 0.124 | 0.131 | 0.169 |
+| pli_aic | ns | 0.145 | 0.151 | 0.192 |
+| pli_bma | ns | 0.120 | 0.124 | 0.156 |
+| lasso | ns | 0.144 | 0.151 | 0.190 |
+| cf | ns | 0.126 | 0.130 | 0.162 |
+| T | ns | 0.129 | 0.135 | 0.173 |
+| A5 | ns | 0.112 | 0.117 | 0.150 |
+Degree chosen (share of replications with 1, 2, 3): bic 0.75/0.25/0.00; aic 0.00/1.00/0.00; cv 0.00/1.00/0.00
+LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 0.000
+Median function error against each benchmark: rbf: D 0.093, pli 0.091; translog: D 0.118, pli 0.109; pli3: D 0.096, pli 0.118; sr: D 0.110, pli 0.128
+
+## survey: survey, n = 2000, psu (4 replications), against the benchmark sr
+
+| estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| G5_u2 | ns | 0.110 | 75 | 100.0 (0.0; 4) | 0.148 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| F1 | ns | 0.118 | 75 | 75.0 (21.7; 4) | 0.139 | 50.0 (25.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| A5 | ns | 0.110 | 75 | 100.0 (0.0; 4) | 0.153 | 75.0 (21.7; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| cf | ns | 0.136 | 50 | 50.0 (25.0; 4) | 0.139 | 25.0 (21.7; 4) | 100.0 (0.0; 4) | 75.0 (21.7; 4) |
+| cf_u2 | ns | 0.172 | 25 | 100.0 (0.0; 4) | 0.257 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| T | ns | 0.136 | 50 | 50.0 (25.0; 4) | 0.139 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| pli | ns | 0.128 | 0 | 100.0 (0.0; 1) | 0.150 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_aic | ns | 0.164 | 0 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_cv | ns | 0.164 | 0 | 100.0 (0.0; 1) | 0.142 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cubic | ns | 0.121 | 50 | 100.0 (0.0; 1) | 0.148 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_bma | ns | 0.128 | 75 | 100.0 (0.0; 1) | 0.140 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_mma | ns | 0.140 | 50 | 100.0 (0.0; 1) | 0.137 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| lasso | ns | 0.155 | 25 | 100.0 (0.0; 4) | 0.171 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| PT_add | ns | 0.128 | 75 | 100.0 (0.0; 1) | 0.147 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_tl | ns | 0.164 | 25 | 100.0 (0.0; 1) | 0.166 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_seq | ns | 0.128 | 75 | 100.0 (0.0; 1) | 0.166 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| addlog | ns | 0.110 | 75 | 50.0 (25.0; 4) | 0.125 | 50.0 (25.0; 4) | 100.0 (0.0; 4) | 75.0 (21.7; 4) |
+| translog | ns | 0.164 | 25 | 75.0 (21.7; 4) | 0.140 | 100.0 (0.0; 4) | 75.0 (21.7; 4) | 100.0 (0.0; 4) |
+| ols_translog | ns | 0.313 | 0 | 0.0 (0.0; 4) | 0.070 | 0.0 (0.0; 4) | 0.0 (0.0; 4) | 0.0 (0.0; 4) |
+| iv_translog | ns | 0.133 | 25 | 50.0 (25.0; 4) | 0.124 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| npiv | ns | 0.136 | 25 | - | - | - | - | - |
+| G5_u2 (tests held) | ns | - | - | 100.0 (0.0; 4) | 0.153 | 75.0 (21.7; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+| G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 4) | 0.153 | 100.0 (0.0; 4) | 100.0 (0.0; 4) | 100.0 (0.0; 4) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli 0.86 [0.65, 1.11]; pli_aic 0.67 [0.47, 0.91]; pli_cv 0.67 [0.47, 0.91]; cubic 0.91 [0.85, 1.27]; pli_bma 0.86 [0.65, 1.11]; pli_mma 0.79 [0.54, 1.16]; lasso 0.71 [0.49, 1.00]; cf 0.81 [0.59, 1.01]; cf_u2 0.64 [0.44, 0.95]; T 0.81 [0.59, 1.01]; F1 0.93 [0.92, 1.02]; A5 1.00 [1.00, 1.00]; PT_seq 0.86 [0.65, 1.11]; translog 0.67 [0.47, 0.91]; iv_translog 0.83 [0.64, 1.28]; npiv 0.81 [0.57, 1.73]
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.124 | 0.129 | 0.163 |
+| pli | ns | 0.140 | 0.145 | 0.183 |
+| pli_aic | ns | 0.162 | 0.166 | 0.199 |
+| pli_bma | ns | 0.136 | 0.139 | 0.170 |
+| lasso | ns | 0.156 | 0.160 | 0.194 |
+| cf | ns | 0.142 | 0.145 | 0.174 |
+| T | ns | 0.146 | 0.150 | 0.187 |
+| A5 | ns | 0.124 | 0.129 | 0.163 |
+Degree chosen (share of replications with 1, 2, 3): bic 0.75/0.25/0.00; aic 0.00/1.00/0.00; cv 0.00/1.00/0.00
+LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 0.000
+Median function error against each benchmark: rbf: D 0.093, pli 0.091; translog: D 0.118, pli 0.109; pli3: D 0.096, pli 0.118; sr: D 0.110, pli 0.128
+
+## survey: survey, n = 8000, hh (1 replications), against the benchmark rbf
 
 | estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -243,6 +456,151 @@ Median function error against each benchmark: rbf: D 0.093, pli 0.091; translog:
 | npiv | ns | 0.233 | 0 | - | - | - | - | - |
 | G5_u2 (tests held) | ns | - | - | 100.0 (0.0; 1) | 0.185 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
 | G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli -; pli_aic -; pli_cv -; cubic -; pli_bma -; pli_mma -; lasso -; cf -; cf_u2 -; T -; F1 -; A5 -; PT_seq -; translog -; iv_translog -; npiv -
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.081 | 0.081 | 0.081 |
+| pli | ns | 0.080 | 0.080 | 0.080 |
+| pli_aic | ns | 0.081 | 0.081 | 0.081 |
+| pli_bma | ns | 0.073 | 0.073 | 0.073 |
+| lasso | ns | 0.104 | 0.104 | 0.104 |
+| cf | ns | 0.081 | 0.081 | 0.081 |
+| T | ns | 0.080 | 0.080 | 0.080 |
+| A5 | ns | 0.088 | 0.088 | 0.088 |
+Degree chosen (share of replications with 1, 2, 3): bic 1.00/0.00/0.00; aic 0.00/0.00/1.00; cv 0.00/0.00/1.00
+LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 1.000
+Median function error against each benchmark: rbf: D 0.081, pli 0.080; translog: D 0.088, pli 0.086; pli3: D 0.059, pli 0.092; sr: D 0.083, pli 0.109
+
+## survey: survey, n = 8000, hh (1 replications), against the benchmark translog
+
+| estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| G5_u2 | ns | 0.088 | 0 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| F1 | ns | 0.052 | 100 | 100.0 (0.0; 1) | 0.061 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| A5 | ns | 0.052 | 100 | 100.0 (0.0; 1) | 0.072 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cf | ns | 0.088 | 0 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cf_u2 | ns | 0.087 | 0 | 100.0 (0.0; 1) | 0.185 | 100.0 (0.0; 1) | 0.0 (0.0; 1) | 100.0 (0.0; 1) |
+| T | ns | 0.086 | 0 | 100.0 (0.0; 1) | 0.084 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli | ns | 0.086 | 0 | 100.0 (0.0; 1) | 0.096 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_aic | ns | 0.079 | 100 | 100.0 (0.0; 1) | 0.070 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_cv | ns | 0.079 | 100 | 100.0 (0.0; 1) | 0.070 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cubic | ns | 0.079 | 100 | 100.0 (0.0; 1) | 0.070 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_bma | ns | 0.064 | 100 | 100.0 (0.0; 1) | 0.090 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_mma | ns | 0.063 | 100 | 100.0 (0.0; 1) | 0.068 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| lasso | ns | 0.072 | 100 | 100.0 (0.0; 1) | 0.077 | 100.0 (0.0; 1) | 0.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_add | ns | 0.088 | 0 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_tl | ns | 0.088 | 0 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_seq | ns | 0.088 | 0 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| addlog | ns | 0.086 | 0 | 100.0 (0.0; 1) | 0.054 | 0.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| translog | ns | 0.029 | 100 | 100.0 (0.0; 1) | 0.067 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| ols_translog | ns | 0.341 | 0 | 0.0 (0.0; 1) | 0.032 | 0.0 (0.0; 1) | 0.0 (0.0; 1) | 0.0 (0.0; 1) |
+| iv_translog | ns | 0.019 | 100 | 100.0 (0.0; 1) | 0.058 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| npiv | ns | 0.271 | 0 | - | - | - | - | - |
+| G5_u2 (tests held) | ns | - | - | 100.0 (0.0; 1) | 0.185 | 100.0 (0.0; 1) | 0.0 (0.0; 1) | 100.0 (0.0; 1) |
+| G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli -; pli_aic -; pli_cv -; cubic -; pli_bma -; pli_mma -; lasso -; cf -; cf_u2 -; T -; F1 -; A5 -; PT_seq -; translog -; iv_translog -; npiv -
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.088 | 0.088 | 0.088 |
+| pli | ns | 0.086 | 0.086 | 0.086 |
+| pli_aic | ns | 0.079 | 0.079 | 0.079 |
+| pli_bma | ns | 0.064 | 0.064 | 0.064 |
+| lasso | ns | 0.072 | 0.072 | 0.072 |
+| cf | ns | 0.088 | 0.088 | 0.088 |
+| T | ns | 0.086 | 0.086 | 0.086 |
+| A5 | ns | 0.052 | 0.052 | 0.052 |
+Degree chosen (share of replications with 1, 2, 3): bic 1.00/0.00/0.00; aic 0.00/0.00/1.00; cv 0.00/0.00/1.00
+LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 1.000
+Median function error against each benchmark: rbf: D 0.081, pli 0.080; translog: D 0.088, pli 0.086; pli3: D 0.059, pli 0.092; sr: D 0.083, pli 0.109
+
+## survey: survey, n = 8000, hh (1 replications), against the benchmark pli3
+
+| estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| G5_u2 | ns | 0.059 | 100 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| F1 | ns | 0.099 | 0 | 100.0 (0.0; 1) | 0.061 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| A5 | ns | 0.097 | 0 | 100.0 (0.0; 1) | 0.072 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cf | ns | 0.059 | 100 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cf_u2 | ns | 0.072 | 100 | 100.0 (0.0; 1) | 0.185 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| T | ns | 0.092 | 0 | 100.0 (0.0; 1) | 0.084 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli | ns | 0.092 | 0 | 100.0 (0.0; 1) | 0.096 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_aic | ns | 0.055 | 100 | 100.0 (0.0; 1) | 0.070 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_cv | ns | 0.055 | 100 | 100.0 (0.0; 1) | 0.070 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cubic | ns | 0.055 | 100 | 100.0 (0.0; 1) | 0.070 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_bma | ns | 0.085 | 100 | 100.0 (0.0; 1) | 0.090 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_mma | ns | 0.056 | 100 | 100.0 (0.0; 1) | 0.068 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| lasso | ns | 0.110 | 0 | 100.0 (0.0; 1) | 0.077 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_add | ns | 0.059 | 100 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_tl | ns | 0.059 | 100 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_seq | ns | 0.059 | 100 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| addlog | ns | 0.092 | 0 | 0.0 (0.0; 1) | 0.054 | 0.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| translog | ns | 0.106 | 0 | 100.0 (0.0; 1) | 0.067 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| ols_translog | ns | 0.320 | 0 | 0.0 (0.0; 1) | 0.032 | 0.0 (0.0; 1) | 0.0 (0.0; 1) | 0.0 (0.0; 1) |
+| iv_translog | ns | 0.095 | 0 | 0.0 (0.0; 1) | 0.058 | 100.0 (0.0; 1) | 0.0 (0.0; 1) | 100.0 (0.0; 1) |
+| npiv | ns | 0.197 | 0 | - | - | - | - | - |
+| G5_u2 (tests held) | ns | - | - | 100.0 (0.0; 1) | 0.185 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli -; pli_aic -; pli_cv -; cubic -; pli_bma -; pli_mma -; lasso -; cf -; cf_u2 -; T -; F1 -; A5 -; PT_seq -; translog -; iv_translog -; npiv -
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.059 | 0.059 | 0.059 |
+| pli | ns | 0.092 | 0.092 | 0.092 |
+| pli_aic | ns | 0.055 | 0.055 | 0.055 |
+| pli_bma | ns | 0.085 | 0.085 | 0.085 |
+| lasso | ns | 0.110 | 0.110 | 0.110 |
+| cf | ns | 0.059 | 0.059 | 0.059 |
+| T | ns | 0.092 | 0.092 | 0.092 |
+| A5 | ns | 0.097 | 0.097 | 0.097 |
+Degree chosen (share of replications with 1, 2, 3): bic 1.00/0.00/0.00; aic 0.00/0.00/1.00; cv 0.00/0.00/1.00
+LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 1.000
+Median function error against each benchmark: rbf: D 0.081, pli 0.080; translog: D 0.088, pli 0.086; pli3: D 0.059, pli 0.092; sr: D 0.083, pli 0.109
+
+## survey: survey, n = 8000, hh (1 replications), against the benchmark sr
+
+| estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| G5_u2 | ns | 0.083 | 100 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| F1 | ns | 0.117 | 0 | 0.0 (0.0; 1) | 0.061 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| A5 | ns | 0.116 | 0 | 100.0 (0.0; 1) | 0.072 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cf | ns | 0.083 | 100 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cf_u2 | ns | 0.095 | 100 | 100.0 (0.0; 1) | 0.185 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| T | ns | 0.109 | 0 | 100.0 (0.0; 1) | 0.084 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli | ns | 0.109 | 0 | 100.0 (0.0; 1) | 0.096 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_aic | ns | 0.079 | 100 | 100.0 (0.0; 1) | 0.070 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_cv | ns | 0.079 | 100 | 100.0 (0.0; 1) | 0.070 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| cubic | ns | 0.079 | 100 | 100.0 (0.0; 1) | 0.070 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_bma | ns | 0.105 | 100 | 100.0 (0.0; 1) | 0.090 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| pli_mma | ns | 0.081 | 100 | 100.0 (0.0; 1) | 0.068 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| lasso | ns | 0.133 | 0 | 100.0 (0.0; 1) | 0.077 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_add | ns | 0.083 | 100 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_tl | ns | 0.083 | 100 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| PT_seq | ns | 0.083 | 100 | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| addlog | ns | 0.109 | 0 | 0.0 (0.0; 1) | 0.054 | 0.0 (0.0; 1) | 100.0 (0.0; 1) | 0.0 (0.0; 1) |
+| translog | ns | 0.128 | 0 | 100.0 (0.0; 1) | 0.067 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| ols_translog | ns | 0.317 | 0 | 0.0 (0.0; 1) | 0.032 | 0.0 (0.0; 1) | 0.0 (0.0; 1) | 0.0 (0.0; 1) |
+| iv_translog | ns | 0.115 | 0 | 0.0 (0.0; 1) | 0.058 | 100.0 (0.0; 1) | 0.0 (0.0; 1) | 0.0 (0.0; 1) |
+| npiv | ns | 0.182 | 0 | - | - | - | - | - |
+| G5_u2 (tests held) | ns | - | - | 100.0 (0.0; 1) | 0.185 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+| G5_u2 (recentred) | ns | - | - | 100.0 (0.0; 1) | 0.073 | 100.0 (0.0; 1) | 100.0 (0.0; 1) | 100.0 (0.0; 1) |
+
+Ratio of median function errors, D (arm ns) over each (paired 95% interval over the replications): pli -; pli_aic -; pli_cv -; cubic -; pli_bma -; pli_mma -; lasso -; cf -; cf_u2 -; T -; F1 -; A5 -; PT_seq -; translog -; iv_translog -; npiv -
+
+| estimator | arm | mean | root mean square | 90th percentile |
+|---|---|---:|---:|---:|
+| G5_u2 | ns | 0.083 | 0.083 | 0.083 |
+| pli | ns | 0.109 | 0.109 | 0.109 |
+| pli_aic | ns | 0.079 | 0.079 | 0.079 |
+| pli_bma | ns | 0.105 | 0.105 | 0.105 |
+| lasso | ns | 0.133 | 0.133 | 0.133 |
+| cf | ns | 0.083 | 0.083 | 0.083 |
+| T | ns | 0.109 | 0.109 | 0.109 |
+| A5 | ns | 0.116 | 0.116 | 0.116 |
 Degree chosen (share of replications with 1, 2, 3): bic 1.00/0.00/0.00; aic 0.00/0.00/1.00; cv 0.00/0.00/1.00
 LFv rejects at 5%: first step 0.000, polynomial 0.000; the check 1.000
 Median function error against each benchmark: rbf: D 0.081, pli 0.080; translog: D 0.088, pli 0.086; pli3: D 0.059, pli 0.092; sr: D 0.083, pli 0.109
@@ -267,4 +625,15 @@ Median function error against each benchmark: rbf: D 0.081, pli 0.080; translog:
 | addlog | 32000 | iid | 36 | translog | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 1 |
 | translog | 8000 | blk | 25 | translog | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.333 | 0.000 | 3 |
 | translog | 32000 | blk | 36 | translog | 0.000 | 0.000 | 0.000 | 1.000 | 0.000 | 1.000 | 0.000 | 1 |
+
+## app: the moments alone on the data
+
+The check: of the control-function condition (the paper's). J: the overidentification test of the moments with the form named, no control-function condition; statistic (degrees of freedom) p. Elasticity at the median household with 95% intervals.
+
+| data | unit | rows | K | check p | J additive | J translog | J npiv sieve | smallest sieve not rejected at 5% | npiv | delta | resamples | post-lasso | interval | polynomial BIC | interval | D (Phase 42) | I (Phase 42) |
+|---|---|---:|---:|---:|---|---|---|---|---:|---|---|---:|---|---:|---|---:|---|
+| engel | SHIW | 1000 | 10 | 0.275 | 12.2 (8) 0.141 | 6.8 (7) 0.451 | 12.2 (8) 0.141 | sieve 1,0 (2 columns) | 0.097 | [-0.095, 0.289] | [-0.063, 0.357] | 0.070 | [-0.066, 0.350] | 0.070 | [-0.060, 0.322] | - | - |
+| enigh | clothing | 8000 | 26 | 0.763 | 31.6 (23) 0.110 | 26.2 (20) 0.160 | 17.0 (19) 0.589 | sieve 1,0 (3 columns) | 1.174 | [1.089, 1.259] | [1.093, 1.260] | 1.209 | [1.000, 1.297] | 1.129 | [1.073, 1.307] | - | - |
+
+Every sieve: SHIW: 1,0 p 0.141, 4,0 p 0.427, 5,0 p 0.945, 6,0 p 0.997, 7,0 p 0.992, 8,0 p 0.966; clothing: 1,0 p 0.110, 1,1 p 0.088, 1,2 p 0.589, 4,0 p 0.826, 4,1 p 0.794, 4,2 p 0.842, 5,0 p 0.749, 5,1 p 0.739, 5,2 p 0.914, 6,0 p 0.891, 6,1 p 0.904, 6,2 p 0.916, 7,0 p 0.927, 7,1 p 0.918, 7,2 p 0.886, 8,0 p 0.956, 8,1 p 0.953, 8,2 p 0.944
 

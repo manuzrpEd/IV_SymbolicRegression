@@ -1,4 +1,4 @@
-"""Phase 44 (DRAFT of a specification: SPECIFIED = False, nothing of the design can be run): the procedure as defined, with
+"""Phase 44 (the specification; committed with SPECIFIED = True before any replication of the design): the procedure as defined, with
 its searches, against fair rivals, on truths away from the additive form and on designs that keep the dependence of the
 survey. The frozen procedure of Phases 41 and 42 is not changed; `phase42.py` is imported, not edited.
 
@@ -6,10 +6,12 @@ survey. The frozen procedure of Phases 41 and 42 is not changed; `phase42.py` is
     python experiments/phase44.py --part count                    # the cells, the units, the seeds, the checks; fits one sample
     python experiments/phase44.py --part trial --block mc --cell bump50:2000:base --reps 2 [--fast] [--no-search] [--no-boot]
     python experiments/phase44.py --part trial --block survey|ctrl|b399|size --cell ... --reps 2 [--fast]
-    python experiments/phase44.py --part run --workers 3          # -> phase44/mc.jsonl, survey.jsonl, ctrl.jsonl, b399.jsonl, size.jsonl
+    python experiments/phase44.py --part trial --block app --cell enigh:3000:clothing --reps 1      # a random subsample of 3,000 rows
+    python experiments/phase44.py --part run --workers 3          # -> phase44/mc.jsonl, survey.jsonl, ctrl.jsonl, b399.jsonl, size.jsonl, app.jsonl
     python experiments/phase44.py --part report [--trial]         # -> phase44/report.md (records only)
 
-STATUS. A draft. Trials only (replication numbers from 900000, records in `phase44/trial/`).
+STATUS. Before this commit: trials only (replication numbers from 900000 and, for APP, random subsamples; records in
+`phase44/trial/`). Nothing of the design was run.
 
 WHY. The study of Phase 42 ran the searches in 40 replications a cell and reported its central tables for the procedure
 without them; its polynomial rival chose its degree by BIC only; its truths were all within 0.06 sd of a listed form; its
@@ -62,7 +64,8 @@ have (hh), or whole sampling units until n households are reached (psu; estimato
 is the observed share, so whatever failure of the condition the survey holds is in the sample. There is no known truth:
 errors and coverage are against benchmarks, the truths of Phase 42 fitted on the whole survey (translog, pli3, rbf, sr),
 each recorded; a benchmark fitted with the control function favours estimators with the same control function and its own
-family, which is why four are recorded. Arm ns only. Cells: hh at 2,000 and 8,000, psu at 2,000.
+family, which is why four are recorded: the report gives the four side by side and none is the reference of the text.
+Arm ns only. Cells: hh at 2,000 and 8,000, psu at 2,000.
 
 CTRL. The failure of Phase 42 when the control function is a sine (cfout), on translog and rbf: the whole procedure and
 the rivals with 3, 4, 6 and 8 control columns and with the number chosen by cross-validation (jvcv), points only; and a
@@ -79,11 +82,42 @@ each takes the pairs (v, e) of another unit of the same size, so the condition h
 units; tests clustered). Recorded: the lack of fit against the first-step basis and against u2 and the J test, with the
 variance of the paper and with the variance that ignores the estimated first stage; the check; LFv.
 
+APP. The eight budget shares of the Mexican survey (all households; sampling units as clusters) and the three Engel
+samples of Phase 41 (E95, BDP, SHIW; SHIW clustered), no search and no formula: (i) beside the check of the paper (the
+first-step spline with the tuning recorded in `phase42/app.jsonl`), the overidentification test of the moment conditions
+alone, without the control-function condition (Hansen's J in the form valid for 2SLS, robust or clustered: the K moments
+of the residual of a sieve 2SLS, the estimation of the sieve projected out, K - p degrees of freedom), for the additive
+form and the translog in logs and for every spline sieve of `symiv.baselines.multi` (J in its grid, interactions of
+order 0, 1, 2) with fewer columns than moments; the sieve is held fixed in the test; (ii) the post-lasso estimate of
+Phase 42 and the polynomial by BIC with intervals (the choice repeated in every resample); (iii) the moments-only
+nonparametric estimate npiv of Phase 42 (tensor sieve 2SLS, its dimension by the held-out moment criterion) with a
+delta-method interval (robust or clustered, the dimension held) and a percentile interval from the same resamples (the
+dimension of the sample, the knots of the resample). 199 resamples of rows (of whole sampling units where clustered).
+Records: `phase44/app.jsonl`, with the check, the tuning and the intervals of `phase42/app.jsonl` copied beside.
+
+LIMITS OF THIS DESIGN, known before it is run.
+  - sizex35 is within the reach of the cubic in the two logs (0.007 sd): it is a truth of the polynomial rivals' family,
+    not one outside every list. inter35 is the translog, a listed template. There is no Box-Cox truth.
+  - The two srx truths are in the class of the searches; srx_public_transport is 0.17 sd from the additive form.
+  - SURVEY has no known truth. Errors and coverage there are against four benchmarks fitted on the whole survey, three
+    of them (translog, pli3, rbf) with the control columns of the procedure, which favours control-function estimators;
+    the four are reported side by side and no one of them is the reference.
+  - Br5_u2 is a compromise without theory: the statistics are recentred only for the forms that passed in the sample.
+    It is not the recentring of Hall and Horowitz for an overidentified model, and it is recorded only.
+  - LFv ignores the estimated first stage in its variance. It is a candidate, recorded only; its size is measured here.
+  - The sieve J of APP treats a sieve chosen from the data as fixed, and with a sieve too small it rejects for the
+    approximation error of the function, not only for invalid instruments.
+  - New truths take the errors of the additive truth; samples are new (tag phase44), not those of Phase 42.
+
 NUMBERS. MC: 200 replications of each of the 15 truths at n = 2,000 and 120 of each of the five at n = 8,000, all with
 both arms and intervals (a coverage near 95% has a standard error of 1.5 and 2.0 points), the tuning chosen again in the
 first 60 and 30; SURVEY: 200 (hh, psu at 2,000) and 100 (hh at 8,000); CTRL: 200 a truth for the sine and 200 for cfz;
-B399: 250 a cell; SIZE: 1,000 a cell (a rate near 5% has a standard error of 0.7 points). `--part count` prints the units
+B399: 250 a cell; SIZE: 1,000 a cell (a rate near 5% has a standard error of 0.7 points); APP: 11 units. `--part count` prints the units
 and the worker-hours from the seconds of the trials.
+
+THE REPORT gives, beside medians: the mean, the root mean square and the 90th percentile of the function error, and the
+ratio of the median errors of two estimators with a paired percentile interval (2,000 resamples of the replications, the
+same rows for both; seed fixed here).
 
 OUTCOMES: as Phase 42 (function error, elasticity and size-effect errors over the interior, the 13 functionals with
 their truths: the share and the elasticity at the median household and at the quartiles, the mean elasticity over 50
@@ -127,7 +161,7 @@ from symiv.procedure import TEMPLATE  # noqa: E402
 P41, P39, D40, P26, SCI, C = P42.P41, P42.P39, P42.D40, P42.P26, P42.SCI, P42.C
 num, EXO, SHARE, LEVEL = P42.num, P42.EXO, P42.SHARE, P42.LEVEL
 
-SPECIFIED = False  # the commit that sets this to True is the specification
+SPECIFIED = True  # the commit that sets this to True is the specification
 OUT = Path(__file__).parent / "phase44"
 TAG = "phase44"
 OLD = P42.TRUTHS
@@ -140,7 +174,7 @@ MC_CELLS = {2000: None, 8000: ("translog", "pli3", "rbf", "sr", "bump50")}  # No
 R_MC_OLD, R_MC_NEW, R_MC_8000 = 200, 200, 120
 R_TUNE = {2000: 60, 8000: 30}
 SURVEY_CELLS, R_SURVEY = (("hh", 2000), ("psu", 2000), ("hh", 8000)), {2000: 200, 8000: 100}
-BENCH = ("rbf", "translog", "pli3", "sr")  # the first is the benchmark of the report
+BENCH = ("rbf", "translog", "pli3", "sr")  # reported side by side; the first is only the one whose errors are stored at the top of a record
 CTRL_TRUTHS, R_CTRL, JV = ("translog", "rbf"), 200, {"jv4": 4, "jv5": 5, "jv7": 7, "jv9": 9}  # columns of the control spline: 3, 4 (the procedure), 6, 8
 B399_CELLS, R_399, NEST = (("translog", 2000, "base"), ("sr", 2000, "base")), 250, (99, 199, 399)
 SIZE_TRUTHS, SIZE_N, SIZE_DESIGNS, R_SIZE = ("addlog", "translog"), (2000, 8000, 32000), ("iid", "blk"), {2000: 1000, 8000: 1000, 32000: 1000}
@@ -148,9 +182,11 @@ LFV_JV = 9
 SET = dict(niterations=P26.NITERATIONS, reps=99)
 TRIAL_FROM = 900000
 WIDE = ("draw", "boot", "pairs")
-FILE = {"mc": "mc.jsonl", "survey": "survey.jsonl", "ctrl": "ctrl.jsonl", "b399": "b399.jsonl", "size": "size.jsonl"}
+FILE = {"mc": "mc.jsonl", "survey": "survey.jsonl", "ctrl": "ctrl.jsonl", "b399": "b399.jsonl", "size": "size.jsonl", "app": "app.jsonl"}
+APP_REPS = 199
+NB_PAIRED, SEED_PAIRED = 2000, 20261229
 
-EXPECTATIONS = """EXPECTATIONS (a draft; fixed by the commit that sets SPECIFIED). Each is one statement with the direction that matters for
+EXPECTATIONS = """EXPECTATIONS (fixed by this commit). Each is one statement with the direction that matters for
 what the paper says, and what follows if it is not met. "D with searches": arm s. Pooled: over the replications of the
 cells named. Elasticity: at the median household.
   H1  The searches cost under listed truths: pooled over addlog, translog, quaids and lib at n = 2,000, the median over
@@ -178,7 +214,8 @@ cells named. Elasticity: at the median household.
       If not met: the procedure does not gain where the truth is far from every polynomial of low degree either.
   H8  With the dependence of the survey: in the design hh at n = 2,000 the median error of D against the benchmark rbf is
       at most 1.10 times that of the polynomial by BIC, and I covers the benchmark's elasticity in at least 85%.
-      (Two numbers, one question: is the procedure usable on samples of the survey as they are.)
+      (Two numbers, one question: is the procedure usable on samples of the survey as they are. The same two numbers
+      are given against the other three benchmarks beside it; the paper reports the four.)
       If not met: the results of the designs that impose the condition do not carry to the survey.
   H9  The failure under the sine is one of the control spline's size: in the cells cfout the median error of D with 8
       control columns is below 0.7 of that with 4.
@@ -186,7 +223,7 @@ cells named. Elasticity: at the median household.
   H10 A check that sees it: LFv rejects at 5% in at least half of the samples of the cells cfout and in at most 10% of the
       samples of the base cells translog and rbf at n = 2,000.
       If not met: the paper has no check for a control function outside its spline.
-  H11 Resamples: over the 400 samples of B399, I with 399 resamples covers the elasticity within 3 points of I with 99, and
+  H11 Resamples: over the samples of B399, I with 399 resamples covers the elasticity within 3 points of I with 99, and
       its median length is at least 0.95 of that with 99.
       If not met: the coverage reported with 99 resamples overstates that of the interval a user computes.
   H12 Size at the n of the application: the true additive form under addlog and the true translog under translog are
@@ -856,7 +893,125 @@ def size_task(u: dict, settings: dict) -> dict:
     return out
 
 
-TASK = {"mc": mc_task, "survey": mc_task, "b399": mc_task, "ctrl": ctrl_task, "size": size_task}
+# ------------------------------------------------------------------ APP: the moments alone on the data
+
+
+def app_data(u: dict):
+    """(X, y, Z, cl, exo, F, the record of Phase 42 or None) of an application; `n` rows at random when n > 0 (trials)."""
+    data, unit = u["truth"], u["variant"]
+    if data == "enigh":
+        import phase42_shares as PS  # the points of a share by the lines of `phase42.Cal.__init__` (imported, not changed)
+
+        X, y, Z, cl = P42.enigh(unit)
+        exo, F = EXO, P42.make_functional2(PS.points(unit))
+    else:
+        d, X, y, Z, cl, _ = P41.sample_arrays(unit)
+        q = np.quantile(d["x"], P39.QUARTILES)[:, None]
+        inn = np.exp(np.linspace(*np.quantile(np.log(d["x"]), [0.05, 0.95]), P41.N_INTERIOR))[:, None]
+        exo, F = (), P41.make_functional(q, inn)
+    r42 = None
+    if u["n"]:
+        idx = np.sort(np.random.default_rng(seed(*key(u), "draw")).choice(len(y), u["n"], replace=False))
+        X, y, Z, cl = X[idx], y[idx], Z[idx], (None if cl is None else cl[idx])
+    else:
+        r42 = next((r for r in P26.read(P42.OUT / "app.jsonl") if "error" not in r and (r["data"], r["unit"], r.get("rows")) == (data, unit, None)), None)
+    return X, y, Z, cl, exo, F, r42
+
+
+def sieve_j(Psi: np.ndarray, y: np.ndarray, crit) -> list:
+    """The overidentification test of 2SLS of y on the columns Psi with the instrument functions of `crit`: the K moments
+    of the residual, with the estimation projected out of their rows; robust, clustered where `crit` is. [J, df, p, columns]."""
+    A = crit.A
+    G = A.T @ Psi
+    u = y - Psi @ np.linalg.lstsq(G, A.T @ y, rcond=None)[0]
+    rows = (A * u[:, None]) @ (np.eye(G.shape[0]) - G @ np.linalg.pinv(G))
+    if crit.cluster_sum is not None:
+        rows = np.asarray(crit.cluster_sum @ rows)
+    J, df, pv = _quadratic(A.T @ u, rows)
+    return [float(J), int(df), float(pv), int(Psi.shape[1])]
+
+
+def app_task(u: dict, settings: dict) -> dict:
+    SET.update(settings)
+    out = dict(u)
+    warnings.filterwarnings("ignore")
+    try:
+        t0 = time.time()
+        X, y, Z, cl, exo, F, r42 = app_data(u)
+        n, d = X.shape
+        T = np.log(X)
+        ws, reps = seed(*key(u), "work"), SET["reps"]
+        with np.errstate(all="ignore"):
+            crit = P39.criterion(Z, cl)
+            ctrl = pcf.control(X, crit, exogenous=exo)
+            A, K = crit.A, int(crit.A.shape[1])
+            if r42 is not None:
+                Jc, qc = map(int, r42["arms"]["s"]["tuning"])
+            else:
+                Jc, qc = P42.cf_tuning(X, y, A, exo, ws)
+            cf = P42.cf_fixed(X, y, Z, Jc, qc, exo)
+            sj = spline_j(X, y, cf, ctrl, crit)
+            out.update(n=n, d=d, K=K, clusters=None if cl is None else int(len(np.unique(cl))), settings=dict(SET), tuning=[int(Jc), int(qc)],
+                       check=dict(J=float(sj.J), df=int(sj.df), p=float(sj.p)))
+            jt = {name: sieve_j(B.LinearInLogs.design(X, tl), y, crit) for name, tl in P42.LIN_FORMS.items()}
+            for J in B.J_GRID:
+                for q in ((0, 1, 2) if d > 1 else (0,)):
+                    if B.n_basis_columns(d, J, q) < K:
+                        try:
+                            jt[f"sieve {J},{q}"] = sieve_j(B._Basis.fit(T, J, q)(T), y, crit)
+                        except Exception as ex:
+                            jt[f"sieve {J},{q}"] = dict(error=str(ex)[:200])
+            est, ci = {}, {}
+            sv = B.fit_sieve_tensor(X, y, crit, seed=ws)
+            Js, qs = int(sv.info["J"]), int(sv.info["q"])
+            jt["npiv"] = sieve_j(sv.basis(T), y, crit)
+            cols = lambda Xn: sv.basis(np.log(B.as_2d(np.asarray(Xn, dtype=float))))  # noqa: E731
+            beta, V = P42.linear_fit(cols(X), y, A, cl)
+            f, lo, hi = P42.delta_lin(cols, beta, V, F)
+            est["npiv"] = dict(f=num(F(sv)), tuning=[Js, qs], columns=int(sv.info["columns"]))
+            ci["npiv_delta"] = dict(lo=num(lo), hi=num(hi))
+            My, M = ctrl.M(y), ctrl.M
+            for name in ("lasso", "pli"):
+                r = P42.RIVALS[name](X, My, M, n)
+                est[name] = dict(f=num(F(r)), label=r.label, p=r.p)
+            out.update(J=jt, est=est, secs=dict(point=time.time() - t0))
+            draws = {k: np.full((reps, len(f)), np.nan) for k in ("npiv", "lasso", "pli")}
+            draw_rows, rng = P41.resample_labelled(cl, n), np.random.default_rng(seed(*key(u), "pairs"))
+            for b in range(reps):
+                idx, clb = draw_rows(rng)
+                Xb, yb, Zb = X[idx], y[idx], Z[idx]
+                critb = P39.criterion(Zb, clb)
+                try:
+                    Tb = np.log(Xb)
+                    basis = B._Basis.fit(Tb, Js, qs)
+                    draws["npiv"][b] = F(B.SieveFit(basis, B._solve(basis(Tb), yb, critb.A), {}))
+                except Exception:
+                    pass
+                try:
+                    ctb = pcf.control(Xb, critb, exogenous=exo)
+                    Myb = ctb.M(yb)
+                    for name in ("lasso", "pli"):
+                        draws[name][b] = F(P42.RIVALS[name](Xb, Myb, ctb.M, n))
+                except Exception:
+                    pass
+            for k, D in draws.items():
+                lo, hi = D40.interval(D, LEVEL)
+                ci[k] = dict(lo=num(lo), hi=num(hi), defined=int(np.isfinite(D[:, J_EL]).sum()))
+            out["ci"] = ci
+        if r42 is not None:
+            a = r42["arms"]["s"]
+            out["p42"] = dict(check=a["check"], D=dict(f=a["est"]["G5_u2"]["f"], rep=bool(a["est"]["G5_u2"].get("rep")), k=a["est"]["G5_u2"].get("k", 0)),
+                              ci={k: dict(lo=a["ci"][k]["lo"], hi=a["ci"][k]["hi"]) for k in ("B5_u2", "lasso", "pli", "cf_rep", "iv_translog") if k in a["ci"]},
+                              est={k: a["est"][k]["f"] for k in ("lasso", "pli", "npiv", "cf", "iv_translog") if "f" in a["est"].get(k, {})},
+                              same_check=bool(np.isclose(a["check"].get("J", np.nan), sj.J, rtol=1e-6)))
+        out["secs"]["total"] = time.time() - t0
+    except Exception:
+        out["error"] = traceback.format_exc()[-3000:]
+    return out
+
+
+
+TASK = {"mc": mc_task, "survey": mc_task, "b399": mc_task, "ctrl": ctrl_task, "size": size_task, "app": app_task}
 
 
 # ------------------------------------------------------------------ units, the runner
@@ -884,7 +1039,15 @@ def units() -> list[dict]:
             for v in SIZE_DESIGNS:
                 us += [dict(kind="size", truth=t, n=n, variant=v, r=r, trial=False) for r in range(R_SIZE[n])]
     us.sort(key=lambda u: u["r"])  # every cell advances together
+    us += app_units()  # last
     return us
+
+
+def app_units() -> list[dict]:
+    """truth: the data; variant: the share or the sample; n = 0: every row."""
+    import phase28_enigh2 as P28
+
+    return [dict(kind="app", truth="enigh", n=0, variant=s_, r=0, trial=False) for s_ in P28.SHARES] + [dict(kind="app", truth="engel", n=0, variant=s_, r=0, trial=False) for s_ in P42.ENGEL]
 
 
 def key(u: dict) -> tuple:
@@ -892,7 +1055,7 @@ def key(u: dict) -> tuple:
 
 
 def settings_of(u: dict) -> dict:
-    return dict(SET) | (dict(reps=NEST[-1]) if u["kind"] == "b399" and not u["trial"] else {})
+    return dict(SET) | (dict(reps=NEST[-1]) if u["kind"] == "b399" and not u["trial"] else {}) | (dict(reps=APP_REPS) if u["kind"] == "app" and not u["trial"] else {})
 
 
 def run(us: list[dict], workers: int, trial: bool) -> int:
@@ -936,8 +1099,9 @@ def run(us: list[dict], workers: int, trial: bool) -> int:
 
 # ------------------------------------------------------------------ the checks of --part count
 
+APP_SECS = 150.0  # a unit of APP on every row: from the trial on 8,000 rows of the survey (13 seconds with the 199 resamples; `trial/t_app_enigh.log`), times four for the rows and three for margin
 SECS = {("mc", 2000): 190.0, ("mc", 8000): 330.0, ("survey", 2000): 70.0, ("survey", 8000): 110.0, ("ctrl", 2000): 85.0, ("b399", 2000): 175.0,
-        ("size", 2000): 3.0, ("size", 8000): 4.0, ("size", 32000): 6.0}  # seconds of one worker a unit, the largest seen in the trials (`trial/trial.log`, `t_*.log`: one to
+        ("size", 2000): 3.0, ("size", 8000): 4.0, ("size", 32000): 6.0, ("app", 0): APP_SECS}  # seconds of one worker a unit, the largest seen in the trials (`trial/trial.log`, `t_*.log`: one to
 # three units of each kind, three processes at a time; a unit of MC at n = 2,000 took 117-196, most of the spread the first search of a process, which compiles)
 
 
@@ -1035,22 +1199,65 @@ def cover(rs: list[dict], a: str, ci_name: str, j: int, nest: str | None = None,
 pct, med = P42.pct, P42.med
 
 
+def ratio_ci(x: list, y: list) -> str:
+    """The ratio of the medians of two paired lists with a percentile interval over resamples of the pairs."""
+    pair = np.array([(a, b) for a, b in zip(x, y) if a is not None and b is not None and np.isfinite(a) and np.isfinite(b)], float)
+    if len(pair) < 2 or not np.median(pair[:, 1]) > 0:
+        return "-"
+    idx = np.random.default_rng(SEED_PAIRED).integers(0, len(pair), (NB_PAIRED, len(pair)))
+    with np.errstate(all="ignore"):
+        dr = np.median(pair[idx, 0], axis=1) / np.median(pair[idx, 1], axis=1)
+    dr = dr[np.isfinite(dr)]
+    return f"{np.median(pair[:, 0]) / np.median(pair[:, 1]):.2f} [{np.quantile(dr, 0.025):.2f}, {np.quantile(dr, 0.975):.2f}]"
+
+
+def risk(v: list) -> str:
+    v = np.array([x for x in v if x is not None and np.isfinite(x)], float)
+    return "- | - | -" if not len(v) else f"{v.mean():.3f} | {np.sqrt((v ** 2).mean()):.3f} | {np.quantile(v, 0.9):.3f}"
+
+
+RATIO_TO = ("pli", "pli_aic", "pli_cv", "cubic", "pli_bma", "pli_mma", "lasso", "cf", "cf_u2", "T", "F1", "A5", "PT_seq", "translog", "iv_translog", "npiv")
+RISK_OF = (("ns", "G5_u2"), ("s", "G5_u2"), ("ns", "pli"), ("ns", "pli_aic"), ("ns", "pli_bma"), ("ns", "lasso"), ("ns", "cf"), ("ns", "T"), ("ns", "A5"))
+
+
+def app_report(od: Path) -> list[str]:
+    Ra = records(od, "app")
+    if not Ra:
+        return []
+    L = ["## app: the moments alone on the data", "", "The check: of the control-function condition (the paper's). J: the overidentification test of the moments with the form named, no control-function "
+         "condition; statistic (degrees of freedom) p. Elasticity at the median household with 95% intervals.", "",
+         "| data | unit | rows | K | check p | J additive | J translog | J npiv sieve | smallest sieve not rejected at 5% | npiv | delta | resamples | post-lasso | interval | polynomial BIC | interval | D (Phase 42) | I (Phase 42) |",
+         "|---|---|---:|---:|---:|---|---|---|---|---:|---|---|---:|---|---:|---|---:|---|"]
+    jf = lambda t: "-" if not isinstance(t, list) else f"{t[0]:.1f} ({t[1]}) {t[2]:.3f}"  # noqa: E731
+    for r in Ra:
+        j = J_EL  # also the elasticity at the median of `phase41.make_functional` (three shares, three elasticities, the mean)
+        iv = lambda c: "-" if not c or c["lo"][j] is None else f"[{c['lo'][j]:.3f}, {c['hi'][j]:.3f}]"  # noqa: E731
+        v = lambda e: "-" if e is None or e[j] is None else f"{e[j]:.3f}"  # noqa: E731
+        ok = sorted((t[3], k) for k, t in r["J"].items() if k.startswith("sieve") and isinstance(t, list) and t[2] >= 0.05)
+        p42 = r.get("p42", {})
+        L.append(f"| {r['truth']} | {r['variant']} | {r['n']} | {r['K']} | {r['check']['p']:.3f} | {jf(r['J'].get('addlog'))} | {jf(r['J'].get('translog'))} | {jf(r['J'].get('npiv'))} | "
+                 f"{'none' if not ok else f'{ok[0][1]} ({ok[0][0]} columns)'} | {v(r['est']['npiv']['f'])} | {iv(r['ci'].get('npiv_delta'))} | {iv(r['ci'].get('npiv'))} | {v(r['est']['lasso']['f'])} | "
+                 f"{iv(r['ci'].get('lasso'))} | {v(r['est']['pli']['f'])} | {iv(r['ci'].get('pli'))} | {v(p42.get('D', {}).get('f'))} | {iv(p42.get('ci', {}).get('B5_u2'))} |")
+    L += ["", "Every sieve: " + "; ".join(f"{r['variant']}: " + ", ".join(f"{k[6:]} p {t[2]:.3f}" for k, t in r["J"].items() if k.startswith("sieve") and isinstance(t, list)) for r in Ra), ""]
+    return L
+
+
 def report(trial: bool) -> None:
     od = out_dir(trial)
     L = ["# Phase 44", "", f"Written by `experiments/phase44.py --part report` from the records in `{od.name}/`. Coverage in percent (Monte Carlo standard error; intervals). "
          "Elasticity at the median household unless a point is named.", ""]
     R = records(od, "mc") + records(od, "survey") + records(od, "b399")
     cells = sorted({(r["kind"], r["truth"], r["n"], r["variant"]) for r in R})
-    for kind, t, n, v in cells:
+    for (kind, t, n, v), bench in [(c_, b_) for c_ in cells for b_ in (BENCH if c_[0] == "survey" else (None,))]:
         rs = [r for r in R if (r["kind"], r["truth"], r["n"], r["variant"]) == (kind, t, n, v)]
-        bench = BENCH[0] if kind == "survey" else None
-        L += [f"## {kind}: {t}, n = {n}, {v} ({len(rs)} replications)", "", "| estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |", "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+        L += [f"## {kind}: {t}, n = {n}, {v} ({len(rs)} replications)" + (f", against the benchmark {bench}" if bench else ""), "",
+              "| estimator | arm | function error | closer than pli (%) | coverage | length | lower quartile | upper quartile | interior mean |", "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
         for a in ("ns", "s"):
             for e in SHOW_EST:
-                ev = [err_of(r, a, e, None) for r in rs]
+                ev = [err_of(r, a, e, bench) for r in rs]
                 if all(x is None for x in ev):
                     continue
-                pair = [(err_of(r, a, e), err_of(r, "ns", "pli")) for r in rs]
+                pair = [(err_of(r, a, e, bench), err_of(r, "ns", "pli", bench)) for r in rs]
                 pair = [(x, p) for x, p in pair if x is not None and p is not None]
                 closer = "-" if not pair else f"{100 * np.mean([x < p for x, p in pair]):.0f}"
                 cn = SHOW_CI.get(e)
@@ -1062,6 +1269,13 @@ def report(trial: bool) -> None:
                     h, ln = cover(rs, a, cn, J_EL, bench=bench)
                     if h:
                         L.append(f"| {lab} | {a} | - | - | {pct(h)} | {med(ln)} | " + " | ".join(pct(cover(rs, a, cn, j, bench=bench)[0]) for j in (3, 5, 11)) + " |")
+        aD = "s" if any(err_of(r, "s", "G5_u2") is not None for r in rs) else "ns"
+        E_ = lambda a_, e_: [err_of(r, a_, e_, bench) for r in rs]  # noqa: E731
+        L += ["", f"Ratio of median function errors, D (arm {aD}) over each (paired 95% interval over the replications): "
+              + "; ".join(f"{e} {ratio_ci(E_(aD, 'G5_u2'), E_('ns', e))}" for e in RATIO_TO if any(x is not None for x in E_("ns", e)))
+              + (f"; D without the searches {ratio_ci(E_('s', 'G5_u2'), E_('ns', 'G5_u2'))}" if aD == "s" else ""), "",
+              "| estimator | arm | mean | root mean square | 90th percentile |", "|---|---|---:|---:|---:|"]
+        L += [f"| {e} | {a_} | {risk(E_(a_, e))} |" for a_, e in RISK_OF if any(x is not None for x in E_(a_, e))]
         both = [(err_of(r, "s", "G5_u2"), err_of(r, "ns", "G5_u2")) for r in rs]
         both = [(a_, b_) for a_, b_ in both if a_ is not None and b_ is not None and b_ > 0]
         if both:
@@ -1076,8 +1290,8 @@ def report(trial: bool) -> None:
             L.append(f"LFv rejects at 5%: first step {np.mean([x['cf'][2] < 0.05 for x in lf]):.3f}, polynomial {np.mean([x['pli'][2] < 0.05 for x in lf]):.3f}; "
                      f"the check {np.mean([r['arms']['ns']['check'].get('p', 1) < 0.05 for r in rs]):.3f}")
         if kind == "survey":
-            L.append("Median function error against each benchmark: " + "; ".join(f"{b}: D {med([err_of(r, 'ns', 'G5_u2', b if b != BENCH[0] else None) for r in rs])}, "
-                                                                                     f"pli {med([err_of(r, 'ns', 'pli', b if b != BENCH[0] else None) for r in rs])}" for b in BENCH))
+            L.append("Median function error against each benchmark: " + "; ".join(f"{b}: D {med([err_of(r, 'ns', 'G5_u2', b) for r in rs])}, pli {med([err_of(r, 'ns', 'pli', b) for r in rs])}"
+                                                                                     for b in BENCH))
         if kind == "b399":
             for cn in ("B5_u2", "pli", "lasso", "cf_held", "T"):
                 L.append(f"{cn}: " + "; ".join(f"{m} resamples {pct(cover(rs, 'ns', cn, J_EL, nest=str(m) if m != NEST[-1] else None)[0])}, length "
@@ -1105,6 +1319,7 @@ def report(trial: bool) -> None:
                 L.append(f"| {t} | {n} | {v} | {rs[0]['K']} | {form} | {rate([x['cv'][2] < .05 for x in f if x['cv'][1] > 0])} | {rate([x['u2'][2] < .05 for x in f])} | {rate([x['J'][2] < .05 for x in f])} | "
                          f"{rate([x['naive_u2'][2] < .05 for x in f])} | {rate([x['naive_J'][2] < .05 for x in f])} | {rate([x['lfv'][2] < .05 for x in f])} | {rate([r['check']['p'] < .05 for r in rs])} | {len(rs)} |")
         L.append("")
+    L += app_report(od)
     (od / "report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L[:60]))
 
@@ -1135,6 +1350,8 @@ if __name__ == "__main__":
             SET.update(niterations=2, reps=19)
         if a.block == "b399":
             SET.update(reps=39 if a.fast else NEST[-1])
+        if a.block == "app":
+            SET.update(reps=19 if a.fast else APP_REPS)
         t, n, v = a.cell.split(":")
         mc = a.block in ("mc", "survey", "b399")
         us = [dict(kind=a.block, truth=t, n=int(n), variant=v, r=TRIAL_FROM + a.first + k, trial=True) | (dict(search=a.block == "mc" and not a.no_search, boot=not a.no_boot, retune=a.retune) if mc else {})

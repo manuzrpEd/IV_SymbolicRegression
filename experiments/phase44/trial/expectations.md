@@ -9,7 +9,7 @@ Written by `experiments/phase44_expect.py` from 6 replications of MC, 5 of SURVE
 - **H5**: met. D with searches closer than the templates by BIC in 4 of 4 (100.0%)
 - **H6**: met. D closer than the average without tests in 3 of 3 (100.0%) of the replications in which they differ
 - **H7**: no records. n = 2000: D 0.204, pli 0.283
-- **H8**: no records. error of D over that of pli nan; I covers the benchmark in no records
+- **H8**: no records. error of D over that of pli nan; I covers the benchmark in no records; against the other benchmarks: translog: -, no records; pli3: -, no records; sr: -, no records
 - **H9**: met. error with 8 control columns over that with 4: translog: 0.329
 - **H10**: no records. LFv rejects in 3 of 3 (100.0%) of the samples with the sine and in no records of the base samples
 - **H11**: NOT met. 399 resamples: 1 of 1 (100.0%); 99: 1 of 1 (100.0%); median length 399 over 99: 0.874
