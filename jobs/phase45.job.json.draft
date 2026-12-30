@@ -1,0 +1,5 @@
+{"name": "phase45: the bias of the price index from the drift of the food Engel curve, Mexico 2016-2024, with the form tested",
+ "done": "experiments/phase45/logs/chain_done.txt",
+ "failed": "experiments/phase45/logs/chain_failed.txt",
+ "match": "phase45_chain",
+ "cmd": "jobs/phase45_chain.cmd"}

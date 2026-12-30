@@ -1,0 +1,2 @@
+W = state dummies | pass in the sample [True, True, True, True, True] | no form passes in 15.0 of 20 resamples | point 26.4 s, resample 0.62 s
+W empty | pass in the sample [True, False, True, False, False] | no form passes in 20.0 of 20 resamples | point 23.6 s, resample 0.25 s
