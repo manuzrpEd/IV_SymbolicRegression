@@ -785,4 +785,28 @@ if [ -f data/enigh2022.csv ] && [ -f data/candidates/engel95_bck2007/engel95.csv
 else
     log "phase 42 skipped: data/enigh2022.csv or the data files of Phase 39 are missing"
 fi
-log "phase 42 done; all done"
+log "phase 42 done"
+
+# Phase 44, the study of the procedure with its searches in every replication against rivals that choose a
+# polynomial's degree by AIC and by cross-validation, averages over degrees, a choice among the templates and
+# ablations without the tests, on truths away from the additive form and on samples drawn from the survey, specified
+# before any replication of its design was run (commit 48f9c12). It needs what Phase 42 needs, the records of the
+# applications of Phase 42 (experiments/phase42/app.jsonl) and experiments/phase44/calibration.json (committed with
+# the specification); where one is missing the steps are skipped. 52 cells and 17,411 units, budgeted from trials at
+# 294 worker-hours. Every part skips what has a record, but for the 11 units of the applications, its last block: if
+# the run is started again during or after that block they are computed again and written a second time (the same
+# numbers, the seeds are fixed; phase44_tables.py keeps the last). phase44-expect scores the expectations H1 to H13;
+# phase44-tables writes paper/tables/p44_*.tex, three figures and experiments/phase44/facts.md, with --partial
+# because it otherwise reads the records only after the job chain has written experiments/phase44/logs/chain_done.txt.
+if [ -f data/enigh2022.csv ] && [ -f data/candidates/engel95_bck2007/engel95.csv ] \
+    && [ -f data/candidates/engel_bdp1998/bdp-data.asc ] && [ -f data/candidates/engel_shiw_bn2015/bn-data.csv ] \
+    && [ -f experiments/phase42/app.jsonl ] && [ -f experiments/phase44/calibration.json ]; then
+    step phase44-count          experiments/phase44.py --part count
+    step phase44-run            experiments/phase44.py --part run --workers 3
+    step phase44-report         experiments/phase44.py --part report
+    step phase44-expect         experiments/phase44_expect.py
+    step phase44-tables         experiments/phase44_tables.py --partial
+else
+    log "phase 44 skipped: a data file, the records of the applications of Phase 42 or the calibration of Phase 44 is missing"
+fi
+log "phase 44 done; all done"

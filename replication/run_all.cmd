@@ -761,4 +761,25 @@ if %P42%==1 %PY% -u experiments\phase42.py --part report > %LOGS%\phase42-report
 if %P42%==1 %PY% -u experiments\phase42_expect.py > %LOGS%\phase42-expect.out.log 2> %LOGS%\phase42-expect.err.log
 if %P42%==1 %PY% -u experiments\phase42_tables.py > %LOGS%\phase42-tables.out.log 2> %LOGS%\phase42-tables.err.log
 if %P42%==0 echo %date% %time% phase 42 skipped: data\enigh2022.csv or the data files of Phase 39 are missing >> %LOGS%\run_all.out.log
-echo %date% %time% phase 42 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 42 done >> %LOGS%\run_all.out.log
+
+rem Phase 44, the study of the procedure with its searches in every replication against rivals that choose a
+rem polynomial's degree by AIC and by cross-validation, averages over degrees, a choice among the templates and
+rem ablations without the tests, on truths away from the additive form and on samples drawn from the survey, specified
+rem before any replication of its design was run (commit 48f9c12). It needs what Phase 42 needs, the records of the
+rem applications of Phase 42 (experiments\phase42\app.jsonl) and experiments\phase44\calibration.json (committed with
+rem the specification); where one is missing the steps are skipped. 52 cells and 17,411 units, budgeted from trials at
+rem 294 worker-hours. Every part skips what has a record, but for the 11 units of the applications, its last block: if
+rem the run is started again during or after that block they are computed again and written a second time (the same
+rem numbers, the seeds are fixed; phase44_tables.py keeps the last). phase44-expect scores the expectations H1 to H13;
+rem phase44-tables writes paper\tables\p44_*.tex, three figures and experiments\phase44\facts.md, with --partial
+rem because it otherwise reads the records only after the job chain has written experiments\phase44\logs\chain_done.txt.
+set P44=0
+if %P42%==1 if exist experiments\phase42\app.jsonl if exist experiments\phase44\calibration.json set P44=1
+if %P44%==1 %PY% -u experiments\phase44.py --part count > %LOGS%\phase44-count.out.log 2> %LOGS%\phase44-count.err.log
+if %P44%==1 %PY% -u experiments\phase44.py --part run --workers 3 >> %LOGS%\phase44-run.out.log 2>> %LOGS%\phase44-run.err.log
+if %P44%==1 %PY% -u experiments\phase44.py --part report > %LOGS%\phase44-report.out.log 2> %LOGS%\phase44-report.err.log
+if %P44%==1 %PY% -u experiments\phase44_expect.py > %LOGS%\phase44-expect.out.log 2> %LOGS%\phase44-expect.err.log
+if %P44%==1 %PY% -u experiments\phase44_tables.py --partial > %LOGS%\phase44-tables.out.log 2> %LOGS%\phase44-tables.err.log
+if %P44%==0 echo %date% %time% phase 44 skipped: a data file, the records of the applications of Phase 42 or the calibration of Phase 44 is missing >> %LOGS%\run_all.out.log
+echo %date% %time% phase 44 done; all done >> %LOGS%\run_all.out.log
