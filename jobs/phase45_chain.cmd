@@ -1,8 +1,5 @@
 @echo off
-rem Phase 45 (DRAFT: not to be started before experiments\phase45.py is committed with SPECIFIED = True; the run refuses
-rem to start while it is False, and the job description is kept as phase45.job.json.draft so that jobs\resume_all.ps1
-rem does not see it. To launch after the specification is committed: rename it to phase45.job.json.)
-rem The count, the run, the report and the expectations of experiments\phase45.py.
+rem Phase 45: the count, the run, the report and the expectations of experiments\phase45.py.
 rem Resumable: the run skips the units whose records are on disk, and a unit resumes from its checkpoint of resamples.
 rem Ends for good in one of two ways: chain_done.txt (finished), or chain_failed.txt (the count failed, or six passes of
 rem the run left units not done), in which case the job description is renamed to phase45.job.json.failed so that a logon

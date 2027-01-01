@@ -1,4 +1,4 @@
-"""Phase 45: the decision rule and the expectations of `phase45.py`, scored from its records (DRAFT, as that file).
+"""Phase 45: the decision rule and the expectations of `phase45.py`, scored from its records.
 
     python experiments/phase45_expect.py [--trial]      # -> phase45/expectations.md
 

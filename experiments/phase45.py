@@ -1,5 +1,5 @@
-"""Phase 45 (DRAFT of a specification: SPECIFIED = False, so nothing of the design can be run; only trials on the 2022
-wave, which the project has already analysed): the bias of the consumer price index read from the drift of the food
+"""Phase 45 (the specification: the commit that sets SPECIFIED = True, made before any wave other than 2022 is read;
+the trials used the 2022 wave only, which the project had already analysed): the bias of the consumer price index read from the drift of the food
 Engel curve, Mexico 2016 to 2024, with and without the assumption that the curve is linear in log expenditure.
 
     python experiments/fetch_waves.py                                        # the five waves and the price indices -> data/
@@ -7,10 +7,10 @@ Engel curve, Mexico 2016 to 2024, with and without the assumption that the curve
     python experiments/phase45.py --part trial --unit placebo --rows 4000 --reps 20 [--search]   # 2022 only, pseudo-waves
     python experiments/phase45.py --part trial --unit wave:2022 --rows 4000
     python experiments/phase45.py --part trial --check --rows 2000           # D of this file = D of phase42.estimators when W is empty
-    python experiments/phase45.py --part run --workers 3                     # refused while SPECIFIED is False
+    python experiments/phase45.py --part run --workers 3                     # the design (jobs/phase45_chain.cmd)
     python experiments/phase45.py --part report [--trial]                    # -> phase45/report.md (records only)
 
-STATUS. A draft. No wave other than 2022 has been read beyond its column names and row counts (`fetch_waves.py
+STATUS. The specification. Up to this commit no wave other than 2022 has been read beyond its column names and row counts (`fetch_waves.py
 --structure`); no share, mean, regression or plot of them exists. The trials use the 2022 wave only.
 
 THE QUESTION. Hamilton (2001) and Costa (2001) read the drift over time of the food Engel curve, at fixed real
@@ -103,6 +103,13 @@ LIMITS, known before any wave is read.
   - City indices: 46 cities with a series from 2016 (nine cities of the present index begin in July 2018); the state
     index is the mean over its cities, unweighted.
   - The searches of arm s see 32,000 rows; I holds the five forms of the sample fixed in the resamples, as in the paper.
+  - Known from Phase 44 (finished before this commit; its records are committed): at n = 32,000 the lack of fit against
+    u2 rejects a true form in 12.5 to 15% of samples at a nominal 5% (J in 3 to 5%), and nothing is known at the pooled n
+    of about 150,000. So a rejection of the linear form at 5% in one wave is weak evidence; the p-values of every wave
+    are reported, and X1 is read with this.
+  - The procedure is the one of the paper, unchanged by Phase 44: I = B5_u2 (its recentred variant gained nothing
+    there: 89.9 against 89.5% over all truths). The rule is on arm ns, whose lines were checked against the frozen
+    procedure and which records the paired difference; arm s (the searches) is reported beside it.
 Seeds: SHA-256 of `phase45|...|purpose`.
 """
 
@@ -144,7 +151,7 @@ from symiv.templates_multi import templates_for  # noqa: E402
 P41, P39, D40, P26, SCI, C = P42.P41, P42.P39, P42.D40, P42.P26, P42.SCI, P42.C
 num = P42.num
 
-SPECIFIED = False  # the commit that sets this to True is the specification; until then only --part trial and count run
+SPECIFIED = True  # the commit that sets this to True is the specification; until then only --part trial and count run
 OUT = Path(__file__).parent / "phase45"
 DATA = Path(__file__).parent.parent / "data"
 TAG = "phase45"
@@ -646,7 +653,7 @@ def count() -> None:
     seeds = [seed(u["unit"], u["arm"], u.get("rows"), "boot", b) for u in us for b in range(u["reps"])] + [seed(u["unit"], u["arm"], u.get("rows"), "work") for u in us]
     print(f"seeds {len(seeds)}, repeated {len(seeds) - len(set(seeds))}")
     print(f"prices: {len(prices())} state-waves in {DATA / 'inpc_state_wave.csv'}")
-    print("decision rule: on pooled:ns, annual bias at the median point: CHANGES iff H_iv is outside I of D and |H_iv - D| > "
+    print("decision rule: on pooled:ns, annual bias at the median point: CHANGES iff the 95% interval of the paired difference H_iv - D excludes zero and |H_iv - D| > "
           f"{100 * THRESHOLD:.2f} percentage points a year")
 
 
