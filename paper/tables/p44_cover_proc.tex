@@ -1,0 +1,42 @@
+% Written by experiments/phase44_tables.py from experiments/phase44/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study: coverage in percent of the nominal 95\% intervals for the expenditure elasticity at the median household (Monte Carlo standard error in parentheses) and their median length: the intervals of the procedure and of the two rules without tests. With, without: the searches among the candidates or not (the resamples do not repeat the searches). Recentred: the two statistics of a form that passed in the sample are recentred in the resamples. Tuning repeated: the spline that is reported when no form passes chooses its tuning again in every resample (computed in the first replications of a cell). Tests held: the forms that passed in the sample are averaged in every resample. Percentile intervals from the same 99 resamples of the rows, the first stage computed again in each. Listed truths: the additive form, the translog, the quadratic and the library form. Intervals in a cell: with searches 120 to 200; without 120 to 200; recentred, with 120 to 200; recentred, without 120 to 200; tuning repeated, without 30 to 60; tests held, without 120 to 200; average, no tests 120 to 200; first-ranked, no tests 120 to 200. Pre-specified.}
+\label{tab:p44-cover-proc}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{With searches} & \multicolumn{2}{c}{Without} & \multicolumn{2}{c}{Recentred, with} & \multicolumn{2}{c}{Recentred, without} & \multicolumn{2}{c}{Tuning repeated, without} & \multicolumn{2}{c}{Tests held, without} & \multicolumn{2}{c}{Average, no tests} & \multicolumn{2}{c}{First-ranked, no tests} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}\cmidrule(lr){15-16}\cmidrule(lr){17-18}
+Truth & $n$ & cov. & length & cov. & length & cov. & length & cov. & length & cov. & length & cov. & length & cov. & length & cov. & length \\
+\midrule
+Additive in logs & 2{,}000 & 95.0 (1.5) & 0.120 & 95.5 (1.5) & 0.115 & 94.5 (1.6) & 0.121 & 96.0 (1.4) & 0.114 & 96.7 (2.3) & 0.340 & 96.5 (1.3) & 0.112 & 94.5 (1.6) & 0.114 & 78.0 (2.9) & 0.104 \\
+Translog & 2{,}000 & 94.5 (1.6) & 0.139 & 94.0 (1.7) & 0.132 & 94.5 (1.6) & 0.139 & 94.5 (1.6) & 0.129 & 100.0 (0.0) & 0.338 & 94.0 (1.7) & 0.126 & 93.5 (1.7) & 0.127 & 72.0 (3.2) & 0.110 \\
+Quadratic in log expenditure & 2{,}000 & 93.5 (1.7) & 0.130 & 91.5 (2.0) & 0.124 & 95.0 (1.5) & 0.133 & 93.0 (1.8) & 0.124 & 98.3 (1.7) & 0.373 & 91.0 (2.0) & 0.119 & 93.0 (1.8) & 0.124 & 80.0 (2.8) & 0.112 \\
+Cubic in logs with products & 2{,}000 & 90.5 (2.1) & 0.142 & 89.5 (2.2) & 0.143 & 92.0 (1.9) & 0.142 & 89.0 (2.2) & 0.143 & 100.0 (0.0) & 0.355 & 88.0 (2.3) & 0.134 & 89.5 (2.2) & 0.127 & 68.0 (3.3) & 0.113 \\
+Gaussian bumps & 2{,}000 & 91.0 (2.0) & 0.141 & 87.5 (2.3) & 0.145 & 94.5 (1.6) & 0.142 & 88.0 (2.3) & 0.143 & 98.3 (1.7) & 0.386 & 88.0 (2.3) & 0.134 & 90.5 (2.1) & 0.125 & 71.0 (3.2) & 0.109 \\
+Library form & 2{,}000 & 95.5 (1.5) & 0.141 & 92.0 (1.9) & 0.143 & 94.0 (1.7) & 0.144 & 91.5 (2.0) & 0.146 & 98.3 (1.7) & 0.328 & 89.5 (2.2) & 0.141 & 92.0 (1.9) & 0.130 & 72.0 (3.2) & 0.109 \\
+Searched formula & 2{,}000 & 84.0 (2.6) & 0.146 & 82.0 (2.7) & 0.149 & 88.5 (2.3) & 0.144 & 84.0 (2.6) & 0.153 & 96.7 (2.3) & 0.372 & 85.0 (2.5) & 0.140 & 84.5 (2.6) & 0.127 & 60.0 (3.5) & 0.107 \\
+\addlinespace
+Searched on public transport & 2{,}000 & 97.0 (1.2) & 0.157 & 94.5 (1.6) & 0.159 & 97.0 (1.2) & 0.154 & 92.5 (1.9) & 0.161 & 100.0 (0.0) & 0.390 & 89.5 (2.2) & 0.150 & 89.0 (2.2) & 0.114 & 81.0 (2.8) & 0.000 \\
+Searched on clothing & 2{,}000 & 86.5 (2.4) & 0.256 & 73.0 (3.1) & 0.234 & 86.0 (2.5) & 0.252 & 73.0 (3.1) & 0.234 & 98.3 (1.7) & 0.478 & 91.0 (2.0) & 0.898 & 79.0 (2.9) & 0.176 & 51.0 (3.5) & 0.102 \\
+Additive plus bumps, 0.25 & 2{,}000 & 84.5 (2.6) & 0.205 & 83.0 (2.7) & 0.205 & 84.5 (2.6) & 0.208 & 85.5 (2.5) & 0.205 & 95.0 (2.8) & 0.461 & 92.5 (1.9) & 0.461 & 66.5 (3.3) & 0.135 & 43.0 (3.5) & 0.099 \\
+Additive plus bumps, 0.50 & 2{,}000 & 69.0 (3.3) & 0.441 & 69.0 (3.3) & 0.441 & 69.0 (3.3) & 0.440 & 69.0 (3.3) & 0.441 & 93.3 (3.2) & 0.504 & 92.5 (1.9) & 1.249 & 30.0 (3.2) & 0.145 & 13.0 (2.4) & 0.094 \\
+Additive plus $\log x_1 \log x_2$ & 2{,}000 & 94.5 (1.6) & 0.119 & 94.5 (1.6) & 0.116 & 95.0 (1.5) & 0.116 & 96.0 (1.4) & 0.115 & 100.0 (0.0) & 0.351 & 96.0 (1.4) & 0.108 & 93.5 (1.7) & 0.110 & 76.5 (3.0) & 0.098 \\
+Additive plus a kink & 2{,}000 & 83.5 (2.6) & 0.245 & 82.5 (2.7) & 0.242 & 84.0 (2.6) & 0.233 & 83.0 (2.7) & 0.228 & 100.0 (0.0) & 0.460 & 87.0 (2.4) & 0.195 & 77.5 (3.0) & 0.163 & 62.5 (3.4) & 0.132 \\
+Additive plus a logistic term & 2{,}000 & 89.0 (2.2) & 0.296 & 88.0 (2.3) & 0.255 & 86.5 (2.4) & 0.290 & 87.0 (2.4) & 0.261 & 98.3 (1.7) & 0.445 & 80.5 (2.8) & 0.812 & 47.5 (3.5) & 0.201 & 34.0 (3.3) & 0.113 \\
+Additive plus $\log x_1 / x_2$ & 2{,}000 & 94.5 (1.6) & 0.122 & 96.5 (1.3) & 0.120 & 94.0 (1.7) & 0.120 & 96.0 (1.4) & 0.120 & 100.0 (0.0) & 0.334 & 93.5 (1.7) & 0.115 & 85.0 (2.5) & 0.110 & 65.5 (3.4) & 0.089 \\
+\addlinespace
+Listed truths, pooled & 2{,}000 & 94.6 (0.8) & 0.132 & 93.2 (0.9) & 0.128 & 94.5 (0.8) & 0.134 & 93.8 (0.9) & 0.128 & 98.3 (0.8) & 0.343 & 92.8 (0.9) & 0.123 & 93.2 (0.9) & 0.123 & 75.5 (1.5) & 0.108 \\
+Earlier truths on no list, pooled & 2{,}000 & 88.5 (1.3) & 0.143 & 86.3 (1.4) & 0.146 & 91.7 (1.1) & 0.143 & 87.0 (1.4) & 0.145 & 98.3 (1.0) & 0.368 & 87.0 (1.4) & 0.136 & 88.2 (1.3) & 0.127 & 66.3 (1.9) & 0.110 \\
+New truths, pooled & 2{,}000 & 87.3 (0.8) & 0.218 & 85.1 (0.9) & 0.207 & 87.0 (0.8) & 0.207 & 85.2 (0.9) & 0.206 & 98.1 (0.6) & 0.433 & 90.3 (0.7) & 0.396 & 71.0 (1.1) & 0.134 & 53.3 (1.2) & 0.098 \\
+All truths, pooled & 2{,}000 & 89.5 (0.6) & 0.155 & 87.5 (0.6) & 0.154 & 89.9 (0.5) & 0.153 & 87.9 (0.6) & 0.154 & 98.2 (0.4) & 0.397 & 90.3 (0.5) & 0.145 & 80.4 (0.7) & 0.128 & 61.8 (0.9) & 0.104 \\
+\addlinespace
+Translog & 8{,}000 & 92.5 (2.4) & 0.072 & 91.7 (2.5) & 0.071 & 90.8 (2.6) & 0.073 & 91.7 (2.5) & 0.071 & 100.0 (0.0) & 0.178 & 88.3 (2.9) & 0.070 & 87.5 (3.0) & 0.068 & 65.8 (4.3) & 0.054 \\
+Cubic in logs with products & 8{,}000 & 92.5 (2.4) & 0.076 & 88.3 (2.9) & 0.074 & 93.3 (2.3) & 0.078 & 88.3 (2.9) & 0.077 & 100.0 (0.0) & 0.201 & 84.2 (3.3) & 0.078 & 91.7 (2.5) & 0.069 & 77.5 (3.8) & 0.058 \\
+Gaussian bumps & 8{,}000 & 81.7 (3.5) & 0.082 & 79.2 (3.7) & 0.079 & 85.8 (3.2) & 0.087 & 80.8 (3.6) & 0.082 & 96.7 (3.3) & 0.210 & 85.8 (3.2) & 0.189 & 85.8 (3.2) & 0.073 & 60.0 (4.5) & 0.057 \\
+Searched formula & 8{,}000 & 90.0 (2.7) & 0.079 & 88.3 (2.9) & 0.077 & 91.7 (2.5) & 0.080 & 91.7 (2.5) & 0.082 & 100.0 (0.0) & 0.206 & 93.3 (2.3) & 0.077 & 89.2 (2.8) & 0.065 & 81.7 (3.5) & 0.060 \\
+Additive plus bumps, 0.50 & 8{,}000 & 20.8 (3.7) & 0.221 & 20.8 (3.7) & 0.221 & 20.8 (3.7) & 0.221 & 20.8 (3.7) & 0.221 & 20.0 (7.3) & 0.233 & 87.5 (3.0) & 0.639 & 5.0 (2.0) & 0.065 & 2.5 (1.4) & 0.046 \\
+The truths at $n = 8{,}000$, pooled & 8{,}000 & 75.5 (1.8) & 0.083 & 73.7 (1.8) & 0.082 & 76.5 (1.7) & 0.085 & 74.7 (1.8) & 0.083 & 83.3 (3.0) & 0.212 & 87.8 (1.3) & 0.090 & 71.8 (1.8) & 0.069 & 57.5 (2.0) & 0.057 \\
+\bottomrule
+\end{tabular}}
+\end{table}

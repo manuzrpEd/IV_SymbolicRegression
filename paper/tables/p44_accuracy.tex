@@ -1,0 +1,69 @@
+% Written by experiments/phase44_tables.py from experiments/phase44/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The study with the searches in every replication: median function error, $\mathrm{RMS}(\hat f - f_0)/\mathrm{sd}(f_0)$, over the replications of each truth (200 at $n = 2{,}000$, 120 at $n = 8{,}000$). Procedure with: the three symbolic-regression searches are among the candidates; without: the library and the templates only, on the same samples. Beside it, the polynomial rivals and the simpler rules. Polynomial: in the two logs with all products, total degree one to three chosen by BIC, by AIC or by five-fold cross-validation; cubic: degree three imposed; polynomial averages: over the three degrees with BIC weights and with Mallows weights. Templates by BIC: the choice by BIC among the eight textbook templates. First-ranked, no tests: the candidate with the smallest BIC. Average, no tests: the BIC average of the five first forms. Pretest rivals: the additive form if it passes the two tests, otherwise the spline of the first step; the translog likewise; the additive form, otherwise the translog, otherwise the spline. The first-ranked formula and the average without tests are those of the candidates with the searches. Pre-specified design, estimators and report.}
+\label{tab:p44-accuracy}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+Truth & $n$ & Repl. & \shortstack{Proc.\\with} & \shortstack{Proc.\\without} & \shortstack{Polyn.\\BIC} & \shortstack{Polyn.\\AIC} & \shortstack{Polyn.\\CV} & Cubic & \shortstack{Polyn.\\avg. BIC} & \shortstack{Polyn.\\avg. Mallows} & \shortstack{Templates\\by BIC} & \shortstack{First-ranked\\no tests} & \shortstack{Average\\no tests} \\
+\midrule
+Additive in logs & 2{,}000 & 200 & 0.092 & 0.063 & 0.054 & 0.067 & 0.063 & 0.110 & 0.054 & 0.067 & 0.063 & 0.103 & 0.088 \\
+Translog & 2{,}000 & 200 & 0.102 & 0.102 & 0.101 & 0.098 & 0.095 & 0.109 & 0.101 & 0.089 & 0.106 & 0.109 & 0.102 \\
+Quadratic in log expenditure & 2{,}000 & 200 & 0.095 & 0.078 & 0.073 & 0.086 & 0.083 & 0.109 & 0.073 & 0.074 & 0.077 & 0.104 & 0.095 \\
+Cubic in logs with products & 2{,}000 & 200 & 0.096 & 0.106 & 0.109 & 0.113 & 0.113 & 0.112 & 0.107 & 0.097 & 0.114 & 0.106 & 0.096 \\
+Gaussian bumps & 2{,}000 & 200 & 0.099 & 0.100 & 0.097 & 0.110 & 0.105 & 0.115 & 0.097 & 0.094 & 0.101 & 0.105 & 0.099 \\
+Library form & 2{,}000 & 200 & 0.096 & 0.086 & 0.089 & 0.102 & 0.096 & 0.108 & 0.088 & 0.088 & 0.092 & 0.101 & 0.094 \\
+Searched formula & 2{,}000 & 200 & 0.090 & 0.105 & 0.123 & 0.123 & 0.126 & 0.110 & 0.121 & 0.105 & 0.129 & 0.093 & 0.090 \\
+\addlinespace
+Searched on public transport & 2{,}000 & 200 & 0.040 & 0.090 & 0.164 & 0.103 & 0.105 & 0.102 & 0.161 & 0.096 & 0.166 & 0.038 & 0.040 \\
+Searched on clothing & 2{,}000 & 200 & 0.163 & 0.244 & 0.331 & 0.289 & 0.301 & 0.289 & 0.323 & 0.287 & 0.342 & 0.168 & 0.158 \\
+Additive plus bumps, 0.25 & 2{,}000 & 200 & 0.164 & 0.177 & 0.239 & 0.177 & 0.182 & 0.176 & 0.230 & 0.175 & 0.254 & 0.165 & 0.158 \\
+Additive plus bumps, 0.50 & 2{,}000 & 200 & 0.224 & 0.224 & 0.279 & 0.279 & 0.279 & 0.279 & 0.279 & 0.277 & 0.386 & 0.248 & 0.243 \\
+Additive plus $\log x_1 \log x_2$ & 2{,}000 & 200 & 0.072 & 0.062 & 0.077 & 0.086 & 0.086 & 0.107 & 0.077 & 0.087 & 0.059 & 0.069 & 0.073 \\
+Additive plus a kink & 2{,}000 & 200 & 0.141 & 0.133 & 0.153 & 0.159 & 0.156 & 0.162 & 0.153 & 0.153 & 0.161 & 0.146 & 0.140 \\
+Additive plus a logistic term & 2{,}000 & 200 & 0.132 & 0.128 & 0.203 & 0.203 & 0.203 & 0.203 & 0.203 & 0.201 & 0.326 & 0.142 & 0.131 \\
+Additive plus $\log x_1 / x_2$ & 2{,}000 & 200 & 0.091 & 0.087 & 0.096 & 0.104 & 0.099 & 0.103 & 0.096 & 0.095 & 0.083 & 0.092 & 0.093 \\
+\addlinespace
+Translog & 8{,}000 & 120 & 0.063 & 0.067 & 0.087 & 0.045 & 0.046 & 0.054 & 0.085 & 0.047 & 0.081 & 0.070 & 0.063 \\
+Cubic in logs with products & 8{,}000 & 120 & 0.062 & 0.077 & 0.096 & 0.061 & 0.065 & 0.054 & 0.094 & 0.057 & 0.095 & 0.063 & 0.058 \\
+Gaussian bumps & 8{,}000 & 120 & 0.079 & 0.082 & 0.087 & 0.079 & 0.080 & 0.075 & 0.086 & 0.072 & 0.087 & 0.085 & 0.076 \\
+Searched formula & 8{,}000 & 120 & 0.053 & 0.067 & 0.111 & 0.062 & 0.065 & 0.061 & 0.107 & 0.062 & 0.110 & 0.052 & 0.050 \\
+Additive plus bumps, 0.50 & 8{,}000 & 120 & 0.186 & 0.186 & 0.276 & 0.276 & 0.276 & 0.276 & 0.276 & 0.276 & 0.387 & 0.235 & 0.233 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% Written by experiments/phase44_tables.py from experiments/phase44/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The study with the searches in every replication: median function error, $\mathrm{RMS}(\hat f - f_0)/\mathrm{sd}(f_0)$, over the replications of each truth (200 at $n = 2{,}000$, 120 at $n = 8{,}000$). Procedure with: the three symbolic-regression searches are among the candidates; without: the library and the templates only, on the same samples. Beside it, the other rivals: the post-lasso over the products of powers of the two logs, the spline of the first step and the richer spline, the three pretest rivals (the additive form if it passes the two tests, otherwise the spline; the translog likewise; the additive form, otherwise the translog, otherwise the spline), the fixed translog with the control columns, 2SLS and OLS translog, and the sieve 2SLS on the instruments alone. Pre-specified design, estimators and report.}
+\label{tab:p44-accuracy-b}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+Truth & $n$ & Repl. & \shortstack{Proc.\\with} & \shortstack{Proc.\\without} & \shortstack{Post-\\lasso} & \shortstack{Spline\\first step} & \shortstack{Spline\\richer} & \shortstack{Pretest\\additive} & \shortstack{Pretest\\translog} & \shortstack{Pretest\\both} & \shortstack{Translog\\fixed} & \shortstack{2SLS\\translog} & \shortstack{OLS\\translog} & \shortstack{Sieve\\2SLS} \\
+\midrule
+Additive in logs & 2{,}000 & 200 & 0.092 & 0.063 & 0.087 & 0.073 & 0.120 & 0.057 & 0.086 & 0.057 & 0.083 & 0.101 & 0.299 & 0.080 \\
+Translog & 2{,}000 & 200 & 0.102 & 0.102 & 0.109 & 0.109 & 0.132 & 0.103 & 0.081 & 0.102 & 0.080 & 0.111 & 0.341 & 0.120 \\
+Quadratic in log expenditure & 2{,}000 & 200 & 0.095 & 0.078 & 0.093 & 0.094 & 0.128 & 0.076 & 0.079 & 0.076 & 0.079 & 0.099 & 0.326 & 0.093 \\
+Cubic in logs with products & 2{,}000 & 200 & 0.096 & 0.106 & 0.112 & 0.116 & 0.134 & 0.113 & 0.112 & 0.113 & 0.109 & 0.129 & 0.309 & 0.131 \\
+Gaussian bumps & 2{,}000 & 200 & 0.099 & 0.100 & 0.109 & 0.111 & 0.133 & 0.102 & 0.106 & 0.102 & 0.105 & 0.120 & 0.312 & 0.120 \\
+Library form & 2{,}000 & 200 & 0.096 & 0.086 & 0.101 & 0.103 & 0.128 & 0.093 & 0.102 & 0.093 & 0.098 & 0.118 & 0.313 & 0.108 \\
+Searched formula & 2{,}000 & 200 & 0.090 & 0.105 & 0.122 & 0.122 & 0.139 & 0.124 & 0.124 & 0.127 & 0.123 & 0.143 & 0.315 & 0.135 \\
+\addlinespace
+Searched on public transport & 2{,}000 & 200 & 0.040 & 0.090 & 0.119 & 0.110 & 0.123 & 0.113 & 0.118 & 0.120 & 0.161 & 0.174 & 0.287 & 0.169 \\
+Searched on clothing & 2{,}000 & 200 & 0.163 & 0.244 & 0.272 & 0.243 & 0.246 & 0.243 & 0.244 & 0.244 & 0.341 & 0.364 & 0.530 & 0.421 \\
+Additive plus bumps, 0.25 & 2{,}000 & 200 & 0.164 & 0.177 & 0.191 & 0.180 & 0.178 & 0.180 & 0.181 & 0.181 & 0.220 & 0.234 & 0.359 & 0.259 \\
+Additive plus bumps, 0.50 & 2{,}000 & 200 & 0.224 & 0.224 & 0.261 & 0.224 & 0.226 & 0.224 & 0.224 & 0.224 & 0.386 & 0.410 & 0.459 & 0.391 \\
+Additive plus $\log x_1 \log x_2$ & 2{,}000 & 200 & 0.072 & 0.062 & 0.123 & 0.074 & 0.125 & 0.074 & 0.079 & 0.079 & 0.077 & 0.096 & 0.284 & 0.074 \\
+Additive plus a kink & 2{,}000 & 200 & 0.141 & 0.133 & 0.143 & 0.145 & 0.135 & 0.145 & 0.145 & 0.145 & 0.153 & 0.163 & 0.314 & 0.290 \\
+Additive plus a logistic term & 2{,}000 & 200 & 0.132 & 0.128 & 0.184 & 0.119 & 0.130 & 0.119 & 0.119 & 0.119 & 0.324 & 0.350 & 0.415 & 0.270 \\
+Additive plus $\log x_1 / x_2$ & 2{,}000 & 200 & 0.091 & 0.087 & 0.137 & 0.091 & 0.133 & 0.091 & 0.096 & 0.096 & 0.096 & 0.109 & 0.292 & 0.097 \\
+\addlinespace
+Translog & 8{,}000 & 120 & 0.063 & 0.067 & 0.074 & 0.060 & 0.072 & 0.077 & 0.041 & 0.052 & 0.041 & 0.051 & 0.329 & 0.093 \\
+Cubic in logs with products & 8{,}000 & 120 & 0.062 & 0.077 & 0.069 & 0.067 & 0.077 & 0.073 & 0.080 & 0.085 & 0.085 & 0.096 & 0.313 & 0.099 \\
+Gaussian bumps & 8{,}000 & 120 & 0.079 & 0.082 & 0.083 & 0.079 & 0.082 & 0.079 & 0.080 & 0.081 & 0.080 & 0.089 & 0.316 & 0.106 \\
+Searched formula & 8{,}000 & 120 & 0.053 & 0.067 & 0.068 & 0.071 & 0.084 & 0.071 & 0.085 & 0.085 & 0.100 & 0.111 & 0.313 & 0.111 \\
+Additive plus bumps, 0.50 & 8{,}000 & 120 & 0.186 & 0.186 & 0.242 & 0.186 & 0.186 & 0.186 & 0.186 & 0.186 & 0.387 & 0.415 & 0.464 & 0.356 \\
+\bottomrule
+\end{tabular}}
+\end{table}

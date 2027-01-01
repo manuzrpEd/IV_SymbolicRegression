@@ -1,0 +1,36 @@
+% Written by experiments/phase44_tables.py from experiments/phase44/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study, the tests inside the procedure, in percent of the replications of a cell at the 5\% level. True form: the rejection of the true textbook form fitted directly, by the lack-of-fit test against the richer basis, by the $J$ test, and by either, where the truth is the additive form or a translog. First-ranked: the rejection of the candidate with the smallest BIC, without the searches (each test) and with them (either test). No form passes: all five forms are rejected and the spline is reported, without and with the searches. Check: the rejection of the control-function condition, which holds in these cells. Residual check: the candidate check of the control spline against a richer one, at the spline of the first step and at the polynomial; its variance ignores the estimated first stage. The standard error of a rate of 5\% is 1.5 points with 200 replications and 2.0 with 120. Recorded by the pre-specified program.}
+\label{tab:p44-tests}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{True form rejected} & \multicolumn{3}{c}{First-ranked rejected} & \multicolumn{2}{c}{No form passes} & & \multicolumn{2}{c}{Residual check rejects} \\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}\cmidrule(lr){13-14}
+Truth & $n$ & Repl. & lack of fit & $J$ & either & lack of fit & $J$ & \shortstack{either,\\with} & without & with & \shortstack{Check\\rejects} & spline & polyn. \\
+\midrule
+Additive in logs & 2{,}000 & 200 & 6.0 & 2.5 & 7.5 & 6.0 & 2.0 & 6.0 & 5.0 & 4.5 & 3.0 & 4.5 & 5.0 \\
+Translog & 2{,}000 & 200 & 3.0 & 2.0 & 5.0 & 5.0 & 2.5 & 4.0 & 2.5 & 2.0 & 1.5 & 7.0 & 7.5 \\
+Quadratic in log expenditure & 2{,}000 & 200 & -- & -- & -- & 5.5 & 2.5 & 6.0 & 3.5 & 2.0 & 0.0 & 7.5 & 6.5 \\
+Cubic in logs with products & 2{,}000 & 200 & -- & -- & -- & 8.0 & 2.5 & 8.5 & 4.5 & 2.5 & 1.0 & 7.5 & 7.0 \\
+Gaussian bumps & 2{,}000 & 200 & -- & -- & -- & 6.0 & 2.5 & 9.5 & 3.0 & 1.5 & 2.5 & 5.0 & 6.0 \\
+Library form & 2{,}000 & 200 & -- & -- & -- & 7.5 & 3.5 & 11.0 & 6.0 & 3.0 & 1.5 & 6.5 & 6.5 \\
+Searched formula & 2{,}000 & 200 & -- & -- & -- & 9.5 & 4.0 & 3.0 & 5.0 & 2.5 & 3.5 & 9.5 & 11.5 \\
+\addlinespace
+Searched on public transport & 2{,}000 & 200 & -- & -- & -- & 15.5 & 4.0 & 6.0 & 8.0 & 2.0 & 1.5 & 8.0 & 7.0 \\
+Searched on clothing & 2{,}000 & 200 & -- & -- & -- & 96.5 & 59.0 & 17.5 & 96.0 & 7.5 & 1.0 & 11.0 & 14.0 \\
+Additive plus bumps, 0.25 & 2{,}000 & 200 & -- & -- & -- & 77.0 & 16.0 & 47.5 & 70.0 & 28.0 & 2.0 & 12.0 & 13.0 \\
+Additive plus bumps, 0.50 & 2{,}000 & 200 & -- & -- & -- & 100.0 & 98.0 & 99.0 & 100.0 & 98.0 & 1.5 & 17.5 & 30.5 \\
+Additive plus $\log x_1 \log x_2$ & 2{,}000 & 200 & 4.5 & 2.5 & 6.5 & 6.0 & 4.0 & 12.0 & 5.0 & 5.0 & 3.0 & 6.5 & 6.5 \\
+Additive plus a kink & 2{,}000 & 200 & -- & -- & -- & 55.0 & 5.0 & 46.0 & 46.0 & 27.5 & 1.0 & 5.0 & 7.0 \\
+Additive plus a logistic term & 2{,}000 & 200 & -- & -- & -- & 87.0 & 26.5 & 29.5 & 84.0 & 19.0 & 1.5 & 7.0 & 20.5 \\
+Additive plus $\log x_1 / x_2$ & 2{,}000 & 200 & -- & -- & -- & 21.5 & 5.5 & 21.0 & 21.0 & 13.5 & 1.5 & 9.5 & 8.0 \\
+\addlinespace
+Translog & 8{,}000 & 120 & 7.5 & 4.2 & 11.7 & 45.0 & 10.0 & 25.0 & 22.5 & 15.0 & 3.3 & 19.2 & 21.7 \\
+Cubic in logs with products & 8{,}000 & 120 & -- & -- & -- & 63.3 & 12.5 & 27.5 & 38.3 & 15.0 & 5.0 & 18.3 & 17.5 \\
+Gaussian bumps & 8{,}000 & 120 & -- & -- & -- & 70.0 & 11.7 & 54.2 & 55.0 & 40.8 & 3.3 & 20.8 & 17.5 \\
+Searched formula & 8{,}000 & 120 & -- & -- & -- & 48.3 & 9.2 & 18.3 & 25.8 & 7.5 & 4.2 & 22.5 & 25.0 \\
+Additive plus bumps, 0.50 & 8{,}000 & 120 & -- & -- & -- & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 4.2 & 55.0 & 87.5 \\
+\bottomrule
+\end{tabular}}
+\end{table}

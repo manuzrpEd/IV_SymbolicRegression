@@ -1,0 +1,28 @@
+% Written by experiments/phase44_tables.py from experiments/phase44/calibration.json
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The truths of the study. Standard deviation of the truth over the households of the survey; its distance to the additive form in logs and to the cubic in the two logs with all products (root mean squares of the least-squares remainder over the households, divided by the standard deviation of the truth); for the new truths, the distance to the nearest candidate of the library and the templates, and to the nearest template, fitted by the first two steps of the procedure on 4{,}000 households with noise of 0.05 standard deviations. Computed from the survey before any replication.}
+\label{tab:p44-truths}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Truth & sd & \shortstack{To the\\additive form} & \shortstack{To the\\cubic} & \shortstack{To the\\lists} & \shortstack{To the\\templates} \\
+\midrule
+Additive in logs & 0.111 & 0.000 & 0.000 & -- & -- \\
+Translog & 0.114 & 0.087 & 0.000 & -- & -- \\
+Quadratic in log expenditure & 0.113 & 0.052 & 0.000 & -- & -- \\
+Cubic in logs with products & 0.113 & 0.101 & 0.000 & -- & -- \\
+Gaussian bumps & 0.112 & 0.080 & 0.051 & -- & -- \\
+Library form & 0.112 & 0.076 & 0.019 & -- & -- \\
+Searched formula & 0.111 & 0.111 & 0.031 & -- & -- \\
+\addlinespace
+Searched on public transport & 0.133 & 0.172 & 0.064 & 0.057 & 0.178 \\
+Searched on clothing & 0.080 & 0.487 & 0.264 & 0.318 & 0.349 \\
+Additive plus bumps, 0.25 & 0.115 & 0.243 & 0.155 & 0.149 & 0.216 \\
+Additive plus bumps, 0.50 & 0.124 & 0.447 & 0.286 & 0.320 & 0.400 \\
+Additive plus $\log x_1 \log x_2$ & 0.118 & 0.330 & 0.000 & 0.002 & 0.002 \\
+Additive plus a kink & 0.118 & 0.330 & 0.132 & 0.100 & 0.139 \\
+Additive plus a logistic term & 0.118 & 0.330 & 0.194 & 0.171 & 0.343 \\
+Additive plus $\log x_1 / x_2$ & 0.118 & 0.330 & 0.007 & 0.058 & 0.058 \\
+\bottomrule
+\end{tabular}
+\end{table}

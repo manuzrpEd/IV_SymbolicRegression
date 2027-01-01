@@ -1,0 +1,104 @@
+% Written by experiments/phase44_tables.py from experiments/phase44/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study: the mean over the replications of the function error, for the procedure with and without the searches, the polynomial with its degree by BIC and by AIC, the polynomial average with BIC weights, the post-lasso, the spline of the first step, the BIC choice among the templates and the BIC average of the five first forms without tests (candidates with the searches). The medians are in Table~\ref{tab:p44-accuracy}. Pre-specified.}
+\label{tab:p44-risk-mean}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Truth & $n$ & \shortstack{Proc.\\with} & \shortstack{Proc.\\without} & \shortstack{Polyn.\\BIC} & \shortstack{Polyn.\\AIC} & \shortstack{Polyn.\\avg. BIC} & \shortstack{Post-\\lasso} & \shortstack{Spline\\first step} & \shortstack{Templates\\by BIC} & \shortstack{Average\\no tests} \\
+\midrule
+Additive in logs & 2{,}000 & 0.093 & 0.069 & 0.056 & 0.072 & 0.056 & 0.094 & 0.086 & 0.066 & 0.091 \\
+Translog & 2{,}000 & 0.107 & 0.106 & 0.104 & 0.100 & 0.102 & 0.116 & 0.120 & 0.116 & 0.107 \\
+Quadratic in log expenditure & 2{,}000 & 0.101 & 0.087 & 0.079 & 0.092 & 0.079 & 0.102 & 0.106 & 0.085 & 0.099 \\
+Cubic in logs with products & 2{,}000 & 0.100 & 0.110 & 0.112 & 0.119 & 0.110 & 0.116 & 0.124 & 0.121 & 0.100 \\
+Gaussian bumps & 2{,}000 & 0.106 & 0.106 & 0.100 & 0.114 & 0.100 & 0.115 & 0.124 & 0.108 & 0.106 \\
+Library form & 2{,}000 & 0.102 & 0.093 & 0.092 & 0.107 & 0.092 & 0.110 & 0.119 & 0.098 & 0.098 \\
+Searched formula & 2{,}000 & 0.100 & 0.111 & 0.126 & 0.124 & 0.124 & 0.123 & 0.134 & 0.137 & 0.093 \\
+\addlinespace
+Searched on public transport & 2{,}000 & 0.048 & 0.096 & 0.163 & 0.110 & 0.159 & 0.127 & 0.117 & 0.167 & 0.046 \\
+Searched on clothing & 2{,}000 & 0.171 & 0.258 & 0.331 & 0.297 & 0.327 & 0.284 & 0.255 & 0.349 & 0.165 \\
+Additive plus bumps, 0.25 & 2{,}000 & 0.171 & 0.184 & 0.233 & 0.182 & 0.224 & 0.197 & 0.186 & 0.255 & 0.162 \\
+Additive plus bumps, 0.50 & 2{,}000 & 0.232 & 0.233 & 0.283 & 0.283 & 0.283 & 0.282 & 0.233 & 0.390 & 0.246 \\
+Additive plus $\log x_1 \log x_2$ & 2{,}000 & 0.080 & 0.065 & 0.079 & 0.088 & 0.079 & 0.129 & 0.088 & 0.059 & 0.081 \\
+Additive plus a kink & 2{,}000 & 0.153 & 0.147 & 0.156 & 0.166 & 0.155 & 0.151 & 0.157 & 0.169 & 0.145 \\
+Additive plus a logistic term & 2{,}000 & 0.134 & 0.139 & 0.209 & 0.205 & 0.208 & 0.201 & 0.130 & 0.327 & 0.130 \\
+Additive plus $\log x_1 / x_2$ & 2{,}000 & 0.102 & 0.096 & 0.100 & 0.108 & 0.100 & 0.145 & 0.104 & 0.089 & 0.102 \\
+\addlinespace
+Translog & 8{,}000 & 0.067 & 0.068 & 0.083 & 0.049 & 0.078 & 0.075 & 0.064 & 0.070 & 0.066 \\
+Cubic in logs with products & 8{,}000 & 0.065 & 0.078 & 0.097 & 0.062 & 0.093 & 0.070 & 0.071 & 0.096 & 0.062 \\
+Gaussian bumps & 8{,}000 & 0.083 & 0.086 & 0.088 & 0.078 & 0.087 & 0.085 & 0.083 & 0.088 & 0.081 \\
+Searched formula & 8{,}000 & 0.058 & 0.077 & 0.110 & 0.066 & 0.105 & 0.074 & 0.078 & 0.110 & 0.054 \\
+Additive plus bumps, 0.50 & 8{,}000 & 0.191 & 0.191 & 0.278 & 0.278 & 0.278 & 0.256 & 0.191 & 0.387 & 0.233 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% Written by experiments/phase44_tables.py from experiments/phase44/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study: the root mean square over the replications of the function error, for the procedure with and without the searches, the polynomial with its degree by BIC and by AIC, the polynomial average with BIC weights, the post-lasso, the spline of the first step, the BIC choice among the templates and the BIC average of the five first forms without tests (candidates with the searches). The medians are in Table~\ref{tab:p44-accuracy}. Pre-specified.}
+\label{tab:p44-risk-rms}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Truth & $n$ & \shortstack{Proc.\\with} & \shortstack{Proc.\\without} & \shortstack{Polyn.\\BIC} & \shortstack{Polyn.\\AIC} & \shortstack{Polyn.\\avg. BIC} & \shortstack{Post-\\lasso} & \shortstack{Spline\\first step} & \shortstack{Templates\\by BIC} & \shortstack{Average\\no tests} \\
+\midrule
+Additive in logs & 2{,}000 & 0.101 & 0.079 & 0.062 & 0.084 & 0.062 & 0.104 & 0.101 & 0.074 & 0.098 \\
+Translog & 2{,}000 & 0.111 & 0.109 & 0.106 & 0.104 & 0.104 & 0.121 & 0.129 & 0.121 & 0.111 \\
+Quadratic in log expenditure & 2{,}000 & 0.109 & 0.096 & 0.082 & 0.098 & 0.082 & 0.111 & 0.119 & 0.091 & 0.104 \\
+Cubic in logs with products & 2{,}000 & 0.105 & 0.113 & 0.114 & 0.122 & 0.112 & 0.120 & 0.130 & 0.126 & 0.104 \\
+Gaussian bumps & 2{,}000 & 0.110 & 0.109 & 0.101 & 0.117 & 0.101 & 0.118 & 0.133 & 0.111 & 0.110 \\
+Library form & 2{,}000 & 0.110 & 0.100 & 0.094 & 0.111 & 0.094 & 0.115 & 0.130 & 0.102 & 0.104 \\
+Searched formula & 2{,}000 & 0.117 & 0.126 & 0.127 & 0.127 & 0.125 & 0.128 & 0.148 & 0.143 & 0.099 \\
+\addlinespace
+Searched on public transport & 2{,}000 & 0.059 & 0.099 & 0.164 & 0.113 & 0.160 & 0.130 & 0.122 & 0.168 & 0.057 \\
+Searched on clothing & 2{,}000 & 0.186 & 0.264 & 0.335 & 0.300 & 0.330 & 0.292 & 0.261 & 0.351 & 0.178 \\
+Additive plus bumps, 0.25 & 2{,}000 & 0.175 & 0.186 & 0.235 & 0.185 & 0.226 & 0.201 & 0.189 & 0.256 & 0.165 \\
+Additive plus bumps, 0.50 & 2{,}000 & 0.236 & 0.237 & 0.284 & 0.284 & 0.285 & 0.297 & 0.237 & 0.390 & 0.247 \\
+Additive plus $\log x_1 \log x_2$ & 2{,}000 & 0.091 & 0.072 & 0.083 & 0.094 & 0.083 & 0.136 & 0.100 & 0.063 & 0.090 \\
+Additive plus a kink & 2{,}000 & 0.162 & 0.155 & 0.157 & 0.169 & 0.156 & 0.156 & 0.166 & 0.172 & 0.150 \\
+Additive plus a logistic term & 2{,}000 & 0.139 & 0.145 & 0.212 & 0.206 & 0.210 & 0.212 & 0.136 & 0.328 & 0.133 \\
+Additive plus $\log x_1 / x_2$ & 2{,}000 & 0.108 & 0.103 & 0.103 & 0.112 & 0.103 & 0.153 & 0.113 & 0.091 & 0.108 \\
+\addlinespace
+Translog & 8{,}000 & 0.070 & 0.072 & 0.085 & 0.052 & 0.080 & 0.077 & 0.068 & 0.074 & 0.069 \\
+Cubic in logs with products & 8{,}000 & 0.068 & 0.081 & 0.097 & 0.066 & 0.094 & 0.073 & 0.075 & 0.097 & 0.065 \\
+Gaussian bumps & 8{,}000 & 0.085 & 0.088 & 0.088 & 0.079 & 0.087 & 0.086 & 0.085 & 0.089 & 0.082 \\
+Searched formula & 8{,}000 & 0.064 & 0.081 & 0.110 & 0.069 & 0.106 & 0.079 & 0.083 & 0.110 & 0.058 \\
+Additive plus bumps, 0.50 & 8{,}000 & 0.192 & 0.192 & 0.279 & 0.279 & 0.279 & 0.261 & 0.192 & 0.387 & 0.233 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% Written by experiments/phase44_tables.py from experiments/phase44/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study: the 90th percentile over the replications of the function error, for the procedure with and without the searches, the polynomial with its degree by BIC and by AIC, the polynomial average with BIC weights, the post-lasso, the spline of the first step, the BIC choice among the templates and the BIC average of the five first forms without tests (candidates with the searches). The medians are in Table~\ref{tab:p44-accuracy}. Pre-specified.}
+\label{tab:p44-risk-p90}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Truth & $n$ & \shortstack{Proc.\\with} & \shortstack{Proc.\\without} & \shortstack{Polyn.\\BIC} & \shortstack{Polyn.\\AIC} & \shortstack{Polyn.\\avg. BIC} & \shortstack{Post-\\lasso} & \shortstack{Spline\\first step} & \shortstack{Templates\\by BIC} & \shortstack{Average\\no tests} \\
+\midrule
+Additive in logs & 2{,}000 & 0.138 & 0.111 & 0.091 & 0.132 & 0.091 & 0.138 & 0.158 & 0.098 & 0.129 \\
+Translog & 2{,}000 & 0.149 & 0.138 & 0.128 & 0.136 & 0.125 & 0.160 & 0.157 & 0.170 & 0.150 \\
+Quadratic in log expenditure & 2{,}000 & 0.146 & 0.129 & 0.111 & 0.138 & 0.111 & 0.146 & 0.164 & 0.122 & 0.142 \\
+Cubic in logs with products & 2{,}000 & 0.144 & 0.143 & 0.142 & 0.153 & 0.137 & 0.149 & 0.168 & 0.153 & 0.138 \\
+Gaussian bumps & 2{,}000 & 0.144 & 0.134 & 0.119 & 0.145 & 0.118 & 0.144 & 0.168 & 0.131 & 0.144 \\
+Library form & 2{,}000 & 0.147 & 0.131 & 0.115 & 0.145 & 0.115 & 0.156 & 0.178 & 0.124 & 0.136 \\
+Searched formula & 2{,}000 & 0.146 & 0.146 & 0.149 & 0.154 & 0.149 & 0.164 & 0.174 & 0.169 & 0.136 \\
+\addlinespace
+Searched on public transport & 2{,}000 & 0.091 & 0.128 & 0.186 & 0.153 & 0.182 & 0.168 & 0.156 & 0.186 & 0.087 \\
+Searched on clothing & 2{,}000 & 0.259 & 0.336 & 0.393 & 0.362 & 0.393 & 0.363 & 0.334 & 0.406 & 0.246 \\
+Additive plus bumps, 0.25 & 2{,}000 & 0.218 & 0.224 & 0.265 & 0.221 & 0.258 & 0.230 & 0.227 & 0.279 & 0.197 \\
+Additive plus bumps, 0.50 & 2{,}000 & 0.275 & 0.276 & 0.317 & 0.317 & 0.319 & 0.340 & 0.276 & 0.415 & 0.270 \\
+Additive plus $\log x_1 \log x_2$ & 2{,}000 & 0.142 & 0.092 & 0.107 & 0.131 & 0.107 & 0.171 & 0.147 & 0.087 & 0.136 \\
+Additive plus a kink & 2{,}000 & 0.211 & 0.193 & 0.180 & 0.199 & 0.180 & 0.193 & 0.236 & 0.199 & 0.186 \\
+Additive plus a logistic term & 2{,}000 & 0.181 & 0.201 & 0.239 & 0.235 & 0.244 & 0.262 & 0.191 & 0.352 & 0.169 \\
+Additive plus $\log x_1 / x_2$ & 2{,}000 & 0.154 & 0.136 & 0.136 & 0.148 & 0.136 & 0.185 & 0.157 & 0.116 & 0.153 \\
+\addlinespace
+Translog & 8{,}000 & 0.095 & 0.094 & 0.100 & 0.076 & 0.096 & 0.096 & 0.093 & 0.096 & 0.094 \\
+Cubic in logs with products & 8{,}000 & 0.095 & 0.109 & 0.109 & 0.091 & 0.107 & 0.096 & 0.105 & 0.110 & 0.087 \\
+Gaussian bumps & 8{,}000 & 0.105 & 0.109 & 0.096 & 0.091 & 0.094 & 0.099 & 0.105 & 0.096 & 0.100 \\
+Searched formula & 8{,}000 & 0.086 & 0.113 & 0.123 & 0.093 & 0.120 & 0.106 & 0.112 & 0.123 & 0.080 \\
+Additive plus bumps, 0.50 & 8{,}000 & 0.213 & 0.213 & 0.297 & 0.297 & 0.297 & 0.318 & 0.213 & 0.402 & 0.249 \\
+\bottomrule
+\end{tabular}}
+\end{table}

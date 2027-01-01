@@ -1,0 +1,45 @@
+% Written by experiments/phase44_tables.py from experiments/phase44/ctrl.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{When the control function is a sine of the first-stage residual with three times the standard deviation of the control function of the survey ($n = 2{,}000$, without the searches, no intervals): the whole procedure and the rivals with 3, 4, 6 and 8 columns in the control spline, and with the number that five-fold cross-validation of the first step chooses. Median function error; the ratio of the median error of the procedure to that of the polynomial with the same control columns, and to that of the procedure with four columns, with 95\% paired intervals; in percent of the samples: an average of forms is reported; the check of the control-function condition rejects at 5\%; the residual check of the control spline against a richer one rejects, at the spline of the first step and at the polynomial; cross-validation chooses that number of columns. Pre-specified.}
+\label{tab:p44-ctrl}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrlrrrrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{6}{c}{Median function error} & \multicolumn{2}{c}{Procedure over} & & & \multicolumn{2}{c}{Residual check} & \\
+\cmidrule(lr){4-9}\cmidrule(lr){10-11}\cmidrule(lr){14-15}
+Truth & Repl. & \shortstack{Control\\columns} & Proc. & \shortstack{Spline\\first step} & \shortstack{Polyn.\\BIC} & \shortstack{Post-\\lasso} & \shortstack{Templates\\by BIC} & \shortstack{OLS\\translog} & polynomial & four columns & \shortstack{Average\\reported} & \shortstack{Check\\rejects} & spline & polyn. & \shortstack{Chosen\\by CV} \\
+\midrule
+Translog & 200 & 3 & 0.233 & 0.240 & 0.115 & 0.142 & 0.134 & 0.151 & 2.04 [1.86, 2.24] & 0.96 [0.89, 1.03] & 26.5 & 4.5 & 100.0 & 100.0 & 0.0 \\
+ & & 4 (the procedure) & 0.243 & 0.249 & 0.114 & 0.141 & 0.129 & 0.151 & 2.13 [1.92, 2.33] & 1 & 25.5 & 5.5 & 100.0 & 100.0 & 0.0 \\
+ & & 6 & 0.161 & 0.144 & 0.112 & 0.166 & 0.133 & 0.151 & 1.43 [1.28, 1.68] & 0.66 [0.59, 0.77] & 76.0 & 5.0 & 100.0 & 100.0 & 0.0 \\
+ & & 8 & 0.114 & 0.128 & 0.108 & 0.132 & 0.119 & 0.151 & 1.06 [1.01, 1.11] & 0.47 [0.43, 0.53] & 95.5 & 4.0 & 0.0 & 0.0 & 100.0 \\
+ & & chosen by cross-validation & 0.114 & 0.128 & 0.108 & 0.132 & 0.119 & 0.151 & 1.06 [1.01, 1.11] & 0.47 [0.43, 0.53] & 95.5 & 4.0 & 0.0 & 0.0 & -- \\
+\addlinespace
+Gaussian bumps & 200 & 3 & 0.235 & 0.238 & 0.104 & 0.138 & 0.112 & 0.150 & 2.25 [1.87, 2.40] & 1.02 [0.91, 1.11] & 28.0 & 5.5 & 100.0 & 100.0 & 0.0 \\
+ & & 4 (the procedure) & 0.231 & 0.235 & 0.104 & 0.133 & 0.112 & 0.150 & 2.22 [1.89, 2.48] & 1 & 30.0 & 8.0 & 100.0 & 100.0 & 0.0 \\
+ & & 6 & 0.144 & 0.137 & 0.104 & 0.165 & 0.111 & 0.150 & 1.39 [1.20, 1.57] & 0.62 [0.52, 0.74] & 71.0 & 4.5 & 100.0 & 100.0 & 0.0 \\
+ & & 8 & 0.106 & 0.125 & 0.099 & 0.131 & 0.103 & 0.150 & 1.07 [1.04, 1.10] & 0.46 [0.41, 0.54] & 93.5 & 2.5 & 0.0 & 0.0 & 100.0 \\
+ & & chosen by cross-validation & 0.106 & 0.125 & 0.099 & 0.131 & 0.103 & 0.150 & 1.07 [1.04, 1.10] & 0.46 [0.41, 0.54] & 93.5 & 2.5 & 0.0 & 0.0 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% Written by experiments/phase44_tables.py from experiments/phase44/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{When the confounding is not additive: the control function of the survey times three and times $(1 + z)$, $z$ the standardised first-stage fitted value, so that no function of the first-stage residual alone removes it ($n = 2{,}000$, without the searches), beside the cell with the design of the survey. Median function error; the ratio of the median error of the procedure to that of the polynomial by BIC with a 95\% paired interval; coverage in percent (standard error) of the intervals for the elasticity at the median household; in percent of the samples: the check of the control-function condition rejects, the residual check rejects, an average of forms is reported. Pre-specified.}
+\label{tab:p44-cfz}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrrrrrrrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{6}{c}{Median function error} & & \multicolumn{6}{c}{Coverage, elasticity} & & & \\
+\cmidrule(lr){4-9}\cmidrule(lr){11-16}
+Truth & Design & Repl. & Proc. & \shortstack{Polyn.\\BIC} & \shortstack{Polyn.\\AIC} & \shortstack{Post-\\lasso} & \shortstack{Templates\\by BIC} & \shortstack{OLS\\translog} & \shortstack{Proc. over\\polyn.} & Proc. & Recent. & BIC & AIC & Lasso & OLS & \shortstack{Check\\rejects} & \shortstack{Residual\\check} & \shortstack{Average\\reported} \\
+\midrule
+Translog & as in the survey & 200 & 0.102 & 0.101 & 0.098 & 0.109 & 0.106 & 0.341 & 1.01 [0.99, 1.04] & 94.0 (1.7) & 94.5 (1.6) & 93.0 (1.8) & 98.5 (0.9) & 98.5 (0.9) & 0.0 (0.0) & 1.5 & 7.0 & 97.5 \\
+Translog & confounding not additive & 200 & 1.594 & 1.490 & 1.490 & 1.606 & 1.200 & 0.935 & 1.07 [1.05, 1.08] & 87.5 (2.3) & 87.5 (2.3) & 44.5 (3.5) & 44.5 (3.5) & 86.5 (2.4) & 0.0 (0.0) & 99.5 & 9.5 & 0.0 \\
+\addlinespace
+Gaussian bumps & as in the survey & 200 & 0.100 & 0.097 & 0.110 & 0.109 & 0.101 & 0.312 & 1.03 [1.00, 1.08] & 87.5 (2.3) & 88.0 (2.3) & 68.5 (3.3) & 96.0 (1.4) & 96.0 (1.4) & 0.0 (0.0) & 2.5 & 5.0 & 97.0 \\
+Gaussian bumps & confounding not additive & 200 & 1.443 & 1.405 & 1.405 & 1.451 & 1.172 & 0.916 & 1.03 [1.02, 1.06] & 73.5 (3.1) & 73.5 (3.1) & 34.5 (3.4) & 34.5 (3.4) & 74.5 (3.1) & 0.0 (0.0) & 100.0 & 7.5 & 0.0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

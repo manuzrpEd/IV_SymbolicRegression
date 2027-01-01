@@ -1,0 +1,25 @@
+% Written by experiments/phase44_tables.py from experiments/phase44/expectations.md and the records
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The expectations fixed with the specification of the study, before any replication of its design, and what was found: 10 of 13 were met. Each is one statement with the direction that matters for what the paper says; the statements, what follows if each is not met, and the scoring are in the replication files. Errors are function errors; coverage is of the nominal 95\% interval for the elasticity at the median household.}
+\label{tab:p44-expect}
+\begin{tabular}{@{}lp{0.47\textwidth}p{0.33\textwidth}l@{}}
+\toprule
+& Expected & Found & \\
+\midrule
+H1 & The searches cost under the four listed truths: median ratio of the errors, with over without, above one & median ratio 1.075 (800 replications) & met \\
+H2 & The searches help under closed forms on no list: closer with them in more than half of the replications that differ & closer in 539 of 793 (68.0\%) & met \\
+H3 & The interval with the searches covers the elasticity in at least 90\% under the listed truths & covers in 757 of 800 (94.6\%) & met \\
+H4 & The interval of the polynomial by AIC covers in at least 90\% under the seven earlier truths & by AIC 1352 of 1400 (96.6\%); by BIC 1104 of 1400 (78.9\%) & met \\
+H5 & With the searches, closer than the BIC choice among the templates in more than half, all truths & closer in 2045 of 3000 (68.2\%) & met \\
+H6 & Closer than the average without tests in more than half of the replications that differ, five new truths & closer in 480 of 686 (70.0\%) & met \\
+H7 & Under the larger bumps, median error with the searches below the polynomial's by BIC at both $n$ & $n = 2{,}000$: 0.224 against 0.279; $n = 8{,}000$: 0.186 against 0.276 & met \\
+H8 & Survey samples: error at most 1.10 of the polynomial's and coverage at least 85\%, benchmark bumps & ratio 1.069; covers in 184 of 200 (92.0\%) & met \\
+H9 & Under the sine, error with eight control columns below 0.7 of that with four, both truths & ratio translog 0.471; rbf 0.458 & met \\
+H10 & The residual check rejects in at least half of the samples with the sine and in at most 10\% of the base samples & sine 400 of 400 (100.0\%); base 24 of 400 (6.0\%) & met \\
+H11 & 399 against 99 resamples: coverage within 3 points, median length at least 0.95 & 399: 436 of 500 (87.2\%); 99: 445 of 500 (89.0\%); length ratio 0.920 & not met \\
+H12 & True forms rejected in at most 8\% by the lack of fit and by $J$ in every cell of the size study & lack of fit 4.5\% to 15.1\%; $J$ 1.3\% to 4.5\% (12 cells) & not met \\
+H13 & Without the first-stage correction the lack of fit rejects the true form in more than 8\% & additive 6.1\%; translog 5.7\% & not met \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,40 @@
+% Written by experiments/phase44_tables.py from experiments/phase44/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The same study: the procedure with the three symbolic-regression searches among its candidates against the procedure without them, on the same samples (the searches are deterministic given their seeds). Median function error with and without; the ratio of the two medians with a 95\% interval from 2{,}000 paired resamples of the replications; the median over the replications of the ratio of the two errors; the replications in which the procedure with the searches is closer to the truth, among those in which the two differ; the ratio of the median error to that of the polynomial with its degree by BIC, with and without the searches; coverage in percent (standard error) and median length of the interval for the elasticity at the median household; the share of replications in which an average of forms is reported and not the spline. Closed forms on no list: the two formulas found by the searches on other budget shares, the logistic term, the size ratio and the kink. Pre-specified.}
+\label{tab:p44-search}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c}{Median error} & & & & \multicolumn{2}{c}{Over the polynomial} & \multicolumn{2}{c}{Coverage} & \multicolumn{2}{c}{Length} & \multicolumn{2}{c}{Average reported} \\
+\cmidrule(lr){4-5}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}\cmidrule(lr){15-16}
+Truth & $n$ & Repl. & with & without & \shortstack{Ratio of\\medians} & \shortstack{Median\\ratio} & \shortstack{Closer\\with} & with & without & with & without & with & without & with & without \\
+\midrule
+Additive in logs & 2{,}000 & 200 & 0.092 & 0.063 & 1.46 [1.27, 1.59] & 1.223 & 30 of 188 & 1.72 [1.51, 1.93] & 1.18 [1.10, 1.31] & 95.0 (1.5) & 95.5 (1.5) & 0.120 & 0.115 & 96\% & 95\% \\
+Translog & 2{,}000 & 200 & 0.102 & 0.102 & 1.00 [0.95, 1.03] & 0.982 & 108 of 196 & 1.00 [0.97, 1.05] & 1.01 [0.99, 1.04] & 94.5 (1.6) & 94.0 (1.7) & 0.139 & 0.132 & 98\% & 98\% \\
+Quadratic in log expenditure & 2{,}000 & 200 & 0.095 & 0.078 & 1.22 [1.14, 1.27] & 1.153 & 55 of 193 & 1.30 [1.23, 1.35] & 1.06 [1.02, 1.12] & 93.5 (1.7) & 91.5 (2.0) & 0.130 & 0.124 & 98\% & 96\% \\
+Cubic in logs with products & 2{,}000 & 200 & 0.096 & 0.106 & 0.91 [0.86, 0.97] & 0.917 & 130 of 196 & 0.89 [0.84, 0.94] & 0.97 [0.93, 1.01] & 90.5 (2.1) & 89.5 (2.2) & 0.142 & 0.143 & 98\% & 96\% \\
+Gaussian bumps & 2{,}000 & 200 & 0.099 & 0.100 & 0.98 [0.95, 1.02] & 0.981 & 110 of 196 & 1.01 [0.98, 1.07] & 1.03 [1.00, 1.08] & 91.0 (2.0) & 87.5 (2.3) & 0.141 & 0.145 & 98\% & 97\% \\
+Library form & 2{,}000 & 200 & 0.096 & 0.086 & 1.12 [1.05, 1.19] & 1.057 & 77 of 195 & 1.08 [1.02, 1.16] & 0.97 [0.94, 1.01] & 95.5 (1.5) & 92.0 (1.9) & 0.141 & 0.143 & 97\% & 94\% \\
+Searched formula & 2{,}000 & 200 & 0.090 & 0.105 & 0.86 [0.82, 0.91] & 0.859 & 139 of 197 & 0.74 [0.70, 0.78] & 0.86 [0.82, 0.89] & 84.0 (2.6) & 82.0 (2.7) & 0.146 & 0.149 & 98\% & 95\% \\
+\addlinespace
+Searched on public transport & 2{,}000 & 200 & 0.040 & 0.090 & 0.45 [0.38, 0.54] & 0.438 & 180 of 197 & 0.24 [0.21, 0.30] & 0.55 [0.53, 0.58] & 97.0 (1.2) & 94.5 (1.6) & 0.157 & 0.159 & 98\% & 92\% \\
+Searched on clothing & 2{,}000 & 200 & 0.163 & 0.244 & 0.67 [0.63, 0.71] & 0.658 & 178 of 185 & 0.49 [0.47, 0.53] & 0.74 [0.72, 0.76] & 86.5 (2.4) & 73.0 (3.1) & 0.256 & 0.234 & 92\% & 4\% \\
+Additive plus bumps, 0.25 & 2{,}000 & 200 & 0.164 & 0.177 & 0.93 [0.90, 0.95] & 0.983 & 111 of 145 & 0.69 [0.67, 0.71] & 0.74 [0.72, 0.76] & 84.5 (2.6) & 83.0 (2.7) & 0.205 & 0.205 & 72\% & 30\% \\
+Additive plus bumps, 0.50 & 2{,}000 & 200 & 0.224 & 0.224 & 1.00 [0.99, 1.01] & 1.000 & 2 of 4 & 0.80 [0.79, 0.82] & 0.80 [0.79, 0.82] & 69.0 (3.3) & 69.0 (3.3) & 0.441 & 0.441 & 2\% & 0\% \\
+Additive plus $\log x_1 \log x_2$ & 2{,}000 & 200 & 0.072 & 0.062 & 1.15 [1.07, 1.23] & 1.000 & 25 of 110 & 0.93 [0.84, 0.99] & 0.81 [0.74, 0.85] & 94.5 (1.6) & 94.5 (1.6) & 0.119 & 0.116 & 95\% & 95\% \\
+Additive plus a kink & 2{,}000 & 200 & 0.141 & 0.133 & 1.06 [1.03, 1.10] & 1.000 & 53 of 143 & 0.93 [0.90, 0.96] & 0.87 [0.84, 0.91] & 83.5 (2.6) & 82.5 (2.7) & 0.245 & 0.242 & 72\% & 54\% \\
+Additive plus a logistic term & 2{,}000 & 200 & 0.132 & 0.128 & 1.03 [0.98, 1.09] & 1.000 & 87 of 163 & 0.65 [0.62, 0.68] & 0.63 [0.60, 0.67] & 89.0 (2.2) & 88.0 (2.3) & 0.296 & 0.255 & 81\% & 16\% \\
+Additive plus $\log x_1 / x_2$ & 2{,}000 & 200 & 0.091 & 0.087 & 1.05 [1.01, 1.13] & 1.000 & 41 of 105 & 0.94 [0.90, 1.01] & 0.90 [0.85, 0.93] & 94.5 (1.6) & 96.5 (1.3) & 0.122 & 0.120 & 86\% & 79\% \\
+\addlinespace
+Listed truths, pooled & 2{,}000 & 800 & 0.096 & 0.086 & 1.12 [1.10, 1.16] & 1.075 & 270 of 772 & 1.13 [1.10, 1.16] & 1.00 [0.99, 1.02] & 94.6 (0.8) & 93.2 (0.9) & 0.132 & 0.128 & 97\% & 96\% \\
+Closed forms on no list, pooled & 2{,}000 & 1000 & 0.119 & 0.121 & 0.98 [0.95, 1.03] & 0.959 & 539 of 793 & 0.71 [0.68, 0.74] & 0.72 [0.70, 0.74] & 90.1 (0.9) & 86.9 (1.1) & 0.218 & 0.207 & 86\% & 49\% \\
+All truths, pooled & 2{,}000 & 3000 & 0.108 & 0.107 & 1.01 [0.99, 1.03] & 1.000 & 1326 of 2413 & 0.90 [0.88, 0.93] & 0.89 [0.87, 0.91] & 89.5 (0.6) & 87.5 (0.6) & 0.155 & 0.154 & 85\% & 69\% \\
+\addlinespace
+Translog & 8{,}000 & 120 & 0.063 & 0.067 & 0.93 [0.85, 1.05] & 1.000 & 55 of 106 & 0.72 [0.69, 0.81] & 0.77 [0.71, 0.87] & 92.5 (2.4) & 91.7 (2.5) & 0.072 & 0.071 & 85\% & 78\% \\
+Cubic in logs with products & 8{,}000 & 120 & 0.062 & 0.077 & 0.80 [0.71, 0.86] & 0.830 & 80 of 106 & 0.64 [0.59, 0.67] & 0.81 [0.75, 0.87] & 92.5 (2.4) & 88.3 (2.9) & 0.076 & 0.074 & 85\% & 62\% \\
+Gaussian bumps & 8{,}000 & 120 & 0.079 & 0.082 & 0.96 [0.92, 1.00] & 1.000 & 51 of 78 & 0.90 [0.87, 0.94] & 0.94 [0.92, 0.97] & 81.7 (3.5) & 79.2 (3.7) & 0.082 & 0.079 & 59\% & 45\% \\
+Searched formula & 8{,}000 & 120 & 0.053 & 0.067 & 0.78 [0.71, 0.84] & 0.789 & 96 of 111 & 0.47 [0.45, 0.50] & 0.61 [0.56, 0.67] & 90.0 (2.7) & 88.3 (2.9) & 0.079 & 0.077 & 92\% & 74\% \\
+Additive plus bumps, 0.50 & 8{,}000 & 120 & 0.186 & 0.186 & 1.00 [1.00, 1.00] & 1.000 & -- & 0.67 [0.66, 0.68] & 0.67 [0.66, 0.68] & 20.8 (3.7) & 20.8 (3.7) & 0.221 & 0.221 & 0\% & 0\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
