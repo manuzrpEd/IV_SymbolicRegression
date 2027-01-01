@@ -1,0 +1,40 @@
+% Written by experiments/phase44_main_tables.py from the tables of experiments/phase44_tables.py
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The study specified in advance: the procedure with the three symbolic-regression searches among its candidates against the procedure without them, on the same samples. Median function error; the ratio of the two medians with a 95\% interval from 2{,}000 paired resamples; the replications in which the procedure with the searches is the closer, of those in which the two differ; and the share of samples in which an average of forms is reported and not the spline; 200 replications a truth with 2{,}000 households, 120 with 8{,}000. Closed forms on no list, pooled: the two formulas searched on other budget shares and the truths with a kink, a logistic term and the ratio $\log x_1/x_2$. Coverage with and without is in Table~\ref{tab:p44-main-cover}; the full table is Table~\ref{tab:p44-search} of the supplement.}
+\label{tab:p44-main-search}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Median error} & & & \multicolumn{2}{c}{Average reported} \\
+\cmidrule(lr){3-4}\cmidrule(lr){7-8}
+Truth & $n$ & with & without & Ratio of medians & Closer with & with & without \\
+\midrule
+Additive in logs & 2{,}000 & 0.092 & 0.063 & 1.46 [1.27, 1.59] & 30 of 188 & 96\% & 95\% \\
+Translog & 2{,}000 & 0.102 & 0.102 & 1.00 [0.95, 1.03] & 108 of 196 & 98\% & 98\% \\
+Quadratic in log expenditure & 2{,}000 & 0.095 & 0.078 & 1.22 [1.14, 1.27] & 55 of 193 & 98\% & 96\% \\
+Cubic in logs with products & 2{,}000 & 0.096 & 0.106 & 0.91 [0.86, 0.97] & 130 of 196 & 98\% & 96\% \\
+Gaussian bumps & 2{,}000 & 0.099 & 0.100 & 0.98 [0.95, 1.02] & 110 of 196 & 98\% & 97\% \\
+Library form & 2{,}000 & 0.096 & 0.086 & 1.12 [1.05, 1.19] & 77 of 195 & 97\% & 94\% \\
+Searched formula & 2{,}000 & 0.090 & 0.105 & 0.86 [0.82, 0.91] & 139 of 197 & 98\% & 95\% \\
+\addlinespace
+Searched on public transport & 2{,}000 & 0.040 & 0.090 & 0.45 [0.38, 0.54] & 180 of 197 & 98\% & 92\% \\
+Searched on clothing & 2{,}000 & 0.163 & 0.244 & 0.67 [0.63, 0.71] & 178 of 185 & 92\% & 4\% \\
+Additive plus bumps, 0.25 & 2{,}000 & 0.164 & 0.177 & 0.93 [0.90, 0.95] & 111 of 145 & 72\% & 30\% \\
+Additive plus bumps, 0.50 & 2{,}000 & 0.224 & 0.224 & 1.00 [0.99, 1.01] & 2 of 4 & 2\% & 0\% \\
+Additive plus $\log x_1 \log x_2$ & 2{,}000 & 0.072 & 0.062 & 1.15 [1.07, 1.23] & 25 of 110 & 95\% & 95\% \\
+Additive plus a kink & 2{,}000 & 0.141 & 0.133 & 1.06 [1.03, 1.10] & 53 of 143 & 72\% & 54\% \\
+Additive plus a logistic term & 2{,}000 & 0.132 & 0.128 & 1.03 [0.98, 1.09] & 87 of 163 & 81\% & 16\% \\
+Additive plus $\log x_1 / x_2$ & 2{,}000 & 0.091 & 0.087 & 1.05 [1.01, 1.13] & 41 of 105 & 86\% & 79\% \\
+\addlinespace
+Listed truths, pooled & 2{,}000 & 0.096 & 0.086 & 1.12 [1.10, 1.16] & 270 of 772 & 97\% & 96\% \\
+Closed forms on no list, pooled & 2{,}000 & 0.119 & 0.121 & 0.98 [0.95, 1.03] & 539 of 793 & 86\% & 49\% \\
+All truths, pooled & 2{,}000 & 0.108 & 0.107 & 1.01 [0.99, 1.03] & 1326 of 2413 & 85\% & 69\% \\
+\addlinespace
+Translog & 8{,}000 & 0.063 & 0.067 & 0.93 [0.85, 1.05] & 55 of 106 & 85\% & 78\% \\
+Cubic in logs with products & 8{,}000 & 0.062 & 0.077 & 0.80 [0.71, 0.86] & 80 of 106 & 85\% & 62\% \\
+Gaussian bumps & 8{,}000 & 0.079 & 0.082 & 0.96 [0.92, 1.00] & 51 of 78 & 59\% & 45\% \\
+Searched formula & 8{,}000 & 0.053 & 0.067 & 0.78 [0.71, 0.84] & 96 of 111 & 92\% & 74\% \\
+Additive plus bumps, 0.50 & 8{,}000 & 0.186 & 0.186 & 1.00 [1.00, 1.00] & -- & 0\% & 0\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

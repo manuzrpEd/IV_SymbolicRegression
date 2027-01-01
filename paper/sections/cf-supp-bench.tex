@@ -1,0 +1,52 @@
+\section{The benchmark study: design, expectations and every table}
+\label{sec:supp-bench}
+
+This section belongs to the study of Section~\ref{sec:bench} of the paper. Its program, committed before any replication of its design, fixed the blocks, the truths, the estimators, the seeds, the outcomes and thirteen expectations; only trials of the code on replication numbers outside the design, and on random subsamples for the applications, came before. All 17{,}411 units ran: 4{,}000 Monte Carlo replications with both arms and intervals, 500 samples of the survey as it is, 400 samples with the sine as control function, 500 samples with 399 resamples, 12{,}000 samples for the size of the tests, and 11 application units. The tables below are written from the records by a program that was itself written and tested, on trial records, before the study ended. One defect of the program of the study is known: if its run is restarted during or after the application units, those 11 units are computed again and recorded twice, with identical numbers because the seeds are fixed; the run of this paper was not restarted.
+
+\paragraph{Truths and expectations.} Table~\ref{tab:p44-truths} gives the fifteen truths with their distances to the additive form, to the cubic in the two logs and, for the new ones, to the nearest candidate of the lists of the procedure on a nearly noiseless sample. Table~\ref{tab:p44-expect} gives the thirteen expectations and what was found.
+
+\input{tables/p44_truths}
+\input{tables/p44_expect}
+
+\paragraph{Accuracy.} Tables~\ref{tab:p44-accuracy} and~\ref{tab:p44-accuracy-b} give the median function errors of every estimator; Tables~\ref{tab:p44-ratio-s-poly} to~\ref{tab:p44-ratio-ns-std} the ratios of the median error of the procedure, with and without the searches, to that of each rival, with paired intervals; Tables~\ref{tab:p44-risk-mean} to~\ref{tab:p44-risk-p90} the means, root mean squares and 90th percentiles of the errors; and Figure~\ref{fig:p44-ratio-n} the ratios by sample size.
+
+\input{tables/p44_accuracy}
+\input{tables/p44_ratio_s_poly}
+\input{tables/p44_ratio_s_std}
+\input{tables/p44_ratio_s_abl}
+\input{tables/p44_ratio_ns_poly}
+\input{tables/p44_ratio_ns_std}
+\input{tables/p44_ratio_ns_abl}
+\input{tables/p44_risk}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/p44_ratio_n.pdf}
+\caption{The benchmark study: ratios of the median function error of the procedure to that of its rivals by sample size, for the truths run at both 2{,}000 and 8{,}000 households. Bars: 95\% intervals from 2{,}000 paired resamples of the replications. The panels and the series are named in the figure.}
+\label{fig:p44-ratio-n}
+\end{figure}
+
+\paragraph{Intervals.} Tables~\ref{tab:p44-cover-proc}, \ref{tab:p44-cover-poly} and~\ref{tab:p44-cover-more} give the coverage and the median length of every interval for the elasticity at the median household: those of the procedure and of its variants, those of the polynomial rivals, the templates and the post-lasso, and those of the pretest rules, the splines and the translog. Tables~\ref{tab:p44-points-quart} to~\ref{tab:p44-points-sizeeff} give the coverage at the other points: the quartiles of expenditure, the mean over interior households, other household sizes, and the effect of household size. Table~\ref{tab:p44-b399} compares 99, 199 and 399 resamples on the same samples.
+
+\input{tables/p44_cover_proc}
+\input{tables/p44_cover_poly}
+\input{tables/p44_cover_more}
+\input{tables/p44_points}
+\input{tables/p44_b399}
+
+\paragraph{The searches, the tests inside the procedure, and the choices of the rivals.} Table~\ref{tab:p44-search} is the full comparison of the procedure with and without the searches. Table~\ref{tab:p44-tests} gives, inside the procedure, how often the true form and the first-ranked form are rejected, how often no form passes, and how often the check of the condition and the residual check reject. Table~\ref{tab:p44-degree} gives the degrees that BIC, AIC and cross-validation choose for the polynomial and the weights of its two averages.
+
+\input{tables/p44_search}
+\input{tables/p44_tests}
+\input{tables/p44_degree}
+
+\paragraph{The size of the tests, the survey as it is, and the control function.} Table~\ref{tab:p44-size} is the full table of rejection rates at fixed forms, with the false form, whose rows are power, and with the lack of fit against the basis of the first step, which the procedure does not use and which rejects true forms in 12 to 36\% of samples. Table~\ref{tab:p44-survey} is the full table for the samples drawn from the survey with their observed shares. Table~\ref{tab:p44-ctrl} gives the procedure and its rivals by the number of control columns when the control function is a sine, and Table~\ref{tab:p44-cfz} the design in which the confounding is not additive.
+
+\input{tables/p44_size}
+\input{tables/p44_survey}
+\input{tables/p44_ctrl}
+
+\paragraph{The applications with the moments alone.} Tables~\ref{tab:p44-app-tests} and~\ref{tab:p44-app-est} belong to Section~\ref{sec:app} of the paper: for the eight budget shares and the three Engel samples, the overidentification test of the instrument moments without the control-function condition beside the check, and the estimates of the post-lasso, of the polynomial and of a sieve by two-stage least squares beside those of the procedure. The sieve of the test is chosen from the data and held fixed in it, and with a sieve too small the test rejects for the approximation error of the function and not only for invalid instruments.
+
+\input{tables/p44_app}
+\clearpage
