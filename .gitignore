@@ -67,3 +67,5 @@ experiments/phase39/trial/search_cache/
 
 # restored from mc.jsonl.gz (too large for the host)
 experiments/phase41/mc.jsonl
+# over GitHub's 100 MB limit: committed compressed as mc.jsonl.gz (gunzip -k to restore)
+experiments/phase44/mc.jsonl
