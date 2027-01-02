@@ -1,0 +1,4 @@
+== --block survs --cell survey:8000:hh --reps 1 10:55:03
+2027-01-02 10:55:06  1 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/1] survs survey 8000 hh 900000 190s  192s elapsed
+2027-01-02 10:58:18  pass done: 1 written, 0 failed twice, crashed=False

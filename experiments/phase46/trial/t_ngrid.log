@@ -1,0 +1,8 @@
+== --block ngrid --cell bump50:4000:base --reps 1 10:50:24
+2027-01-02 10:50:27  1 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/1] ngrid bump50 4000 base 900000 68s  71s elapsed
+2027-01-02 10:51:37  pass done: 1 written, 0 failed twice, crashed=False
+== --block ngrid --cell addlog:8000:base --reps 1 10:51:38
+2027-01-02 10:51:40  1 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/1] ngrid addlog 8000 base 900000 84s  86s elapsed
+2027-01-02 10:53:07  pass done: 1 written, 0 failed twice, crashed=False

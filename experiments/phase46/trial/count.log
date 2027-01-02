@@ -1,0 +1,88 @@
+cells 91; units 20936: b399 n=2000: 750; ngrid n=4000: 750; ngrid n=8000: 500; poly n=2000: 3000; poly n=8000: 600; rank n=2000: 700; rank n=8000: 500; size n=8000: 4000; size n=16000: 4000; size n=32000: 6000; survs n=8000: 100; tune n=0: 36
+seeds of the draws, the resamples and the searches of this phase 30800, distinct True; keys distinct True
+worker-hours (seconds a unit from SECS; PLACEHOLDERS until the trials are in): b399 n=2000: 31.2; ngrid n=4000: 14.6; ngrid n=8000: 15.3; poly n=2000: 5.0; poly n=8000: 3.3; rank n=2000: 4.9; rank n=8000: 6.2; size n=8000: 6.7; size n=16000: 13.3; size n=32000: 41.7; survs n=8000: 8.3; tune n=0: 4.0
+by block: size 61.7; tune 4.0; poly 8.3; rank 11.1; survs 8.3; b399 31.2; ngrid 29.9; sum 155 worker-hours = 52 hours with three workers
+design fact (the survey, not a replication):
+  errors of addlog: a spline in v with 8 columns explains 0.071% of the variance of e left by the four control columns (4 more columns; homoskedastic approximation of the power of a 5% test at n = 2,000, 8,000, 32,000: 13%, 45%, 98%)
+  errors of addlog: a spline in v with 12 columns explains 0.081% of the variance of e left by the four control columns (8 more columns; homoskedastic approximation of the power of a 5% test at n = 2,000, 8,000, 32,000: 11%, 39%, 97%)
+  errors of translog: a spline in v with 8 columns explains 0.075% of the variance of e left by the four control columns (4 more columns; homoskedastic approximation of the power of a 5% test at n = 2,000, 8,000, 32,000: 14%, 47%, 99%)
+  errors of translog: a spline in v with 12 columns explains 0.085% of the variance of e left by the four control columns (8 more columns; homoskedastic approximation of the power of a 5% test at n = 2,000, 8,000, 32,000: 12%, 40%, 98%)
+check: the criterion with the reference n equals the paper's when the reference is n: True; columns at the reference 2000: 19
+check: the post-lasso of this file at power 4 equals that of Phase 42: True
+check: the richer basis built here equals that of `phase42.cf_fixed`: True
+check: a function linear in v is in the control columns (residual sd / sd 2.3e-15); the linear first stage is in the instrument functions (7.4e-14)
+check: regenerated Phase 44 samples (translog, n = 2,000, r = [0, 1]) reproduce the committed AIC polynomial, Mallows average and post-lasso, points and intervals: [True, True]
+SPECIFIED = False
+EXPECTATIONS (DRAFT; fixed by the commit that sets SPECIFIED = True). A rate is "at the level" when it is at most 8%
+(nominal 5%; 1,000 replications: standard error 0.7 points). "True form": the additive form and the translog under the
+additive truth, the translog under the translog truth. Rule gc unless said.
+
+SIZE
+S1  exact errors, n = 32,000: the lack of fit rejects each of the three true forms at the level.
+    If not met: the loss of level is in the test (its variance, its first-stage term or its degrees of freedom), not in
+    the design of the simulation; the paper then limits the test to the n at which its level was measured and says so.
+S2  pair errors, n = 32,000: the lack of fit rejects each true form in more than 10% (Phase 44: 12.5 to 15.1%).
+    If not met: the excess of Phase 44 does not reproduce on new samples; the paper reports both.
+S3  indep errors, n = 32,000, additive truth: the lack of fit rejects each of the two true forms at the level.
+    If S1 and S2 are met and S3 is: the excess under pair errors is E[e | v] outside the four control columns, a feature
+    of the design (the simulated null is not inside the fitted model), and the paper says so in place of "size loss".
+    If S3 is not met and S1 is: the excess comes from the knots of the control spline or from the first stage (lin tells).
+S4  The residual check LFv at the additive form under the additive truth, n = 32,000: at the level under exact and
+    indep errors, above 50% under pair errors.
+    If met: LFv is not oversized; in Phase 44 it detected that the four control columns were not the whole control
+    function of the design, which is what it is for.
+S5  pair errors, n = 32,000: with K and the tuning held (rule hh) the lack of fit still rejects each true form in more
+    than 8%. If not met: the growth of K or of the richer basis is part of the excess; the report says which (gh, hc).
+S6  Centring the variance, the looser rank tolerance and the nominal degrees of freedom each move the rejection rate of
+    the lack of fit by less than 1 point in every cell (rule gc). If not met: the variant that moves it is reported and
+    the paper states which one it uses.
+S7  The multiplier-bootstrap p-value rejects within 2.5 points of the chi-squared p-value in every cell (200
+    replications a cell, paired). If not met: the chi-squared approximation is part of the story.
+
+POLY (Phase 44's samples; its committed procedure; "below": the paired interval of the ratio of median errors is below 1)
+P1  n = 2,000: the procedure with the searches is below the AIC polynomial with cap five in at least 8 of the 15 truths
+    (with cap three: 11) and above it (interval above 1) in at most 3 (cap three: 2).
+    If not met: the advantage over the polynomial was an artefact of the cap, and the paper's headline changes.
+P2  n = 2,000: the interval of the AIC polynomial with cap five covers the elasticity at the median in at least 80%
+    over the eight new truths pooled (cap three: 69.2%).
+    If met: the coverage failure of the polynomial at the new truths was the cap, and the paper withdraws that contrast.
+P3  n = 2,000: the procedure with the searches is below the Mallows average with cap five in at least 6 of the 15 truths.
+    If not met: the Mallows average is the rival to beat and the paper says it is not beaten.
+P4  n = 8,000, translog truth: the procedure with the searches stays above the AIC polynomial with cap five (ratio > 1.10).
+
+B399
+B1  Over the fifteen truths pooled, the coverage of I with 399 resamples is within 2.5 points of that with 99 (paired
+    samples), and its fall is not larger than that of the post-lasso by more than 1.5 points.
+    If not met: the paper reports the 399 numbers as the headline and says the 99 numbers flattered.
+B2  Over the fifteen truths pooled, the coverage of I with 399 resamples is at least 85%.
+
+NGRID (no searches)
+N1  n = 4,000: the median error of the procedure is at most that of the AIC polynomial with cap five in at least 8 of the 15 truths.
+N2  n = 8,000, the ten truths: the same in at least 5 of the 10.
+N3  n = 4,000: the procedure is above the post-lasso (interval above 1) in at most 2 truths.
+N4  The coverage of I over all truths pooled is at least 85% at n = 4,000 and at n = 8,000.
+    If N1 or N2 is not met: the claim of the paper is limited to n = 2,000 and the curve over n is shown as it is.
+
+RANK (points)
+R1  translog truth, n = 8,000: testing in BIC order until five pass (until5) brings the ratio of the median error of
+    the no-search procedure to that of Phase 44's AIC polynomial to at most 1.10.
+R2  the same for always testing the templates (templ).
+R3  Neither variant raises the median error of the procedure by more than 5% in any other cell of RANK.
+    If R1 or R2 is met with R3: the variant is reported as a repair found after the fact, on samples already seen, and is
+    not made the procedure of the paper without a fresh study. If neither: the loss under the translog stands.
+
+SURVS
+V1  Survey as is, n = 8,000: with the searches the procedure still has a larger median error than Phase 44's AIC
+    polynomial against at least three of the four benchmarks. If not met: the searches repair the loss; reported.
+
+TUNE
+T1  Phase 45, pooled: the 20 fold seeds choose at least two tunings, and the point difference (linear 2SLS minus D)
+    of the annual bias ranges over at least 0.10 points a year across the tunings chosen.
+    If met: the 0.12 points between the arms of Phase 45 are fold noise, not the searches, and the paper says so.
+T2  At every tuning chosen by any seed the absolute difference stays below the threshold of Phase 45 (0.25 points).
+    If not met: the verdict of Phase 45 depends on the fold seed and is reported as not robust.
+
+CHECKS (not expectations): the regenerated Phase 44 samples reproduce its committed AIC polynomial and post-lasso
+(points and intervals); the interval of I from the first 99 of 399 resamples equals the committed one; the statistics
+rebuilt here equal those of the tester; the criterion with the reference n equals the paper's when the reference is n.
+

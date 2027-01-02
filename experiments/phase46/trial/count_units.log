@@ -1,0 +1,4 @@
+cells 91; units 20536: b399 n=2000: 600; ngrid n=4000: 600; ngrid n=8000: 400; poly n=2000: 3000; poly n=8000: 600; rank n=2000: 700; rank n=8000: 500; size n=8000: 4000; size n=16000: 4000; size n=32000: 6000; survs n=8000: 100; tune n=0: 36
+seeds of the draws, the resamples and the searches of this phase 30300, distinct True; keys distinct True
+worker-hours (seconds a unit from SECS; trials of 2 January 2027, times 1.25): b399 n=2000: 23.3; ngrid n=4000: 14.2; ngrid n=8000: 11.7; poly n=2000: 9.2; poly n=8000: 5.2; rank n=2000: 4.7; rank n=8000: 3.5; size n=8000: 2.8; size n=16000: 4.4; size n=32000: 13.3; survs n=8000: 6.7; tune n=0: 2.6
+by block: size 20.6; tune 2.6; poly 14.3; rank 8.1; survs 6.7; b399 23.3; ngrid 25.8; sum 101 worker-hours = 34 hours with three workers

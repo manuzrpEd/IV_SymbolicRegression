@@ -1,0 +1,19 @@
+== --block size --cell addlog:8000:pair --reps 2 10:46:46
+2027-01-02 10:46:48  2 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/2] size addlog 8000 pair 900000 3s  6s elapsed
+[2/2] size addlog 8000 pair 900001 1s  7s elapsed
+2027-01-02 10:46:55  pass done: 2 written, 0 failed twice, crashed=False
+== --block size --cell translog:16000:exact --reps 2 10:46:55
+2027-01-02 10:46:58  2 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/2] size translog 16000 exact 900000 8s  10s elapsed
+[2/2] size translog 16000 exact 900001 2s  12s elapsed
+2027-01-02 10:47:10  pass done: 2 written, 0 failed twice, crashed=False
+== --block size --cell addlog:32000:pair --reps 2 10:47:10
+2027-01-02 10:47:12  2 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/2] size addlog 32000 pair 900000 13s  16s elapsed
+[2/2] size addlog 32000 pair 900001 4s  19s elapsed
+2027-01-02 10:47:32  pass done: 2 written, 0 failed twice, crashed=False
+== --block size --cell addlog:32000:lin --reps 1 --nboot 0 10:47:32
+2027-01-02 10:47:35  1 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/1] size addlog 32000 lin 900000 5s  7s elapsed
+2027-01-02 10:47:42  pass done: 1 written, 0 failed twice, crashed=False

@@ -1,0 +1,5 @@
+{"name": "phase46: diagnostics of the tests at large n, polynomial rivals with cap five, 399 resamples, n = 4,000 and 8,000, the ranking rule, the tuning of the spline",
+ "done": "experiments/phase46/logs/chain_done.txt",
+ "failed": "experiments/phase46/logs/chain_failed.txt",
+ "match": "phase46_chain",
+ "cmd": "jobs/phase46_chain.cmd"}

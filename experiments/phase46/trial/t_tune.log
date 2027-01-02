@@ -1,0 +1,33 @@
+== --block tune --cell p45:8000:fold --reps 1 10:49:28
+2027-01-02 10:49:30  1 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/1] tune p45 8000 fold 0 1s  4s elapsed
+2027-01-02 10:49:34  pass done: 1 written, 0 failed twice, crashed=False
+== --block tune --cell p45:8000:at --reps 2 10:49:34
+2027-01-02 10:49:37  2 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/2] tune p45 8000 at 0 21s  24s elapsed
+[2/2] tune p45 8000 at 1 18s  42s elapsed
+2027-01-02 10:50:18  pass done: 2 written, 0 failed twice, crashed=False
+== --block tune --cell enigh:food_home:all --reps 1 10:50:19
+Traceback (most recent call last):
+  File "C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\experiments\phase46.py", line 1230, in <module>
+    main()
+  File "C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\experiments\phase46.py", line 1210, in main
+    base = dict(kind=a.block, truth=t, n=int(n), variant=v, trial=True)
+                                         ^^^^^^
+ValueError: invalid literal for int() with base 10: 'food_home'
+== --block tune --cell enigh:clothing:all --reps 1 10:50:22
+Traceback (most recent call last):
+  File "C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\experiments\phase46.py", line 1230, in <module>
+    main()
+  File "C:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\experiments\phase46.py", line 1210, in main
+    base = dict(kind=a.block, truth=t, n=int(n), variant=v, trial=True)
+                                         ^^^^^^
+ValueError: invalid literal for int() with base 10: 'clothing'
+== enigh:food_home:8000:all 10:59:04
+2027-01-02 10:59:07  1 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/1] tune enigh:food_home 8000 all 0 9s  12s elapsed
+2027-01-02 10:59:19  pass done: 1 written, 0 failed twice, crashed=False
+== enigh:clothing:8000:all 10:59:19
+2027-01-02 10:59:22  1 units to do (0 done), 1 workers, settings {'niterations': 40}
+[1/1] tune enigh:clothing 8000 all 0 9s  12s elapsed
+2027-01-02 10:59:34  pass done: 1 written, 0 failed twice, crashed=False
