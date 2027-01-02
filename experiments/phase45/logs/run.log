@@ -1,0 +1,11 @@
+2027-01-01 20:14:27  9 units to do (0 done), 3 workers, settings {'niterations': 40}
+[1/9] pooled s None 199 n=152174 {"searches": 614, "point": 687, "resamples": 8060, "total": 9365}  9372s elapsed
+[2/9] no2020 ns None 199 n=120503 {"point": 318, "resamples": 9485, "total": 9806}  9813s elapsed
+[3/9] wave:2016 ns None 0 n=27844 {"point": 52, "total": 52}  9865s elapsed
+[4/9] wave:2018 ns None 0 n=28257 {"point": 55, "total": 56}  9921s elapsed
+[5/9] wave:2020 ns None 0 n=31671 {"point": 53, "total": 54}  9975s elapsed
+[6/9] wave:2022 ns None 0 n=32007 {"point": 73, "total": 74}  10049s elapsed
+[7/9] wave:2024 ns None 0 n=32395 {"point": 72, "total": 73}  10122s elapsed
+[8/9] placebo ns None 199 n=32007 {"point": 83, "resamples": 1012, "total": 1096}  10468s elapsed
+[9/9] pooled ns None 199 n=152174 {"point": 498, "resamples": 10847, "total": 11348}  11355s elapsed
+2027-01-01 23:23:42  pass done: 9 written, 0 failed twice, crashed=False

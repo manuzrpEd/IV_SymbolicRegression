@@ -1,0 +1,14 @@
+SPECIFIED = True
+units 9:
+  pooled       arm ns waves [2016, 2018, 2020, 2022, 2024] resamples 199  work seed 1056846055
+  pooled       arm s  waves [2016, 2018, 2020, 2022, 2024] resamples 199  work seed 501566583
+  no2020       arm ns waves [2016, 2018, 2022, 2024] resamples 199  work seed 3714287913
+  placebo      arm ns waves [2022] resamples 199  work seed 4123292288
+  wave:2016    arm ns waves [2016] resamples 0  work seed 4223796306
+  wave:2018    arm ns waves [2018] resamples 0  work seed 3770829749
+  wave:2020    arm ns waves [2020] resamples 0  work seed 127352898
+  wave:2022    arm ns waves [2022] resamples 0  work seed 678203243
+  wave:2024    arm ns waves [2024] resamples 0  work seed 1897041989
+seeds 805, repeated 0
+prices: 160 state-waves in c:\Users\manuz\Desktop\Adm\Projects\IV_SymbolicRegression\data\inpc_state_wave.csv
+decision rule: on pooled:ns, annual bias at the median point: CHANGES iff the 95% interval of the paired difference H_iv - D excludes zero and |H_iv - D| > 0.25 percentage points a year
