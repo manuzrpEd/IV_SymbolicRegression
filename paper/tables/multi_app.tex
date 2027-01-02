@@ -1,11 +1,11 @@
 % Written by experiments/phase42_tables.py from experiments/phase42/app.jsonl
 \begin{table}[tbp]
 \centering\footnotesize
-\caption{The Mexican survey (32{,}007 households in 9{,}003 sampling units): the expenditure elasticity of eight budget shares at the median household, with the searches among the candidates. Average: whether the procedure reports an average of forms that pass the two tests ($k$ forms) or, when none passes, the spline of the first step. Intervals: 95\%, from resamples of whole sampling units (999 for food at home, 399 for the other shares); that of the spline chooses its tuning again in every resample; 2SLS and OLS: delta method, clustered. Check: the $p$-value of the check of the control-function condition, which cannot tell a failure of the condition from a basis too small for the function. Pre-specified.}
+\caption{The Mexican survey (32{,}007 households in 9{,}003 sampling units): the expenditure elasticity of eight budget shares at the median household, with the searches among the candidates; without them no form passes for any share and the procedure reports the spline of the first step. Average: whether the procedure reports an average of forms that pass the two tests ($k$ forms) or, when none passes, the spline of the first step. Intervals: 95\%, from resamples of whole sampling units (999 for food at home, 399 for the other shares); that of the spline chooses its tuning again in every resample; 2SLS and OLS: delta method, clustered. Check: the $p$-value of the check of the control-function condition, which cannot tell a failure of the condition from a basis too small for the function. Pre-specified.}
 \label{tab:multi-app}
 \setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}llrrlrlrlrlrlrlr@{}}
 \toprule
-& & & \multicolumn{2}{c}{Procedure} & \multicolumn{2}{c}{Spline, first step} & \multicolumn{2}{c}{Polyn., products} & \multicolumn{2}{c}{Translog, control f.} & \multicolumn{2}{c}{2SLS translog} & \multicolumn{2}{c}{OLS translog} & \\
+& & & \multicolumn{2}{c}{With the searches} & \multicolumn{2}{c}{Spline, first step} & \multicolumn{2}{c}{Polyn., products} & \multicolumn{2}{c}{Translog, control f.} & \multicolumn{2}{c}{2SLS translog} & \multicolumn{2}{c}{OLS translog} & \\
 \cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}\cmidrule(lr){14-15}
 Share & Average & $k$ & est. & interval & est. & interval & est. & interval & est. & interval & est. & interval & est. & interval & Check \\
 \midrule

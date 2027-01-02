@@ -1029,10 +1029,10 @@ def figure_cover() -> None:
     if not truths:
         print("p44_cover: no records")
         return
-    panels = (("Intervals of the procedure", ((("s", I), "With the searches", BLUE, "o", True), (("ns", I), "Without the searches", BLUE, "o", False),
-                                               (("s", "Br5_u2"), "Recentred, with the searches", YELLOW, "v", True), (("ns", "Br5_u2"), "Recentred, without", YELLOW, "v", False))),
-              ("Intervals of the rivals", ((("ns", "pli"), "Polynomial, degree by BIC", ORANGE, "s", True), (("ns", "pli_aic"), "Polynomial, degree by AIC", PINK, "P", True),
-                                            (("ns", "lasso"), "Post-lasso", GREEN, "^", True), (("ns", "T"), "Templates by BIC", PURPLE, "D", True))))
+    panels = (("Intervals of the procedure", ((("ns", I), "Without the searches (the procedure)", BLUE, "o", True), (("s", I), "With the searches", BLUE, "o", False),
+                                               (("ns", "W5_u2"), "Tests held at their outcome in the sample", YELLOW, "v", True), (("ns", "cf_held"), "Spline of the first step, tuning held", PURPLE, "D", False))),
+              ("Intervals of the rivals", ((("ns", "pli_aic"), "Polynomial, degree by AIC", PINK, "P", True), (("ns", "pli_cv"), "Polynomial, degree by cross-validation", ORANGE, "s", True),
+                                            (("ns", "pli_mma"), "Polynomial average, Mallows weights", PURPLE, "D", True), (("ns", "lasso"), "Post-lasso", GREEN, "^", True))))
     fig, axes = plt.subplots(2, 1, figsize=(7.2, 4.4), sharex=True, sharey=True)
     low = 100.0
     for ax, (title, arms) in zip(axes, panels):
@@ -1086,8 +1086,8 @@ def figure_ratio() -> None:
         return
     if dist:
         truths.sort(key=lambda t: (round(dist[t][2], 3), dist[t][1]))
-    series = ((("s", D), ("ns", "pli"), "With the searches, over the polynomial by BIC", BLUE, "o", True), (("ns", D), ("ns", "pli"), "Without the searches, over the polynomial by BIC", BLUE, "o", False),
-              (("s", D), ("ns", "pli_aic"), "With the searches, over the polynomial by AIC", PINK, "P", True))
+    series = ((("ns", D), ("ns", "pli_aic"), "Without the searches, over the polynomial by AIC", BLUE, "o", True), (("ns", D), ("ns", "pli_mma"), "Without the searches, over the Mallows average", PINK, "P", True),
+              (("s", D), ("ns", "pli_aic"), "With the searches, over the polynomial by AIC", BLUE, "o", False))
     fig, ax = plt.subplots(figsize=(7.2, 2.9))
     ax.axhline(1.0, color="#7a7a7a", lw=1.0, ls="--", zorder=1)
     lo, hi = 1.0, 1.0

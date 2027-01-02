@@ -74,7 +74,7 @@ def pval(p: float) -> str:
 def main_table(rs: dict) -> str:
     units = [("pooled", "ns"), ("no2020", "ns"), ("placebo", "ns")]
     L = [HEAD + r"\begin{table}[tbp]", r"\centering\footnotesize",
-         r"\caption{The bias of the consumer price index read from the drift of the food Engel curve, Mexico 2016 to 2024. Annual bias in percent a year at the median of real expenditure in 2016, with 95\% intervals from 199 resamples of sampling units within waves; a negative number says that the index understates the rise of the cost of living. Placebo: the sampling units of the 2022 wave dealt at random into five pseudo-waves with the relative prices of the real waves, so that the true drift is zero. Difference: the linear form by two-stage least squares less the procedure, the two computed in the same resamples. In every unit no candidate form passes the two tests and the procedure reports the spline of its first step; with the searches among the candidates the cross-validated tuning of that spline differs.}",
+         r"\caption{The bias of the consumer price index read from the drift of the food Engel curve, Mexico 2016 to 2024. Annual bias in percent a year at the median of real expenditure in 2016, with 95\% intervals from 199 resamples of sampling units within waves; a negative number says that the index understates the rise of the cost of living. Placebo: the sampling units of the 2022 wave dealt at random into five pseudo-waves with the relative prices of the real waves, so that the true drift is zero. Difference: the linear form by two-stage least squares less the procedure, the two computed in the same resamples. In every unit no candidate form passes the two tests and the procedure reports the spline of its first step. Last two rows: the unit that adds the searches, in which no form passes either; its cross-validation folds are another random draw, which chose four columns per regressor for that spline where the first chose eight, so that these rows show the effect of the fold draw and not of the searches.}",
          r"\label{tab:p45-main}", r"\setlength{\tabcolsep}{4pt}", r"\resizebox{\textwidth}{!}{\begin{tabular}{@{}lccc@{}}", r"\toprule",
          " & " + " & ".join(UNIT[u] for u in units) + r" \\", r"\midrule"]
     for name in ["H_iv", "Q_iv", "H_cf", "G5_u2", "pli", "lasso"]:
@@ -82,8 +82,8 @@ def main_table(rs: dict) -> str:
     L.append("Difference, linear form less procedure & " + " & ".join(pair(rs[u], MED) for u in units) + r" \\")
     L.append(r"\addlinespace")
     s = rs[("pooled", "s")]
-    L.append(r"Procedure with the searches & " + cell(s, "G5_u2", MED) + r" & & \\")
-    L.append(r"Difference, with the searches & " + pair(s, MED) + r" & & \\")
+    L.append(r"Procedure, other fold draw (unit with the searches) & " + cell(s, "G5_u2", MED) + r" & & \\")
+    L.append(r"Difference, other fold draw & " + pair(s, MED) + r" & & \\")
     L += [r"\bottomrule", r"\end{tabular}}", r"\end{table}", ""]
     ws = [rs[(f"wave:{y}", "ns")] for y in (2016, 2018, 2020, 2022, 2024)]
     assert all(max(w["est"]["H_cf"]["t"]["u2"][2], w["est"]["H_cf"]["t"]["J"][2], w["check"][2]) < 1e-4 for w in ws), "a p-value of a wave is not below 0.0001: the text of the paper is wrong"

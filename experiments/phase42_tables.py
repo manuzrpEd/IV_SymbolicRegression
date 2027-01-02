@@ -527,11 +527,11 @@ def tab_app() -> str:
         rows.append(f"{SHARE[r['unit']]} & {'yes' if e[D].get('rep') else 'no'} & {e[D].get('k', 0)} & {v(D)} & {iv(ci.get(I), j)} & {v('cf')} & {iv(ci.get('cf_rep'), j)} & {v('pli')} & {iv(ci.get('pli'), j)} & "
                     f"{v('translog')} & {iv(ci.get('translog'), j)} & {v('iv_translog')} & {iv(ci.get('iv_translog'), j)} & {v('ols_translog')} & {iv(ci.get('ols_translog'), j)} & {a['check'].get('p', float('nan')):.3f} \\\\")
     n, cl = E2[0]["n"], E2[0]["clusters"]
-    cap = (f"The Mexican survey ({n:,} households in {cl:,} sampling units)".replace(",", "{,}") + ": the expenditure elasticity of eight budget shares at the median household, with the searches among the candidates. "
+    cap = (f"The Mexican survey ({n:,} households in {cl:,} sampling units)".replace(",", "{,}") + ": the expenditure elasticity of eight budget shares at the median household, with the searches among the candidates; without them no form passes for any share and the procedure reports the spline of the first step. "
            "Average: whether the procedure reports an average of forms that pass the two tests ($k$ forms) or, when none passes, the spline of the first step. Intervals: 95\\%, from resamples of whole sampling units "
            "(999 for food at home, 399 for the other shares); that of the spline chooses its tuning again in every resample; 2SLS and OLS: delta method, clustered. "
            "Check: the $p$-value of the check of the control-function condition, which cannot tell a failure of the condition from a basis too small for the function. Pre-specified.")
-    head = ["& & & \\multicolumn{2}{c}{Procedure} & \\multicolumn{2}{c}{Spline, first step} & \\multicolumn{2}{c}{Polyn., products} & \\multicolumn{2}{c}{Translog, control f.} & \\multicolumn{2}{c}{2SLS translog} & \\multicolumn{2}{c}{OLS translog} & \\\\",
+    head = ["& & & \\multicolumn{2}{c}{With the searches} & \\multicolumn{2}{c}{Spline, first step} & \\multicolumn{2}{c}{Polyn., products} & \\multicolumn{2}{c}{Translog, control f.} & \\multicolumn{2}{c}{2SLS translog} & \\multicolumn{2}{c}{OLS translog} & \\\\",
             "".join(f"\\cmidrule(lr){{{4 + 2 * i}-{5 + 2 * i}}}" for i in range(6)),
             "Share & Average & $k$ & " + " & ".join("est. & interval" for _ in range(6)) + " & Check \\\\"]
     return table("app.jsonl", cap, "tab:multi-app", "@{}llr" + "rl" * 6 + "r@{}", head, rows)
@@ -553,7 +553,7 @@ def tab_app_engel() -> str:
         v = lambda k: num(e[k]["f"][j])  # noqa: E731
         rows.append(f"{SNAME[s]} & {r['n']:,}".replace(",", "{,}") + f" & {e[D].get('k', 0)} & {v(D)} & {iv(ci.get(I), j)} & {iv(c41, j)} & {100 * ci[I]['fell']:.0f}\\% & {v('cf_u2')} & {iv(ci.get('cf_u2'), j)} & "
                     f"{v('pli')} & {iv(ci.get('pli'), j)} & {v('cf')} & {iv(ci.get('cf_rep'), j)} \\\\")
-    cap = ("The food share on the three Engel samples with 999 resamples: the expenditure elasticity at the median household. Procedure: the tested average ($k$ forms) with its interval from 999 resamples and, beside it, "
+    cap = ("The food share on the three Engel samples with 999 resamples: the expenditure elasticity at the median household. Procedure: the tested average ($k$ forms), with the searches among the candidates, with its interval from 999 resamples and, beside it, "
            "the interval from 99 resamples (supplement, Table~\\ref{tab:engel2-main}); fell: the share of the 999 resamples in which no form passed and the spline of the resample was used. "
            "Richer spline, polynomial in logs by BIC (its choice repeated in every resample) and the spline of the first step with its tuning chosen again in every resample: from the same 999 resamples. Pre-specified.")
     head = ["& & & \\multicolumn{4}{c}{Procedure} & \\multicolumn{2}{c}{Spline, richer} & \\multicolumn{2}{c}{Polynomial in logs} & \\multicolumn{2}{c}{Spline, first step} \\\\",

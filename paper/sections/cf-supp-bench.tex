@@ -8,6 +8,8 @@ This section belongs to the study of Section~\ref{sec:bench} of the paper. Its p
 \input{tables/p44_truths}
 \input{tables/p44_expect}
 
+\paragraph{The expectations of the three pre-specified studies.}\label{sec:supp-tallies} Each of the three studies whose program was fixed before its run stated expectations as numerical bands, written by the author of the procedure from a few trial replications. Of the thirteen of this study ten were met (Table~\ref{tab:p44-expect}); of the eighteen of the earlier study with two regressors, nine (Table~\ref{tab:multi-expect}); of the fourteen of the study with one regressor, nine in full, with five not met in whole or in part (Table~\ref{tab:calib-expectations}). The counts measure how well the author foresaw the results and are no measure of the procedure; the paper reports the results themselves, and these tables say which of them were foreseen.
+
 \paragraph{Accuracy.} Tables~\ref{tab:p44-accuracy} and~\ref{tab:p44-accuracy-b} give the median function errors of every estimator; Tables~\ref{tab:p44-ratio-s-poly} to~\ref{tab:p44-ratio-ns-std} the ratios of the median error of the procedure, with and without the searches, to that of each rival, with paired intervals; Tables~\ref{tab:p44-risk-mean} to~\ref{tab:p44-risk-p90} the means, root mean squares and 90th percentiles of the errors; and Figure~\ref{fig:p44-ratio-n} the ratios by sample size.
 
 \input{tables/p44_accuracy}
@@ -34,9 +36,10 @@ This section belongs to the study of Section~\ref{sec:bench} of the paper. Its p
 \input{tables/p44_points}
 \input{tables/p44_b399}
 
-\paragraph{The searches, the tests inside the procedure, and the choices of the rivals.} Table~\ref{tab:p44-search} is the full comparison of the procedure with and without the searches. Table~\ref{tab:p44-tests} gives, inside the procedure, how often the true form and the first-ranked form are rejected, how often no form passes, and how often the check of the condition and the residual check reject. Table~\ref{tab:p44-degree} gives the degrees that BIC, AIC and cross-validation choose for the polynomial and the weights of its two averages.
+\paragraph{The searches, the tests inside the procedure, and the choices of the rivals.} Table~\ref{tab:p44-search} is the full comparison of the procedure with and without the searches. Table~\ref{tab:p44-decomp} follows the candidates through the ranking and the tests under the additive and the translog truths, for the paragraph of the paper on the loss under a true translog. Table~\ref{tab:p44-tests} gives, inside the procedure, how often the true form and the first-ranked form are rejected, how often no form passes, and how often the check of the condition and the residual check reject. Table~\ref{tab:p44-degree} gives the degrees that BIC, AIC and cross-validation choose for the polynomial and the weights of its two averages.
 
 \input{tables/p44_search}
+\input{tables/p44_decomp}
 \input{tables/p44_tests}
 \input{tables/p44_degree}
 

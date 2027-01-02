@@ -1,0 +1,29 @@
+% Written by experiments/phase44_extra.py from experiments/phase44/calibration.json and the calibration of phase42
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{The fifteen truths of the benchmark study: budget share as a function of total expenditure $x_1$ (the median household has $x_1 = 0.927$; quartiles 0.616 and 1.436) and household size $x_2$ (median 4); $\ell_j = \log x_j$. Constants rounded to three decimals; the replication files hold them in full. Listed: the form is a template or a library form of the procedure. Earlier, on no list: three truths of the earlier study of Section~\ref{sec:multi}. Further: the eight truths added for this study; the last six are the additive form refitted with one added term whose share of the variance is fixed in advance. Gaussian bumps: $u_j = (\ell_j - m_j)/s_j$ with $m = (-0.050, 1.268)$, $s = (0.683, 0.329)$, and centres $c_k$ at the nine pairs of $x_1 \in \{0.42, 0.93, 2.26\}$ and $x_2 \in \{2, 4, 5\}$. Last column: where a local feature of the truth lies relative to the median household, the point of the elasticity for which coverage is reported first. The distances of the truths to the additive form, to the cubic and to the lists are in Table~\ref{tab:p44-truths} of the supplement.}
+\label{tab:p44-formulas}
+\begin{tabular}{@{}llp{0.47\textwidth}p{0.21\textwidth}@{}}
+\toprule
+Group & Truth & Formula & Local feature \\
+\midrule
+Listed & Additive in logs & $0.472 - 0.176\,\ell_1 - 0.099\,\ell_2$ & none \\
+ & Translog & $0.485 - 0.217\,\ell_1 - 0.126\,\ell_2 + 0.014\,\ell_1^2 + 0.029\,\ell_1\ell_2 + 0.009\,\ell_2^2$ & none \\
+ & Quadratic in log expenditure & $0.471 - 0.179\,\ell_1 + 0.007\,\ell_1^2 - 0.102\,\ell_2$ & none \\
+ & Library form & $0.659\,(x_1 + 0.335)^{-0.436} - 0.102\,\ell_2 - 0.109$ & none \\
+\addlinespace
+Earlier, on no list & Cubic in logs with products & $0.447 - 0.179\,\ell_1 - 0.003\,\ell_2 - 0.016\,\ell_1^{2} - 0.042\,\ell_1\ell_2 - 0.099\,\ell_2^{2} + 0.008\,\ell_1^{3} + 0.019\,\ell_1^{2}\ell_2 + 0.025\,\ell_1\ell_2^{2} + 0.029\,\ell_2^{3}$ & none \\
+ & Gaussian bumps & $0.386 - 0.111\,u_1 - 0.035\,u_2 + \textstyle\sum_{k=1}^{9} \gamma_k \exp(-\tfrac12 \lVert u - c_k \rVert^2)$ & one of the nine bumps is centred at the median household; $\gamma_k$ from $-0.065$ to $0.028$ \\
+ & Searched formula & $x_2^{-0.455}\,\bigl(x_1 + (x_1 + x_2 - 0.875)^{-0.337}\bigr)^{-1}$ & none \\
+\addlinespace
+Further & Searched on public transport & $0.697\,\exp\bigl(x_1/x_2 - \max(0.083, x_1)\bigr)$ & none (the maximum binds below the first percentile of $x_1$); the elasticity, $1 + x_1(1/x_2 - 1)$ where $x_1 > 0.083$, is free of the constants \\
+ & Searched on clothing & $0.279 + 1.016\,(0.519/x_2)^{x_1^2}/x_2$ & none \\
+ & Additive plus bumps, 0.25 & $0.598 - 0.131\,\ell_1 - 0.121\,\ell_2 + 3.090\,\textstyle\sum_{k=1}^{9} \gamma_k \exp(-\tfrac12 \lVert u - c_k \rVert^2)$ & the nine bumps above; one is centred at the median household \\
+ & Additive plus bumps, 0.50 & $0.723 - 0.087\,\ell_1 - 0.143\,\ell_2 + 6.181\,\textstyle\sum_{k=1}^{9} \gamma_k \exp(-\tfrac12 \lVert u - c_k \rVert^2)$ & the same \\
+ & Additive plus $\log x_1 \log x_2$ & $0.486 - 0.375\,\ell_1 - 0.099\,\ell_2 + 0.159\,\ell_1\ell_2$ & none \\
+ & Additive plus a kink & $0.416 - 0.274\,\ell_1 - 0.099\,\ell_2 + 0.180\,\max(\ell_1  + 0.076, 0)$ & the kink is at the median household: $\log x_1 = -0.076$, the median \\
+ & Additive plus a logistic term & $0.696 - 0.004\,\ell_1 - 0.108\,\ell_2 - 0.405\,\bigl(1 + e^{-3(\ell_1  + 0.076)}\bigr)^{-1}$ & the steepest point of the step is at the median household: $\log x_1 = -0.076$, the median \\
+ & Additive plus $\log x_1 / x_2$ & $0.497 - 0.019\,\ell_1 - 0.108\,\ell_2 - 0.515\,\ell_1/x_2$ & none \\
+\bottomrule
+\end{tabular}
+\end{table}

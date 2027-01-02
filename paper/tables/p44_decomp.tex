@@ -1,0 +1,22 @@
+% Written by experiments/phase44_extra.py from experiments/phase44/mc.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The benchmark study under the two truths that are themselves candidates of the procedure: what is reported. Percent of the replications in which the spline is reported (no form passes), in which the form ranked first by BIC passes the two tests, in which the true form is among the forms averaged, and in which the true form fitted by itself passes its own two tests; and median function errors of the procedure, of the variants that test the three and the ten first forms, of the true form fitted directly, of its pretest (the true form if it passes, the spline otherwise), of the polynomial by AIC, of the Mallows average and of the first-step spline. 200 replications at $n = 2{,}000$, 120 at $8{,}000$. The records hold the outcomes of the tests for the five (or ten) first forms and for the additive form and the translog fitted by themselves, and for no other form.}
+\label{tab:p44-decomp}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrlrrrrrrrrrrrr@{}}
+\toprule
+& & & \multicolumn{4}{c}{Percent of replications} & \multicolumn{8}{c}{Median function error} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-15}
+Truth & $n$ & & \shortstack{Spline\\reported} & \shortstack{First-ranked\\passes} & \shortstack{True form\\averaged} & \shortstack{True form\\passes} & \shortstack{Five\\tested} & \shortstack{Three\\tested} & \shortstack{Ten\\tested} & \shortstack{True form,\\direct} & \shortstack{Its\\pretest} & \shortstack{Polyn.,\\AIC} & \shortstack{Mallows\\average} & \shortstack{Spline,\\first step} \\
+\midrule
+Additive in logs & 2{,}000 & procedure & 5.0 & 92.5 & 92.5 & 92.5 & 0.063 & 0.064 & 0.064 & 0.054 & 0.057 & 0.067 & 0.067 & 0.073 \\
+ &  & with searches & 4.5 & 94.0 & 60.0 &  & 0.092 & 0.093 & 0.090 &  &  &  &  &  \\
+\addlinespace
+Translog & 2{,}000 & procedure & 2.5 & 92.5 & 0.0 & 95.0 & 0.102 & 0.103 & 0.102 & 0.080 & 0.081 & 0.098 & 0.089 & 0.109 \\
+ &  & with searches & 2.0 & 96.0 & 0.0 &  & 0.102 & 0.104 & 0.100 &  &  &  &  &  \\
+\addlinespace
+Translog & 8{,}000 & procedure & 22.5 & 50.8 & 29.2 & 88.3 & 0.067 & 0.068 & 0.066 & 0.041 & 0.041 & 0.045 & 0.047 & 0.060 \\
+ &  & with searches & 15.0 & 75.0 & 0.8 &  & 0.063 & 0.064 & 0.062 &  &  &  &  &  \\
+\bottomrule
+\end{tabular}}
+\end{table}
