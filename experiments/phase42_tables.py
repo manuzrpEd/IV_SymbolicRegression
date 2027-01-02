@@ -3,6 +3,12 @@ regressors) and of the applications.
 
     python experiments/phase42_tables.py            # writes paper/tables/multi_*.tex and phase42/facts.md
     python experiments/phase42_tables.py --facts    # writes phase42/facts.md only (the numbers that the text quotes)
+    python experiments/phase42_tables.py --engel    # writes paper/tables/multi_app_engel.tex and phase47/facts.md only
+
+The table of the three Engel samples sets, beside the procedure with the searches among its candidates (the records of
+`phase42/app.jsonl`, pre-specified), the procedure without them, which is the procedure as the paper defines it, from
+`phase47/app.jsonl` (`phase47_engel_nosearch.py`: same code path and seeds, run after the results with the searches were
+known, not pre-specified). If that file is absent the table has the rows with the searches only.
 
 Reads `phase42/mc.jsonl`, `sens.jsonl`, `b399.jsonl`, `app.jsonl` and `expectations.md` (written by `phase42.py`,
 `phase42_shares.py` and `phase42_expect.py`) and `phase41/app.jsonl` (the Engel intervals with 99 resamples). Fits nothing.
@@ -541,25 +547,91 @@ def engel41() -> dict:
     return {r["sample"]: r for r in P.P26.read(P.P41.OUT / "app.jsonl") if "error" not in r and r["units"] == "median" and not r["cov"]}
 
 
+P47 = OD.parent / "phase47"
+
+
+def engel_ns() -> dict:
+    """The three Engel samples without the searches (`phase47_engel_nosearch.py`, 999 resamples): unit -> record."""
+    p = P47 / "app.jsonl"
+    return {r["unit"]: r for r in P.P26.read(p) if "error" not in r and r.get("reps", 0) >= 999} if p.exists() else {}
+
+
+def same_ci(c1, c2, j=J_EL) -> bool:
+    return bool(c1 and c2 and c1.get("lo") and c2.get("lo") and abs(c1["lo"][j] - c2["lo"][j]) < 5e-4 and abs(c1["hi"][j] - c2["hi"][j]) < 5e-4)
+
+
 def tab_app_engel() -> str:
     _, E1 = apps()
-    A41 = engel41()
-    rows = []
+    A41, NS = engel41(), engel_ns()
+    rows, rivals_same = [], True
     for s in ("E95", "BDP", "SHIW"):
         r = next(x for x in E1 if x["unit"] == s)
         a = r["arms"]["s"]
         e, ci, j = a["est"], a["ci"], J_EL
         c41 = A41[s]["arms"]["s"]["ci"][I]
         v = lambda k: num(e[k]["f"][j])  # noqa: E731
-        rows.append(f"{SNAME[s]} & {r['n']:,}".replace(",", "{,}") + f" & {e[D].get('k', 0)} & {v(D)} & {iv(ci.get(I), j)} & {iv(c41, j)} & {100 * ci[I]['fell']:.0f}\\% & {v('cf_u2')} & {iv(ci.get('cf_u2'), j)} & "
+        if rows and NS:
+            rows.append("\\addlinespace")
+        rows.append(f"{SNAME[s]} & {r['n']:,}".replace(",", "{,}") + f" & with & {e[D].get('k', 0)} & {v(D)} & {iv(ci.get(I), j)} & {iv(c41, j)} & {100 * ci[I]['fell']:.0f}\\% & {v('cf_u2')} & {iv(ci.get('cf_u2'), j)} & "
                     f"{v('pli')} & {iv(ci.get('pli'), j)} & {v('cf')} & {iv(ci.get('cf_rep'), j)} \\\\")
-    cap = ("The food share on the three Engel samples with 999 resamples: the expenditure elasticity at the median household. Procedure: the tested average ($k$ forms), with the searches among the candidates, with its interval from 999 resamples and, beside it, "
+        if s in NS:
+            b = NS[s]["arms"]["ns"]
+            e2, ci2 = b["est"], b["ci"]
+            same = all(abs(e2[k]["f"][j] - e[k]["f"][j]) < 5e-4 for k in ("cf_u2", "pli", "cf")) and all(same_ci(ci2.get(k), ci.get(k)) for k in ("cf_u2", "pli", "cf_rep"))
+            rivals_same = rivals_same and same
+            riv = " & ".join(["", ""] * 3) if same else f"{num(e2['cf_u2']['f'][j])} & {iv(ci2.get('cf_u2'), j)} & {num(e2['pli']['f'][j])} & {iv(ci2.get('pli'), j)} & {num(e2['cf']['f'][j])} & {iv(ci2.get('cf_rep'), j)}"
+            rows.append(f" & & without & {e2[D].get('k', 0)} & {num(e2[D]['f'][j])} & {iv(ci2.get(I), j)} & -- & {100 * ci2[I]['fell']:.0f}\\% & {riv} \\\\")
+    cap = ("The food share on the three Engel samples with 999 resamples: the expenditure elasticity at the median household. Procedure: the tested average ($k$ forms), "
+           + ("without the searches among the candidates, which is the procedure as defined, and with them, " if NS else "with the searches among the candidates, ")
+           + "with its interval from 999 resamples and, beside it, "
            "the interval from 99 resamples (supplement, Table~\\ref{tab:engel2-main}); fell: the share of the 999 resamples in which no form passed and the spline of the resample was used. "
-           "Richer spline, polynomial in logs by BIC (its choice repeated in every resample) and the spline of the first step with its tuning chosen again in every resample: from the same 999 resamples. Pre-specified.")
-    head = ["& & & \\multicolumn{4}{c}{Procedure} & \\multicolumn{2}{c}{Spline, richer} & \\multicolumn{2}{c}{Polynomial in logs} & \\multicolumn{2}{c}{Spline, first step} \\\\",
-            "\\cmidrule(lr){4-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-11}\\cmidrule(lr){12-13}",
-            "Sample & $n$ & $k$ & est. & interval, 999 & interval, 99 & fell & est. & interval & est. & interval & est. & interval \\\\"]
-    return table("app.jsonl and experiments/phase41/app.jsonl", cap, "tab:multi-app-engel", "@{}lrrrllrrlrlrl@{}", head, rows)
+           "Richer spline, polynomial in logs by BIC (its choice repeated in every resample) and the spline of the first step with its tuning chosen again in every resample: from the same 999 resamples"
+           + ((", which do not depend on the candidates and are the same in the two rows of a sample" if rivals_same else "") + ". The rows with the searches were pre-specified; the rows without them were computed "
+              "with the same program and seeds after the rows with the searches were known, and are not pre-specified." if NS else ". Pre-specified."))
+    head = ["& & & & \\multicolumn{4}{c}{Procedure} & \\multicolumn{2}{c}{Spline, richer} & \\multicolumn{2}{c}{Polynomial in logs} & \\multicolumn{2}{c}{Spline, first step} \\\\",
+            "\\cmidrule(lr){5-8}\\cmidrule(lr){9-10}\\cmidrule(lr){11-12}\\cmidrule(lr){13-14}",
+            "Sample & $n$ & Searches & $k$ & est. & interval, 999 & interval, 99 & fell & est. & interval & est. & interval & est. & interval \\\\"]
+    return table("app.jsonl, experiments/phase47/app.jsonl and experiments/phase41/app.jsonl", cap, "tab:multi-app-engel", "@{}lrlrrllrrlrlrl@{}", head, rows)
+
+
+def facts_engel_ns() -> str:
+    """The numbers of the three Engel samples without the searches, beside those with them (plain text for the paper's paragraphs)."""
+    _, E1 = apps()
+    NS, j = engel_ns(), J_EL
+    L = ["# The three Engel samples with the procedure as defined (without the searches)", "",
+         "Written by `experiments/phase42_tables.py --engel` from `experiments/phase47/app.jsonl` (without the searches; not pre-specified: run after the results with the searches were known, "
+         "same code path and seeds) and `experiments/phase42/app.jsonl` (with the searches; pre-specified). Elasticity of the food share at the median household; intervals from 999 resamples.", ""]
+    f3 = lambda x: "-" if x is None else f"{x:.3f}"  # noqa: E731
+    pci = lambda c: "-" if not c or not c.get("lo") or c["lo"][j] is None else f"[{c['lo'][j]:.3f}, {c['hi'][j]:.3f}]"  # noqa: E731
+    ln = lambda c: c["hi"][j] - c["lo"][j]  # noqa: E731
+    for s in ("E95", "BDP", "SHIW"):
+        r = next(x for x in E1 if x["unit"] == s)
+        a, lite = r["arms"]["s"], r["arms"].get("ns", {})
+        L += [f"## {s} ({SNAME[s]}, n = {r['n']})", ""]
+        L.append(f"- with the searches: D {f3(a['est'][D]['f'][j])} {pci(a['ci'].get(I))}, k = {a['est'][D].get('k', 0)}, top weight {a['est'][D].get('top', float('nan')):.3f}, fell {a['ci'][I]['fell']:.3f}, length {ln(a['ci'][I]):.3f}")
+        if s not in NS:
+            L += ["- without the searches: no record", ""]
+            continue
+        b = NS[s]["arms"]["ns"]
+        e, ci = b["est"], b["ci"]
+        L.append(f"- without the searches: D {f3(e[D]['f'][j])} {pci(ci.get(I))}, k = {e[D].get('k', 0)}, top weight {e[D].get('top', float('nan')):.3f}, fell {ci[I]['fell']:.3f}, length {ln(ci[I]):.3f}; "
+                 f"length without over with {ln(ci[I]) / ln(a['ci'][I]):.2f}; the point estimate equals the one stored with the pre-specified run (its arm without the searches, no interval): "
+                 f"{bool(lite) and abs(lite['est'][D]['f'][j] - e[D]['f'][j]) < 1e-9}")
+        L.append(f"- the forms averaged without the searches: {'; '.join(map(str, e[D].get('forms', []))) or 'none (the spline)'}")
+        L.append(f"- the forms averaged with the searches: {'; '.join(map(str, a['est'][D].get('forms', []))) or 'none (the spline)'}")
+        for k, c, name in ((I, I, None), ("Bc5_u2", "Bc5_u2", "interval with the tuning repeated"), ("Bs5_u2", "Bs5_u2", "Bs5_u2"), ("Bu5_u2", "Bu5_u2", "Bu5_u2"), ("W5_u2", "W5_u2", "interval with the tests held")):
+            if name and ci.get(c):
+                L.append(f"- {name} ({c}): {pci(ci.get(c))}; with the searches {pci(a['ci'].get(c))}")
+        for k, c, name in (("pli", "pli", "polynomial in logs by BIC"), ("lasso", "lasso", "post-lasso"), ("cf", "cf_rep", "spline of the first step, tuning repeated"), ("cf_u2", "cf_u2", "richer spline"),
+                           ("T", "T", "template by BIC"), ("addlog", "addlog", "Working-Leser form (control function)"), ("translog", "translog", "quadratic in logs (control function)")):
+            if k in e:
+                L.append(f"- {name} ({k}): {f3(e[k]['f'][j])} {pci(ci.get(c))}; in the run with the searches {f3(a['est'][k]['f'][j]) if k in a['est'] else '-'} {pci(a['ci'].get(c))}; "
+                         f"length of I without the searches over its length {ln(ci[I]) / ln(ci[c]):.2f}" if ci.get(c) and ci[c].get('lo') and ci[c]['lo'][j] is not None else
+                         f"- {name} ({k}): {f3(e[k]['f'][j])}; in the run with the searches {f3(a['est'][k]['f'][j]) if k in a['est'] else '-'}")
+        ck = b.get("check", {})
+        L.append(f"- check of the control-function condition: p = {ck.get('p', float('nan')):.3f}; forms passing (u2) {b.get('passing', {}).get('u2')} of {b.get('n_forms')} distinct forms, {b.get('n_candidates')} candidates; tuning {b.get('tuning')}")
+        L.append("")
+    return "\n".join(L) + "\n"
 
 
 EXPECTED = {
@@ -885,6 +957,12 @@ def facts() -> str:
 
 
 if __name__ == "__main__":
+    if "--engel" in sys.argv[1:]:
+        write("multi_app_engel.tex", tab_app_engel())
+        if engel_ns():
+            (P47 / "facts.md").write_text(facts_engel_ns(), encoding="utf-8", newline="\n")
+            print("wrote", P47 / "facts.md")
+        raise SystemExit(0)
     if "--facts" not in sys.argv[1:]:
         for name, f in (("multi_accuracy.tex", tab_accuracy), ("multi_coverage.tex", tab_coverage), ("multi_n.tex", tab_n), ("multi_variants.tex", tab_variants), ("multi_search.tex", tab_search),
                         ("multi_sens.tex", tab_sens), ("multi_app.tex", tab_app), ("multi_app_engel.tex", tab_app_engel), ("multi_expect.tex", tab_expect),

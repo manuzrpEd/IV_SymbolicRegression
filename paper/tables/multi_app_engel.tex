@@ -1,17 +1,22 @@
-% Written by experiments/phase42_tables.py from experiments/phase42/app.jsonl and experiments/phase41/app.jsonl
+% Written by experiments/phase42_tables.py from experiments/phase42/app.jsonl, experiments/phase47/app.jsonl and experiments/phase41/app.jsonl
 \begin{table}[tbp]
 \centering\footnotesize
-\caption{The food share on the three Engel samples with 999 resamples: the expenditure elasticity at the median household. Procedure: the tested average ($k$ forms), with the searches among the candidates, with its interval from 999 resamples and, beside it, the interval from 99 resamples (supplement, Table~\ref{tab:engel2-main}); fell: the share of the 999 resamples in which no form passed and the spline of the resample was used. Richer spline, polynomial in logs by BIC (its choice repeated in every resample) and the spline of the first step with its tuning chosen again in every resample: from the same 999 resamples. Pre-specified.}
+\caption{The food share on the three Engel samples with 999 resamples: the expenditure elasticity at the median household. Procedure: the tested average ($k$ forms), without the searches among the candidates, which is the procedure as defined, and with them, with its interval from 999 resamples and, beside it, the interval from 99 resamples (supplement, Table~\ref{tab:engel2-main}); fell: the share of the 999 resamples in which no form passed and the spline of the resample was used. Richer spline, polynomial in logs by BIC (its choice repeated in every resample) and the spline of the first step with its tuning chosen again in every resample: from the same 999 resamples, which do not depend on the candidates and are the same in the two rows of a sample. The rows with the searches were pre-specified; the rows without them were computed with the same program and seeds after the rows with the searches were known, and are not pre-specified.}
 \label{tab:multi-app-engel}
-\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrllrrlrlrl@{}}
+\setlength{\tabcolsep}{3pt}\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrlrrllrrlrlrl@{}}
 \toprule
-& & & \multicolumn{4}{c}{Procedure} & \multicolumn{2}{c}{Spline, richer} & \multicolumn{2}{c}{Polynomial in logs} & \multicolumn{2}{c}{Spline, first step} \\
-\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
-Sample & $n$ & $k$ & est. & interval, 999 & interval, 99 & fell & est. & interval & est. & interval & est. & interval \\
+& & & & \multicolumn{4}{c}{Procedure} & \multicolumn{2}{c}{Spline, richer} & \multicolumn{2}{c}{Polynomial in logs} & \multicolumn{2}{c}{Spline, first step} \\
+\cmidrule(lr){5-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}\cmidrule(lr){13-14}
+Sample & $n$ & Searches & $k$ & est. & interval, 999 & interval, 99 & fell & est. & interval & est. & interval & est. & interval \\
 \midrule
-UK 1995 & 1{,}655 & 5 & 0.683 & [0.541, 0.754] & [0.558, 0.787] & 28\% & 0.508 & [0.202, 0.861] & 0.684 & [0.589, 0.762] & 0.651 & [0.356, 0.761] \\
-UK 1980--82 & 1{,}519 & 5 & 0.662 & [0.581, 0.769] & [0.586, 0.771] & 23\% & 0.544 & [0.188, 0.896] & 0.635 & [0.572, 0.704] & 0.670 & [0.327, 0.796] \\
-Italy 2010 & 2{,}311 & 5 & 0.110 & [$-$0.028, 0.278] & [$-$0.041, 0.277] & 34\% & 0.094 & [$-$0.189, 0.400] & 0.117 & [$-$0.019, 0.327] & 0.117 & [$-$0.086, 0.363] \\
+UK 1995 & 1{,}655 & with & 5 & 0.683 & [0.541, 0.754] & [0.558, 0.787] & 28\% & 0.508 & [0.202, 0.861] & 0.684 & [0.589, 0.762] & 0.651 & [0.356, 0.761] \\
+ & & without & 5 & 0.687 & [0.566, 0.758] & -- & 32\% &  &  &  &  &  &  \\
+\addlinespace
+UK 1980--82 & 1{,}519 & with & 5 & 0.662 & [0.581, 0.769] & [0.586, 0.771] & 23\% & 0.544 & [0.188, 0.896] & 0.635 & [0.572, 0.704] & 0.670 & [0.327, 0.796] \\
+ & & without & 5 & 0.636 & [0.568, 0.786] & -- & 33\% &  &  &  &  &  &  \\
+\addlinespace
+Italy 2010 & 2{,}311 & with & 5 & 0.110 & [$-$0.028, 0.278] & [$-$0.041, 0.277] & 34\% & 0.094 & [$-$0.189, 0.400] & 0.117 & [$-$0.019, 0.327] & 0.117 & [$-$0.086, 0.363] \\
+ & & without & 5 & 0.126 & [$-$0.031, 0.301] & -- & 35\% &  &  &  &  &  &  \\
 \bottomrule
 \end{tabular}}
 \end{table}
