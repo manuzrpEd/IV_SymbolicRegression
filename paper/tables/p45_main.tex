@@ -1,0 +1,23 @@
+% Written by experiments/phase45_tables.py from experiments/phase45/app.jsonl
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{The bias of the consumer price index read from the drift of the food Engel curve, Mexico 2016 to 2024. Annual bias in percent a year at the median of real expenditure in 2016, with 95\% intervals from 199 resamples of sampling units within waves; a negative number says that the index understates the rise of the cost of living. Placebo: the sampling units of the 2022 wave dealt at random into five pseudo-waves with the relative prices of the real waves, so that the true drift is zero. Difference: the linear form by two-stage least squares less the procedure, the two computed in the same resamples. In every unit no candidate form passes the two tests and the procedure reports the spline of its first step; with the searches among the candidates the cross-validated tuning of that spline differs.}
+\label{tab:p45-main}
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Five waves & Without 2020 & Placebo \\
+\midrule
+Linear form, 2SLS (the published method) & $-$2.21 [$-$3.36, $-$0.96] & $-$2.35 [$-$3.45, $-$1.18] & $-$1.58 [$-$3.97, 0.96] \\
+Quadratic, 2SLS & $-$2.21 [$-$3.36, $-$0.96] & $-$2.35 [$-$3.44, $-$1.17] & $-$1.58 [$-$4.00, 0.97] \\
+Linear form, control columns & $-$2.00 [$-$3.19, $-$0.80] & $-$2.18 [$-$3.18, $-$1.00] & $-$1.51 [$-$3.87, 0.87] \\
+Procedure & $-$2.06 [$-$3.21, $-$0.88] & $-$2.23 [$-$3.25, $-$1.08] & $-$1.54 [$-$3.79, 0.74] \\
+Polynomial with products, BIC & $-$1.94 [$-$2.97, $-$0.83] & $-$2.07 [$-$3.01, $-$1.01] & $-$1.48 [$-$3.72, 0.75] \\
+Post-lasso & $-$1.94 [$-$2.95, $-$0.84] & $-$2.06 [$-$2.99, $-$1.02] & $-$1.51 [$-$3.70, 0.73] \\
+Difference, linear form less procedure & $-$0.15 [$-$0.35, $-$0.01] & $-$0.12 [$-$0.31, 0.04] & $-$0.04 [$-$0.42, 0.38] \\
+\addlinespace
+Procedure with the searches & $-$1.94 [$-$3.14, $-$1.09] & & \\
+Difference, with the searches & $-$0.27 [$-$0.46, $-$0.07] & & \\
+\bottomrule
+\end{tabular}}
+\end{table}

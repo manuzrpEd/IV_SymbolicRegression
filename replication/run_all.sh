@@ -829,7 +829,7 @@ log "phase 44 done"
 # writes. Where a file is missing after it the steps are skipped. Nine units (five waves pooled without and with
 # the searches, the pooled sample without 2020, a placebo on the 2022 wave, and each wave alone); a unit resumes from
 # its checkpoint of resamples (experiments/phase45/ckpt). phase45-expect scores the decision rule and the
-# expectations X1 to X3.
+# expectations X1 to X3; phase45-tables writes the tables of the paper from the records.
 if [ -f data/enigh2022.csv ]; then
     step phase45-fetch          experiments/fetch_waves.py
 fi
@@ -839,6 +839,7 @@ if [ -f data/enigh2016.csv ] && [ -f data/enigh2018.csv ] && [ -f data/enigh2020
     step phase45-run            experiments/phase45.py --part run --workers 3
     step phase45-report         experiments/phase45.py --part report
     step phase45-expect         experiments/phase45_expect.py
+    step phase45-tables         experiments/phase45_tables.py
 else
     log "phase 45 skipped: a wave of the survey or the price indices are missing"
 fi

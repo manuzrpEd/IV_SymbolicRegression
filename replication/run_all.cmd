@@ -799,7 +799,7 @@ rem skips what is there) and writes data\inpc_state_wave.csv; it needs data\enig
 rem writes. Where a file is missing after it the steps are skipped. Nine units (five waves pooled without and with
 rem the searches, the pooled sample without 2020, a placebo on the 2022 wave, and each wave alone); a unit resumes from
 rem its checkpoint of resamples (experiments\phase45\ckpt). phase45-expect scores the decision rule and the
-rem expectations X1 to X3.
+rem expectations X1 to X3; phase45-tables writes the tables of the paper from the records.
 set P45=0
 if exist data\enigh2022.csv %PY% -u experiments\fetch_waves.py >> %LOGS%\phase45-fetch.out.log 2>> %LOGS%\phase45-fetch.err.log
 if exist data\enigh2016.csv if exist data\enigh2018.csv if exist data\enigh2020.csv if exist data\enigh2022.csv if exist data\enigh2024.csv if exist data\inpc_state_wave.csv set P45=1
@@ -807,5 +807,6 @@ if %P45%==1 %PY% -u experiments\phase45.py --part count > %LOGS%\phase45-count.o
 if %P45%==1 %PY% -u experiments\phase45.py --part run --workers 3 >> %LOGS%\phase45-run.out.log 2>> %LOGS%\phase45-run.err.log
 if %P45%==1 %PY% -u experiments\phase45.py --part report > %LOGS%\phase45-report.out.log 2> %LOGS%\phase45-report.err.log
 if %P45%==1 %PY% -u experiments\phase45_expect.py > %LOGS%\phase45-expect.out.log 2> %LOGS%\phase45-expect.err.log
+if %P45%==1 %PY% -u experiments\phase45_tables.py > %LOGS%\phase45-tables.out.log 2> %LOGS%\phase45-tables.err.log
 if %P45%==0 echo %date% %time% phase 45 skipped: a wave of the survey or the price indices are missing >> %LOGS%\run_all.out.log
 echo %date% %time% phase 45 done; all done >> %LOGS%\run_all.out.log
