@@ -768,18 +768,44 @@ rem polynomial's degree by AIC and by cross-validation, averages over degrees, a
 rem ablations without the tests, on truths away from the additive form and on samples drawn from the survey, specified
 rem before any replication of its design was run (commit 48f9c12). It needs what Phase 42 needs, the records of the
 rem applications of Phase 42 (experiments\phase42\app.jsonl) and experiments\phase44\calibration.json (committed with
-rem the specification); where one is missing the steps are skipped. 52 cells and 17,411 units, budgeted from trials at
-rem 294 worker-hours. Every part skips what has a record, but for the 11 units of the applications, its last block: if
+rem the specification); where one is missing the steps are skipped. 52 cells and 17,411 units; the committed run took
+rem 71.9 hours with 3 workers (215 worker-hours). The records of its Monte Carlo are committed compressed
+rem (experiments\phase44\mc.jsonl.gz, the plain file is above the size limit of the host): where the plain file is
+rem absent and the compressed one is there, the first step restores it, so that with the committed records in place
+rem nothing is run again; clear_results.py removes both. Every part skips what has a record, but for the 11 units of the applications, its last block: if
 rem the run is started again during or after that block they are computed again and written a second time (the same
 rem numbers, the seeds are fixed; phase44_tables.py keeps the last). phase44-expect scores the expectations H1 to H13;
 rem phase44-tables writes paper\tables\p44_*.tex, three figures and experiments\phase44\facts.md, with --partial
-rem because it otherwise reads the records only after the job chain has written experiments\phase44\logs\chain_done.txt.
+rem because it otherwise reads the records only after the job chain has written experiments\phase44\logs\chain_done.txt;
+rem phase44-main-tables cuts the compact tables of the main text, paper\tables\p44_main_*.tex, from those tables and
+rem reads no record.
 set P44=0
 if %P42%==1 if exist experiments\phase42\app.jsonl if exist experiments\phase44\calibration.json set P44=1
+if %P44%==1 if not exist experiments\phase44\mc.jsonl if exist experiments\phase44\mc.jsonl.gz %PY% -c "import gzip,shutil; shutil.copyfileobj(gzip.open('experiments/phase44/mc.jsonl.gz','rb'), open('experiments/phase44/mc.jsonl','wb'))" > %LOGS%\phase44-restore.out.log 2> %LOGS%\phase44-restore.err.log
 if %P44%==1 %PY% -u experiments\phase44.py --part count > %LOGS%\phase44-count.out.log 2> %LOGS%\phase44-count.err.log
 if %P44%==1 %PY% -u experiments\phase44.py --part run --workers 3 >> %LOGS%\phase44-run.out.log 2>> %LOGS%\phase44-run.err.log
 if %P44%==1 %PY% -u experiments\phase44.py --part report > %LOGS%\phase44-report.out.log 2> %LOGS%\phase44-report.err.log
 if %P44%==1 %PY% -u experiments\phase44_expect.py > %LOGS%\phase44-expect.out.log 2> %LOGS%\phase44-expect.err.log
 if %P44%==1 %PY% -u experiments\phase44_tables.py --partial > %LOGS%\phase44-tables.out.log 2> %LOGS%\phase44-tables.err.log
+if %P44%==1 %PY% -u experiments\phase44_main_tables.py > %LOGS%\phase44-main-tables.out.log 2> %LOGS%\phase44-main-tables.err.log
 if %P44%==0 echo %date% %time% phase 44 skipped: a data file, the records of the applications of Phase 42 or the calibration of Phase 44 is missing >> %LOGS%\run_all.out.log
-echo %date% %time% phase 44 done; all done >> %LOGS%\run_all.out.log
+echo %date% %time% phase 44 done >> %LOGS%\run_all.out.log
+
+rem Phase 45, an application specified before any wave other than 2022 was read (commit e44d92c): the bias of the
+rem consumer price index read from the drift of the food Engel curve, Mexico 2016 to 2024, with the linear form tested
+rem and replaced by the procedure. fetch_waves downloads the household summary tables of the waves of 2016, 2018, 2020
+rem and 2024 of the survey and the consumer price indices of the cities from INEGI (public files, no account; it
+rem skips what is there) and writes data\inpc_state_wave.csv; it needs data\enigh2022.csv, which fetch_data.py
+rem writes. Where a file is missing after it the steps are skipped. Nine units (five waves pooled without and with
+rem the searches, the pooled sample without 2020, a placebo on the 2022 wave, and each wave alone); a unit resumes from
+rem its checkpoint of resamples (experiments\phase45\ckpt). phase45-expect scores the decision rule and the
+rem expectations X1 to X3.
+set P45=0
+if exist data\enigh2022.csv %PY% -u experiments\fetch_waves.py >> %LOGS%\phase45-fetch.out.log 2>> %LOGS%\phase45-fetch.err.log
+if exist data\enigh2016.csv if exist data\enigh2018.csv if exist data\enigh2020.csv if exist data\enigh2022.csv if exist data\enigh2024.csv if exist data\inpc_state_wave.csv set P45=1
+if %P45%==1 %PY% -u experiments\phase45.py --part count > %LOGS%\phase45-count.out.log 2> %LOGS%\phase45-count.err.log
+if %P45%==1 %PY% -u experiments\phase45.py --part run --workers 3 >> %LOGS%\phase45-run.out.log 2>> %LOGS%\phase45-run.err.log
+if %P45%==1 %PY% -u experiments\phase45.py --part report > %LOGS%\phase45-report.out.log 2> %LOGS%\phase45-report.err.log
+if %P45%==1 %PY% -u experiments\phase45_expect.py > %LOGS%\phase45-expect.out.log 2> %LOGS%\phase45-expect.err.log
+if %P45%==0 echo %date% %time% phase 45 skipped: a wave of the survey or the price indices are missing >> %LOGS%\run_all.out.log
+echo %date% %time% phase 45 done; all done >> %LOGS%\run_all.out.log

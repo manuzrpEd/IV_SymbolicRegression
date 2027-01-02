@@ -8,8 +8,9 @@ and "a public commit" in the copies), and one clause of the acknowledgements, wh
 by fresh-context instances before and after the first draft. Nothing else is changed; the sections are the same files.
 Build the paper first (paper\build.cmd), then each copy with pdflatex, bibtex and pdflatex twice, and copy the PDFs to
 review/paper-anonymous.pdf and review/supplement-anonymous.pdf. The script ends with checks that no identifying
-string, no commit hash outside \commit, no word that says the paper was reviewed before, and no [RESULTS ...]
-placeholder is left in the copies or in the sections and tables they read; it writes nothing that fails them.
+string, no commit hash outside \commit, no word that says the paper was reviewed before, no [RESULTS ...]
+placeholder and no \pending{...} marker (a sentence that waits for a computation) is left in the copies or in the
+sections and tables they read; it writes nothing that fails them.
 """
 from __future__ import annotations
 
@@ -30,6 +31,7 @@ ACK_REVIEW = "; the deterministic steps of the proofs are machine-checked in Lea
 REVIEW_WORDS = re.compile(r"\b(referees?|reviewers?|first version|earlier version|previous version|this revision|"
                           r"earlier draft|rounds? of (?:review|referee|fresh)|round \d)\b", re.I)
 PLACEHOLDER = "[RESULTS"
+PENDING = "\\pending{"  # defined in preamble.tex, where it prints nothing
 
 
 def anonymize(src: str) -> str:
@@ -56,10 +58,12 @@ if __name__ == "__main__":
     hashes = [(n, h) for n, t in everything.items() if n != "preamble.tex" for h in re.findall(r"\\code\{([0-9a-f]{7,40})\}", t)]
     review = [(n, m.group(0)) for n, t in everything.items() for m in REVIEW_WORDS.finditer(t)]
     placeholders = [n for n, t in everything.items() if PLACEHOLDER in t]
+    pending = [n for n, t in everything.items() if n != "preamble.tex" and PENDING in t]
     assert not bad, bad
     assert not hashes, hashes
     assert not review, review
     assert not placeholders, ("placeholders left", placeholders)
+    assert not pending, ("\\pending markers left", pending)
     for n, t in texts.items():
         (HERE / n).write_text(t, encoding="utf-8")
     print("written:", ", ".join(texts), "- no identifying string, no commit hash outside \\commit, no review wording,"

@@ -1,12 +1,12 @@
 # Posting the working paper: SSRN, MPRA and Zenodo
 
-What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 37 pages) and
-a supplement (`supplement.pdf`, 77 pages, numbered with an S), which refer to each other by section, table and
+What to do, in order, with the text to paste. The working paper is two files, the paper (`main.pdf`, 34 pages) and
+a supplement (`supplement.pdf`, 109 pages, numbered with an S), which refer to each other by section, table and
 result number. The record of the earlier evaluations (`record.pdf`, 72 pages, and `record-supplement.pdf`, 176 pages:
 the working paper of 19 December 2026 with a new title page) is built with them; the paper refers to it as part of the
 replication package in the repository. Read `main.pdf` first: at least the abstract, the steps of the procedure
-(Section 2.2), the statements of the results (Section 2.5), the study of the tests (Section 4), the study with two
-regressors calibrated to the Mexican survey (Section 5), the study with one regressor (Section 6), the applications
+(Section 2.2), the statements of the results (Section 2.5), the study of the tests (Section 4), the benchmark
+study calibrated to the Mexican survey (Section 5), the study with one regressor (Section 6), the applications
 (Section 7) and the two simulation studies with one to three regressors (Section 8). Then tag the release and post. Everything below is done
 by you in a browser; nothing is automated. Sections 2 to 4 describe a first posting; the first version was
 posted on 11 October 2026 (Section 5), so for the revised paper follow Section 6.
@@ -41,7 +41,7 @@ section and table number, so the two files belong together; how each platform ta
 
 **Abstract** (the abstract of `main.pdf`, verbatim, in plain text for pasting):
 
-Applied work takes elasticities from functional forms chosen in advance, and under endogeneity a form cannot be chosen by fit. We ask whether searching for closed forms helps. Under a control-function condition, our procedure estimates forms from a library and from symbolic regression, puts the five best by BIC to two specification tests whose variances allow for the estimated first stage, and reports the average of those that pass, or a spline when none does, with a bootstrap interval that repeats the tests. At fixed forms, with a first-stage R-squared of at least 0.18 and 500 to 4,000 observations, the tests reject a true form in 2 to 6% of samples at the 5% level. In a Monte Carlo study calibrated to a Mexican household survey and specified in advance, the procedure without the searches has 0.85 to 1.16 of the median error of a polynomial in logs chosen by BIC with 2,000 households and less error than a spline; with 8,000 it has less error than the polynomial and up to 27% more than the spline. Its interval for an elasticity covers in 92% of replications for listed forms and 85% for others; the polynomial's in 86% and 66%, a post-lasso's in 97% and 94%. With the searches, on 40 replications a cell, the error is unchanged or higher for listed forms and lower for a compact formula on no list. When the control function lies outside its spline the procedure does worse than least squares, and its check does not detect this. On the full survey the tests reject every form for six of eight budget shares.
+Under endogeneity a functional form cannot be chosen by fit. We ask whether searching for closed forms helps. Under a control-function condition, our procedure takes candidate forms from a library and from symbolic regression, puts the five best by BIC to two specification tests, and reports the average of those that pass, or a spline when none does, with a bootstrap interval that repeats the tests. A Monte Carlo study calibrated to a Mexican household survey, specified in advance, compares it with a polynomial in logs whose degree is chosen by AIC and with a post-lasso on fifteen true functions. With 2,000 households its median error is 0.39 to 0.93 of the polynomial's under eleven truths, tied under two, and 1.10 and 1.38 times under the two simplest, where the searches are what costs; it is never significantly above the post-lasso's. With 8,000 it has 1.40 times the polynomial's error under a translog. Its interval for an elasticity covers in 95% of replications for listed forms and 87% for the eight new truths, against 97% and 69% for the polynomial and 97% and 80% for the post-lasso; under one truth far from every closed form it covers in 69% and then 21%. The tests matter for the interval more than for the point estimate. At true forms the lack-of-fit test rejects in 4 to 6% of samples of 2,000 households and in 12 to 15% of samples of 32,000, so rejections on the full survey must be read with care.
 
 **Keywords.** functional form; control function; symbolic regression; specification tests; model
 averaging; instrumental variables; elasticities; Engel curves; pre-specified simulation
@@ -49,7 +49,7 @@ averaging; instrumental variables; elasticities; Engel curves; pre-specified sim
 **JEL codes.** C14 (semiparametric and nonparametric methods), C26 (instrumental variables), C52 (model
 evaluation, validation and selection), C63 (computational techniques; simulation modeling)
 
-**Date.** This version 29 December 2026, the date on the title page of `main.pdf` (the title page of the supplement
+**Date.** This version 1 January 2027, the date on the title page of `main.pdf` (the title page of the supplement
 says the same date); first version 11 October 2026. **Status.** Working paper, preliminary draft.
 
 **Code and data statement.** Code, run records and replication guide at
@@ -121,7 +121,7 @@ Record of what is posted: SSRN, submitted and visible 11 October 2026 at https:/
 
 The author is unchanged; the title, the abstract, the keywords and the JEL codes are new (Section 1); the title page of the
 paper gives the earlier titles next to the date of the first version. Paste the abstract of Section 1 on every
-platform. The paper is now two files: `paper/main.pdf` has 37 pages and `paper/supplement.pdf` has 77; the record of the
+platform. The paper is now two files: `paper/main.pdf` has 34 pages and `paper/supplement.pdf` has 109; the record of the
 earlier evaluations (`paper/record.pdf`, 72 pages, and `paper/record-supplement.pdf`, 176) is in the repository. The
 tables and results of the supplement carry an S (`REPLICATION.md` section 6.2 has the results of the paper and, for
 the record, the correspondence with the earlier versions; section 6.1 has the tables and figures of all four).
